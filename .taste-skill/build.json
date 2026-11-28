@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://127.0.0.1:8501",
+ "root": null,
+ "kind": "software",
+ "category": "multi-agent marketing workspace",
+ "primary": "Gửi yêu cầu",
+ "rounds": 3,
+ "start": "2026-11-28T11:08:49.715Z",
+ "by": "gate.mjs --start"
+}

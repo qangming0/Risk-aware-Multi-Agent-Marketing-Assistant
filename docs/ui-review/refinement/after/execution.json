@@ -1,0 +1,335 @@
+{
+  "session_id": "5cb6620d174d4034a12a7ad7836b4109",
+  "query": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+  "analysis": {
+    "goal": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+    "scope": "IN_SCOPE",
+    "constraints": [],
+    "information": [
+      {
+        "name": "Ngân sách",
+        "value": "5000000",
+        "origin": "USER",
+        "importance": "CRITICAL",
+        "verification": "USER_STATED",
+        "reason": ""
+      }
+    ],
+    "assumptions": [],
+    "boxes": [
+      {
+        "box": "research",
+        "necessity": "NOT_NEEDED",
+        "origin": "NONE",
+        "objective": "",
+        "reason": "",
+        "dependencies": []
+      },
+      {
+        "box": "strategy",
+        "necessity": "REQUIRED",
+        "origin": "EXPLICIT",
+        "objective": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+        "reason": "Mock classifier fixture",
+        "dependencies": []
+      },
+      {
+        "box": "content",
+        "necessity": "NOT_NEEDED",
+        "origin": "NONE",
+        "objective": "",
+        "reason": "",
+        "dependencies": []
+      },
+      {
+        "box": "image",
+        "necessity": "REQUIRED",
+        "origin": "EXPLICIT",
+        "objective": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+        "reason": "Mock classifier fixture",
+        "dependencies": [
+          "strategy",
+          "risk",
+          "cost"
+        ]
+      },
+      {
+        "box": "risk",
+        "necessity": "REQUIRED",
+        "origin": "IMPLICIT",
+        "objective": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+        "reason": "Review strategy result",
+        "dependencies": [
+          "strategy"
+        ]
+      },
+      {
+        "box": "cost",
+        "necessity": "REQUIRED",
+        "origin": "IMPLICIT",
+        "objective": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+        "reason": "Review strategy result",
+        "dependencies": [
+          "strategy"
+        ]
+      },
+      {
+        "box": "clarification",
+        "necessity": "NOT_NEEDED",
+        "origin": "NONE",
+        "objective": "",
+        "reason": "",
+        "dependencies": []
+      },
+      {
+        "box": "direct_response",
+        "necessity": "NOT_NEEDED",
+        "origin": "NONE",
+        "objective": "",
+        "reason": "",
+        "dependencies": []
+      }
+    ],
+    "blocking_question": "",
+    "budget_vnd": 5000000,
+    "material_risk": true
+  },
+  "statuses": {
+    "risk": "COMPLETED",
+    "cost": "COMPLETED",
+    "research": "SKIPPED",
+    "strategy": "COMPLETED",
+    "content": "SKIPPED",
+    "image": "COMPLETED",
+    "clarification": "SKIPPED",
+    "direct_response": "SKIPPED"
+  },
+  "results": {
+    "strategy": {
+      "status": "COMPLETED",
+      "text": "Đề xuất thử nghiệm nhỏ trong giờ vắng, đo số khách và điều chỉnh. Ưu tiên kênh hiện có; không cần mở mọi nền tảng.",
+      "assumptions": [
+        "Chưa có dữ liệu vận hành thực tế."
+      ],
+      "risks": [],
+      "costs": [
+        {
+          "item": "Ngân sách thử nghiệm (minh họa)",
+          "amount_vnd": 4000000,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+        }
+      ],
+      "evidence_refs": [],
+      "requested_boxes": [],
+      "revision_target": null,
+      "feedback": "",
+      "material_risk": true,
+      "assessment": null,
+      "image_prompt": "",
+      "artifact_path": ""
+    },
+    "risk": {
+      "status": "COMPLETED",
+      "text": "Chỉ nên cân nhắc thử nghiệm giới hạn. Chưa thể kết luận lợi nhuận khi thiếu giá vốn hoặc lượng khách tăng thêm.",
+      "assumptions": [],
+      "risks": [
+        {
+          "level": "UNKNOWN",
+          "issue": "Chưa đủ dữ liệu để kết luận lợi nhuận",
+          "mitigation": "Xác minh giá vốn, giá bán và chi phí tăng thêm trước khi quyết định."
+        }
+      ],
+      "costs": [],
+      "evidence_refs": [],
+      "requested_boxes": [],
+      "revision_target": null,
+      "feedback": "",
+      "material_risk": false,
+      "assessment": "ACCEPTABLE_WITH_CONDITIONS",
+      "image_prompt": "",
+      "artifact_path": ""
+    },
+    "cost": {
+      "status": "COMPLETED",
+      "text": "Chỉ nên cân nhắc thử nghiệm giới hạn. Chưa thể kết luận lợi nhuận khi thiếu giá vốn hoặc lượng khách tăng thêm.",
+      "assumptions": [],
+      "risks": [
+        {
+          "level": "UNKNOWN",
+          "issue": "Chưa đủ dữ liệu để kết luận lợi nhuận",
+          "mitigation": "Xác minh giá vốn, giá bán và chi phí tăng thêm trước khi quyết định."
+        }
+      ],
+      "costs": [],
+      "evidence_refs": [],
+      "requested_boxes": [],
+      "revision_target": null,
+      "feedback": "",
+      "material_risk": false,
+      "assessment": "ACCEPTABLE_WITH_CONDITIONS",
+      "image_prompt": "",
+      "artifact_path": ""
+    },
+    "image": {
+      "status": "COMPLETED",
+      "text": "Concept hình ảnh cà phê, bản nháp.",
+      "assumptions": [],
+      "risks": [],
+      "costs": [],
+      "evidence_refs": [],
+      "requested_boxes": [],
+      "revision_target": null,
+      "feedback": "",
+      "material_risk": false,
+      "assessment": null,
+      "image_prompt": "Coffee cup on warm neutral cafe table, no text",
+      "artifact_path": "artifacts/5cb6620d174d4034a12a7ad7836b4109/0dda3ec61d9b415081c7612d6909746a.png"
+    }
+  },
+  "evidence": {},
+  "events": [
+    {
+      "step": 1,
+      "kind": "ANALYZE",
+      "agent": "coordinator",
+      "detail": ""
+    },
+    {
+      "step": 2,
+      "kind": "ANALYSIS_READY",
+      "agent": "coordinator",
+      "detail": "Eight requirement boxes validated"
+    },
+    {
+      "step": 3,
+      "kind": "DELEGATE",
+      "agent": "strategy",
+      "detail": "strategy"
+    },
+    {
+      "step": 4,
+      "kind": "AGENT_RESULT",
+      "agent": "strategy",
+      "detail": "COMPLETED"
+    },
+    {
+      "step": 5,
+      "kind": "RISK_GATE",
+      "agent": "system",
+      "detail": "Mandatory review activated"
+    },
+    {
+      "step": 6,
+      "kind": "DELEGATE",
+      "agent": "risk_cost",
+      "detail": "risk,cost"
+    },
+    {
+      "step": 7,
+      "kind": "TOOL_CALL",
+      "agent": "risk_cost",
+      "detail": "sum_budget"
+    },
+    {
+      "step": 8,
+      "kind": "TOOL_RESULT",
+      "agent": "risk_cost",
+      "detail": "sum_budget"
+    },
+    {
+      "step": 9,
+      "kind": "AGENT_RESULT",
+      "agent": "risk_cost",
+      "detail": "NEED_REVISION"
+    },
+    {
+      "step": 10,
+      "kind": "REVISION",
+      "agent": "risk_cost",
+      "detail": "strategy"
+    },
+    {
+      "step": 11,
+      "kind": "DELEGATE",
+      "agent": "strategy",
+      "detail": "strategy"
+    },
+    {
+      "step": 12,
+      "kind": "AGENT_RESULT",
+      "agent": "strategy",
+      "detail": "COMPLETED"
+    },
+    {
+      "step": 13,
+      "kind": "RISK_GATE",
+      "agent": "system",
+      "detail": "Mandatory review activated"
+    },
+    {
+      "step": 14,
+      "kind": "DELEGATE",
+      "agent": "risk_cost",
+      "detail": "risk,cost"
+    },
+    {
+      "step": 15,
+      "kind": "TOOL_CALL",
+      "agent": "risk_cost",
+      "detail": "sum_budget"
+    },
+    {
+      "step": 16,
+      "kind": "TOOL_RESULT",
+      "agent": "risk_cost",
+      "detail": "sum_budget"
+    },
+    {
+      "step": 17,
+      "kind": "AGENT_RESULT",
+      "agent": "risk_cost",
+      "detail": "COMPLETED"
+    },
+    {
+      "step": 18,
+      "kind": "DELEGATE",
+      "agent": "creative",
+      "detail": "image"
+    },
+    {
+      "step": 19,
+      "kind": "TOOL_CALL",
+      "agent": "creative",
+      "detail": "image"
+    },
+    {
+      "step": 20,
+      "kind": "TOOL_RESULT",
+      "agent": "creative",
+      "detail": "image"
+    },
+    {
+      "step": 21,
+      "kind": "AGENT_RESULT",
+      "agent": "creative",
+      "detail": "COMPLETED"
+    },
+    {
+      "step": 22,
+      "kind": "FINALIZE",
+      "agent": "coordinator",
+      "detail": "COMPLETE"
+    }
+  ],
+  "history": [],
+  "counters": {
+    "decision": 5,
+    "agent": 5,
+    "revision": 1,
+    "image": 1
+  },
+  "response": "Đề xuất thử nghiệm nhỏ trong giờ vắng, đo số khách và điều chỉnh. Ưu tiên kênh hiện có; không cần mở mọi nền tảng.\n\nChi phí đề xuất: Ngân sách thử nghiệm (minh họa): 4000000 VND (ESTIMATE)\n\nGiả định: Chưa có dữ liệu vận hành thực tế.\n\nChỉ nên cân nhắc thử nghiệm giới hạn. Chưa thể kết luận lợi nhuận khi thiếu giá vốn hoặc lượng khách tăng thêm.\n\nKết luận đánh giá: ACCEPTABLE_WITH_CONDITIONS\n\nRủi ro: UNKNOWN: Chưa đủ dữ liệu để kết luận lợi nhuận. Xác minh giá vốn, giá bán và chi phí tăng thêm trước khi quyết định.\n\nConcept hình ảnh cà phê, bản nháp.",
+  "outcome": "COMPLETE",
+  "mode": "mock"
+}

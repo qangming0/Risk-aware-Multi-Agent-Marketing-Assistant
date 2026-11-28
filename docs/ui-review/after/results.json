@@ -1,0 +1,153 @@
+{
+  "phase": "after",
+  "problems": [],
+  "checks": [
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "conversation": {
+        "x": 304,
+        "y": 156,
+        "width": 679.4375,
+        "height": 747.1875
+      },
+      "inspector": {
+        "x": 1047.4375,
+        "y": 156,
+        "width": 352.5625,
+        "height": 963.734375
+      },
+      "clipped": []
+    },
+    {
+      "interactions": "poster and trace downloads, follow-up, reset, suggestion, policy block, Live mode reset passed"
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "overflow": false,
+      "conversation": {
+        "x": 304,
+        "y": 156,
+        "width": 575.578125,
+        "height": 647.1875
+      },
+      "inspector": {
+        "x": 943.578125,
+        "y": 156,
+        "width": 296.421875,
+        "height": 928.390625
+      },
+      "clipped": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "conversation": {
+        "x": 332,
+        "y": 156,
+        "width": 954.65625,
+        "height": 927.1875
+      },
+      "inspector": {
+        "x": 1350.65625,
+        "y": 156,
+        "width": 501.34375,
+        "height": 1112.515625
+      },
+      "clipped": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "conversation": {
+        "x": 288,
+        "y": -514,
+        "width": 712,
+        "height": 615.1875
+      },
+      "inspector": {
+        "x": 288,
+        "y": 165.1875,
+        "width": 712,
+        "height": 1373.171875
+      },
+      "clipped": []
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "overflow": false,
+      "conversation": {
+        "x": 288,
+        "y": 156,
+        "width": 508,
+        "height": 639.1875
+      },
+      "inspector": {
+        "x": 288,
+        "y": 859.1875,
+        "width": 508,
+        "height": 1169.171875
+      },
+      "clipped": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "conversation": {
+        "x": 25,
+        "y": -410,
+        "width": 719,
+        "height": 639.1875
+      },
+      "inspector": {
+        "x": 25,
+        "y": 293.1875,
+        "width": 719,
+        "height": 1380.171875
+      },
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "conversation": {
+        "x": 16,
+        "y": -420,
+        "width": 358,
+        "height": 559.1875
+      },
+      "inspector": {
+        "x": 16,
+        "y": 203.1875,
+        "width": 358,
+        "height": 1019.171875
+      },
+      "clipped": []
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "overflow": false,
+      "conversation": {
+        "x": 16,
+        "y": -512,
+        "width": 288,
+        "height": 578.375
+      },
+      "inspector": {
+        "x": 16,
+        "y": 130.375,
+        "width": 288,
+        "height": 969.96875
+      },
+      "clipped": []
+    }
+  ]
+}

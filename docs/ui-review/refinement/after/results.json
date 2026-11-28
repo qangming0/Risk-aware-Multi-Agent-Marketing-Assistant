@@ -1,0 +1,417 @@
+{
+  "phase": "after",
+  "problems": [],
+  "checks": [
+    {
+      "accessibility": "empty-1440",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "budget-1440",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "requirements-1440",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "trace-1440",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "artifacts-1440",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "conversation": {
+        "x": 304,
+        "y": 173,
+        "width": 650.40625,
+        "height": 739.984375
+      },
+      "inspector": {
+        "x": 1018.40625,
+        "y": 173,
+        "width": 381.59375,
+        "height": 1057.5625
+      },
+      "clipped": []
+    },
+    {
+      "accessibility": "image-expanded-1440",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "unknown-cost-1440",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "interactions": "poster and trace downloads, follow-up, reset, suggestion without budget, real revision and rerouting, raw events, keyboard disclosure and inspector toggle, image dialog, policy block, Live mode reset passed"
+    },
+    {
+      "accessibility": "empty-1280",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "budget-1280",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "requirements-1280",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "trace-1280",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "artifacts-1280",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "overflow": false,
+      "conversation": {
+        "x": 304,
+        "y": 173,
+        "width": 550.78125,
+        "height": 639.984375
+      },
+      "inspector": {
+        "x": 918.78125,
+        "y": 173,
+        "width": 321.21875,
+        "height": 1017.984375
+      },
+      "clipped": []
+    },
+    {
+      "accessibility": "empty-1920",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "budget-1920",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "requirements-1920",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "trace-1920",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "artifacts-1920",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "conversation": {
+        "x": 332,
+        "y": 173,
+        "width": 914.40625,
+        "height": 919.984375
+      },
+      "inspector": {
+        "x": 1310.40625,
+        "y": 173,
+        "width": 541.59375,
+        "height": 1217.5625
+      },
+      "clipped": []
+    },
+    {
+      "accessibility": "empty-1024",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "budget-1024",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "requirements-1024",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "trace-1024",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "artifacts-1024",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "conversation": {
+        "x": 288,
+        "y": -547,
+        "width": 712,
+        "height": 647.984375
+      },
+      "inspector": {
+        "x": 288,
+        "y": 164.984375,
+        "width": 712,
+        "height": 1437.96875
+      },
+      "clipped": []
+    },
+    {
+      "accessibility": "empty-820",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "budget-820",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "requirements-820",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "trace-820",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "artifacts-820",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "overflow": false,
+      "conversation": {
+        "x": 288,
+        "y": 173,
+        "width": 508,
+        "height": 671.984375
+      },
+      "inspector": {
+        "x": 288,
+        "y": 908.984375,
+        "width": 508,
+        "height": 1233.96875
+      },
+      "clipped": []
+    },
+    {
+      "accessibility": "empty-768",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "budget-768",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "requirements-768",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "trace-768",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "artifacts-768",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "conversation": {
+        "x": 25,
+        "y": -443,
+        "width": 719,
+        "height": 671.984375
+      },
+      "inspector": {
+        "x": 25,
+        "y": 292.984375,
+        "width": 719,
+        "height": 1444.96875
+      },
+      "clipped": []
+    },
+    {
+      "accessibility": "empty-390",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "budget-390",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "requirements-390",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "requirements-end-390",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "trace-390",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "artifacts-390",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "conversation": {
+        "x": 16,
+        "y": -53,
+        "width": 358,
+        "height": 591.984375
+      },
+      "inspector": {
+        "x": 16,
+        "y": 602.984375,
+        "width": 358,
+        "height": 1083.96875
+      },
+      "clipped": []
+    },
+    {
+      "accessibility": "empty-320",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "budget-320",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "requirements-320",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "requirements-end-320",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "trace-320",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "accessibility": "artifacts-320",
+      "contrast": [],
+      "missingLabels": [],
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "overflow": false,
+      "conversation": {
+        "x": 16,
+        "y": -545,
+        "width": 288,
+        "height": 611.171875
+      },
+      "inspector": {
+        "x": 16,
+        "y": 130.171875,
+        "width": 288,
+        "height": 1034.765625
+      },
+      "clipped": []
+    }
+  ]
+}

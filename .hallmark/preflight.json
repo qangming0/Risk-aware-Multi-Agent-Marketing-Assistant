@@ -1,0 +1,23 @@
+{
+  "scanned": "2026-11-28",
+  "scope": "targeted app polish",
+  "findings": {
+    "framework": "Streamlit, app.py:16",
+    "palette": "Existing warm neutral and terracotta tokens, ui/workspace.css:5",
+    "fonts": "Existing system sans, mono and Streamlit bundled Material Symbols",
+    "layout": "Sidebar, conversation and optional inspector; native mobile sidebar"
+  },
+  "preserve": [
+    "All marketing_team modules",
+    "Original tests and native input keys",
+    "Warm neutral palette and three-panel default layout",
+    "Advisory-only policy and Mock/Live separation"
+  ],
+  "introduce": [
+    "Recorded-event grouping",
+    "Conditional structured result views",
+    "Validated budget presentation",
+    "Inspector toggle and native image dialog",
+    "Role-specific icons and accessible visible composer label"
+  ]
+}

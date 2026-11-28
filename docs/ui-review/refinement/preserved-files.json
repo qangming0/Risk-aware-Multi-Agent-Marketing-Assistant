@@ -1,0 +1,10 @@
+{
+  "marketing_team/__init__.py": "e15904d3b2dda0b0e78d601fe4566b8794a28090105be73c5e0132d6297c78f5",
+  "marketing_team/agents.py": "aefd1b06ef5d34fcd9b5b3de35c4b04a5ae62823928ee60356a77dda9eabff97",
+  "marketing_team/policy.py": "b4c549e117a7777709f8ccee3f84ba7746f8854bda44cfe41007eafb1f3bb71b",
+  "marketing_team/models.py": "45a77071d5b33e7fa1c6417d56e24f57e53d633c7383c965c766890ecb13b496",
+  "marketing_team/engine.py": "17c4770a04682a988f6eca25bd5126012688e1b0f24706cd65542c0c2b3e5633",
+  "marketing_team/providers.py": "f76ddcafa59e506f2937f4a76320b81d68c2c788175415e1b2eb8cf7e287b726",
+  "tests/test_ui.py": "6a90c998e6b4394d57beadbb13e310f0a0ff608b35527497c27325f61281a19d",
+  "tests/test_engine.py": "95e206bd5ee3955f2f57f065a8dfabebcdb4bbc7b1c0af3e9c37a37e857c9397"
+}
