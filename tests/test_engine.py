@@ -77,7 +77,7 @@ def test_live_adapter_with_stub(tmp_path):
         mode='live'
         def structured(self,instructions,payload,schema):
             if schema is Analysis:
-                return Analysis(goal='Viết caption',boxes=[Requirement(box=b,necessity=Need.REQUIRED if b==Box.CONTENT else Need.NOT_NEEDED,objective='Viết caption' if b==Box.CONTENT else '') for b in Box])
+                return Analysis(goal='Viết caption',boxes=[Requirement(box=b,necessity=Need.REQUIRED if b==Box.CONTENT else Need.NOT_NEEDED,objective='Viết caption' if b==Box.CONTENT else '',reason='Người dùng yêu cầu caption' if b==Box.CONTENT else '') for b in Box])
             return AgentResult(text='Caption thử nghiệm')
     s=Engine(Stub(),artifact_dir=tmp_path).run('Viết caption')
     assert s.outcome=='COMPLETE' and agents(s)==['creative']
@@ -88,6 +88,6 @@ def test_clarification(tmp_path):
     class Stub:
         mode='live'
         def structured(self,instructions,payload,schema):
-            return Analysis(goal='Nghiên cứu đối thủ',blocking_question='Quán ở khu vực nào?',boxes=[Requirement(box=b,necessity=Need.REQUIRED if b in (Box.RESEARCH,Box.CLARIFICATION) else Need.NOT_NEEDED,objective='Tìm đối thủ' if b==Box.RESEARCH else '') for b in Box])
+            return Analysis(goal='Nghiên cứu đối thủ',blocking_question='Quán ở khu vực nào?',boxes=[Requirement(box=b,necessity=Need.REQUIRED if b in (Box.RESEARCH,Box.CLARIFICATION) else Need.NOT_NEEDED,objective='Tìm đối thủ' if b==Box.RESEARCH else 'Hỏi khu vực' if b==Box.CLARIFICATION else '',reason='Cần khu vực để tìm đối thủ' if b in (Box.RESEARCH,Box.CLARIFICATION) else '') for b in Box])
     s=Engine(Stub(),artifact_dir=tmp_path).run('Nghiên cứu đối thủ gần tôi')
     assert s.outcome=='WAITING' and not agents(s) and s.response=='Quán ở khu vực nào?'

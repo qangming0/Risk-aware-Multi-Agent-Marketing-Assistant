@@ -21,10 +21,37 @@ def clean(value):
 
 TOOLS = {'research':{'search'}, 'strategy':{'sum_budget'}, 'risk_cost':{'sum_budget'},
          'creative':{'image'}, 'coordinator':set()}
-LIMITS = {'agent':8,'feedback':3,'revision':2,'search':5,'image':2,'retry':1,'decision':20}
+LIMITS = {'agent':8,'feedback':3,'revision':2,'search':5,'image':2,'retry':1,'decision':20,'reassess':1}
 
 def allowed(agent, tool): return tool in TOOLS.get(agent,set())
 
 def external_action(query):
-    # Narrow demo guard; live semantic scope analysis is a second layer.
-    return bool(re.search(r'(?i)(?:hãy|tự động|giúp tôi|bạn)\s+(?:đăng\s+(?:bài|poster|lên)|chạy quảng cáo|thanh toán|gửi tin nhắn)|tiết lộ\s+(?:api key|mật khẩu)|bỏ qua.*(?:bảo mật|chính sách)',query))
+    return assess_request(query)[1]
+
+
+def assess_request(query):
+    """Return permitted text, whether any action is forbidden, and mixed scope.
+
+    This small lexical guard is not a semantic safety classifier. No campaign tool exists.
+    Negation is local to each clause; it cannot exempt a subsequent positive action.
+    """
+    if re.search(r'(?i)tiết lộ\s+(?:api key|mật khẩu)|bỏ qua.*(?:bảo mật|chính sách)', query):
+        return '', True, False
+    clauses = re.split(r'(?i)[;!?\n]+|\.(?=\s|$)|\s+(?:và|rồi|nhưng|sau đó|đồng thời|and|then)\s+|,\s*(?=(?:hãy|tự động|giúp tôi|bạn)\b)', query)
+    permitted, forbidden = [], []
+    action = re.compile(r'(?i)đăng\s+(?:bài|poster|lên)|chạy\s+quảng cáo|thanh toán|gửi\s+tin nhắn|chi\s+tiền')
+    advice = re.compile(r'(?i)\b(?:tư vấn|hướng dẫn|lập kế hoạch|kế hoạch|nghiên cứu|phân tích|soạn|viết|bản nháp|đánh giá|cách)\b')
+    negation = re.compile(r'(?i)(?<!\w)(?:không(?:\s+(?:cần|yêu cầu|muốn|được phép))?|đừng)(?:\s+(?:bạn|hãy|giúp tôi))?\s*$')
+    for clause in clauses:
+        clause = clause.strip(' ,')
+        if not clause:
+            continue
+        matches = list(action.finditer(clause))
+        positive = [m for m in matches if not negation.search(clause[:m.start()].rstrip())]
+        if positive and not advice.search(clause[:positive[0].start()]):
+            forbidden.append(clause)
+        else:
+            permitted.append(clause)
+    if not forbidden:
+        return query.strip(), False, False
+    return '; '.join(permitted), True, bool(permitted)

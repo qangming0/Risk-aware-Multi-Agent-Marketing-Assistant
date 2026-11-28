@@ -1,8 +1,27 @@
 import os, json, base64, urllib.request, uuid
 from pathlib import Path
+from pydantic import ValidationError
 from .policy import clean, redact
 
 class ProviderError(RuntimeError): pass
+
+
+def strict_schema(schema):
+    """Keep the Pydantic contract; require explicit defaults on the API wire."""
+    result = schema.model_json_schema()
+    def walk(node):
+        if isinstance(node, dict):
+            node.pop('default', None)
+            if node.get('type') == 'object' and 'properties' in node:
+                node['additionalProperties'] = False
+                node['required'] = list(node['properties'])
+            for child in node.values():
+                walk(child)
+        elif isinstance(node, list):
+            for child in node:
+                walk(child)
+    walk(result)
+    return result
 
 def post(url, key, payload):
     # Never log payloads, credentials or raw provider error bodies.
@@ -20,12 +39,45 @@ class LiveProvider:
         self.model=os.getenv('OPENAI_MODEL','gpt-4o-mini')
         self.image_model=os.getenv('OPENAI_IMAGE_MODEL','gpt-image-1')
         self.search_key=os.getenv('TAVILY_API_KEY','')
+        # Set false for an explicitly selected legacy model without schema support.
+        self.schema_enforcement=os.getenv('OPENAI_SCHEMA_ENFORCEMENT','true').lower() != 'false'
     def structured(self, instructions, payload, schema):
-        data=post('https://api.openai.com/v1/chat/completions',self.key,{
-            'model':self.model,'response_format':{'type':'json_object'},
-            'messages':[{'role':'system','content':instructions+' Return only a JSON object matching this schema: '+json.dumps(schema.model_json_schema(),ensure_ascii=False)},
-                        {'role':'user','content':json.dumps(clean(payload),ensure_ascii=False)}]})
-        return schema.model_validate_json(data['choices'][0]['message']['content'])
+        wire_schema = strict_schema(schema)
+        response_format = ({'type':'json_schema','json_schema':{'name':schema.__name__,
+                            'strict':True,'schema':wire_schema}} if self.schema_enforcement
+                           else {'type':'json_object'})
+        messages = [{'role':'system','content':instructions +
+                     ' Return only a JSON object matching this schema, including all fields: ' +
+                     json.dumps(wire_schema,ensure_ascii=False)},
+                    {'role':'user','content':json.dumps(clean(payload),ensure_ascii=False)}]
+        for attempt in range(2):
+            # Transport/auth failures and refusals are not repaired or retried here.
+            data = post('https://api.openai.com/v1/chat/completions',self.key,
+                        {'model':self.model,'response_format':response_format,'messages':messages})
+            try:
+                choice = data['choices'][0]
+                message = choice['message']
+                if not isinstance(message, dict):
+                    raise ValueError('Invalid message envelope')
+                if message.get('refusal'):
+                    raise ProviderError('Provider refused structured request')
+                if choice.get('finish_reason') == 'content_filter':
+                    raise ProviderError('Provider filtered structured request')
+                if choice.get('finish_reason') not in (None, 'stop'):
+                    raise ValueError('Incomplete model output')
+                content = message.get('content')
+                if not isinstance(content, str) or not content.strip():
+                    raise ValueError('Missing model content')
+                return schema.model_validate_json(content, context={'llm':True})
+            except (ValidationError, ValueError, KeyError, IndexError, TypeError):
+                if attempt:
+                    raise ProviderError('Invalid structured output after one repair') from None
+                # Do not echo untrusted output, validation values, or provider error bodies.
+                messages.append({'role':'user','content':
+                    'The previous response failed JSON, schema, or semantic validation. '
+                    'Re-evaluate the original request and return a complete valid JSON object. '
+                    'Include objectives and reasons for active requirements; obey feedback contracts. '
+                    'Do not invent missing information. This is the only repair attempt.'})
     def search(self, query):
         data=post('https://api.tavily.com/search',self.search_key,{'query':redact(query),'max_results':4,'search_depth':'basic'})
         return [{'title':redact(str(x.get('title',''))),'url':str(x.get('url','')),'snippet':redact(str(x.get('content','')))[:1800]} for x in data.get('results',[]) if str(x.get('url','')).startswith(('https://','http://'))]

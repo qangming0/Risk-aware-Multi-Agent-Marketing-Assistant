@@ -1,8 +1,10 @@
 # CS311 — Risk-Aware Multi-Agent Marketing Assistant
 
-Baseline v0.1.0 • Python 3.10+ • Advisory-only • Coffee-shop domain
+v0.4.0 — Coordinator Core Reliability • Python 3.10+ • Advisory-only • Coffee-shop domain
 
 Hệ thống hỗ trợ nghiên cứu, phân tích, tư vấn và tạo sản phẩm marketing nháp. Không đăng bài, chạy quảng cáo, thanh toán, gửi tin nhắn hoặc thực thi chiến dịch thực tế. Đây là baseline để phát triển dần, không phải sản phẩm hoàn chỉnh.
+
+v0.4.0 giữ nguyên 5 agent, 8 Requirement Boxes, 4 mức necessity và UI đã đóng băng. Bổ sung semantic validation bằng Pydantic, strict structured outputs với tối đa một lần sửa đầu ra, phân biệt thiếu thông tin chặn/cho phép phân tích có điều kiện, xử lý uncertainty, kiểm tra ngân sách có chi phí chưa biết và feedback có ngữ cảnh. Xem [release notes và kết quả regression](docs/releases/v0.4.0.md).
 
 ## 1. Chạy nhanh (không API key)
 
@@ -137,10 +139,10 @@ Tests cover caption routing, research, budget correction and image artifact, fee
 ## 8. Decisions and limitations (v0.1)
 
 - Plain Python engine replaces LangGraph for baseline simplicity. Pydantic v2 is used. LangGraph migration is optional, not required for baseline.
-- In-memory state per turn, last four previous user/assistant turns provided to Coordinator; no SQLite, durable checkpoint, full task-level resume, or artifact revision history yet. Clarification triggers re-analysis next turn rather than exact interrupted task resume.
-- Routing executes sequentially. One result per box per turn (not multiple independent tasks of same box). Feedback updates the affected boxes directly; no full LLM replanning. A dependency cycle is rejected initially; later unresolved dependencies stop with PARTIAL.
-- Initial limits: 8 specialist calls, 3 support updates, 2 revisions, 5 search calls, 2 image calls, 1 shared tool retry, 20 routing decisions. Loop checks 180 seconds between steps, not a strict end-to-end deadline; API calls may continue until their own timeout. No dollar/token budget enforcement yet.
-- Live research uses the Coordinator task objective as the query and up to four results per search. Search quality evaluation and iterative research need improvement. References are validated for membership, not factual entailment. Live synthesis is model-generated; numerical checks use structured fields, so omissions in LLM extraction remain possible.
+- In-memory state per turn: Coordinator receives the last four previous user/assistant turns and the previous structured analysis. No SQLite, durable checkpoint or full task-level resume. Clarification triggers re-analysis next turn; feedback/rejected findings are retained within the current state.
+- Routing remains sequential, with one result per box per turn. Concrete feedback updates tasks transactionally after graph validation. Only feedback explicitly requiring semantic interpretation invokes Coordinator reassessment, at most once per run. Initial and feedback-introduced cycles are rejected before dispatch. UNDETERMINED retains WAITING execution status: material uncertainty produces a conditional/PARTIAL result; explicitly nonessential uncertainty is deferred with an explanation.
+- Limits: 8 specialist calls, 3 support updates, 2 revisions, 1 semantic reassessment, 5 search calls, 2 image calls, 1 shared tool retry and 20 routing decisions. Each structured request permits at most one output repair; transport errors, refusals and content filtering are not repaired. The 180-second loop limit is checked between steps, not a strict end-to-end deadline. No dollar/token budget enforcement yet.
+- Live research uses the task objective and up to four search results. References are validated for membership, not factual entailment. Financial turns use deterministic aggregation instead of an unchecked synthesis rewrite. Known, estimated and unknown costs remain distinct; missing amounts never imply zero. Extraction accuracy, arbitrary specialist prose and actual source quality still require evaluation.
 - Mock classification is keyword based and intentionally limited. Live scope and material risk rely partly on model classification; safety is not guaranteed. Tool allowlist prevents external campaign actions structurally. Regex redaction handles selected patterns only, not comprehensive DLP or prompt-injection immunity. No secrets supplied to model prompts. Session isolation is application-local, not multi-user authentication. Do not deploy publicly or use real sensitive data without additional security.
 - No guaranteed text accuracy in generated posters; no OCR/visual validation or text overlay yet. Images are drafts; review before using. Image edits currently regenerate, not precise editing of an existing image.
 - Current tests are baseline engineering checks, not the final experimental evaluation. The primary next task is improving Coordinator prompts and testing actual LLM routing on diverse Vietnamese queries.
