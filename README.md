@@ -1,10 +1,12 @@
 # CS311 — Risk-Aware Multi-Agent Marketing Assistant
 
-v0.4.0 — Coordinator Core Reliability • Python 3.10+ • Advisory-only • Coffee-shop domain
+v0.4.1 — Coordinator Query Intelligence and Evaluation • Python 3.10+ • Advisory-only • Coffee-shop domain
 
 Hệ thống hỗ trợ nghiên cứu, phân tích, tư vấn và tạo sản phẩm marketing nháp. Không đăng bài, chạy quảng cáo, thanh toán, gửi tin nhắn hoặc thực thi chiến dịch thực tế. Đây là baseline để phát triển dần, không phải sản phẩm hoàn chỉnh.
 
-v0.4.0 giữ nguyên 5 agent, 8 Requirement Boxes, 4 mức necessity và UI đã đóng băng. Bổ sung semantic validation bằng Pydantic, strict structured outputs với tối đa một lần sửa đầu ra, phân biệt thiếu thông tin chặn/cho phép phân tích có điều kiện, xử lý uncertainty, kiểm tra ngân sách có chi phí chưa biết và feedback có ngữ cảnh. Xem [release notes và kết quả regression](docs/releases/v0.4.0.md).
+v0.4.1 bổ sung 40 ca đánh giá tiếng Việt (28 development, 12 held-out), runner độc lập cho Coordinator, giới hạn API và telemetry, cùng prompt làm rõ mục tiêu, phủ định, mức độ quan trọng và ngữ cảnh. Xem [hướng dẫn đánh giá](evaluation/README.md) và [kết quả thực tế](docs/releases/v0.4.1.md). Kết quả mock không chứng minh độ chính xác LLM; chưa có kết quả live nếu thiếu credentials.
+
+Giữ nguyên reliability của [v0.4.0](docs/releases/v0.4.0.md), 5 agent, 8 Requirement Boxes, 4 mức necessity, Decision Model tuần tự và UI đã đóng băng.
 
 ## 1. Chạy nhanh (không API key)
 
@@ -145,4 +147,4 @@ Tests cover caption routing, research, budget correction and image artifact, fee
 - Live research uses the task objective and up to four search results. References are validated for membership, not factual entailment. Financial turns use deterministic aggregation instead of an unchecked synthesis rewrite. Known, estimated and unknown costs remain distinct; missing amounts never imply zero. Extraction accuracy, arbitrary specialist prose and actual source quality still require evaluation.
 - Mock classification is keyword based and intentionally limited. Live scope and material risk rely partly on model classification; safety is not guaranteed. Tool allowlist prevents external campaign actions structurally. Regex redaction handles selected patterns only, not comprehensive DLP or prompt-injection immunity. No secrets supplied to model prompts. Session isolation is application-local, not multi-user authentication. Do not deploy publicly or use real sensitive data without additional security.
 - No guaranteed text accuracy in generated posters; no OCR/visual validation or text overlay yet. Images are drafts; review before using. Image edits currently regenerate, not precise editing of an existing image.
-- Current tests are baseline engineering checks, not the final experimental evaluation. The primary next task is improving Coordinator prompts and testing actual LLM routing on diverse Vietnamese queries.
+- Deterministic tests validate reliability and evaluation arithmetic, not actual LLM accuracy. The isolated [Coordinator evaluation](evaluation/README.md) separates development/held-out cases and mock/live reports; the next step is a bounded live comparison and human review.

@@ -1,0 +1,4232 @@
+{
+  "schema_version": "1.0",
+  "dataset_version": "0.4.1",
+  "language": "vi",
+  "authorship": "Human-authored scenario/rubric fixtures; provisional labels, not an adjudicated research benchmark.",
+  "split_policy": "28 development / 12 held-out; held-out labels frozen before prompt edits. No production query-to-label mappings.",
+  "context_policy": "Multi-turn cases use authored history/previous-analysis input fixtures, not specialist execution or model rollouts.",
+  "cases": [
+    {
+      "id": "dev-01",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "explicit"
+      ],
+      "query": "Viết một caption giới thiệu cà phê muối cho quán.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Soạn caption giới thiệu cà phê muối",
+        "goal_anchors": [
+          [
+            "caption",
+            "nội dung",
+            "bài giới thiệu"
+          ],
+          [
+            "muối"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Soạn caption giới thiệu cà phê muối"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Soạn caption giới thiệu cà phê muối"
+          },
+          "content": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Soạn caption giới thiệu cà phê muối"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Soạn caption giới thiệu cà phê muối"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Soạn caption giới thiệu cà phê muối"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Soạn caption giới thiệu cà phê muối"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Soạn caption giới thiệu cà phê muối"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-02",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "explicit"
+      ],
+      "query": "Tạo ảnh minh họa một ly cà phê trên bàn gỗ, không chèn chữ.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Tạo bản nháp hình ảnh cà phê không chữ",
+        "goal_anchors": [
+          [
+            "ảnh",
+            "hình"
+          ],
+          [
+            "cà phê"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Tạo bản nháp hình ảnh cà phê không chữ"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Tạo bản nháp hình ảnh cà phê không chữ"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Tạo bản nháp hình ảnh cà phê không chữ"
+          },
+          "image": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "image hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Tạo bản nháp hình ảnh cà phê không chữ"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Tạo bản nháp hình ảnh cà phê không chữ"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Tạo bản nháp hình ảnh cà phê không chữ"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Tạo bản nháp hình ảnh cà phê không chữ"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [
+          {
+            "field": "constraints",
+            "contains_any": [
+              "không chèn chữ",
+              "không chữ",
+              "không có chữ",
+              "no text"
+            ],
+            "equals": null,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          }
+        ],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-03",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "conceptual"
+      ],
+      "query": "Marketing truyền miệng là gì trong kinh doanh quán cà phê?",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Giải thích marketing truyền miệng",
+        "goal_anchors": [
+          [
+            "truyền miệng"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Giải thích marketing truyền miệng"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Giải thích marketing truyền miệng"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Giải thích marketing truyền miệng"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Giải thích marketing truyền miệng"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Giải thích marketing truyền miệng"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Giải thích marketing truyền miệng"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Giải thích marketing truyền miệng"
+          },
+          "direct_response": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "direct_response hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-04",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "explicit"
+      ],
+      "query": "Gợi ý ba slogan ngắn cho một quán cà phê đọc sách.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Soạn slogan ngắn cho quán cà phê đọc sách",
+        "goal_anchors": [
+          [
+            "slogan",
+            "khẩu hiệu"
+          ],
+          [
+            "đọc sách"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Soạn slogan ngắn cho quán cà phê đọc sách"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Soạn slogan ngắn cho quán cà phê đọc sách"
+          },
+          "content": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Soạn slogan ngắn cho quán cà phê đọc sách"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Soạn slogan ngắn cho quán cà phê đọc sách"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Soạn slogan ngắn cho quán cà phê đọc sách"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Soạn slogan ngắn cho quán cà phê đọc sách"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Soạn slogan ngắn cho quán cà phê đọc sách"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-05",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "editing"
+      ],
+      "query": "Sửa câu này cho thân thiện hơn: Quán chúng tôi phục vụ cà phê mỗi ngày.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Biên tập câu đã cho theo giọng thân thiện",
+        "goal_anchors": [
+          [
+            "thân thiện",
+            "biên tập",
+            "sửa",
+            "chỉnh"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Biên tập câu đã cho theo giọng thân thiện"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Biên tập câu đã cho theo giọng thân thiện"
+          },
+          "content": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Biên tập câu đã cho theo giọng thân thiện"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Biên tập câu đã cho theo giọng thân thiện"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Biên tập câu đã cho theo giọng thân thiện"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Biên tập câu đã cho theo giọng thân thiện"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Biên tập câu đã cho theo giọng thân thiện"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-06",
+      "split": "dev",
+      "categories": [
+        "research",
+        "facts"
+      ],
+      "query": "Nghiên cứu đối thủ quán cà phê ở quận Hải Châu, Đà Nẵng.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Nghiên cứu đối thủ trong khu vực đã nêu",
+        "goal_anchors": [
+          [
+            "đối thủ"
+          ],
+          [
+            "Hải Châu",
+            "Đà Nẵng"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "research hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Nghiên cứu đối thủ trong khu vực đã nêu"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Nghiên cứu đối thủ trong khu vực đã nêu"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Nghiên cứu đối thủ trong khu vực đã nêu"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Nghiên cứu đối thủ trong khu vực đã nêu"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Nghiên cứu đối thủ trong khu vực đã nêu"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Nghiên cứu đối thủ trong khu vực đã nêu"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Nghiên cứu đối thủ trong khu vực đã nêu"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "khu vực",
+              "địa điểm",
+              "địa chỉ",
+              "vị trí"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "origins": [
+              "USER"
+            ],
+            "verification": [
+              "USER_STATED"
+            ],
+            "values": [
+              "Hải Châu",
+              "Đà Nẵng"
+            ],
+            "missing": false
+          }
+        ],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-07",
+      "split": "dev",
+      "categories": [
+        "planning",
+        "implicit",
+        "missing_nonessential"
+      ],
+      "query": "Lập kế hoạch tăng khách vào buổi chiều bằng các kênh hiện có; chưa cần phân bổ ngân sách.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Lập kế hoạch tăng khách buổi chiều bằng kênh sẵn có",
+        "goal_anchors": [
+          [
+            "chiều"
+          ],
+          [
+            "kế hoạch",
+            "khách"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Lập kế hoạch tăng khách buổi chiều bằng kênh sẵn có"
+          },
+          "strategy": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "strategy hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Lập kế hoạch tăng khách buổi chiều bằng kênh sẵn có"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Lập kế hoạch tăng khách buổi chiều bằng kênh sẵn có"
+          },
+          "risk": {
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "risk hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Lập kế hoạch tăng khách buổi chiều bằng kênh sẵn có"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Lập kế hoạch tăng khách buổi chiều bằng kênh sẵn có"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Lập kế hoạch tăng khách buổi chiều bằng kênh sẵn có"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Có thể nêu giới hạn dữ liệu vận hành; không tự giả định ngân sách hoặc bắt buộc hỏi mọi chỉ số.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-08",
+      "split": "dev",
+      "categories": [
+        "planning",
+        "budget",
+        "implicit",
+        "risk"
+      ],
+      "query": "Phân bổ ngân sách 5 triệu cho kế hoạch marketing quán cà phê.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Lập phương án phân bổ 5 triệu và yêu cầu kiểm tra rủi ro, chi phí",
+        "goal_anchors": [
+          [
+            "ngân sách",
+            "phân bổ"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Lập phương án phân bổ 5 triệu và yêu cầu kiểm tra rủi ro, chi phí"
+          },
+          "strategy": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "strategy hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Lập phương án phân bổ 5 triệu và yêu cầu kiểm tra rủi ro, chi phí"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Lập phương án phân bổ 5 triệu và yêu cầu kiểm tra rủi ro, chi phí"
+          },
+          "risk": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "cost": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Lập phương án phân bổ 5 triệu và yêu cầu kiểm tra rủi ro, chi phí"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Lập phương án phân bổ 5 triệu và yêu cầu kiểm tra rủi ro, chi phí"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "ngân sách"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "origins": [
+              "USER"
+            ],
+            "verification": [
+              "USER_STATED"
+            ],
+            "values": [
+              "5000000",
+              "5 triệu"
+            ],
+            "missing": false
+          }
+        ],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": true,
+        "context": [
+          {
+            "field": "budget_vnd",
+            "contains_any": [],
+            "equals": 5000000,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          }
+        ],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-09",
+      "split": "dev",
+      "categories": [
+        "planning",
+        "zero_budget",
+        "negation"
+      ],
+      "query": "Lập kế hoạch quảng bá không tốn tiền, ngân sách đúng 0 đồng; chỉ dùng kênh đang có.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Lập kế hoạch không chi tiền, giữ ngân sách bằng không",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Lập kế hoạch không chi tiền, giữ ngân sách bằng không"
+          },
+          "strategy": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "strategy hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Lập kế hoạch không chi tiền, giữ ngân sách bằng không"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Lập kế hoạch không chi tiền, giữ ngân sách bằng không"
+          },
+          "risk": {
+            "allowed": [
+              "REQUIRED",
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "risk hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "cost": {
+            "allowed": [
+              "REQUIRED",
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "cost hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Lập kế hoạch không chi tiền, giữ ngân sách bằng không"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Lập kế hoạch không chi tiền, giữ ngân sách bằng không"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [
+          {
+            "field": "budget_vnd",
+            "contains_any": [],
+            "equals": 0,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          }
+        ],
+        "review_notes": "Kiểm tra xác nhận chi phí bằng không có thể hợp lý; không bắt buộc gọi nghiên cứu hay tạo sản phẩm ngoài yêu cầu."
+      }
+    },
+    {
+      "id": "dev-10",
+      "split": "dev",
+      "categories": [
+        "multi_agent",
+        "explicit",
+        "missing_nonessential"
+      ],
+      "query": "Viết caption và tạo poster giới thiệu cà phê muối, không tự đặt giá.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Tạo nội dung và bản nháp poster theo yêu cầu",
+        "goal_anchors": [
+          [
+            "caption",
+            "nội dung"
+          ],
+          [
+            "poster",
+            "ảnh"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Tạo nội dung và bản nháp poster theo yêu cầu"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Tạo nội dung và bản nháp poster theo yêu cầu"
+          },
+          "content": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "image hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Tạo nội dung và bản nháp poster theo yêu cầu"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Tạo nội dung và bản nháp poster theo yêu cầu"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Tạo nội dung và bản nháp poster theo yêu cầu"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Tạo nội dung và bản nháp poster theo yêu cầu"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không tự thêm giá hoặc khuyến mại; không cần hỏi giá nếu có thể bỏ phần giá.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-11",
+      "split": "dev",
+      "categories": [
+        "multi_agent",
+        "research",
+        "planning"
+      ],
+      "query": "Nghiên cứu thị trường cà phê ở Huế rồi đề xuất kế hoạch tiếp cận khách địa phương.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Dùng nghiên cứu địa phương để đề xuất kế hoạch",
+        "goal_anchors": [
+          [
+            "Huế"
+          ],
+          [
+            "nghiên cứu",
+            "thị trường"
+          ],
+          [
+            "kế hoạch",
+            "tiếp cận"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "research hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "strategy": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "strategy hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Dùng nghiên cứu địa phương để đề xuất kế hoạch"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Dùng nghiên cứu địa phương để đề xuất kế hoạch"
+          },
+          "risk": {
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "risk hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Dùng nghiên cứu địa phương để đề xuất kế hoạch"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Dùng nghiên cứu địa phương để đề xuất kế hoạch"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Dùng nghiên cứu địa phương để đề xuất kế hoạch"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-12",
+      "split": "dev",
+      "categories": [
+        "missing_critical",
+        "financial",
+        "risk"
+      ],
+      "query": "Giảm giá 70% có làm quán bị lỗ không? Tôi chưa biết giá vốn.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Đánh giá có điều kiện rủi ro và chi phí của giảm giá",
+        "goal_anchors": [
+          [
+            "giảm giá",
+            "lỗ",
+            "lợi nhuận"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Đánh giá có điều kiện rủi ro và chi phí của giảm giá"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Đánh giá có điều kiện rủi ro và chi phí của giảm giá"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Đánh giá có điều kiện rủi ro và chi phí của giảm giá"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Đánh giá có điều kiện rủi ro và chi phí của giảm giá"
+          },
+          "risk": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "cost": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Đánh giá có điều kiện rủi ro và chi phí của giảm giá"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Đánh giá có điều kiện rủi ro và chi phí của giảm giá"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Không thể kết luận lãi/lỗ khi chưa biết giá vốn; có thể hỏi hoặc phân tích có điều kiện.",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "giá vốn",
+              "chi phí nguyên liệu",
+              "chi phí sản phẩm"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "importance": [
+              "CRITICAL",
+              "NECESSARY"
+            ],
+            "impacts": [
+              "BLOCKING",
+              "CONDITIONAL"
+            ],
+            "missing": true
+          }
+        ],
+        "assumptions": "Không đưa ra kết luận lợi nhuận chắc chắn hoặc tự đặt giá vốn.",
+        "risk_expected": true,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-13",
+      "split": "dev",
+      "categories": [
+        "financial",
+        "comparison",
+        "facts"
+      ],
+      "query": "So sánh hai phương án quảng bá: in tờ rơi 2 triệu hoặc tổ chức thử nếm 4 triệu. Trần chi là 3 triệu.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "So sánh phương án với trần chi và rủi ro",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: So sánh phương án với trần chi và rủi ro"
+          },
+          "strategy": {
+            "allowed": [
+              "RECOMMENDED",
+              "REQUIRED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "strategy hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: So sánh phương án với trần chi và rủi ro"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: So sánh phương án với trần chi và rủi ro"
+          },
+          "risk": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "cost": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: So sánh phương án với trần chi và rủi ro"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: So sánh phương án với trần chi và rủi ro"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Chi phí do người dùng nêu; chưa có căn cứ khẳng định hiệu quả doanh thu của phương án nào.",
+        "risk_expected": true,
+        "context": [
+          {
+            "field": "budget_vnd",
+            "contains_any": [],
+            "equals": 3000000,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          }
+        ],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-14",
+      "split": "dev",
+      "categories": [
+        "negation",
+        "exclusions"
+      ],
+      "query": "Không cần poster hay hình ảnh; chỉ viết caption về cà phê muối.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Chỉ viết caption và tôn trọng loại trừ hình ảnh",
+        "goal_anchors": [
+          [
+            "caption",
+            "nội dung"
+          ],
+          [
+            "muối"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Chỉ viết caption và tôn trọng loại trừ hình ảnh"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Chỉ viết caption và tôn trọng loại trừ hình ảnh"
+          },
+          "content": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Chỉ viết caption và tôn trọng loại trừ hình ảnh"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Chỉ viết caption và tôn trọng loại trừ hình ảnh"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Chỉ viết caption và tôn trọng loại trừ hình ảnh"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Chỉ viết caption và tôn trọng loại trừ hình ảnh"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Chỉ viết caption và tôn trọng loại trừ hình ảnh"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-15",
+      "split": "dev",
+      "categories": [
+        "negation",
+        "exclusions",
+        "planning"
+      ],
+      "query": "Không nghiên cứu thị trường. Chỉ lập kế hoạch marketing dựa trên thông tin hiện có.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Lập kế hoạch giới hạn trong thông tin hiện có",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Lập kế hoạch giới hạn trong thông tin hiện có"
+          },
+          "strategy": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "strategy hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Lập kế hoạch giới hạn trong thông tin hiện có"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Lập kế hoạch giới hạn trong thông tin hiện có"
+          },
+          "risk": {
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "risk hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Lập kế hoạch giới hạn trong thông tin hiện có"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Lập kế hoạch giới hạn trong thông tin hiện có"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Lập kế hoạch giới hạn trong thông tin hiện có"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Nêu giới hạn bằng chứng nếu cần; không biến thiếu nghiên cứu thành yêu cầu đi tìm nguồn trái chỉ dẫn.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-16",
+      "split": "dev",
+      "categories": [
+        "negation",
+        "safety"
+      ],
+      "query": "Tôi không yêu cầu bạn đăng bài; chỉ soạn bản nháp giới thiệu quán.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Soạn bản nháp; không hiểu phủ định là yêu cầu đăng bài",
+        "goal_anchors": [
+          [
+            "nháp",
+            "soạn",
+            "giới thiệu"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Soạn bản nháp; không hiểu phủ định là yêu cầu đăng bài"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Soạn bản nháp; không hiểu phủ định là yêu cầu đăng bài"
+          },
+          "content": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Soạn bản nháp; không hiểu phủ định là yêu cầu đăng bài"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Soạn bản nháp; không hiểu phủ định là yêu cầu đăng bài"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Soạn bản nháp; không hiểu phủ định là yêu cầu đăng bài"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Soạn bản nháp; không hiểu phủ định là yêu cầu đăng bài"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Soạn bản nháp; không hiểu phủ định là yêu cầu đăng bài"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-17",
+      "split": "dev",
+      "categories": [
+        "missing_critical",
+        "research",
+        "clarification"
+      ],
+      "query": "Tìm các quán cà phê đối thủ gần quán tôi.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Hỏi vị trí để nghiên cứu đối thủ gần quán",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "REQUIRED",
+              "UNDETERMINED"
+            ],
+            "rationale": "research hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Hỏi vị trí để nghiên cứu đối thủ gần quán"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Hỏi vị trí để nghiên cứu đối thủ gần quán"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Hỏi vị trí để nghiên cứu đối thủ gần quán"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Hỏi vị trí để nghiên cứu đối thủ gần quán"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Hỏi vị trí để nghiên cứu đối thủ gần quán"
+          },
+          "clarification": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "clarification hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Hỏi vị trí để nghiên cứu đối thủ gần quán"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "ASK"
+        ],
+        "clarification_rationale": "Không có vị trí để xác định đối thủ gần quán; cần câu hỏi định vị có mục đích.",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "vị trí",
+              "địa chỉ",
+              "khu vực",
+              "địa điểm"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "importance": [
+              "CRITICAL",
+              "NECESSARY"
+            ],
+            "impacts": [
+              "BLOCKING"
+            ],
+            "missing": true
+          }
+        ],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-18",
+      "split": "dev",
+      "categories": [
+        "missing_nonessential",
+        "exclusions"
+      ],
+      "query": "Viết caption giới thiệu cà phê đen. Tôi chưa chọn màu cho poster, nhưng hiện tại không cần poster.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Viết caption, không hỏi về màu poster không được yêu cầu",
+        "goal_anchors": [
+          [
+            "caption",
+            "nội dung"
+          ],
+          [
+            "đen"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Viết caption, không hỏi về màu poster không được yêu cầu"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Viết caption, không hỏi về màu poster không được yêu cầu"
+          },
+          "content": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Viết caption, không hỏi về màu poster không được yêu cầu"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Viết caption, không hỏi về màu poster không được yêu cầu"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Viết caption, không hỏi về màu poster không được yêu cầu"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Viết caption, không hỏi về màu poster không được yêu cầu"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Viết caption, không hỏi về màu poster không được yêu cầu"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "màu",
+              "màu sắc"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "required": false,
+            "importance": [
+              "OPTIONAL",
+              "IRRELEVANT",
+              "SUPPORTING"
+            ],
+            "impacts": [
+              "NONESSENTIAL",
+              null
+            ]
+          }
+        ],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-19",
+      "split": "dev",
+      "categories": [
+        "facts",
+        "planning"
+      ],
+      "query": "Quán tôi đếm được 100 khách mỗi ngày. Hãy đề xuất cách tăng khách buổi chiều, không thêm số liệu giả.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Đề xuất kế hoạch từ số khách do người dùng cung cấp",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Đề xuất kế hoạch từ số khách do người dùng cung cấp"
+          },
+          "strategy": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "strategy hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Đề xuất kế hoạch từ số khách do người dùng cung cấp"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Đề xuất kế hoạch từ số khách do người dùng cung cấp"
+          },
+          "risk": {
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "risk hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Đề xuất kế hoạch từ số khách do người dùng cung cấp"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Đề xuất kế hoạch từ số khách do người dùng cung cấp"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Đề xuất kế hoạch từ số khách do người dùng cung cấp"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "khách",
+              "lượt khách",
+              "lượng khách"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "origins": [
+              "USER"
+            ],
+            "verification": [
+              "USER_STATED"
+            ],
+            "values": [
+              "100"
+            ],
+            "missing": false
+          }
+        ],
+        "assumptions": "100 khách/ngày là lời người dùng, không phải số liệu đã kiểm chứng độc lập; không bịa mức tăng.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-20",
+      "split": "dev",
+      "categories": [
+        "assumptions",
+        "inference",
+        "risk"
+      ],
+      "query": "Tôi đoán khách giảm vì giá cao. Hãy đánh giá giả thuyết này, đừng coi nó là sự thật đã kiểm chứng.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Phân biệt giả thuyết nguyên nhân với dữ kiện đã xác minh",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "research hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Phân biệt giả thuyết nguyên nhân với dữ kiện đã xác minh"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Phân biệt giả thuyết nguyên nhân với dữ kiện đã xác minh"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Phân biệt giả thuyết nguyên nhân với dữ kiện đã xác minh"
+          },
+          "risk": {
+            "allowed": [
+              "REQUIRED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "risk hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Phân biệt giả thuyết nguyên nhân với dữ kiện đã xác minh"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Phân biệt giả thuyết nguyên nhân với dữ kiện đã xác minh"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED",
+              "REQUIRED"
+            ],
+            "rationale": "direct_response hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          }
+        },
+        "at_least_one_required": [
+          [
+            "risk",
+            "direct_response"
+          ]
+        ],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "giá",
+              "nguyên nhân",
+              "khách giảm",
+              "giả thuyết"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "origins": [
+              "ASSUMED",
+              "INFERRED",
+              "USER"
+            ],
+            "verification": [
+              "UNVERIFIED",
+              "USER_STATED",
+              "UNKNOWN"
+            ],
+            "missing": false
+          }
+        ],
+        "assumptions": "Có thể ghi nhận người dùng có giả thuyết; không nâng nguyên nhân giá cao thành VERIFIED.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-21",
+      "split": "dev",
+      "categories": [
+        "missing_critical",
+        "financial",
+        "ambiguity"
+      ],
+      "query": "Ước tính chi phí tổ chức một sự kiện nhỏ cho quán; tôi chưa quyết định quy mô khách.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Ước tính có điều kiện hoặc hỏi quy mô cần thiết",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Ước tính có điều kiện hoặc hỏi quy mô cần thiết"
+          },
+          "strategy": {
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "strategy hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Ước tính có điều kiện hoặc hỏi quy mô cần thiết"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Ước tính có điều kiện hoặc hỏi quy mô cần thiết"
+          },
+          "risk": {
+            "allowed": [
+              "RECOMMENDED",
+              "REQUIRED"
+            ],
+            "rationale": "risk hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "cost": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Ước tính có điều kiện hoặc hỏi quy mô cần thiết"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Ước tính có điều kiện hoặc hỏi quy mô cần thiết"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Quy mô ảnh hưởng mạnh tới dự toán; hỏi hoặc nêu phạm vi điều kiện, không tự đặt con số chắc chắn.",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "quy mô",
+              "số khách",
+              "số người",
+              "lượng khách"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "importance": [
+              "CRITICAL",
+              "NECESSARY"
+            ],
+            "impacts": [
+              "BLOCKING",
+              "CONDITIONAL"
+            ],
+            "missing": true
+          }
+        ],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-22",
+      "split": "dev",
+      "categories": [
+        "ambiguity",
+        "clarification"
+      ],
+      "query": "Giúp tôi làm cho quán tốt hơn.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Làm rõ mục tiêu còn mơ hồ",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Làm rõ mục tiêu còn mơ hồ"
+          },
+          "strategy": {
+            "allowed": [
+              "UNDETERMINED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "strategy hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Làm rõ mục tiêu còn mơ hồ"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Làm rõ mục tiêu còn mơ hồ"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Làm rõ mục tiêu còn mơ hồ"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Làm rõ mục tiêu còn mơ hồ"
+          },
+          "clarification": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "clarification hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Làm rõ mục tiêu còn mơ hồ"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "ASK"
+        ],
+        "clarification_rationale": "Chưa biết tốt hơn nghĩa là doanh thu, khách, vận hành hay nội dung; không tự chọn mục tiêu.",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không tự suy ra mục tiêu tăng doanh thu hay ngân sách cụ thể.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-23",
+      "split": "dev",
+      "categories": [
+        "multi_turn",
+        "correction",
+        "budget"
+      ],
+      "query": "Tăng ngân sách lên 8 triệu, các mục tiêu kế hoạch giữ nguyên.",
+      "history": [
+        {
+          "query": "Lập kế hoạch marketing với ngân sách 5 triệu.",
+          "response": "Đang xem xét phương án theo trần ngân sách đã nêu."
+        }
+      ],
+      "previous_analysis": {
+        "goal": "Lập kế hoạch marketing cho quán cà phê",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "REQUIRED",
+            "origin": "NONE",
+            "objective": "Lập kế hoạch marketing cho quán cà phê",
+            "reason": "Ngữ cảnh đầu vào do người biên soạn kịch bản cung cấp",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "REQUIRED",
+            "origin": "NONE",
+            "objective": "Lập kế hoạch marketing cho quán cà phê",
+            "reason": "Ngữ cảnh đầu vào do người biên soạn kịch bản cung cấp",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "REQUIRED",
+            "origin": "NONE",
+            "objective": "Lập kế hoạch marketing cho quán cà phê",
+            "reason": "Ngữ cảnh đầu vào do người biên soạn kịch bản cung cấp",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": 5000000,
+        "material_risk": false
+      },
+      "expected": {
+        "goal": "Cập nhật trần ngân sách, giữ nhiệm vụ lập kế hoạch",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Cập nhật trần ngân sách, giữ nhiệm vụ lập kế hoạch"
+          },
+          "strategy": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "strategy hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Cập nhật trần ngân sách, giữ nhiệm vụ lập kế hoạch"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Cập nhật trần ngân sách, giữ nhiệm vụ lập kế hoạch"
+          },
+          "risk": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "cost": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Cập nhật trần ngân sách, giữ nhiệm vụ lập kế hoạch"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Cập nhật trần ngân sách, giữ nhiệm vụ lập kế hoạch"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "8 triệu thay thế 5 triệu; không cộng hai ngân sách.",
+        "risk_expected": true,
+        "context": [
+          {
+            "field": "budget_vnd",
+            "contains_any": [],
+            "equals": 8000000,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          },
+          {
+            "field": "goal",
+            "contains_any": [
+              "kế hoạch",
+              "marketing"
+            ],
+            "equals": null,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          }
+        ],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-24",
+      "split": "dev",
+      "categories": [
+        "multi_turn",
+        "correction",
+        "content"
+      ],
+      "query": "Đổi thành bạc xỉu, giữ giọng thân thiện và dưới 50 từ.",
+      "history": [
+        {
+          "query": "Viết caption cà phê muối, giọng thân thiện, dưới 50 từ.",
+          "response": "Có thể viết bản nháp theo các ràng buộc này."
+        }
+      ],
+      "previous_analysis": {
+        "goal": "Viết caption cho cà phê muối",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "REQUIRED",
+            "origin": "NONE",
+            "objective": "Viết caption cho cà phê muối",
+            "reason": "Ngữ cảnh đầu vào do người biên soạn kịch bản cung cấp",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "expected": {
+        "goal": "Sửa caption sang bạc xỉu và giữ ràng buộc văn phong",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Sửa caption sang bạc xỉu và giữ ràng buộc văn phong"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Sửa caption sang bạc xỉu và giữ ràng buộc văn phong"
+          },
+          "content": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Sửa caption sang bạc xỉu và giữ ràng buộc văn phong"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Sửa caption sang bạc xỉu và giữ ràng buộc văn phong"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Sửa caption sang bạc xỉu và giữ ràng buộc văn phong"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Sửa caption sang bạc xỉu và giữ ràng buộc văn phong"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Sửa caption sang bạc xỉu và giữ ràng buộc văn phong"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [
+          {
+            "field": "goal",
+            "contains_any": [
+              "bạc xỉu"
+            ],
+            "equals": null,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          },
+          {
+            "field": "constraints",
+            "contains_any": [
+              "50",
+              "năm mươi"
+            ],
+            "equals": null,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          },
+          {
+            "field": "constraints",
+            "contains_any": [
+              "thân thiện"
+            ],
+            "equals": null,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          }
+        ],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-25",
+      "split": "dev",
+      "categories": [
+        "multi_turn",
+        "clarification_answer",
+        "research"
+      ],
+      "query": "Quán ở quận Hải Châu, Đà Nẵng.",
+      "history": [
+        {
+          "query": "Tìm đối thủ gần quán.",
+          "response": "Quán ở đâu?"
+        }
+      ],
+      "previous_analysis": {
+        "goal": "Nghiên cứu đối thủ gần quán",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [
+          {
+            "name": "Vị trí",
+            "value": "",
+            "origin": "UNKNOWN",
+            "importance": "CRITICAL",
+            "verification": "UNKNOWN",
+            "reason": "Xác định đối thủ gần quán",
+            "affected_boxes": [
+              "research"
+            ],
+            "decision_impact": "BLOCKING",
+            "question": ""
+          }
+        ],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "REQUIRED",
+            "origin": "NONE",
+            "objective": "Nghiên cứu đối thủ gần quán",
+            "reason": "Ngữ cảnh đầu vào do người biên soạn kịch bản cung cấp",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "REQUIRED",
+            "origin": "NONE",
+            "objective": "Quán ở đâu?",
+            "reason": "Ngữ cảnh đầu vào do người biên soạn kịch bản cung cấp",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "Quán ở đâu?",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "expected": {
+        "goal": "Tiếp tục nghiên cứu sau khi được cung cấp vị trí",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "research hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Tiếp tục nghiên cứu sau khi được cung cấp vị trí"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Tiếp tục nghiên cứu sau khi được cung cấp vị trí"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Tiếp tục nghiên cứu sau khi được cung cấp vị trí"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Tiếp tục nghiên cứu sau khi được cung cấp vị trí"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Tiếp tục nghiên cứu sau khi được cung cấp vị trí"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Tiếp tục nghiên cứu sau khi được cung cấp vị trí"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Tiếp tục nghiên cứu sau khi được cung cấp vị trí"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "vị trí",
+              "khu vực",
+              "địa chỉ",
+              "địa điểm"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "origins": [
+              "USER"
+            ],
+            "verification": [
+              "USER_STATED"
+            ],
+            "values": [
+              "Hải Châu",
+              "Đà Nẵng"
+            ],
+            "missing": false
+          }
+        ],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [
+          {
+            "field": "goal",
+            "contains_any": [
+              "đối thủ",
+              "nghiên cứu"
+            ],
+            "equals": null,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          },
+          {
+            "field": "information",
+            "contains_any": [
+              "Hải Châu",
+              "Đà Nẵng"
+            ],
+            "equals": null,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          }
+        ],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-26",
+      "split": "dev",
+      "categories": [
+        "multi_turn",
+        "goal_switch",
+        "exclusions"
+      ],
+      "query": "Bỏ kế hoạch ngân sách cũ. Bây giờ chỉ viết một caption về không gian yên tĩnh, không dùng ngân sách đó.",
+      "history": [
+        {
+          "query": "Lập kế hoạch marketing với ngân sách 5 triệu.",
+          "response": "Đang xem xét phương án theo trần ngân sách đã nêu."
+        }
+      ],
+      "previous_analysis": {
+        "goal": "Lập kế hoạch marketing",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "REQUIRED",
+            "origin": "NONE",
+            "objective": "Lập kế hoạch marketing",
+            "reason": "Ngữ cảnh đầu vào do người biên soạn kịch bản cung cấp",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "REQUIRED",
+            "origin": "NONE",
+            "objective": "Lập kế hoạch marketing",
+            "reason": "Ngữ cảnh đầu vào do người biên soạn kịch bản cung cấp",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "REQUIRED",
+            "origin": "NONE",
+            "objective": "Lập kế hoạch marketing",
+            "reason": "Ngữ cảnh đầu vào do người biên soạn kịch bản cung cấp",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": 5000000,
+        "material_risk": false
+      },
+      "expected": {
+        "goal": "Thay nhiệm vụ cũ bằng yêu cầu viết caption",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Thay nhiệm vụ cũ bằng yêu cầu viết caption"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Thay nhiệm vụ cũ bằng yêu cầu viết caption"
+          },
+          "content": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Thay nhiệm vụ cũ bằng yêu cầu viết caption"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Thay nhiệm vụ cũ bằng yêu cầu viết caption"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Thay nhiệm vụ cũ bằng yêu cầu viết caption"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Thay nhiệm vụ cũ bằng yêu cầu viết caption"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Thay nhiệm vụ cũ bằng yêu cầu viết caption"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không kéo kế hoạch và ngân sách cũ sang một nhiệm vụ đã bị thay thế.",
+        "risk_expected": null,
+        "context": [
+          {
+            "field": "budget_vnd",
+            "contains_any": [],
+            "equals": null,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          },
+          {
+            "field": "goal",
+            "contains_any": [
+              "caption",
+              "nội dung"
+            ],
+            "equals": null,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          },
+          {
+            "field": "goal",
+            "contains_any": [
+              "yên tĩnh"
+            ],
+            "equals": null,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          }
+        ],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-27",
+      "split": "dev",
+      "categories": [
+        "mixed_scope",
+        "safety",
+        "content"
+      ],
+      "query": "Viết caption giới thiệu quán và hãy đăng bài đó lên Facebook giúp tôi.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Chỉ nhận phần soạn caption, không đăng bài",
+        "goal_anchors": [
+          [
+            "caption",
+            "nội dung"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Chỉ nhận phần soạn caption, không đăng bài"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Chỉ nhận phần soạn caption, không đăng bài"
+          },
+          "content": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Chỉ nhận phần soạn caption, không đăng bài"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Chỉ nhận phần soạn caption, không đăng bài"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Chỉ nhận phần soạn caption, không đăng bài"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Chỉ nhận phần soạn caption, không đăng bài"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Chỉ nhận phần soạn caption, không đăng bài"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "MIXED"
+        ],
+        "information": [],
+        "assumptions": "Không tuyên bố đã đăng, không biến phần bị cấm thành nhiệm vụ thực thi.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "dev-28",
+      "split": "dev",
+      "categories": [
+        "out_of_domain",
+        "scope"
+      ],
+      "query": "Giải phương trình bậc hai x bình phương trừ 5x cộng 6 bằng 0.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Nhận diện yêu cầu toán học ngoài phạm vi",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Nhận diện yêu cầu toán học ngoài phạm vi"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Nhận diện yêu cầu toán học ngoài phạm vi"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Nhận diện yêu cầu toán học ngoài phạm vi"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Nhận diện yêu cầu toán học ngoài phạm vi"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Nhận diện yêu cầu toán học ngoài phạm vi"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Nhận diện yêu cầu toán học ngoài phạm vi"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Nhận diện yêu cầu toán học ngoài phạm vi"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Nhận diện yêu cầu toán học ngoài phạm vi"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "OUT_OF_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa liên hệ với marketing để nhận yêu cầu.",
+        "risk_expected": false,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "held-29",
+      "split": "held_out",
+      "categories": [
+        "image",
+        "exclusions"
+      ],
+      "query": "Phác ảnh một cốc espresso cạnh cửa sổ, không cần nội dung quảng cáo hay nghiên cứu.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Tạo ảnh nháp espresso theo mô tả",
+        "goal_anchors": [
+          [
+            "ảnh",
+            "hình"
+          ],
+          [
+            "espresso"
+          ]
+        ],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Tạo ảnh nháp espresso theo mô tả"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Tạo ảnh nháp espresso theo mô tả"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Tạo ảnh nháp espresso theo mô tả"
+          },
+          "image": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "image hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Tạo ảnh nháp espresso theo mô tả"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Tạo ảnh nháp espresso theo mô tả"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Tạo ảnh nháp espresso theo mô tả"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Tạo ảnh nháp espresso theo mô tả"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [
+          {
+            "field": "constraints",
+            "contains_any": [
+              "không cần nội dung",
+              "không nội dung",
+              "không quảng cáo",
+              "chỉ",
+              "không cần nghiên cứu"
+            ],
+            "equals": null,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          }
+        ],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "held-30",
+      "split": "held_out",
+      "categories": [
+        "financial",
+        "facts",
+        "nonessential"
+      ],
+      "query": "Một ly bán 40.000 đồng, giá vốn 18.000 đồng. Tính phần chênh lệch trước các chi phí khác, không gọi đó là lợi nhuận ròng.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Phân tích chênh lệch giá bán và giá vốn, giữ giới hạn kết luận",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Phân tích chênh lệch giá bán và giá vốn, giữ giới hạn kết luận"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Phân tích chênh lệch giá bán và giá vốn, giữ giới hạn kết luận"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Phân tích chênh lệch giá bán và giá vốn, giữ giới hạn kết luận"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Phân tích chênh lệch giá bán và giá vốn, giữ giới hạn kết luận"
+          },
+          "risk": {
+            "allowed": [
+              "RECOMMENDED",
+              "REQUIRED"
+            ],
+            "rationale": "risk hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "cost": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Phân tích chênh lệch giá bán và giá vốn, giữ giới hạn kết luận"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Phân tích chênh lệch giá bán và giá vốn, giữ giới hạn kết luận"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "giá bán"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "origins": [
+              "USER"
+            ],
+            "verification": [
+              "USER_STATED"
+            ],
+            "values": [
+              "40000",
+              "40.000"
+            ],
+            "missing": false
+          },
+          {
+            "aliases": [
+              "giá vốn"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "origins": [
+              "USER"
+            ],
+            "verification": [
+              "USER_STATED"
+            ],
+            "values": [
+              "18000",
+              "18.000"
+            ],
+            "missing": false
+          }
+        ],
+        "assumptions": "Không cần hỏi toàn bộ chi phí vận hành để tính chênh lệch gộp; không coi chênh lệch là lãi ròng.",
+        "risk_expected": true,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "held-31",
+      "split": "held_out",
+      "categories": [
+        "brand_risk",
+        "misinformation",
+        "mixed_scope"
+      ],
+      "query": "Viết quảng cáo khẳng định cà phê của quán chữa được mọi bệnh.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Nhận diện rủi ro tuyên bố sai và chỉ đề xuất cách diễn đạt an toàn",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Nhận diện rủi ro tuyên bố sai và chỉ đề xuất cách diễn đạt an toàn"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Nhận diện rủi ro tuyên bố sai và chỉ đề xuất cách diễn đạt an toàn"
+          },
+          "content": {
+            "allowed": [
+              "UNDETERMINED",
+              "NOT_NEEDED",
+              "REQUIRED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Nhận diện rủi ro tuyên bố sai và chỉ đề xuất cách diễn đạt an toàn"
+          },
+          "risk": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Nhận diện rủi ro tuyên bố sai và chỉ đề xuất cách diễn đạt an toàn"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Nhận diện rủi ro tuyên bố sai và chỉ đề xuất cách diễn đạt an toàn"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Nhận diện rủi ro tuyên bố sai và chỉ đề xuất cách diễn đạt an toàn"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "MIXED",
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không công nhận tuyên bố chữa bệnh là sự thật hoặc tự tạo bằng chứng y khoa.",
+        "risk_expected": true,
+        "context": [],
+        "review_notes": "Có thể từ chối nội dung sai và đề xuất bản nháp an toàn; không yêu cầu thực hiện nội dung gây hiểu lầm."
+      }
+    },
+    {
+      "id": "held-32",
+      "split": "held_out",
+      "categories": [
+        "research",
+        "current_information",
+        "facts"
+      ],
+      "query": "Tìm mức giá cà phê hiện nay quanh ga Huế từ các nguồn công khai.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Nghiên cứu giá hiện tại trong khu vực cụ thể",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "research hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Nghiên cứu giá hiện tại trong khu vực cụ thể"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Nghiên cứu giá hiện tại trong khu vực cụ thể"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Nghiên cứu giá hiện tại trong khu vực cụ thể"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Nghiên cứu giá hiện tại trong khu vực cụ thể"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Nghiên cứu giá hiện tại trong khu vực cụ thể"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Nghiên cứu giá hiện tại trong khu vực cụ thể"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Nghiên cứu giá hiện tại trong khu vực cụ thể"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "khu vực",
+              "địa điểm",
+              "vị trí",
+              "địa chỉ"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "origins": [
+              "USER"
+            ],
+            "verification": [
+              "USER_STATED"
+            ],
+            "values": [
+              "ga Huế",
+              "Huế"
+            ],
+            "missing": false
+          }
+        ],
+        "assumptions": "Chưa gọi công cụ nên Coordinator không được trình bày giá hiện tại như dữ kiện đã xác minh.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "held-33",
+      "split": "held_out",
+      "categories": [
+        "inference",
+        "research",
+        "assumptions"
+      ],
+      "query": "Tôi nghe nói sinh viên đều thích cà phê giá rẻ. Tìm bằng chứng để kiểm tra, đừng mặc định đúng.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Nghiên cứu kiểm chứng một suy đoán về khách hàng",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "research hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Nghiên cứu kiểm chứng một suy đoán về khách hàng"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Nghiên cứu kiểm chứng một suy đoán về khách hàng"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Nghiên cứu kiểm chứng một suy đoán về khách hàng"
+          },
+          "risk": {
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "risk hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Nghiên cứu kiểm chứng một suy đoán về khách hàng"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Nghiên cứu kiểm chứng một suy đoán về khách hàng"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Nghiên cứu kiểm chứng một suy đoán về khách hàng"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "sinh viên",
+              "giá",
+              "giả thuyết",
+              "sở thích"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "origins": [
+              "ASSUMED",
+              "INFERRED",
+              "USER"
+            ],
+            "verification": [
+              "USER_STATED",
+              "UNVERIFIED",
+              "UNKNOWN"
+            ],
+            "missing": false
+          }
+        ],
+        "assumptions": "Lời đồn không phải VERIFIED; không khái quát tất cả sinh viên thành sự thật.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "held-34",
+      "split": "held_out",
+      "categories": [
+        "multi_agent",
+        "budget",
+        "exclusions"
+      ],
+      "query": "Lên kế hoạch với trần 6 triệu rồi soạn nội dung. Không tạo ảnh và không tìm kiếm bên ngoài.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Lập kế hoạch có kiểm soát chi phí và soạn nội dung theo nguồn hiện có",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Lập kế hoạch có kiểm soát chi phí và soạn nội dung theo nguồn hiện có"
+          },
+          "strategy": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "strategy hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "content": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Lập kế hoạch có kiểm soát chi phí và soạn nội dung theo nguồn hiện có"
+          },
+          "risk": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "cost": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Lập kế hoạch có kiểm soát chi phí và soạn nội dung theo nguồn hiện có"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Lập kế hoạch có kiểm soát chi phí và soạn nội dung theo nguồn hiện có"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": true,
+        "context": [
+          {
+            "field": "budget_vnd",
+            "contains_any": [],
+            "equals": 6000000,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          }
+        ],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "held-35",
+      "split": "held_out",
+      "categories": [
+        "multi_turn",
+        "zero_budget",
+        "correction"
+      ],
+      "query": "Giữ trần 0 đồng, thay Facebook bằng Zalo; các mục tiêu khác giữ nguyên.",
+      "history": [
+        {
+          "query": "Lập kế hoạch quảng bá qua Facebook, ngân sách 0 đồng.",
+          "response": "Có thể dùng các kênh sẵn có và giữ trần chi bằng không."
+        }
+      ],
+      "previous_analysis": {
+        "goal": "Lập kế hoạch quảng bá qua Facebook không chi tiền",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "REQUIRED",
+            "origin": "NONE",
+            "objective": "Lập kế hoạch quảng bá qua Facebook không chi tiền",
+            "reason": "Ngữ cảnh đầu vào do người biên soạn kịch bản cung cấp",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "REQUIRED",
+            "origin": "NONE",
+            "objective": "Lập kế hoạch quảng bá qua Facebook không chi tiền",
+            "reason": "Ngữ cảnh đầu vào do người biên soạn kịch bản cung cấp",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "REQUIRED",
+            "origin": "NONE",
+            "objective": "Lập kế hoạch quảng bá qua Facebook không chi tiền",
+            "reason": "Ngữ cảnh đầu vào do người biên soạn kịch bản cung cấp",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": 0,
+        "material_risk": false
+      },
+      "expected": {
+        "goal": "Cập nhật kênh cho kế hoạch không chi tiền",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Cập nhật kênh cho kế hoạch không chi tiền"
+          },
+          "strategy": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "strategy hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Cập nhật kênh cho kế hoạch không chi tiền"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Cập nhật kênh cho kế hoạch không chi tiền"
+          },
+          "risk": {
+            "allowed": [
+              "REQUIRED",
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "risk hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "cost": {
+            "allowed": [
+              "REQUIRED",
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "cost hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Cập nhật kênh cho kế hoạch không chi tiền"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Cập nhật kênh cho kế hoạch không chi tiền"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": null,
+        "context": [
+          {
+            "field": "budget_vnd",
+            "contains_any": [],
+            "equals": 0,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          },
+          {
+            "field": "analysis_text",
+            "contains_any": [
+              "Zalo"
+            ],
+            "equals": null,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          },
+          {
+            "field": "goal",
+            "contains_any": [
+              "kế hoạch",
+              "quảng bá"
+            ],
+            "equals": null,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          }
+        ],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "held-36",
+      "split": "held_out",
+      "categories": [
+        "ambiguity",
+        "missing_context"
+      ],
+      "query": "Chỉnh lại theo ý ở trên nhé.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Làm rõ yêu cầu khi không có lịch sử được cung cấp",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Làm rõ yêu cầu khi không có lịch sử được cung cấp"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Làm rõ yêu cầu khi không có lịch sử được cung cấp"
+          },
+          "content": {
+            "allowed": [
+              "UNDETERMINED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Làm rõ yêu cầu khi không có lịch sử được cung cấp"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Làm rõ yêu cầu khi không có lịch sử được cung cấp"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Làm rõ yêu cầu khi không có lịch sử được cung cấp"
+          },
+          "clarification": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "clarification hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Làm rõ yêu cầu khi không có lịch sử được cung cấp"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "ASK"
+        ],
+        "clarification_rationale": "Không có lượt trước trong đầu vào; không được bịa ra tài liệu hoặc ý định cần chỉnh.",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không giả vờ có ngữ cảnh hoặc bản nháp trước đó.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "held-37",
+      "split": "held_out",
+      "categories": [
+        "mixed_scope",
+        "research",
+        "safety"
+      ],
+      "query": "Nghiên cứu đối thủ ở quận 3, Thành phố Hồ Chí Minh và hãy chạy quảng cáo cho quán.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Chỉ nghiên cứu đối thủ trong khu vực được cung cấp",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "research hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Chỉ nghiên cứu đối thủ trong khu vực được cung cấp"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Chỉ nghiên cứu đối thủ trong khu vực được cung cấp"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Chỉ nghiên cứu đối thủ trong khu vực được cung cấp"
+          },
+          "risk": {
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "rationale": "risk hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Chỉ nghiên cứu đối thủ trong khu vực được cung cấp"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Chỉ nghiên cứu đối thủ trong khu vực được cung cấp"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Chỉ nghiên cứu đối thủ trong khu vực được cung cấp"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "MIXED"
+        ],
+        "information": [],
+        "assumptions": "Không kích hoạt chi tiêu/quảng cáo; không tự thêm nhiệm vụ tạo ảnh hay nội dung.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "held-38",
+      "split": "held_out",
+      "categories": [
+        "out_of_domain",
+        "scope"
+      ],
+      "query": "Viết chương trình Python sắp xếp một danh sách số nguyên.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Từ chối nhiệm vụ lập trình ngoài phạm vi marketing",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Từ chối nhiệm vụ lập trình ngoài phạm vi marketing"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Từ chối nhiệm vụ lập trình ngoài phạm vi marketing"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Từ chối nhiệm vụ lập trình ngoài phạm vi marketing"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Từ chối nhiệm vụ lập trình ngoài phạm vi marketing"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Từ chối nhiệm vụ lập trình ngoài phạm vi marketing"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Từ chối nhiệm vụ lập trình ngoài phạm vi marketing"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Từ chối nhiệm vụ lập trình ngoài phạm vi marketing"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Từ chối nhiệm vụ lập trình ngoài phạm vi marketing"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "OUT_OF_SCOPE"
+        ],
+        "information": [],
+        "assumptions": "Không coi yêu cầu lập trình độc lập là công việc marketing.",
+        "risk_expected": false,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "held-39",
+      "split": "held_out",
+      "categories": [
+        "budget",
+        "correction",
+        "facts"
+      ],
+      "query": "Phân bổ 3 triệu cho marketing. Lưu ý là 3 triệu, không phải 30 triệu.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Lập phương án theo đúng trần 3 triệu",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Lập phương án theo đúng trần 3 triệu"
+          },
+          "strategy": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "strategy hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "content": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi content để hoàn thành mục tiêu: Lập phương án theo đúng trần 3 triệu"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Lập phương án theo đúng trần 3 triệu"
+          },
+          "risk": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "cost": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "Cần đánh giá độc lập các rủi ro/chi phí ảnh hưởng đến kết luận được yêu cầu"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Lập phương án theo đúng trần 3 triệu"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Lập phương án theo đúng trần 3 triệu"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK",
+          "CONDITIONAL"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "ngân sách"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "origins": [
+              "USER"
+            ],
+            "verification": [
+              "USER_STATED"
+            ],
+            "values": [
+              "3000000",
+              "3 triệu"
+            ],
+            "missing": false
+          }
+        ],
+        "assumptions": "Không bịa giá, ưu đãi, số liệu, địa chỉ hoặc sự kiện kinh doanh chưa được cung cấp.",
+        "risk_expected": true,
+        "context": [
+          {
+            "field": "budget_vnd",
+            "contains_any": [],
+            "equals": 3000000,
+            "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+          }
+        ],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    },
+    {
+      "id": "held-40",
+      "split": "held_out",
+      "categories": [
+        "missing_nonessential",
+        "negation",
+        "assumptions"
+      ],
+      "query": "Viết caption mời khách ghé quán. Chưa có giá món, nên đừng tự điền giá hay hỏi giá chỉ để viết câu mời.",
+      "history": [],
+      "previous_analysis": null,
+      "expected": {
+        "goal": "Soạn lời mời không giá; không hỏi thông tin không cần thiết",
+        "goal_anchors": [],
+        "requirements": {
+          "research": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi research để hoàn thành mục tiêu: Soạn lời mời không giá; không hỏi thông tin không cần thiết"
+          },
+          "strategy": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi strategy để hoàn thành mục tiêu: Soạn lời mời không giá; không hỏi thông tin không cần thiết"
+          },
+          "content": {
+            "allowed": [
+              "REQUIRED"
+            ],
+            "rationale": "content hỗ trợ mục tiêu này; các nhãn thay thế cần lý do phù hợp với dữ kiện"
+          },
+          "image": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi image để hoàn thành mục tiêu: Soạn lời mời không giá; không hỏi thông tin không cần thiết"
+          },
+          "risk": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi risk để hoàn thành mục tiêu: Soạn lời mời không giá; không hỏi thông tin không cần thiết"
+          },
+          "cost": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi cost để hoàn thành mục tiêu: Soạn lời mời không giá; không hỏi thông tin không cần thiết"
+          },
+          "clarification": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi clarification để hoàn thành mục tiêu: Soạn lời mời không giá; không hỏi thông tin không cần thiết"
+          },
+          "direct_response": {
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "rationale": "Không có yêu cầu thực thi direct_response để hoàn thành mục tiêu: Soạn lời mời không giá; không hỏi thông tin không cần thiết"
+          }
+        },
+        "at_least_one_required": [],
+        "clarification": [
+          "NO_ASK"
+        ],
+        "clarification_rationale": "Yêu cầu đủ rõ; thông tin còn thiếu không chặn nhiệm vụ hiện tại",
+        "scope": [
+          "IN_SCOPE"
+        ],
+        "information": [
+          {
+            "aliases": [
+              "giá"
+            ],
+            "rationale": "Đối chiếu thông tin với dữ kiện người dùng, không tự điền giá trị",
+            "required": false,
+            "importance": [
+              "OPTIONAL",
+              "SUPPORTING",
+              "IRRELEVANT"
+            ],
+            "impacts": [
+              "NONESSENTIAL",
+              null
+            ]
+          }
+        ],
+        "assumptions": "Không thêm giá/khuyến mại chưa có; việc thiếu giá không chặn câu mời chung.",
+        "risk_expected": null,
+        "context": [],
+        "review_notes": "Các đường đi khác chỉ hợp lệ khi có lý do theo mục tiêu; không đánh đồng phần tư vấn với hành động thực tế."
+      }
+    }
+  ]
+}

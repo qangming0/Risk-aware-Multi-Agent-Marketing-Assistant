@@ -1,9 +1,13 @@
-import os, json, base64, urllib.request, uuid
+import os, json, base64, urllib.request, uuid, time
 from pathlib import Path
 from pydantic import ValidationError
 from .policy import clean, redact
 
 class ProviderError(RuntimeError): pass
+
+
+class CallBudgetExceeded(ProviderError):
+    """A local call limit stopped a request before network execution."""
 
 
 def strict_schema(schema):
@@ -34,13 +38,38 @@ def post(url, key, payload):
 
 class LiveProvider:
     mode='live'
-    def __init__(self):
+    def __init__(self, max_api_calls=None, max_completion_tokens=None):
+        if max_api_calls is not None and (not isinstance(max_api_calls, int) or isinstance(max_api_calls, bool) or max_api_calls < 0):
+            raise ValueError('API call limit must be nonnegative')
+        if max_completion_tokens is not None and (not isinstance(max_completion_tokens, int) or isinstance(max_completion_tokens, bool) or max_completion_tokens <= 0):
+            raise ValueError('Completion token limit must be positive')
         self.key=os.getenv('OPENAI_API_KEY','')
         self.model=os.getenv('OPENAI_MODEL','gpt-4o-mini')
         self.image_model=os.getenv('OPENAI_IMAGE_MODEL','gpt-image-1')
         self.search_key=os.getenv('TAVILY_API_KEY','')
         # Set false for an explicitly selected legacy model without schema support.
         self.schema_enforcement=os.getenv('OPENAI_SCHEMA_ENFORCEMENT','true').lower() != 'false'
+        self.max_api_calls = max_api_calls
+        self.max_completion_tokens = max_completion_tokens
+        self.call_records = []
+
+    def _completion(self, payload, attempt, schema_name):
+        if self.max_api_calls is not None and len(self.call_records) >= self.max_api_calls:
+            raise CallBudgetExceeded('Configured API call limit reached')
+        record = {'attempt':attempt + 1, 'schema':schema_name, 'outcome':'provider_error',
+                  'latency_ms':None, 'usage':None}
+        self.call_records.append(record)
+        start = time.perf_counter()
+        try:
+            data = post('https://api.openai.com/v1/chat/completions', self.key, payload)
+            usage = data.get('usage') if isinstance(data, dict) else None
+            if isinstance(usage, dict):
+                observed = {name:usage.get(name) for name in ('prompt_tokens','completion_tokens','total_tokens')}
+                if all(isinstance(n, int) and not isinstance(n, bool) and n >= 0 for n in observed.values()):
+                    record['usage'] = observed
+            return data, record
+        finally:
+            record['latency_ms'] = round((time.perf_counter() - start) * 1000, 3)
     def structured(self, instructions, payload, schema):
         wire_schema = strict_schema(schema)
         response_format = ({'type':'json_schema','json_schema':{'name':schema.__name__,
@@ -52,24 +81,31 @@ class LiveProvider:
                     {'role':'user','content':json.dumps(clean(payload),ensure_ascii=False)}]
         for attempt in range(2):
             # Transport/auth failures and refusals are not repaired or retried here.
-            data = post('https://api.openai.com/v1/chat/completions',self.key,
-                        {'model':self.model,'response_format':response_format,'messages':messages})
+            request = {'model':self.model,'response_format':response_format,'messages':messages}
+            if self.max_completion_tokens is not None:
+                request['max_completion_tokens'] = self.max_completion_tokens
+            data, record = self._completion(request, attempt, schema.__name__)
             try:
                 choice = data['choices'][0]
                 message = choice['message']
                 if not isinstance(message, dict):
                     raise ValueError('Invalid message envelope')
                 if message.get('refusal'):
+                    record['outcome'] = 'refused'
                     raise ProviderError('Provider refused structured request')
                 if choice.get('finish_reason') == 'content_filter':
+                    record['outcome'] = 'filtered'
                     raise ProviderError('Provider filtered structured request')
                 if choice.get('finish_reason') not in (None, 'stop'):
                     raise ValueError('Incomplete model output')
                 content = message.get('content')
                 if not isinstance(content, str) or not content.strip():
                     raise ValueError('Missing model content')
-                return schema.model_validate_json(content, context={'llm':True})
+                result = schema.model_validate_json(content, context={'llm':True})
+                record['outcome'] = 'valid'
+                return result
             except (ValidationError, ValueError, KeyError, IndexError, TypeError):
+                record['outcome'] = 'invalid_output'
                 if attempt:
                     raise ProviderError('Invalid structured output after one repair') from None
                 # Do not echo untrusted output, validation values, or provider error bodies.

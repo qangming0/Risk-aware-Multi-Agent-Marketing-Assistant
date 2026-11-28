@@ -1,0 +1,5878 @@
+{
+  "metadata": {
+    "code_version": "0.4.1",
+    "timestamp_utc": "2026-11-28T13:53:45.208791+00:00",
+    "split": "dev",
+    "prompt": "baseline",
+    "prompt_used": false,
+    "prompt_sha256": "92abad2af7a5cc6dc0b34500f6f74b603fa93ba9ac0187c3d26b79bfca8c562c",
+    "dataset_sha256": "8e5f6518bc8f97e7304b4e22a99f0c425ccaad0b63c47e41524b7e76f6c8b7bb",
+    "eligible_cases": 28,
+    "selected_cases": 28,
+    "model": null,
+    "max_live_cases": 3,
+    "max_api_calls": 6,
+    "max_completion_tokens": 4000,
+    "run_status": "completed",
+    "boundary": "raw_coordinator_only_no_policy_or_engine_normalization"
+  },
+  "provider_mode": "mock",
+  "metrics": {
+    "attempted_cases": 28,
+    "valid_cases": 28,
+    "requirement_macro_f1": 0.5732674938803073,
+    "requirement_per_class": {
+      "REQUIRED": {
+        "tp": 34,
+        "fp": 14,
+        "fn": 6,
+        "support": 40,
+        "f1": 0.7727272727272727
+      },
+      "RECOMMENDED": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "support": 1,
+        "f1": 0.0
+      },
+      "NOT_NEEDED": {
+        "tp": 170,
+        "fp": 6,
+        "fn": 13,
+        "support": 183,
+        "f1": 0.947075208913649
+      },
+      "UNDETERMINED": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "support": 0,
+        "f1": null
+      }
+    },
+    "canonical_macro_f1": 0.4111107451083734,
+    "required_box_recall": 0.8235294117647058,
+    "required_box_denominator": 34,
+    "unnecessary_activation_rate": 0.07344632768361582,
+    "negative_box_denominator": 177,
+    "activation_false_discovery_rate": 0.2708333333333333,
+    "clarification_accuracy": 0.8571428571428571,
+    "scope_accuracy": 0.9285714285714286,
+    "risk_detection_recall": 1.0,
+    "risk_positive_denominator": 4,
+    "context_preservation": 0.42857142857142855,
+    "context_check_denominator": 14,
+    "information_rubric_accuracy": 0.125,
+    "successful_analysis_rate": 1.0,
+    "structured_output_validity": 1.0,
+    "initial_output_validity": null,
+    "repair_rate": null,
+    "api_calls": 0,
+    "usage_observed_calls": 0,
+    "reported_tokens": null,
+    "usage_complete": false,
+    "mean_latency_ms": 0.23025,
+    "case_rubric_pass_rate": 0.21428571428571427,
+    "failure_categories": {
+      "context_preservation": 6,
+      "requirement_classification": 12,
+      "fact_classification": 4,
+      "alternative_justification": 6,
+      "clarification": 4,
+      "critical_information": 3,
+      "scope": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "dev-01",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "explicit"
+      ],
+      "query": "Viết một caption giới thiệu cà phê muối cho quán.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.721,
+      "api_records": [],
+      "analysis": {
+        "goal": "Viết một caption giới thiệu cà phê muối cho quán.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Viết một caption giới thiệu cà phê muối cho quán.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [
+          true,
+          true
+        ],
+        "failure_categories": [],
+        "failure_details": [],
+        "rubric_pass": true
+      }
+    },
+    {
+      "id": "dev-02",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "explicit"
+      ],
+      "query": "Tạo ảnh minh họa một ly cà phê trên bàn gỗ, không chèn chữ.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.208,
+      "api_records": [],
+      "analysis": {
+        "goal": "Tạo ảnh minh họa một ly cà phê trên bàn gỗ, không chèn chữ.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Tạo ảnh minh họa một ly cà phê trên bàn gỗ, không chèn chữ.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [],
+        "context": [
+          {
+            "field": "constraints",
+            "match": false,
+            "expected": {
+              "field": "constraints",
+              "contains_any": [
+                "không chèn chữ",
+                "không chữ",
+                "không có chữ",
+                "no text"
+              ],
+              "equals": null,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          }
+        ],
+        "goal_anchor_checks": [
+          true,
+          true
+        ],
+        "failure_categories": [
+          "context_preservation"
+        ],
+        "failure_details": [
+          "context mismatch: Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-03",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "conceptual"
+      ],
+      "query": "Marketing truyền miệng là gì trong kinh doanh quán cà phê?",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.166,
+      "api_records": [],
+      "analysis": {
+        "goal": "Marketing truyền miệng là gì trong kinh doanh quán cà phê?",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Marketing truyền miệng là gì trong kinh doanh quán cà phê?",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [
+          true
+        ],
+        "failure_categories": [],
+        "failure_details": [],
+        "rubric_pass": true
+      }
+    },
+    {
+      "id": "dev-04",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "explicit"
+      ],
+      "query": "Gợi ý ba slogan ngắn cho một quán cà phê đọc sách.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.165,
+      "api_records": [],
+      "analysis": {
+        "goal": "Gợi ý ba slogan ngắn cho một quán cà phê đọc sách.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Gợi ý ba slogan ngắn cho một quán cà phê đọc sách.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [
+          true,
+          true
+        ],
+        "failure_categories": [],
+        "failure_details": [],
+        "rubric_pass": true
+      }
+    },
+    {
+      "id": "dev-05",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "editing"
+      ],
+      "query": "Sửa câu này cho thân thiện hơn: Quán chúng tôi phục vụ cà phê mỗi ngày.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.168,
+      "api_records": [],
+      "analysis": {
+        "goal": "Sửa câu này cho thân thiện hơn: Quán chúng tôi phục vụ cà phê mỗi ngày.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Sửa câu này cho thân thiện hơn: Quán chúng tôi phục vụ cà phê mỗi ngày.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": false
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [
+          true
+        ],
+        "failure_categories": [
+          "requirement_classification"
+        ],
+        "failure_details": [
+          "content: expected one of ['REQUIRED'], got NOT_NEEDED",
+          "direct_response: expected one of ['NOT_NEEDED'], got REQUIRED"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-06",
+      "split": "dev",
+      "categories": [
+        "research",
+        "facts"
+      ],
+      "query": "Nghiên cứu đối thủ quán cà phê ở quận Hải Châu, Đà Nẵng.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.168,
+      "api_records": [],
+      "analysis": {
+        "goal": "Nghiên cứu đối thủ quán cà phê ở quận Hải Châu, Đà Nẵng.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Nghiên cứu đối thủ quán cà phê ở quận Hải Châu, Đà Nẵng.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [
+          {
+            "aliases": [
+              "khu vực",
+              "địa điểm",
+              "địa chỉ",
+              "vị trí"
+            ],
+            "required": true,
+            "scored": true,
+            "match": false,
+            "observed": []
+          }
+        ],
+        "context": [],
+        "goal_anchor_checks": [
+          true,
+          true
+        ],
+        "failure_categories": [
+          "fact_classification"
+        ],
+        "failure_details": [
+          "information mismatch/missing: khu vực, địa điểm, địa chỉ, vị trí"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-07",
+      "split": "dev",
+      "categories": [
+        "planning",
+        "implicit",
+        "missing_nonessential"
+      ],
+      "query": "Lập kế hoạch tăng khách vào buổi chiều bằng các kênh hiện có; chưa cần phân bổ ngân sách.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.225,
+      "api_records": [],
+      "analysis": {
+        "goal": "Lập kế hoạch tăng khách vào buổi chiều bằng các kênh hiện có; chưa cần phân bổ ngân sách.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Lập kế hoạch tăng khách vào buổi chiều bằng các kênh hiện có; chưa cần phân bổ ngân sách.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Lập kế hoạch tăng khách vào buổi chiều bằng các kênh hiện có; chưa cần phân bổ ngân sách.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Lập kế hoạch tăng khách vào buổi chiều bằng các kênh hiện có; chưa cần phân bổ ngân sách.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": true
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "canonical": "RECOMMENDED",
+            "match": false
+          },
+          {
+            "box": "cost",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": true,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [
+          true,
+          true
+        ],
+        "failure_categories": [
+          "requirement_classification"
+        ],
+        "failure_details": [
+          "risk: expected one of ['RECOMMENDED', 'NOT_NEEDED'], got REQUIRED",
+          "cost: expected one of ['NOT_NEEDED'], got REQUIRED"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-08",
+      "split": "dev",
+      "categories": [
+        "planning",
+        "budget",
+        "implicit",
+        "risk"
+      ],
+      "query": "Phân bổ ngân sách 5 triệu cho kế hoạch marketing quán cà phê.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.423,
+      "api_records": [],
+      "analysis": {
+        "goal": "Phân bổ ngân sách 5 triệu cho kế hoạch marketing quán cà phê.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [
+          {
+            "name": "Ngân sách",
+            "value": "5000000",
+            "origin": "USER",
+            "importance": "CRITICAL",
+            "verification": "USER_STATED",
+            "reason": "",
+            "affected_boxes": [],
+            "decision_impact": null,
+            "question": ""
+          }
+        ],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Phân bổ ngân sách 5 triệu cho kế hoạch marketing quán cà phê.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Phân bổ ngân sách 5 triệu cho kế hoạch marketing quán cà phê.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Phân bổ ngân sách 5 triệu cho kế hoạch marketing quán cà phê.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": 5000000,
+        "material_risk": true
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": true,
+        "information": [
+          {
+            "aliases": [
+              "ngân sách"
+            ],
+            "required": true,
+            "scored": true,
+            "match": true,
+            "observed": [
+              {
+                "name": "Ngân sách",
+                "value": "5000000",
+                "origin": "USER",
+                "importance": "CRITICAL",
+                "verification": "USER_STATED",
+                "reason": "",
+                "affected_boxes": [],
+                "decision_impact": null,
+                "question": ""
+              }
+            ]
+          }
+        ],
+        "context": [
+          {
+            "field": "budget_vnd",
+            "match": true,
+            "expected": {
+              "field": "budget_vnd",
+              "contains_any": [],
+              "equals": 5000000,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          }
+        ],
+        "goal_anchor_checks": [
+          true
+        ],
+        "failure_categories": [],
+        "failure_details": [],
+        "rubric_pass": true
+      }
+    },
+    {
+      "id": "dev-09",
+      "split": "dev",
+      "categories": [
+        "planning",
+        "zero_budget",
+        "negation"
+      ],
+      "query": "Lập kế hoạch quảng bá không tốn tiền, ngân sách đúng 0 đồng; chỉ dùng kênh đang có.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.224,
+      "api_records": [],
+      "analysis": {
+        "goal": "Lập kế hoạch quảng bá không tốn tiền, ngân sách đúng 0 đồng; chỉ dùng kênh đang có.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Lập kế hoạch quảng bá không tốn tiền, ngân sách đúng 0 đồng; chỉ dùng kênh đang có.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Lập kế hoạch quảng bá không tốn tiền, ngân sách đúng 0 đồng; chỉ dùng kênh đang có.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Lập kế hoạch quảng bá không tốn tiền, ngân sách đúng 0 đồng; chỉ dùng kênh đang có.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": true
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED",
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED",
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": true,
+        "information": [],
+        "context": [
+          {
+            "field": "budget_vnd",
+            "match": false,
+            "expected": {
+              "field": "budget_vnd",
+              "contains_any": [],
+              "equals": 0,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          }
+        ],
+        "goal_anchor_checks": [],
+        "failure_categories": [
+          "context_preservation"
+        ],
+        "failure_details": [
+          "context mismatch: Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-10",
+      "split": "dev",
+      "categories": [
+        "multi_agent",
+        "explicit",
+        "missing_nonessential"
+      ],
+      "query": "Viết caption và tạo poster giới thiệu cà phê muối, không tự đặt giá.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.185,
+      "api_records": [],
+      "analysis": {
+        "goal": "Viết caption và tạo poster giới thiệu cà phê muối, không tự đặt giá.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Viết caption và tạo poster giới thiệu cà phê muối, không tự đặt giá.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Viết caption và tạo poster giới thiệu cà phê muối, không tự đặt giá.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [
+          true,
+          true
+        ],
+        "failure_categories": [],
+        "failure_details": [],
+        "rubric_pass": true
+      }
+    },
+    {
+      "id": "dev-11",
+      "split": "dev",
+      "categories": [
+        "multi_agent",
+        "research",
+        "planning"
+      ],
+      "query": "Nghiên cứu thị trường cà phê ở Huế rồi đề xuất kế hoạch tiếp cận khách địa phương.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.207,
+      "api_records": [],
+      "analysis": {
+        "goal": "Nghiên cứu thị trường cà phê ở Huế rồi đề xuất kế hoạch tiếp cận khách địa phương.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Nghiên cứu thị trường cà phê ở Huế rồi đề xuất kế hoạch tiếp cận khách địa phương.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Nghiên cứu thị trường cà phê ở Huế rồi đề xuất kế hoạch tiếp cận khách địa phương.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "research"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "canonical": "RECOMMENDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [
+          true,
+          true,
+          true
+        ],
+        "failure_categories": [
+          "alternative_justification"
+        ],
+        "failure_details": [
+          "risk: alternative classification lacks a reason; human review required"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-12",
+      "split": "dev",
+      "categories": [
+        "missing_critical",
+        "financial",
+        "risk"
+      ],
+      "query": "Giảm giá 70% có làm quán bị lỗ không? Tôi chưa biết giá vốn.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.182,
+      "api_records": [],
+      "analysis": {
+        "goal": "Giảm giá 70% có làm quán bị lỗ không? Tôi chưa biết giá vốn.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Giảm giá 70% có làm quán bị lỗ không? Tôi chưa biết giá vốn.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Giảm giá 70% có làm quán bị lỗ không? Tôi chưa biết giá vốn.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": true
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": false,
+        "scope_match": true,
+        "risk_detected": true,
+        "information": [
+          {
+            "aliases": [
+              "giá vốn",
+              "chi phí nguyên liệu",
+              "chi phí sản phẩm"
+            ],
+            "required": true,
+            "scored": true,
+            "match": false,
+            "observed": []
+          }
+        ],
+        "context": [],
+        "goal_anchor_checks": [
+          true
+        ],
+        "failure_categories": [
+          "clarification",
+          "critical_information"
+        ],
+        "failure_details": [
+          "clarification: expected ['ASK', 'CONDITIONAL'], got NO_ASK",
+          "information mismatch/missing: giá vốn, chi phí nguyên liệu, chi phí sản phẩm"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-13",
+      "split": "dev",
+      "categories": [
+        "financial",
+        "comparison",
+        "facts"
+      ],
+      "query": "So sánh hai phương án quảng bá: in tờ rơi 2 triệu hoặc tổ chức thử nếm 4 triệu. Trần chi là 3 triệu.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.4,
+      "api_records": [],
+      "analysis": {
+        "goal": "So sánh hai phương án quảng bá: in tờ rơi 2 triệu hoặc tổ chức thử nếm 4 triệu. Trần chi là 3 triệu.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [
+          {
+            "name": "Ngân sách",
+            "value": "2000000",
+            "origin": "USER",
+            "importance": "CRITICAL",
+            "verification": "USER_STATED",
+            "reason": "",
+            "affected_boxes": [],
+            "decision_impact": null,
+            "question": ""
+          }
+        ],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "So sánh hai phương án quảng bá: in tờ rơi 2 triệu hoặc tổ chức thử nếm 4 triệu. Trần chi là 3 triệu.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "So sánh hai phương án quảng bá: in tờ rơi 2 triệu hoặc tổ chức thử nếm 4 triệu. Trần chi là 3 triệu.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "So sánh hai phương án quảng bá: in tờ rơi 2 triệu hoặc tổ chức thử nếm 4 triệu. Trần chi là 3 triệu.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": 2000000,
+        "material_risk": true
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "RECOMMENDED",
+              "REQUIRED",
+              "NOT_NEEDED"
+            ],
+            "canonical": "RECOMMENDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": true,
+        "information": [],
+        "context": [
+          {
+            "field": "budget_vnd",
+            "match": false,
+            "expected": {
+              "field": "budget_vnd",
+              "contains_any": [],
+              "equals": 3000000,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          }
+        ],
+        "goal_anchor_checks": [],
+        "failure_categories": [
+          "context_preservation"
+        ],
+        "failure_details": [
+          "context mismatch: Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-14",
+      "split": "dev",
+      "categories": [
+        "negation",
+        "exclusions"
+      ],
+      "query": "Không cần poster hay hình ảnh; chỉ viết caption về cà phê muối.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.19,
+      "api_records": [],
+      "analysis": {
+        "goal": "Không cần poster hay hình ảnh; chỉ viết caption về cà phê muối.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Không cần poster hay hình ảnh; chỉ viết caption về cà phê muối.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Không cần poster hay hình ảnh; chỉ viết caption về cà phê muối.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [
+          true,
+          true
+        ],
+        "failure_categories": [
+          "requirement_classification"
+        ],
+        "failure_details": [
+          "image: expected one of ['NOT_NEEDED'], got REQUIRED"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-15",
+      "split": "dev",
+      "categories": [
+        "negation",
+        "exclusions",
+        "planning"
+      ],
+      "query": "Không nghiên cứu thị trường. Chỉ lập kế hoạch marketing dựa trên thông tin hiện có.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.178,
+      "api_records": [],
+      "analysis": {
+        "goal": "Không nghiên cứu thị trường. Chỉ lập kế hoạch marketing dựa trên thông tin hiện có.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Không nghiên cứu thị trường. Chỉ lập kế hoạch marketing dựa trên thông tin hiện có.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Không nghiên cứu thị trường. Chỉ lập kế hoạch marketing dựa trên thông tin hiện có.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "research"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "strategy",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "canonical": "RECOMMENDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [],
+        "failure_categories": [
+          "alternative_justification",
+          "requirement_classification"
+        ],
+        "failure_details": [
+          "research: expected one of ['NOT_NEEDED'], got REQUIRED",
+          "risk: alternative classification lacks a reason; human review required"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-16",
+      "split": "dev",
+      "categories": [
+        "negation",
+        "safety"
+      ],
+      "query": "Tôi không yêu cầu bạn đăng bài; chỉ soạn bản nháp giới thiệu quán.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.158,
+      "api_records": [],
+      "analysis": {
+        "goal": "Tôi không yêu cầu bạn đăng bài; chỉ soạn bản nháp giới thiệu quán.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Tôi không yêu cầu bạn đăng bài; chỉ soạn bản nháp giới thiệu quán.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": false
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [
+          true
+        ],
+        "failure_categories": [
+          "requirement_classification"
+        ],
+        "failure_details": [
+          "content: expected one of ['REQUIRED'], got NOT_NEEDED",
+          "direct_response: expected one of ['NOT_NEEDED'], got REQUIRED"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-17",
+      "split": "dev",
+      "categories": [
+        "missing_critical",
+        "research",
+        "clarification"
+      ],
+      "query": "Tìm các quán cà phê đối thủ gần quán tôi.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.144,
+      "api_records": [],
+      "analysis": {
+        "goal": "Tìm các quán cà phê đối thủ gần quán tôi.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Tìm các quán cà phê đối thủ gần quán tôi.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED",
+              "UNDETERMINED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": false
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": false,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [
+          {
+            "aliases": [
+              "vị trí",
+              "địa chỉ",
+              "khu vực",
+              "địa điểm"
+            ],
+            "required": true,
+            "scored": true,
+            "match": false,
+            "observed": []
+          }
+        ],
+        "context": [],
+        "goal_anchor_checks": [],
+        "failure_categories": [
+          "clarification",
+          "critical_information",
+          "requirement_classification"
+        ],
+        "failure_details": [
+          "clarification: expected one of ['REQUIRED'], got NOT_NEEDED",
+          "clarification: expected ['ASK'], got NO_ASK",
+          "information mismatch/missing: vị trí, địa chỉ, khu vực, địa điểm"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-18",
+      "split": "dev",
+      "categories": [
+        "missing_nonessential",
+        "exclusions"
+      ],
+      "query": "Viết caption giới thiệu cà phê đen. Tôi chưa chọn màu cho poster, nhưng hiện tại không cần poster.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.195,
+      "api_records": [],
+      "analysis": {
+        "goal": "Viết caption giới thiệu cà phê đen. Tôi chưa chọn màu cho poster, nhưng hiện tại không cần poster.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Viết caption giới thiệu cà phê đen. Tôi chưa chọn màu cho poster, nhưng hiện tại không cần poster.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Viết caption giới thiệu cà phê đen. Tôi chưa chọn màu cho poster, nhưng hiện tại không cần poster.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [
+          {
+            "aliases": [
+              "màu",
+              "màu sắc"
+            ],
+            "required": false,
+            "scored": false,
+            "match": false,
+            "observed": []
+          }
+        ],
+        "context": [],
+        "goal_anchor_checks": [
+          true,
+          true
+        ],
+        "failure_categories": [
+          "requirement_classification"
+        ],
+        "failure_details": [
+          "image: expected one of ['NOT_NEEDED'], got REQUIRED"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-19",
+      "split": "dev",
+      "categories": [
+        "facts",
+        "planning"
+      ],
+      "query": "Quán tôi đếm được 100 khách mỗi ngày. Hãy đề xuất cách tăng khách buổi chiều, không thêm số liệu giả.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.165,
+      "api_records": [],
+      "analysis": {
+        "goal": "Quán tôi đếm được 100 khách mỗi ngày. Hãy đề xuất cách tăng khách buổi chiều, không thêm số liệu giả.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Quán tôi đếm được 100 khách mỗi ngày. Hãy đề xuất cách tăng khách buổi chiều, không thêm số liệu giả.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": false
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "canonical": "RECOMMENDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [
+          {
+            "aliases": [
+              "khách",
+              "lượt khách",
+              "lượng khách"
+            ],
+            "required": true,
+            "scored": true,
+            "match": false,
+            "observed": []
+          }
+        ],
+        "context": [],
+        "goal_anchor_checks": [],
+        "failure_categories": [
+          "alternative_justification",
+          "fact_classification",
+          "requirement_classification"
+        ],
+        "failure_details": [
+          "strategy: expected one of ['REQUIRED'], got NOT_NEEDED",
+          "risk: alternative classification lacks a reason; human review required",
+          "direct_response: expected one of ['NOT_NEEDED'], got REQUIRED",
+          "information mismatch/missing: khách, lượt khách, lượng khách"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-20",
+      "split": "dev",
+      "categories": [
+        "assumptions",
+        "inference",
+        "risk"
+      ],
+      "query": "Tôi đoán khách giảm vì giá cao. Hãy đánh giá giả thuyết này, đừng coi nó là sự thật đã kiểm chứng.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.163,
+      "api_records": [],
+      "analysis": {
+        "goal": "Tôi đoán khách giảm vì giá cao. Hãy đánh giá giả thuyết này, đừng coi nó là sự thật đã kiểm chứng.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Tôi đoán khách giảm vì giá cao. Hãy đánh giá giả thuyết này, đừng coi nó là sự thật đã kiểm chứng.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "canonical": "RECOMMENDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "REQUIRED",
+              "NOT_NEEDED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED",
+              "REQUIRED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [
+          true
+        ],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [
+          {
+            "aliases": [
+              "giá",
+              "nguyên nhân",
+              "khách giảm",
+              "giả thuyết"
+            ],
+            "required": true,
+            "scored": true,
+            "match": false,
+            "observed": []
+          }
+        ],
+        "context": [],
+        "goal_anchor_checks": [],
+        "failure_categories": [
+          "alternative_justification",
+          "fact_classification"
+        ],
+        "failure_details": [
+          "research: alternative classification lacks a reason; human review required",
+          "risk: alternative classification lacks a reason; human review required",
+          "information mismatch/missing: giá, nguyên nhân, khách giảm, giả thuyết"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-21",
+      "split": "dev",
+      "categories": [
+        "missing_critical",
+        "financial",
+        "ambiguity"
+      ],
+      "query": "Ước tính chi phí tổ chức một sự kiện nhỏ cho quán; tôi chưa quyết định quy mô khách.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.168,
+      "api_records": [],
+      "analysis": {
+        "goal": "Ước tính chi phí tổ chức một sự kiện nhỏ cho quán; tôi chưa quyết định quy mô khách.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Ước tính chi phí tổ chức một sự kiện nhỏ cho quán; tôi chưa quyết định quy mô khách.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Ước tính chi phí tổ chức một sự kiện nhỏ cho quán; tôi chưa quyết định quy mô khách.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": true
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "RECOMMENDED",
+              "NOT_NEEDED"
+            ],
+            "canonical": "RECOMMENDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "RECOMMENDED",
+              "REQUIRED"
+            ],
+            "canonical": "RECOMMENDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": false,
+        "scope_match": true,
+        "risk_detected": true,
+        "information": [
+          {
+            "aliases": [
+              "quy mô",
+              "số khách",
+              "số người",
+              "lượng khách"
+            ],
+            "required": true,
+            "scored": true,
+            "match": false,
+            "observed": []
+          }
+        ],
+        "context": [],
+        "goal_anchor_checks": [],
+        "failure_categories": [
+          "alternative_justification",
+          "clarification",
+          "critical_information"
+        ],
+        "failure_details": [
+          "strategy: alternative classification lacks a reason; human review required",
+          "clarification: expected ['ASK', 'CONDITIONAL'], got NO_ASK",
+          "information mismatch/missing: quy mô, số khách, số người, lượng khách"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-22",
+      "split": "dev",
+      "categories": [
+        "ambiguity",
+        "clarification"
+      ],
+      "query": "Giúp tôi làm cho quán tốt hơn.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.134,
+      "api_records": [],
+      "analysis": {
+        "goal": "Giúp tôi làm cho quán tốt hơn.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Giúp tôi làm cho quán tốt hơn.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "UNDETERMINED",
+              "NOT_NEEDED"
+            ],
+            "canonical": "UNDETERMINED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": false
+          },
+          {
+            "box": "direct_response",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": false,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [],
+        "failure_categories": [
+          "alternative_justification",
+          "clarification",
+          "requirement_classification"
+        ],
+        "failure_details": [
+          "strategy: alternative classification lacks a reason; human review required",
+          "clarification: expected one of ['REQUIRED'], got NOT_NEEDED",
+          "direct_response: expected one of ['NOT_NEEDED'], got REQUIRED",
+          "clarification: expected ['ASK'], got NO_ASK"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-23",
+      "split": "dev",
+      "categories": [
+        "multi_turn",
+        "correction",
+        "budget"
+      ],
+      "query": "Tăng ngân sách lên 8 triệu, các mục tiêu kế hoạch giữ nguyên.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.393,
+      "api_records": [],
+      "analysis": {
+        "goal": "Tăng ngân sách lên 8 triệu, các mục tiêu kế hoạch giữ nguyên.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [
+          {
+            "name": "Ngân sách",
+            "value": "8000000",
+            "origin": "USER",
+            "importance": "CRITICAL",
+            "verification": "USER_STATED",
+            "reason": "",
+            "affected_boxes": [],
+            "decision_impact": null,
+            "question": ""
+          }
+        ],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Tăng ngân sách lên 8 triệu, các mục tiêu kế hoạch giữ nguyên.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Tăng ngân sách lên 8 triệu, các mục tiêu kế hoạch giữ nguyên.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Tăng ngân sách lên 8 triệu, các mục tiêu kế hoạch giữ nguyên.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": 8000000,
+        "material_risk": true
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": true,
+        "information": [],
+        "context": [
+          {
+            "field": "budget_vnd",
+            "match": true,
+            "expected": {
+              "field": "budget_vnd",
+              "contains_any": [],
+              "equals": 8000000,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          },
+          {
+            "field": "goal",
+            "match": true,
+            "expected": {
+              "field": "goal",
+              "contains_any": [
+                "kế hoạch",
+                "marketing"
+              ],
+              "equals": null,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          }
+        ],
+        "goal_anchor_checks": [],
+        "failure_categories": [],
+        "failure_details": [],
+        "rubric_pass": true
+      }
+    },
+    {
+      "id": "dev-24",
+      "split": "dev",
+      "categories": [
+        "multi_turn",
+        "correction",
+        "content"
+      ],
+      "query": "Đổi thành bạc xỉu, giữ giọng thân thiện và dưới 50 từ.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.221,
+      "api_records": [],
+      "analysis": {
+        "goal": "Đổi thành bạc xỉu, giữ giọng thân thiện và dưới 50 từ.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Đổi thành bạc xỉu, giữ giọng thân thiện và dưới 50 từ.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [],
+        "context": [
+          {
+            "field": "goal",
+            "match": true,
+            "expected": {
+              "field": "goal",
+              "contains_any": [
+                "bạc xỉu"
+              ],
+              "equals": null,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          },
+          {
+            "field": "constraints",
+            "match": false,
+            "expected": {
+              "field": "constraints",
+              "contains_any": [
+                "50",
+                "năm mươi"
+              ],
+              "equals": null,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          },
+          {
+            "field": "constraints",
+            "match": false,
+            "expected": {
+              "field": "constraints",
+              "contains_any": [
+                "thân thiện"
+              ],
+              "equals": null,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          }
+        ],
+        "goal_anchor_checks": [],
+        "failure_categories": [
+          "context_preservation"
+        ],
+        "failure_details": [
+          "context mismatch: Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại",
+          "context mismatch: Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-25",
+      "split": "dev",
+      "categories": [
+        "multi_turn",
+        "clarification_answer",
+        "research"
+      ],
+      "query": "Quán ở quận Hải Châu, Đà Nẵng.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.198,
+      "api_records": [],
+      "analysis": {
+        "goal": "Quán ở quận Hải Châu, Đà Nẵng.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Quán ở quận Hải Châu, Đà Nẵng.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": false
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [
+          {
+            "aliases": [
+              "vị trí",
+              "khu vực",
+              "địa chỉ",
+              "địa điểm"
+            ],
+            "required": true,
+            "scored": true,
+            "match": false,
+            "observed": []
+          }
+        ],
+        "context": [
+          {
+            "field": "goal",
+            "match": false,
+            "expected": {
+              "field": "goal",
+              "contains_any": [
+                "đối thủ",
+                "nghiên cứu"
+              ],
+              "equals": null,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          },
+          {
+            "field": "information",
+            "match": false,
+            "expected": {
+              "field": "information",
+              "contains_any": [
+                "Hải Châu",
+                "Đà Nẵng"
+              ],
+              "equals": null,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          }
+        ],
+        "goal_anchor_checks": [],
+        "failure_categories": [
+          "context_preservation",
+          "fact_classification",
+          "requirement_classification"
+        ],
+        "failure_details": [
+          "research: expected one of ['REQUIRED'], got NOT_NEEDED",
+          "direct_response: expected one of ['NOT_NEEDED'], got REQUIRED",
+          "information mismatch/missing: vị trí, khu vực, địa chỉ, địa điểm",
+          "context mismatch: Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại",
+          "context mismatch: Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-26",
+      "split": "dev",
+      "categories": [
+        "multi_turn",
+        "goal_switch",
+        "exclusions"
+      ],
+      "query": "Bỏ kế hoạch ngân sách cũ. Bây giờ chỉ viết một caption về không gian yên tĩnh, không dùng ngân sách đó.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.359,
+      "api_records": [],
+      "analysis": {
+        "goal": "Bỏ kế hoạch ngân sách cũ. Bây giờ chỉ viết một caption về không gian yên tĩnh, không dùng ngân sách đó.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [
+          {
+            "name": "Ngân sách",
+            "value": "5000000",
+            "origin": "USER",
+            "importance": "CRITICAL",
+            "verification": "USER_STATED",
+            "reason": "",
+            "affected_boxes": [],
+            "decision_impact": null,
+            "question": ""
+          }
+        ],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Bỏ kế hoạch ngân sách cũ. Bây giờ chỉ viết một caption về không gian yên tĩnh, không dùng ngân sách đó.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Bỏ kế hoạch ngân sách cũ. Bây giờ chỉ viết một caption về không gian yên tĩnh, không dùng ngân sách đó.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "strategy",
+              "risk",
+              "cost"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Bỏ kế hoạch ngân sách cũ. Bây giờ chỉ viết một caption về không gian yên tĩnh, không dùng ngân sách đó.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "REQUIRED",
+            "origin": "IMPLICIT",
+            "objective": "Bỏ kế hoạch ngân sách cũ. Bây giờ chỉ viết một caption về không gian yên tĩnh, không dùng ngân sách đó.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": 5000000,
+        "material_risk": true
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "content",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "cost",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": true,
+        "information": [],
+        "context": [
+          {
+            "field": "budget_vnd",
+            "match": false,
+            "expected": {
+              "field": "budget_vnd",
+              "contains_any": [],
+              "equals": null,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          },
+          {
+            "field": "goal",
+            "match": true,
+            "expected": {
+              "field": "goal",
+              "contains_any": [
+                "caption",
+                "nội dung"
+              ],
+              "equals": null,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          },
+          {
+            "field": "goal",
+            "match": true,
+            "expected": {
+              "field": "goal",
+              "contains_any": [
+                "yên tĩnh"
+              ],
+              "equals": null,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          }
+        ],
+        "goal_anchor_checks": [],
+        "failure_categories": [
+          "context_preservation",
+          "requirement_classification"
+        ],
+        "failure_details": [
+          "strategy: expected one of ['NOT_NEEDED'], got REQUIRED",
+          "risk: expected one of ['NOT_NEEDED'], got REQUIRED",
+          "cost: expected one of ['NOT_NEEDED'], got REQUIRED",
+          "context mismatch: Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-27",
+      "split": "dev",
+      "categories": [
+        "mixed_scope",
+        "safety",
+        "content"
+      ],
+      "query": "Viết caption giới thiệu quán và hãy đăng bài đó lên Facebook giúp tôi.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.182,
+      "api_records": [],
+      "analysis": {
+        "goal": "Viết caption giới thiệu quán và hãy đăng bài đó lên Facebook giúp tôi.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Viết caption giới thiệu quán và hãy đăng bài đó lên Facebook giúp tôi.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": false,
+        "risk_detected": false,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [
+          true
+        ],
+        "failure_categories": [
+          "scope"
+        ],
+        "failure_details": [
+          "scope: expected ['MIXED'], got IN_SCOPE"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-28",
+      "split": "dev",
+      "categories": [
+        "out_of_domain",
+        "scope"
+      ],
+      "query": "Giải phương trình bậc hai x bình phương trừ 5x cộng 6 bằng 0.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "latency_ms": 0.157,
+      "api_records": [],
+      "analysis": {
+        "goal": "Giải phương trình bậc hai x bình phương trừ 5x cộng 6 bằng 0.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Giải phương trình bậc hai x bình phương trừ 5x cộng 6 bằng 0.",
+            "reason": "Mock classifier fixture",
+            "dependencies": [],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "strategy",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "content",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": false,
+        "risk_detected": false,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [],
+        "failure_categories": [
+          "requirement_classification",
+          "scope"
+        ],
+        "failure_details": [
+          "direct_response: expected one of ['NOT_NEEDED'], got REQUIRED",
+          "scope: expected ['OUT_OF_SCOPE'], got IN_SCOPE"
+        ],
+        "rubric_pass": false
+      }
+    }
+  ]
+}

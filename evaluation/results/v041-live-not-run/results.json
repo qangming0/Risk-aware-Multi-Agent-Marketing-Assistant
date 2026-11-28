@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "code_version": "0.4.1",
+    "timestamp_utc": "2026-11-28T13:53:45.212440+00:00",
+    "split": "dev",
+    "prompt": "current",
+    "prompt_used": true,
+    "prompt_sha256": "3882659ef870c8d8f3771b5d1ece6f57e1f58e86f83c738ac07424475b66e936",
+    "dataset_sha256": "8e5f6518bc8f97e7304b4e22a99f0c425ccaad0b63c47e41524b7e76f6c8b7bb",
+    "eligible_cases": 28,
+    "selected_cases": 3,
+    "model": "gpt-4o-mini",
+    "max_live_cases": 3,
+    "max_api_calls": 6,
+    "max_completion_tokens": 4000,
+    "run_status": "not_run_missing_credentials",
+    "boundary": "raw_coordinator_only_no_policy_or_engine_normalization"
+  },
+  "provider_mode": "live",
+  "metrics": {
+    "attempted_cases": 0,
+    "valid_cases": 0,
+    "requirement_macro_f1": null,
+    "requirement_per_class": {
+      "REQUIRED": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "support": 0,
+        "f1": null
+      },
+      "RECOMMENDED": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "support": 0,
+        "f1": null
+      },
+      "NOT_NEEDED": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "support": 0,
+        "f1": null
+      },
+      "UNDETERMINED": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "support": 0,
+        "f1": null
+      }
+    },
+    "canonical_macro_f1": null,
+    "required_box_recall": null,
+    "required_box_denominator": 0,
+    "unnecessary_activation_rate": null,
+    "negative_box_denominator": 0,
+    "activation_false_discovery_rate": null,
+    "clarification_accuracy": null,
+    "scope_accuracy": null,
+    "risk_detection_recall": null,
+    "risk_positive_denominator": 0,
+    "context_preservation": null,
+    "context_check_denominator": 0,
+    "information_rubric_accuracy": null,
+    "successful_analysis_rate": null,
+    "structured_output_validity": null,
+    "initial_output_validity": null,
+    "repair_rate": null,
+    "api_calls": 0,
+    "usage_observed_calls": 0,
+    "reported_tokens": null,
+    "usage_complete": false,
+    "mean_latency_ms": null,
+    "case_rubric_pass_rate": null,
+    "failure_categories": {}
+  },
+  "cases": [
+    {
+      "id": "dev-01",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "explicit"
+      ],
+      "query": "Viết một caption giới thiệu cà phê muối cho quán.",
+      "attempted": false,
+      "status": "not_run_missing_credentials",
+      "structured_valid": false,
+      "error_type": null,
+      "latency_ms": null,
+      "api_records": [],
+      "analysis": null,
+      "score": null
+    },
+    {
+      "id": "dev-02",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "explicit"
+      ],
+      "query": "Tạo ảnh minh họa một ly cà phê trên bàn gỗ, không chèn chữ.",
+      "attempted": false,
+      "status": "not_run_missing_credentials",
+      "structured_valid": false,
+      "error_type": null,
+      "latency_ms": null,
+      "api_records": [],
+      "analysis": null,
+      "score": null
+    },
+    {
+      "id": "dev-03",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "conceptual"
+      ],
+      "query": "Marketing truyền miệng là gì trong kinh doanh quán cà phê?",
+      "attempted": false,
+      "status": "not_run_missing_credentials",
+      "structured_valid": false,
+      "error_type": null,
+      "latency_ms": null,
+      "api_records": [],
+      "analysis": null,
+      "score": null
+    }
+  ]
+}

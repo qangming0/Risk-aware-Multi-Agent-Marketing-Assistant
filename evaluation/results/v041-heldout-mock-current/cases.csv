@@ -1,0 +1,13 @@
+id,split,status,structured_valid,latency_ms,failure_categories
+held-29,held_out,valid,True,0.771,context_preservation;requirement_classification
+held-30,held_out,valid,True,0.233,fact_classification
+held-31,held_out,valid,True,0.172,alternative_justification;requirement_classification;risk_detection
+held-32,held_out,valid,True,0.166,fact_classification;requirement_classification
+held-33,held_out,valid,True,0.168,alternative_justification;fact_classification;requirement_classification
+held-34,held_out,valid,True,0.476,requirement_classification
+held-35,held_out,valid,True,0.278,alternative_justification;context_preservation;requirement_classification
+held-36,held_out,valid,True,0.16,alternative_justification;clarification;requirement_classification
+held-37,held_out,valid,True,0.163,alternative_justification;scope
+held-38,held_out,valid,True,0.149,requirement_classification;scope
+held-39,held_out,valid,True,0.251,requirement_classification
+held-40,held_out,valid,True,0.168,

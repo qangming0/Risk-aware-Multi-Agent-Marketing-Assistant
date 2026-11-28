@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "stage": "dataset authored before prompt edits; current prompt frozen before held-out execution",
+  "dataset_sha256": "8e5f6518bc8f97e7304b4e22a99f0c425ccaad0b63c47e41524b7e76f6c8b7bb",
+  "held_out_sha256": "342ef8686d06b20c7cb80a7e28dab36b165f50e4c71d5b57010b391a296694d1",
+  "prompt_sha256": "3882659ef870c8d8f3771b5d1ece6f57e1f58e86f83c738ac07424475b66e936",
+  "baseline_prompt_sha256": "92abad2af7a5cc6dc0b34500f6f74b603fa93ba9ac0187c3d26b79bfca8c562c"
+}

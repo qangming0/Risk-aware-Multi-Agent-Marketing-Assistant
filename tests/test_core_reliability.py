@@ -390,7 +390,7 @@ def test_followup_supplies_previous_structured_analysis_and_mock_respects_exclus
     assert len(last_analysis['history']) == 1
     mock = Engine(artifact_dir=tmp_path).run('Không cần poster, chỉ viết caption')
     assert delegates(mock) == ['creative'] and Box.IMAGE not in mock.results
-    assert __version__ == '0.4.0'
+    assert __version__ == '0.4.1'
 
 
 def test_assessment_without_findings_and_raw_incomplete_outputs_are_rejected(tmp_path):
