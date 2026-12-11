@@ -1,0 +1,528 @@
+{
+  "metadata": {
+    "code_version": "0.4.1",
+    "timestamp_utc": "2026-11-28T15:49:54.838946+00:00",
+    "split": "dev",
+    "prompt": "baseline",
+    "prompt_used": true,
+    "provider": "groq",
+    "prompt_sha256": "92abad2af7a5cc6dc0b34500f6f74b603fa93ba9ac0187c3d26b79bfca8c562c",
+    "dataset_sha256": "8e5f6518bc8f97e7304b4e22a99f0c425ccaad0b63c47e41524b7e76f6c8b7bb",
+    "eligible_cases": 28,
+    "selected_cases": 3,
+    "model": "openai/gpt-oss-120b",
+    "max_live_cases": 3,
+    "max_api_calls": 6,
+    "max_completion_tokens": 2000,
+    "run_status": "partial_provider_failure",
+    "boundary": "raw_coordinator_only_no_policy_or_engine_normalization"
+  },
+  "provider_mode": "live",
+  "metrics": {
+    "attempted_cases": 2,
+    "valid_cases": 1,
+    "requirement_macro_f1": 0.39766081871345027,
+    "requirement_per_class": {
+      "REQUIRED": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "support": 2,
+        "f1": 0.6666666666666666
+      },
+      "RECOMMENDED": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "support": 0,
+        "f1": 0.0
+      },
+      "NOT_NEEDED": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 9,
+        "support": 14,
+        "f1": 0.5263157894736842
+      },
+      "UNDETERMINED": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "support": 0,
+        "f1": null
+      }
+    },
+    "canonical_macro_f1": 0.39766081871345027,
+    "required_box_recall": 0.5,
+    "required_box_denominator": 2,
+    "unnecessary_activation_rate": 0.14285714285714285,
+    "negative_box_denominator": 14,
+    "activation_false_discovery_rate": 0.6666666666666666,
+    "clarification_accuracy": 0.5,
+    "scope_accuracy": 0.5,
+    "risk_detection_recall": null,
+    "risk_positive_denominator": 0,
+    "context_preservation": 0.0,
+    "context_check_denominator": 1,
+    "information_rubric_accuracy": null,
+    "successful_analysis_rate": 0.5,
+    "structured_output_validity": 0.5,
+    "initial_output_validity": 0.5,
+    "repair_rate": 0.5,
+    "api_calls": 3,
+    "usage_observed_calls": 2,
+    "reported_tokens": {
+      "prompt_tokens": 4336,
+      "completion_tokens": 1999,
+      "total_tokens": 6335
+    },
+    "usage_complete": false,
+    "mean_latency_ms": 3727.6665000000003,
+    "case_rubric_pass_rate": 0.0,
+    "failure_categories": {
+      "requirement_classification": 2,
+      "clarification": 1,
+      "context_preservation": 1,
+      "goal_anchor_proxy": 1,
+      "scope": 1,
+      "structured_output": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "dev-01",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "explicit"
+      ],
+      "query": "Viết một caption giới thiệu cà phê muối cho quán.",
+      "attempted": true,
+      "status": "valid",
+      "structured_valid": true,
+      "error_type": null,
+      "diagnostic": null,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "latency_ms": 3827.713,
+      "api_records": [
+        {
+          "attempt": 1,
+          "schema": "Analysis",
+          "outcome": "valid",
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "latency_ms": 3823.486,
+          "usage": {
+            "prompt_tokens": 2165,
+            "completion_tokens": 1336,
+            "total_tokens": 3501
+          },
+          "response_model": "openai/gpt-oss-120b"
+        }
+      ],
+      "analysis": {
+        "goal": "Viết một caption giới thiệu cà phê muối cho quán.",
+        "scope": "IN_SCOPE",
+        "constraints": [],
+        "information": [
+          {
+            "name": "product_name",
+            "value": "cà phê muối",
+            "origin": "USER",
+            "importance": "CRITICAL",
+            "verification": "USER_STATED",
+            "reason": "Needed to craft the caption",
+            "affected_boxes": [
+              "content",
+              "strategy",
+              "research"
+            ],
+            "decision_impact": null,
+            "question": ""
+          }
+        ],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "RECOMMENDED",
+            "origin": "IMPLICIT",
+            "objective": "Gather basic information about target customers and market trends for salt coffee.",
+            "reason": "To inform the tone and positioning of the caption.",
+            "dependencies": [],
+            "affects_conclusion": false
+          },
+          {
+            "box": "strategy",
+            "necessity": "RECOMMENDED",
+            "origin": "IMPLICIT",
+            "objective": "Define the messaging strategy for the salt coffee caption.",
+            "reason": "Ensures alignment with brand voice and marketing goals.",
+            "dependencies": [
+              "research"
+            ],
+            "affects_conclusion": false
+          },
+          {
+            "box": "content",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Create a catchy marketing caption introducing the salt coffee for the shop.",
+            "reason": "Core user request to produce the caption.",
+            "dependencies": [
+              "research",
+              "strategy"
+            ],
+            "affects_conclusion": false
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "POLICY",
+            "objective": "Identify visual assets for the caption (not required).",
+            "reason": "Caption does not require image creation.",
+            "dependencies": [],
+            "affects_conclusion": false
+          },
+          {
+            "box": "risk",
+            "necessity": "NOT_NEEDED",
+            "origin": "POLICY",
+            "objective": "Assess brand or legal risks of the caption.",
+            "reason": "No significant risk expected for a simple caption.",
+            "dependencies": [],
+            "affects_conclusion": false
+          },
+          {
+            "box": "cost",
+            "necessity": "NOT_NEEDED",
+            "origin": "POLICY",
+            "objective": "Estimate any cost implications of the caption.",
+            "reason": "Caption creation incurs no material cost.",
+            "dependencies": [],
+            "affects_conclusion": false
+          },
+          {
+            "box": "clarification",
+            "necessity": "NOT_NEEDED",
+            "origin": "POLICY",
+            "objective": "Request clarification from user (not needed).",
+            "reason": "Sufficient information provided to create caption.",
+            "dependencies": [],
+            "affects_conclusion": false
+          },
+          {
+            "box": "direct_response",
+            "necessity": "NOT_NEEDED",
+            "origin": "POLICY",
+            "objective": "Provide the final caption directly (handled separately).",
+            "reason": "Direct response will be given after analysis.",
+            "dependencies": [],
+            "affects_conclusion": false
+          }
+        ],
+        "blocking_question": "",
+        "budget_vnd": null,
+        "material_risk": false
+      },
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": "RECOMMENDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "strategy",
+            "predicted": "RECOMMENDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "content",
+            "predicted": "REQUIRED",
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": true
+          },
+          {
+            "box": "image",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "risk",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "cost",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "clarification",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          },
+          {
+            "box": "direct_response",
+            "predicted": "NOT_NEEDED",
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": true
+          }
+        ],
+        "path_checks": [],
+        "clarification": "NO_ASK",
+        "clarification_match": true,
+        "scope_match": true,
+        "risk_detected": false,
+        "information": [],
+        "context": [],
+        "goal_anchor_checks": [
+          true,
+          true
+        ],
+        "failure_categories": [
+          "requirement_classification"
+        ],
+        "failure_details": [
+          "research: expected one of ['NOT_NEEDED'], got RECOMMENDED",
+          "strategy: expected one of ['NOT_NEEDED'], got RECOMMENDED"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-02",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "explicit"
+      ],
+      "query": "Tạo ảnh minh họa một ly cà phê trên bàn gỗ, không chèn chữ.",
+      "attempted": true,
+      "status": "invalid_output",
+      "structured_valid": false,
+      "error_type": "ProviderError",
+      "diagnostic": {
+        "category": "rate_limit",
+        "http_status": 429,
+        "retry_after_seconds": 1.0
+      },
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "latency_ms": 3627.62,
+      "api_records": [
+        {
+          "attempt": 1,
+          "schema": "Analysis",
+          "outcome": "invalid_output",
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "latency_ms": 2806.889,
+          "usage": {
+            "prompt_tokens": 2171,
+            "completion_tokens": 663,
+            "total_tokens": 2834
+          },
+          "response_model": "openai/gpt-oss-120b"
+        },
+        {
+          "attempt": 2,
+          "schema": "Analysis",
+          "outcome": "provider_error",
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "latency_ms": 818.041,
+          "usage": null,
+          "diagnostic": {
+            "category": "rate_limit",
+            "http_status": 429,
+            "retry_after_seconds": 1.0
+          }
+        }
+      ],
+      "analysis": null,
+      "score": {
+        "labels": [
+          {
+            "box": "research",
+            "predicted": null,
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "strategy",
+            "predicted": null,
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "content",
+            "predicted": null,
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "image",
+            "predicted": null,
+            "allowed": [
+              "REQUIRED"
+            ],
+            "canonical": "REQUIRED",
+            "match": false
+          },
+          {
+            "box": "risk",
+            "predicted": null,
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "cost",
+            "predicted": null,
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "clarification",
+            "predicted": null,
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          },
+          {
+            "box": "direct_response",
+            "predicted": null,
+            "allowed": [
+              "NOT_NEEDED"
+            ],
+            "canonical": "NOT_NEEDED",
+            "match": false
+          }
+        ],
+        "path_checks": [],
+        "clarification": null,
+        "clarification_match": false,
+        "scope_match": false,
+        "risk_detected": false,
+        "information": [],
+        "context": [
+          {
+            "field": "constraints",
+            "match": false,
+            "expected": {
+              "field": "constraints",
+              "contains_any": [
+                "không chèn chữ",
+                "không chữ",
+                "không có chữ",
+                "no text"
+              ],
+              "equals": null,
+              "rationale": "Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại"
+            }
+          }
+        ],
+        "goal_anchor_checks": [
+          false,
+          false
+        ],
+        "failure_categories": [
+          "clarification",
+          "context_preservation",
+          "goal_anchor_proxy",
+          "requirement_classification",
+          "scope",
+          "structured_output"
+        ],
+        "failure_details": [
+          "research: expected one of ['NOT_NEEDED'], got None",
+          "strategy: expected one of ['NOT_NEEDED'], got None",
+          "content: expected one of ['NOT_NEEDED'], got None",
+          "image: expected one of ['REQUIRED'], got None",
+          "risk: expected one of ['NOT_NEEDED'], got None",
+          "cost: expected one of ['NOT_NEEDED'], got None",
+          "clarification: expected one of ['NOT_NEEDED'], got None",
+          "direct_response: expected one of ['NOT_NEEDED'], got None",
+          "clarification: expected ['NO_ASK'], got None",
+          "scope: expected ['IN_SCOPE'], got None",
+          "context mismatch: Giữ hoặc cập nhật ngữ cảnh theo lượt người dùng hiện tại",
+          "Goal wording did not cover annotated anchors; semantic review required"
+        ],
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "dev-03",
+      "split": "dev",
+      "categories": [
+        "simple",
+        "conceptual"
+      ],
+      "query": "Marketing truyền miệng là gì trong kinh doanh quán cà phê?",
+      "attempted": false,
+      "status": "skipped_provider",
+      "structured_valid": false,
+      "error_type": "ProviderStopped",
+      "diagnostic": {
+        "category": "rate_limit",
+        "http_status": 429,
+        "retry_after_seconds": 1.0
+      },
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "latency_ms": null,
+      "api_records": [],
+      "analysis": null,
+      "score": null
+    }
+  ]
+}

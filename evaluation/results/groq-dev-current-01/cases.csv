@@ -1,0 +1,4 @@
+id,split,provider,model,status,structured_valid,latency_ms,failure_categories,error_category,http_status,retry_after_seconds
+dev-01,dev,groq,openai/gpt-oss-120b,invalid_output,False,3804.066,clarification;goal_anchor_proxy;requirement_classification;scope;structured_output,rate_limit,429,9.0
+dev-02,dev,groq,openai/gpt-oss-120b,skipped_provider,False,,,rate_limit,429,9.0
+dev-03,dev,groq,openai/gpt-oss-120b,skipped_provider,False,,,rate_limit,429,9.0

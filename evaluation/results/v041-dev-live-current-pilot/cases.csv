@@ -1,0 +1,4 @@
+id,split,status,structured_valid,latency_ms,failure_categories
+dev-01,dev,provider_failure,False,646.805,clarification;goal_anchor_proxy;provider_failure;requirement_classification;scope
+dev-02,dev,provider_failure,False,360.368,clarification;context_preservation;goal_anchor_proxy;provider_failure;requirement_classification;scope
+dev-03,dev,provider_failure,False,428.767,clarification;goal_anchor_proxy;provider_failure;requirement_classification;scope

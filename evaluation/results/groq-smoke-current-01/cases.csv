@@ -1,0 +1,2 @@
+id,split,provider,model,status,structured_valid,latency_ms,failure_categories,error_category,http_status,retry_after_seconds
+dev-01,dev,groq,openai/gpt-oss-120b,provider_failure,False,210.091,clarification;goal_anchor_proxy;provider_failure;requirement_classification;scope,authentication,403,
