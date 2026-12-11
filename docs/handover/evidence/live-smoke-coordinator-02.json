@@ -1,0 +1,57 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/live-smoke-coordinator-02/summary-0001.json",
+  "source_summary_sha256": "b06aee8190ad3f215120e59fc7312c1328cbf315da2974c495a28452ad4d8917",
+  "experiment_metadata": {
+    "experiment_id": "845ba9e03dbe4a769d3e68fd8dacdc60",
+    "identity_sha256": "a09deed47c498987cfd835db279b8d2ac1556978cec9fb77a5802974e4fb8ae9",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 0,
+    "not_completed_units": 1,
+    "latest_cases": {
+      "incomplete": 1
+    },
+    "stop_reason": null,
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {
+      "semantic_validation": 2
+    }
+  },
+  "units": [
+    {
+      "source": "artifacts/live-smoke-coordinator-02/units/0096e6f84c72c99df8ef2e57.attempt-0001.json",
+      "source_sha256": "46b0174ae4b72957099fd00b60b7aa6d6944ede05974eac8ee1150f79d3942c8",
+      "case_id": "dev-01",
+      "unit_status": "incomplete",
+      "error": {
+        "type": "ProviderError",
+        "category": "structured_output"
+      },
+      "public_result": {},
+      "execution_usage": {
+        "physical_attempts": 2,
+        "repair_attempts": 1,
+        "logical_calls": 1,
+        "reported_tokens": {
+          "prompt_tokens": 4965,
+          "completion_tokens": 2264,
+          "total_tokens": 7229
+        },
+        "usage_complete": true,
+        "conservative_charge_tokens": 7229,
+        "request_latency_ms": 5802.460000000001
+      },
+      "schema_requests": null,
+      "output_validations": [
+        "{\"outcome\": \"invalid\", \"category\": \"semantic_validation\", \"errors\": [{\"code\": \"value_error\", \"path\": [], \"category\": \"semantic_validation\"}]}",
+        "{\"outcome\": \"invalid\", \"category\": \"semantic_validation\", \"errors\": [{\"code\": \"value_error\", \"path\": [], \"category\": \"semantic_validation\"}]}"
+      ],
+      "decision_validation_metadata": []
+    }
+  ]
+}

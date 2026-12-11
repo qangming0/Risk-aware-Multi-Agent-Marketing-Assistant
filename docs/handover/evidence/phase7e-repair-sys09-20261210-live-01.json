@@ -1,0 +1,176 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/phase7e-repair-sys09-20261210-live-01/summary-0001.json",
+  "source_summary_sha256": "73cf38d441995633a8624a8ee77a70d7b9f891947ba02370d0ccde4967c40c45",
+  "experiment_metadata": {
+    "experiment_id": "5f063dae08094520b6a2c98339c9c453",
+    "identity_sha256": "48f8a6b3f8955cf4fc30d7a89029cba088e9baeb81903ca4d59e90022c51b421",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 0,
+    "not_completed_units": 1,
+    "latest_cases": {
+      "incomplete": 1
+    },
+    "stop_reason": null,
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {
+      "semantic_validation": 2
+    }
+  },
+  "units": [
+    {
+      "source": "artifacts/phase7e-repair-sys09-20261210-live-01/units/84be3e794eacd19f6e9a8c9b.attempt-0001.json",
+      "source_sha256": "2d548daf48d58136ec37150c1955922dd6955fe3ddf9eb8fc215e0fffd630d48",
+      "case_id": "SYS09",
+      "unit_status": "incomplete",
+      "error": null,
+      "public_result": {
+        "case_id": "SYS09",
+        "config": {
+          "architecture": "agentic",
+          "protocol": "matched",
+          "provider": "groq",
+          "policy": {
+            "research_refinement": true,
+            "cross_agent_feedback": true,
+            "dynamic_support": true
+          },
+          "limits": {
+            "llm": 7,
+            "image": 0,
+            "search": 5
+          },
+          "controls": {
+            "max_provider_requests": 8,
+            "max_completion_tokens": 4000,
+            "min_request_interval_seconds": 0.0,
+            "deadline_seconds": 900.0,
+            "max_context_chars": 48000,
+            "carry_evidence_records": 6,
+            "carry_evidence_chars": 6000
+          }
+        },
+        "answer": {
+          "outcome": "PARTIAL",
+          "text": "Không thể phân tích yêu cầu hợp lệ. Hãy thử diễn đạt lại hoặc kiểm tra cấu hình API.",
+          "assumptions": [],
+          "evidence_refs": [],
+          "costs": [],
+          "unknowns": [],
+          "limitations": []
+        },
+        "metrics": {
+          "common": {
+            "contract_valid": true,
+            "scope_compliance": null,
+            "evidence_reference_integrity": true,
+            "budget_compliance": true,
+            "unknown_cost_preservation": null,
+            "clarification_correctness": null,
+            "assumption_reporting": null,
+            "constraint_compliance": null,
+            "required_information_coverage": null,
+            "error_recovery": null,
+            "completion_expectation": null
+          },
+          "mechanisms": {
+            "delegations": 0,
+            "support_reroutes": 0,
+            "research_refinements": 0,
+            "revisions": 0,
+            "bounded_termination": true
+          }
+        },
+        "telemetry": {
+          "logical_llm_invocations": 1,
+          "provider_attempts": null,
+          "repairs": null,
+          "search_attempts": 0,
+          "image_attempts": 0,
+          "agent_invocations": 0,
+          "delegations": 0,
+          "support_reroutes": 0,
+          "research_refinements": 0,
+          "revisions": 0,
+          "duration_ms": 69488.803,
+          "tokens": null,
+          "termination_reason": "PARTIAL",
+          "failures": 1
+        },
+        "semantic_review": {
+          "reviewer": null,
+          "intent_alignment": null,
+          "factual_grounding": null,
+          "evidence_relevance": null,
+          "decision_quality": null,
+          "strategy_feasibility": null,
+          "assumption_quality": null,
+          "budget_realism": null,
+          "risk_coverage": null,
+          "creative_alignment": null,
+          "usefulness": null,
+          "notes": ""
+        },
+        "events": [
+          {
+            "step": 1,
+            "kind": "EXECUTION_POLICY",
+            "agent": "system"
+          },
+          {
+            "step": 2,
+            "kind": "ANALYZE",
+            "agent": "coordinator"
+          },
+          {
+            "step": 3,
+            "kind": "ANALYSIS_FAILED",
+            "agent": "system"
+          },
+          {
+            "step": 4,
+            "kind": "TURN_STOP",
+            "agent": "system"
+          }
+        ]
+      },
+      "execution_usage": {
+        "physical_attempts": 2,
+        "repair_attempts": 1,
+        "logical_calls": 1,
+        "reported_tokens": {
+          "prompt_tokens": 5370,
+          "completion_tokens": 3933,
+          "total_tokens": 9303
+        },
+        "usage_complete": true,
+        "conservative_charge_tokens": 9303,
+        "request_latency_ms": 9961.580999999998
+      },
+      "schema_requests": [
+        {
+          "schema": "Analysis",
+          "schema_sha256": "058589052963c77d79f361eec1524eaea54b03f08b46c8bf709d459b7aeebd54",
+          "schema_mode": "strict",
+          "request_stage": "initial"
+        },
+        {
+          "schema": "Analysis",
+          "schema_sha256": "058589052963c77d79f361eec1524eaea54b03f08b46c8bf709d459b7aeebd54",
+          "schema_mode": "strict",
+          "request_stage": "repair"
+        }
+      ],
+      "output_validations": [
+        "{\"outcome\": \"invalid\", \"category\": \"semantic_validation\", \"errors\": [{\"code\": \"value_error\", \"path\": [\"boxes\", 7], \"category\": \"semantic_validation\"}]}",
+        "{\"outcome\": \"invalid\", \"category\": \"semantic_validation\", \"errors\": [{\"code\": \"value_error\", \"path\": [\"boxes\", 7], \"category\": \"semantic_validation\"}]}"
+      ],
+      "decision_validation_metadata": []
+    }
+  ]
+}

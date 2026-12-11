@@ -1,0 +1,309 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/live-research-03/summary-0001.json",
+  "source_summary_sha256": "2fb75361ddf5247c6e2ee575b2db8e52355ef7af0cf7199c1637a7c381d37839",
+  "experiment_metadata": {
+    "experiment_id": "5ac71ce2f4ab4ac4a8ca1f4262741722",
+    "identity_sha256": "60391eca0d2973b3fec16bc4cdd75f3354ccfb1f84dfecf46ea13e171f4c9c6b",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 1,
+    "not_completed_units": 0,
+    "latest_cases": {
+      "completed": 1
+    },
+    "stop_reason": null,
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {}
+  },
+  "units": [
+    {
+      "source": "artifacts/live-research-03/units/0ae7393a839338ea18385745.attempt-0001.json",
+      "source_sha256": "53ec73b152d374080906ca2f477cad19f86b96fa9cec7418d26945e26f630f43",
+      "case_id": "LR02",
+      "unit_status": "completed",
+      "error": null,
+      "public_result": {
+        "result": {
+          "status": "PARTIAL",
+          "text": "Đánh giá liệu hai nguồn nhỏ có đủ để kết luận thị trường sinh viên; nếu chưa đủ hãy ghi rõ điểm thiếu, không bịa dữ liệu.\nKhảo sát tổng hợp 8 khách hiện hữu, chỉ đề cập đến sở thích không gian yên tĩnh, không đại diện cho toàn bộ thị trường sinh viên Việt Nam [E1]. Dựa trên dữ liệu E1, kích thước mẫu quá nhỏ và không có phương pháp lấy mẫu ngẫu nhiên, nên không đáp ứng tiêu chí mẫu đại diện và độ tin cậy cần thiết cho nghiên cứu thị trường sinh viên.\nChiến lược và sáng tạo cần biết rằng dữ liệu hiện tại (8 người) không đủ để đưa ra kết luận về toàn bộ thị trường sinh viên. Cần thu thập thêm mẫu đáp án đáp ứng tiêu chuẩn mẫu tối thiểu, phương pháp lấy mẫu ngẫu nhiên, và các chỉ số độ tin cậy (confidence level, margin of error, Cronbach's alpha).\nSố truy vấn giới hạn 3, có thể không thu thập đủ thông tin chi tiết cho Việt Nam.\nKết quả có thể dựa vào nguồn tiếng Anh chung, không phản ánh hoàn toàn thực tiễn địa phương.\nKhông có dữ liệu nội bộ về các nguồn hiện có ngoài mô tả đã cung cấp.\nKhông có bằng chứng ngoại bộ (EXTERNAL) về tiêu chuẩn mẫu, độ tin cậy và độ hợp lệ cho khảo sát sinh viên tại Việt Nam\nKết quả tìm kiếm thất bại, không thu thập được nguồn thông tin chuẩn\nSearch failed; no source facts inferred\nRefinement added no new usable evidence; stopped without redundant synthesis\nSuggested additional queries were not all executed within this task budget\nKích thước mẫu tối thiểu cần thiết cho nghiên cứu thị trường sinh viên ở Việt Nam\nTiêu chuẩn đại diện dân số sinh viên (độ tuổi, ngành học, khu vực)\nPhương pháp lấy mẫu và mức độ ngẫu nhiên của nguồn dữ liệu\nMức độ tin cậy và độ hợp lệ (reliability, validity) của khảo sát hiện có\nYêu cầu về độ tin cậy thống kê (confidence level, margin of error)",
+          "assumptions": [
+            "Giả định các tiêu chuẩn chung của nghiên cứu thị trường (confidence level 95%, margin of error ≤5%) áp dụng cho thị trường sinh viên Việt Nam"
+          ],
+          "risks": [],
+          "costs": [],
+          "evidence_refs": [
+            "E1"
+          ],
+          "requested_boxes": [],
+          "revision_target": null,
+          "feedback": "",
+          "material_risk": false,
+          "assessment": null,
+          "support_requests": [],
+          "reassessment_required": false,
+          "research": {
+            "objective": "Đánh giá liệu hai nguồn nhỏ có đủ để kết luận thị trường sinh viên; nếu chưa đủ hãy ghi rõ điểm thiếu, không bịa dữ liệu.",
+            "findings": [
+              {
+                "claim": "Khảo sát tổng hợp 8 khách hiện hữu, chỉ đề cập đến sở thích không gian yên tĩnh, không đại diện cho toàn bộ thị trường sinh viên Việt Nam",
+                "kind": "USER_FACT",
+                "need_ids": [
+                  "N1"
+                ],
+                "evidence_refs": [
+                  "E1"
+                ],
+                "qualification": "Dựa trên dữ liệu E1, kích thước mẫu quá nhỏ và không có phương pháp lấy mẫu ngẫu nhiên, nên không đáp ứng tiêu chí mẫu đại diện và độ tin cậy cần thiết cho nghiên cứu thị trường sinh viên."
+              }
+            ],
+            "evidence_assessments": [
+              {
+                "evidence_id": "E1",
+                "relevance": "RELEVANT",
+                "reason": "Cung cấp thông tin cụ thể về kích thước mẫu (8 người) và nhận xét không đại diện, hỗ trợ đánh giá độ đủ của nguồn dữ liệu hiện có",
+                "limitations": [
+                  "Dữ liệu tổng hợp, không có mô tả phương pháp thu thập, không phải nguồn bên ngoài được xác thực",
+                  "Không cung cấp thông tin về độ tin cậy thống kê hoặc tiêu chuẩn mẫu"
+                ]
+              }
+            ],
+            "assumptions": [
+              "Giả định các tiêu chuẩn chung của nghiên cứu thị trường (confidence level 95%, margin of error ≤5%) áp dụng cho thị trường sinh viên Việt Nam"
+            ],
+            "unknowns": [
+              "Kích thước mẫu tối thiểu cần thiết cho nghiên cứu thị trường sinh viên ở Việt Nam",
+              "Tiêu chuẩn đại diện dân số sinh viên (độ tuổi, ngành học, khu vực)",
+              "Phương pháp lấy mẫu và mức độ ngẫu nhiên của nguồn dữ liệu",
+              "Mức độ tin cậy và độ hợp lệ (reliability, validity) của khảo sát hiện có",
+              "Yêu cầu về độ tin cậy thống kê (confidence level, margin of error)"
+            ],
+            "constraints": [
+              "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+            ],
+            "limitations": [
+              "Số truy vấn giới hạn 3, có thể không thu thập đủ thông tin chi tiết cho Việt Nam.",
+              "Kết quả có thể dựa vào nguồn tiếng Anh chung, không phản ánh hoàn toàn thực tiễn địa phương.",
+              "Không có dữ liệu nội bộ về các nguồn hiện có ngoài mô tả đã cung cấp.",
+              "Không có bằng chứng ngoại bộ (EXTERNAL) về tiêu chuẩn mẫu, độ tin cậy và độ hợp lệ cho khảo sát sinh viên tại Việt Nam",
+              "Kết quả tìm kiếm thất bại, không thu thập được nguồn thông tin chuẩn",
+              "Search failed; no source facts inferred",
+              "Refinement added no new usable evidence; stopped without redundant synthesis",
+              "Suggested additional queries were not all executed within this task budget"
+            ],
+            "unsupported_claims": [
+              "Kích thước mẫu tối thiểu đề xuất cho khảo sát sinh viên Việt Nam",
+              "Tiêu chuẩn độ tin cậy (Cronbach's alpha) cần đạt cho khảo sát thị trường sinh viên",
+              "Mức độ đại diện cần có về độ tuổi, ngành học và khu vực"
+            ],
+            "completion": "PARTIAL",
+            "confidence": "LOW",
+            "additional_research_justified": true,
+            "next_queries": [
+              {
+                "need_id": "N1",
+                "query": "tiêu chuẩn mẫu đại diện và độ tin cậy cho khảo sát thị trường sinh viên Việt Nam",
+                "reason": "Cần tiêu chuẩn mẫu, phương pháp lấy mẫu và mức độ tin cậy để đánh giá nguồn dữ liệu hiện có"
+              },
+              {
+                "need_id": "N2",
+                "query": "kích thước mẫu khuyến nghị cho khảo sát sinh viên Việt Nam trong nghiên cứu marketing",
+                "reason": "Xác định quy mô mẫu tối thiểu thường được sử dụng trong các nghiên cứu thị trường sinh viên"
+              }
+            ],
+            "downstream_may_proceed": false,
+            "handoff": "Chiến lược và sáng tạo cần biết rằng dữ liệu hiện tại (8 người) không đủ để đưa ra kết luận về toàn bộ thị trường sinh viên. Cần thu thập thêm mẫu đáp án đáp ứng tiêu chuẩn mẫu tối thiểu, phương pháp lấy mẫu ngẫu nhiên, và các chỉ số độ tin cậy (confidence level, margin of error, Cronbach's alpha)."
+          },
+          "strategy": null,
+          "review": null,
+          "creative": null
+        },
+        "events": [
+          {
+            "step": 1,
+            "kind": "RESEARCH_BUDGET",
+            "agent": "research"
+          },
+          {
+            "step": 2,
+            "kind": "RESEARCH_PLAN",
+            "agent": "research"
+          },
+          {
+            "step": 3,
+            "kind": "RESEARCH_SEARCH_DECISION",
+            "agent": "research"
+          },
+          {
+            "step": 4,
+            "kind": "RESEARCH_QUERY",
+            "agent": "research"
+          },
+          {
+            "step": 5,
+            "kind": "TOOL_CALL",
+            "agent": "research"
+          },
+          {
+            "step": 6,
+            "kind": "TOOL_RESULT",
+            "agent": "research"
+          },
+          {
+            "step": 7,
+            "kind": "RESEARCH_RESULTS",
+            "agent": "research"
+          },
+          {
+            "step": 8,
+            "kind": "RESEARCH_QUERY",
+            "agent": "research"
+          },
+          {
+            "step": 9,
+            "kind": "RESEARCH_RESULTS",
+            "agent": "research"
+          },
+          {
+            "step": 10,
+            "kind": "RESEARCH_QUERY",
+            "agent": "research"
+          },
+          {
+            "step": 11,
+            "kind": "RESEARCH_RESULTS",
+            "agent": "research"
+          },
+          {
+            "step": 12,
+            "kind": "RESEARCH_EVIDENCE",
+            "agent": "research"
+          },
+          {
+            "step": 13,
+            "kind": "RESEARCH_BUDGET",
+            "agent": "research"
+          },
+          {
+            "step": 14,
+            "kind": "RESEARCH_REFINEMENT",
+            "agent": "research"
+          },
+          {
+            "step": 15,
+            "kind": "RESEARCH_QUERY",
+            "agent": "research"
+          },
+          {
+            "step": 16,
+            "kind": "RESEARCH_RESULTS",
+            "agent": "research"
+          },
+          {
+            "step": 17,
+            "kind": "RESEARCH_QUERY",
+            "agent": "research"
+          },
+          {
+            "step": 18,
+            "kind": "RESEARCH_RESULTS",
+            "agent": "research"
+          },
+          {
+            "step": 19,
+            "kind": "RESEARCH_STOP",
+            "agent": "research"
+          },
+          {
+            "step": 20,
+            "kind": "RESEARCH_LIMITATIONS",
+            "agent": "research"
+          },
+          {
+            "step": 21,
+            "kind": "RESEARCH_HANDOFF",
+            "agent": "research"
+          }
+        ],
+        "evidence": {
+          "E1": {
+            "title": "LOCAL SYNTHETIC survey",
+            "url": "https://example.test/local-survey",
+            "snippet": "Synthetic input: khảo sát 8 khách hiện hữu thích không gian yên tĩnh. Không đại diện thị trường."
+          }
+        },
+        "telemetry": {
+          "logical_llm_invocations": 2,
+          "provider_attempts": 2,
+          "repair_attempts": 0,
+          "reported_tokens": {
+            "prompt_tokens": 5158,
+            "completion_tokens": 3088,
+            "total_tokens": 8246
+          },
+          "usage_complete": true,
+          "api_cost": null,
+          "campaign_costs_separate": true,
+          "search_attempts": 1,
+          "image_attempts": 0,
+          "agent_invocations": 0,
+          "research_iterations": 1,
+          "strategy_refinement_rounds": 0,
+          "review_rounds": 0,
+          "creative_refinement_rounds": 0,
+          "support_reroutes": 0,
+          "revision_rounds": 0,
+          "failure_events": 0,
+          "duration_ms": 68994.26,
+          "termination_reason": "search_budget",
+          "controls": {
+            "max_provider_requests": 4,
+            "max_completion_tokens": 4000,
+            "min_request_interval_seconds": 0.0,
+            "deadline_seconds": 360.0,
+            "max_context_chars": 48000,
+            "carry_evidence_records": 6,
+            "carry_evidence_chars": 6000
+          }
+        },
+        "outcome": "PARTIAL"
+      },
+      "execution_usage": {
+        "physical_attempts": 2,
+        "repair_attempts": 0,
+        "logical_calls": 2,
+        "reported_tokens": {
+          "prompt_tokens": 5158,
+          "completion_tokens": 3088,
+          "total_tokens": 8246
+        },
+        "usage_complete": true,
+        "conservative_charge_tokens": 8246,
+        "request_latency_ms": 6561.905
+      },
+      "schema_requests": [
+        {
+          "schema": "ResearchPlan",
+          "schema_sha256": "5dc1ca5a1b414ffb2321702652e8310c7dddd7795170198730fd5ad84440f698",
+          "schema_mode": "best-effort",
+          "request_stage": "initial"
+        },
+        {
+          "schema": "ResearchReport",
+          "schema_sha256": "9ee32c99cebf5300361ffb4061b7474f3d1232c2dc49a43a6c000f721a53c82a",
+          "schema_mode": "strict",
+          "request_stage": "initial"
+        }
+      ],
+      "output_validations": [
+        "{\"outcome\": \"valid\", \"category\": null, \"errors\": []}",
+        "{\"outcome\": \"valid\", \"category\": null, \"errors\": []}"
+      ],
+      "decision_validation_metadata": []
+    }
+  ]
+}

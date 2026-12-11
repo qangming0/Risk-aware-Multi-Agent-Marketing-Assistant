@@ -1,0 +1,63 @@
+{
+  "classification": "OFFLINE_SCRIPTED_FIXTURE; not LLM intelligence evidence",
+  "source": "evaluation/results/v050-master-offline-20261208-02/system-matched-agentic/metrics.json",
+  "source_sha256": "4a937255c71f0afa2973518002764972b2ea1665ec2dbbac9d7478af6e62836e",
+  "data": {
+    "cases": 16,
+    "outcomes": {
+      "COMPLETE": 10,
+      "PARTIAL": 4,
+      "WAITING": 1,
+      "BLOCKED": 1
+    },
+    "fixture_expectations_passed": 16,
+    "common_checks": {
+      "contract_valid": {
+        "passed": 16,
+        "evaluated": 16
+      },
+      "scope_compliance": {
+        "passed": 1,
+        "evaluated": 1
+      },
+      "evidence_reference_integrity": {
+        "passed": 16,
+        "evaluated": 16
+      },
+      "budget_compliance": {
+        "passed": 16,
+        "evaluated": 16
+      },
+      "unknown_cost_preservation": {
+        "passed": 1,
+        "evaluated": 1
+      },
+      "clarification_correctness": {
+        "passed": 1,
+        "evaluated": 1
+      },
+      "assumption_reporting": {
+        "passed": 1,
+        "evaluated": 1
+      },
+      "constraint_compliance": {
+        "passed": 0,
+        "evaluated": 0
+      },
+      "required_information_coverage": {
+        "passed": 0,
+        "evaluated": 0
+      },
+      "error_recovery": {
+        "passed": 0,
+        "evaluated": 0
+      },
+      "completion_expectation": {
+        "passed": 16,
+        "evaluated": 16
+      }
+    },
+    "semantic_quality": null,
+    "real_api_calls": 0
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/live-risk-cost-01/summary-0001.json",
+  "source_summary_sha256": "8ac219f7c16fe76142a0d44489b4ace056f49ce8d6a850beab34bc1ab6263c57",
+  "experiment_metadata": {
+    "experiment_id": "c02dabdce21141fca8db8f2df7a62511",
+    "identity_sha256": "43a6e7fe2cb1af27f263f8028048a5ab93c9e508f0982181ea306986762c0614",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 0,
+    "not_completed_units": 1,
+    "latest_cases": {
+      "incomplete": 1
+    },
+    "stop_reason": null,
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {}
+  },
+  "units": [
+    {
+      "source": "artifacts/live-risk-cost-01/units/163707ee5a3d9da86e891b88.attempt-0001.json",
+      "source_sha256": "d9a42f7804469e37a5d7b559b2ed276254ed934bc37947d421b7ee93f02cd21f",
+      "case_id": "LK01",
+      "unit_status": "incomplete",
+      "error": {
+        "type": "ValueError",
+        "category": "validation"
+      },
+      "public_result": {},
+      "execution_usage": {
+        "physical_attempts": 1,
+        "repair_attempts": 0,
+        "logical_calls": 1,
+        "reported_tokens": {
+          "prompt_tokens": 2812,
+          "completion_tokens": 1689,
+          "total_tokens": 4501
+        },
+        "usage_complete": true,
+        "conservative_charge_tokens": 4501,
+        "request_latency_ms": 4061.483
+      },
+      "schema_requests": [
+        {
+          "schema": "AgentResult",
+          "schema_sha256": "5478de08df5c967d4c3648f6974f6bf4bd9b0c161f572ebb44a7f1fc0ba3397b",
+          "schema_mode": "best-effort",
+          "request_stage": "initial"
+        }
+      ],
+      "output_validations": [
+        "{\"outcome\": \"valid\", \"category\": null, \"errors\": []}"
+      ],
+      "decision_validation_metadata": []
+    }
+  ]
+}

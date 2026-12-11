@@ -1,0 +1,282 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/cs311-collaboration-demo-live-01/summary-0001.json",
+  "source_summary_sha256": "9e4496a1c1e4bcaa0751a5c4749c3aaf3c73ef0eb26da3de22fa7a961ac9c89b",
+  "experiment_metadata": {
+    "experiment_id": "711ca8dcb54b40e2ae788e750c05ec1e",
+    "identity_sha256": "6386607253375d4555e7d1d4aee9e1e5ce4a4da4807303fe025117be21c5d05e",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 0,
+    "not_completed_units": 1,
+    "latest_cases": {
+      "incomplete": 1
+    },
+    "stop_reason": null,
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {
+      "semantic_validation": 1,
+      "schema_validation": 1
+    }
+  },
+  "units": [
+    {
+      "source": "artifacts/cs311-collaboration-demo-live-01/units/15d1dc383bb9c0b34d7bae1a.attempt-0001.json",
+      "source_sha256": "a16d70f0fb874aa2331210c94143e749f9bdbeb84aef98863fd4c4b88377779e",
+      "case_id": "SYS90",
+      "unit_status": "incomplete",
+      "error": null,
+      "public_result": {
+        "case_id": "SYS90",
+        "config": {
+          "architecture": "agentic",
+          "protocol": "matched",
+          "provider": "groq",
+          "policy": {
+            "research_refinement": true,
+            "cross_agent_feedback": true,
+            "dynamic_support": true
+          },
+          "limits": {
+            "llm": 7,
+            "image": 0,
+            "search": 5
+          },
+          "controls": {
+            "max_provider_requests": 8,
+            "max_completion_tokens": 4000,
+            "min_request_interval_seconds": 0.0,
+            "deadline_seconds": 900.0,
+            "max_context_chars": 48000,
+            "carry_evidence_records": 6,
+            "carry_evidence_chars": 6000
+          }
+        },
+        "answer": {
+          "outcome": "PARTIAL",
+          "text": "Chưa hoàn thành/không hợp lệ: strategy; risk; cost. Không xem phương án này là đã được duyệt.",
+          "assumptions": [],
+          "evidence_refs": [],
+          "costs": [],
+          "unknowns": [],
+          "limitations": []
+        },
+        "metrics": {
+          "common": {
+            "contract_valid": true,
+            "scope_compliance": null,
+            "evidence_reference_integrity": true,
+            "budget_compliance": true,
+            "unknown_cost_preservation": null,
+            "clarification_correctness": null,
+            "assumption_reporting": null,
+            "constraint_compliance": null,
+            "required_information_coverage": null,
+            "error_recovery": null,
+            "completion_expectation": null
+          },
+          "mechanisms": {
+            "delegations": 1,
+            "support_reroutes": 0,
+            "research_refinements": 0,
+            "revisions": 0,
+            "bounded_termination": true
+          }
+        },
+        "telemetry": {
+          "logical_llm_invocations": 2,
+          "provider_attempts": null,
+          "repairs": null,
+          "search_attempts": 0,
+          "image_attempts": 0,
+          "agent_invocations": 1,
+          "delegations": 1,
+          "support_reroutes": 0,
+          "research_refinements": 0,
+          "revisions": 0,
+          "duration_ms": 136892.764,
+          "tokens": null,
+          "termination_reason": "PARTIAL",
+          "failures": 1
+        },
+        "semantic_review": {
+          "reviewer": null,
+          "intent_alignment": null,
+          "factual_grounding": null,
+          "evidence_relevance": null,
+          "decision_quality": null,
+          "strategy_feasibility": null,
+          "assumption_quality": null,
+          "budget_realism": null,
+          "risk_coverage": null,
+          "creative_alignment": null,
+          "usefulness": null,
+          "notes": ""
+        },
+        "events": [
+          {
+            "step": 1,
+            "kind": "EXECUTION_POLICY",
+            "agent": "system"
+          },
+          {
+            "step": 2,
+            "kind": "ANALYZE",
+            "agent": "coordinator"
+          },
+          {
+            "step": 3,
+            "kind": "ANALYSIS_READY",
+            "agent": "coordinator"
+          },
+          {
+            "step": 4,
+            "kind": "DELEGATE",
+            "agent": "strategy"
+          },
+          {
+            "step": 5,
+            "kind": "AGENT_FAILED",
+            "agent": "strategy"
+          },
+          {
+            "step": 6,
+            "kind": "DEPENDENCY_BLOCKED",
+            "agent": "system"
+          },
+          {
+            "step": 7,
+            "kind": "FINALIZE",
+            "agent": "coordinator"
+          },
+          {
+            "step": 8,
+            "kind": "TURN_STOP",
+            "agent": "system"
+          }
+        ]
+      },
+      "execution_usage": {
+        "physical_attempts": 3,
+        "repair_attempts": 1,
+        "logical_calls": 2,
+        "reported_tokens": {
+          "prompt_tokens": 7308,
+          "completion_tokens": 8101,
+          "total_tokens": 15409
+        },
+        "usage_complete": true,
+        "conservative_charge_tokens": 15409,
+        "request_latency_ms": 18636.306
+      },
+      "schema_requests": [
+        {
+          "schema": "Analysis",
+          "schema_sha256": "058589052963c77d79f361eec1524eaea54b03f08b46c8bf709d459b7aeebd54",
+          "schema_mode": "strict",
+          "request_stage": "initial"
+        },
+        {
+          "schema": "StrategyDecisionV1",
+          "schema_sha256": "4b84535fb508ed0aa7ef6b67a1d7e8434d43e93f943b32eab20d2324a7ceda91",
+          "schema_mode": "best-effort",
+          "request_stage": "initial"
+        },
+        {
+          "schema": "StrategyDecisionV1",
+          "schema_sha256": "4b84535fb508ed0aa7ef6b67a1d7e8434d43e93f943b32eab20d2324a7ceda91",
+          "schema_mode": "best-effort",
+          "request_stage": "repair"
+        }
+      ],
+      "output_validations": [
+        "{\"outcome\": \"valid\", \"category\": null, \"errors\": []}",
+        "{\"outcome\": \"invalid\", \"category\": \"semantic_validation\", \"errors\": [{\"code\": \"value_error\", \"path\": [], \"category\": \"semantic_validation\"}]}",
+        "{\"outcome\": \"invalid\", \"category\": \"schema_validation\", \"errors\": [{\"code\": \"list_type\", \"path\": [\"plan\", \"options\", 0, \"costs\"], \"category\": \"schema_validation\"}, {\"code\": \"list_type\", \"path\": [\"plan\", \"options\", 1, \"costs\"], \"category\": \"schema_validation\"}, {\"code\": \"list_type\", \"path\": [\"plan\", \"options\", 2, \"costs\"], \"category\": \"schema_validation\"}, {\"code\": \"list_type\", \"path\": [\"plan\", \"options\", 3, \"costs\"], \"category\": \"schema_validation\"}]}"
+      ],
+      "decision_validation_metadata": [
+        {
+          "schema": "StrategyDecisionV1",
+          "schema_sha256": "4b84535fb508ed0aa7ef6b67a1d7e8434d43e93f943b32eab20d2324a7ceda91",
+          "schema_mode": "best-effort",
+          "phase": "initial",
+          "interface_version": "role-decision-v1",
+          "adapter_version": "role-decision-v1.1",
+          "prompt_sha256": "67d90479c0030a6b8483dd2c2c6a7c590543f56fb398388b37f54b3656a60be7",
+          "validation": {
+            "outcome": "invalid",
+            "category": "semantic_validation",
+            "errors": [
+              {
+                "code": "value_error",
+                "path": [],
+                "category": "semantic_validation"
+              }
+            ]
+          },
+          "contextual_validation": null
+        },
+        {
+          "schema": "StrategyDecisionV1",
+          "schema_sha256": "4b84535fb508ed0aa7ef6b67a1d7e8434d43e93f943b32eab20d2324a7ceda91",
+          "schema_mode": "best-effort",
+          "phase": "repair",
+          "interface_version": "role-decision-v1",
+          "adapter_version": "role-decision-v1.1",
+          "prompt_sha256": "67d90479c0030a6b8483dd2c2c6a7c590543f56fb398388b37f54b3656a60be7",
+          "validation": {
+            "outcome": "invalid",
+            "category": "schema_validation",
+            "errors": [
+              {
+                "code": "list_type",
+                "path": [
+                  "plan",
+                  "options",
+                  0,
+                  "costs"
+                ],
+                "category": "schema_validation"
+              },
+              {
+                "code": "list_type",
+                "path": [
+                  "plan",
+                  "options",
+                  1,
+                  "costs"
+                ],
+                "category": "schema_validation"
+              },
+              {
+                "code": "list_type",
+                "path": [
+                  "plan",
+                  "options",
+                  2,
+                  "costs"
+                ],
+                "category": "schema_validation"
+              },
+              {
+                "code": "list_type",
+                "path": [
+                  "plan",
+                  "options",
+                  3,
+                  "costs"
+                ],
+                "category": "schema_validation"
+              }
+            ]
+          },
+          "contextual_validation": null
+        }
+      ]
+    }
+  ]
+}

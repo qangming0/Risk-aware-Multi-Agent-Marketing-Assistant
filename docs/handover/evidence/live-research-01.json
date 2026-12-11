@@ -1,0 +1,50 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/live-research-01/summary-0001.json",
+  "source_summary_sha256": "f39647bd73e439b380ff9be7eef821304bc3cb3eaed60f92f7c727003317bb8f",
+  "experiment_metadata": {
+    "experiment_id": "690617136e654208995e70bc1fa85927",
+    "identity_sha256": "7b65ced9d9770392f136d4df999bbdcaf9b1b00dcdbd7f344949eb1bc5d4c458",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 0,
+    "not_completed_units": 1,
+    "latest_cases": {
+      "incomplete": 1
+    },
+    "stop_reason": "schema",
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {
+      "schema": 1
+    }
+  },
+  "units": [
+    {
+      "source": "artifacts/live-research-01/units/0ae7393a839338ea18385745.attempt-0001.json",
+      "source_sha256": "d00c22f7a67eb57c5bd50163ea1e3ebcc4edabb9ee3841530b137967ab2fa624",
+      "case_id": "LR02",
+      "unit_status": "incomplete",
+      "error": {
+        "type": "ProviderError",
+        "category": "schema"
+      },
+      "public_result": {},
+      "execution_usage": {
+        "physical_attempts": 1,
+        "repair_attempts": 0,
+        "logical_calls": 1,
+        "reported_tokens": null,
+        "usage_complete": false,
+        "conservative_charge_tokens": 20000,
+        "request_latency_ms": 6433.322
+      },
+      "schema_requests": null,
+      "output_validations": [],
+      "decision_validation_metadata": []
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/live-creative-03/summary-0001.json",
+  "source_summary_sha256": "9569431c96c31f2131ddd68b5189431c1cf2202338ec1392ce6ffbde1cce168e",
+  "experiment_metadata": {
+    "experiment_id": "52776f7da2fc4ff6a2bd0275cfcfa3bc",
+    "identity_sha256": "44aa7a237b4b9b1cbac5285ddc347ec965ec4023b60edeed30247116fce62fb0",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 1,
+    "not_completed_units": 0,
+    "latest_cases": {
+      "completed": 1
+    },
+    "stop_reason": null,
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {}
+  },
+  "units": [
+    {
+      "source": "artifacts/live-creative-03/units/805ccdb6f98eb0642ea2a9a8.attempt-0001.json",
+      "source_sha256": "245f12069d327581a8e952e52447108fa7984cc90a376b0952a98a4e1e2ad926",
+      "case_id": "LV02",
+      "unit_status": "completed",
+      "error": null,
+      "public_result": {
+        "result": {
+          "status": "COMPLETED",
+          "text": "Chào mừng bạn đến với [PLACEHOLDER: Tên quán]! Nằm tại [PLACEHOLDER: Địa chỉ], quán chúng tôi mang đến những món ăn ngon, không gian ấm cúng và dịch vụ thân thiện. Hãy đến trải nghiệm và khám phá thực đơn đa dạng, được chế biến từ nguyên liệu tươi ngon nhất. Đừng bỏ lỡ các chương trình khuyến mãi đặc biệt trong thời gian khai trương!",
+          "assumptions": [],
+          "risks": [],
+          "costs": [],
+          "evidence_refs": [],
+          "requested_boxes": [],
+          "revision_target": null,
+          "feedback": "COMPLETED",
+          "material_risk": false,
+          "assessment": "ACCEPTABLE",
+          "support_requests": [],
+          "reassessment_required": false,
+          "research": null,
+          "strategy": null,
+          "review": null,
+          "creative": {
+            "plan": {
+              "objective": "Cung cấp bản nháp nội dung cho quán khi tên và địa chỉ chưa có",
+              "audience": "Khách hàng tiềm năng",
+              "communication_objective": "Giới thiệu quán mới",
+              "tone": "Thân thiện",
+              "format": "Bài viết ngắn",
+              "constraints": [
+                "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch.",
+                "Không sử dụng hình ảnh."
+              ],
+              "strategy_id": null,
+              "review_id": null,
+              "prohibited_claims": []
+            },
+            "draft": {
+              "text": "Chào mừng bạn đến với [PLACEHOLDER: Tên quán]! Nằm tại [PLACEHOLDER: Địa chỉ], quán chúng tôi mang đến những món ăn ngon, không gian ấm cúng và dịch vụ thân thiện. Hãy đến trải nghiệm và khám phá thực đơn đa dạng, được chế biến từ nguyên liệu tươi ngon nhất. Đừng bỏ lỡ các chương trình khuyến mãi đặc biệt trong thời gian khai trương!",
+              "claims": [
+                {
+                  "text": "[PLACEHOLDER: Tên quán]",
+                  "kind": "PLACEHOLDER",
+                  "fact_name": null,
+                  "evidence_refs": [],
+                  "qualification": "Placeholder for missing restaurant name"
+                },
+                {
+                  "text": "[PLACEHOLDER: Địa chỉ]",
+                  "kind": "PLACEHOLDER",
+                  "fact_name": null,
+                  "evidence_refs": [],
+                  "qualification": "Placeholder for missing address"
+                }
+              ],
+              "placeholders": [
+                "[PLACEHOLDER: Tên quán]",
+                "[PLACEHOLDER: Địa chỉ]"
+              ]
+            },
+            "assessment": {
+              "aligned": true,
+              "issues": [],
+              "unsupported_claims": [],
+              "refinement_justified": false,
+              "refinement_reason": "No refinement needed",
+              "termination_reason": "Completed"
+            },
+            "assumptions": [],
+            "unknowns": [],
+            "limitations": [
+              "Tên quán và địa chỉ chưa được cung cấp, được thay thế bằng placeholders."
+            ],
+            "revision_reason": ""
+          }
+        },
+        "events": [
+          {
+            "step": 1,
+            "kind": "SPECIALIST_REPORT",
+            "agent": "creative"
+          },
+          {
+            "step": 2,
+            "kind": "SPECIALIST_STOP",
+            "agent": "creative"
+          }
+        ],
+        "evidence": {},
+        "telemetry": {
+          "logical_llm_invocations": 1,
+          "provider_attempts": 1,
+          "repair_attempts": 0,
+          "reported_tokens": {
+            "prompt_tokens": 2792,
+            "completion_tokens": 1215,
+            "total_tokens": 4007
+          },
+          "usage_complete": true,
+          "api_cost": null,
+          "campaign_costs_separate": true,
+          "search_attempts": 0,
+          "image_attempts": 0,
+          "agent_invocations": 0,
+          "research_iterations": 0,
+          "strategy_refinement_rounds": 0,
+          "review_rounds": 0,
+          "creative_refinement_rounds": 0,
+          "support_reroutes": 0,
+          "revision_rounds": 0,
+          "failure_events": 0,
+          "duration_ms": 4546.616,
+          "termination_reason": "RUNNING",
+          "controls": {
+            "max_provider_requests": 4,
+            "max_completion_tokens": 4000,
+            "min_request_interval_seconds": 0.0,
+            "deadline_seconds": 360.0,
+            "max_context_chars": 48000,
+            "carry_evidence_records": 6,
+            "carry_evidence_chars": 6000
+          }
+        },
+        "outcome": "COMPLETED"
+      },
+      "execution_usage": {
+        "physical_attempts": 1,
+        "repair_attempts": 0,
+        "logical_calls": 1,
+        "reported_tokens": {
+          "prompt_tokens": 2792,
+          "completion_tokens": 1215,
+          "total_tokens": 4007
+        },
+        "usage_complete": true,
+        "conservative_charge_tokens": 4007,
+        "request_latency_ms": 4514.893
+      },
+      "schema_requests": [
+        {
+          "schema": "AgentResult",
+          "schema_sha256": "f5dce93bec24a606a2c70b04409e25968ff483f2b6d9e4ba43390040aced080d",
+          "schema_mode": "best-effort",
+          "request_stage": "initial"
+        }
+      ],
+      "output_validations": [
+        "{\"outcome\": \"valid\", \"category\": null, \"errors\": []}"
+      ],
+      "decision_validation_metadata": []
+    }
+  ]
+}

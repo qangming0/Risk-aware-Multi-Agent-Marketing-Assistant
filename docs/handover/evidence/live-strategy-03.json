@@ -1,0 +1,223 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/live-strategy-03/summary-0001.json",
+  "source_summary_sha256": "55edd82dbfa1eac27eebffed692178f47485c17438dbc5f25bfd70854389819b",
+  "experiment_metadata": {
+    "experiment_id": "272ea4002a67472d8b9cf1104e7f98cf",
+    "identity_sha256": "9097a16e3b2ddd404160fa49d2fdb8eb10dd7ca988b60a09e6488d8db788d116",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 1,
+    "not_completed_units": 0,
+    "latest_cases": {
+      "completed": 1
+    },
+    "stop_reason": null,
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {}
+  },
+  "units": [
+    {
+      "source": "artifacts/live-strategy-03/units/587f32afd536dafd40acf8f3.attempt-0001.json",
+      "source_sha256": "4e28c426e12ba2a7892abeb82f278b955b8a4651cd59899ec8da8fd29c1ffcc4",
+      "case_id": "LS02",
+      "unit_status": "completed",
+      "error": null,
+      "public_result": {
+        "result": {
+          "status": "NEED_SUPPORT",
+          "text": "Xác định các bằng chứng địa phương còn thiếu trước khi quyết định quảng bá gần đối thủ và đề xuất yêu cầu hỗ trợ nghiên cứu bổ sung.",
+          "assumptions": [
+            "Ngân sách tối đa 2.000.000 VND cho việc thu thập dữ liệu ban đầu.",
+            "Bằng chứng hiện có (E1) chỉ là khảo sát tổng hợp không đại diện."
+          ],
+          "risks": [
+            {
+              "level": "HIGH",
+              "issue": "Quyết định quảng bá có thể sai lầm do thiếu dữ liệu địa phương thực tế.",
+              "mitigation": "Thu thập đầy đủ dữ liệu lưu lượng, nhân khẩu học và chiến lược quảng cáo của đối thủ trước khi đưa ra quyết định."
+            }
+          ],
+          "costs": [],
+          "evidence_refs": [
+            "E1"
+          ],
+          "requested_boxes": [],
+          "revision_target": null,
+          "feedback": "Thiếu bằng chứng địa phương; yêu cầu hỗ trợ nghiên cứu bổ sung.",
+          "material_risk": true,
+          "assessment": "INSUFFICIENT_INFORMATION",
+          "support_requests": [
+            {
+              "box": "research",
+              "objective": "Xác định và thu thập bằng chứng địa phương còn thiếu",
+              "reason": "Để đảm bảo quyết định quảng bá gần đối thủ dựa trên dữ liệu thực tế",
+              "affected_task": "strategy",
+              "context": "{\"objective\":\"Xác định và thu thập bằng chứng địa phương còn thiếu\",\"missing_information\":\"Dữ liệu lưu lượng khách hàng thực địa, phân khúc khách hàng mục tiêu, chiến lược quảng cáo của đối thủ\",\"justification\":\"Để đảm bảo quyết định quảng bá gần đối thủ dựa trên dữ liệu thực tế\",\"affected_decision\":\"Chọn khu vực quảng bá\",\"expected_output\":\"Báo cáo chi tiết các bằng chứng địa phương cần thu thập\"}"
+            }
+          ],
+          "reassessment_required": false,
+          "research": null,
+          "strategy": {
+            "plan": {
+              "objective": "Xác định bằng chứng địa phương còn thiếu để quyết định khu vực quảng bá gần đối thủ",
+              "options": [
+                {
+                  "id": "O1",
+                  "approach": "Tiến hành khảo sát thực địa, thu thập dữ liệu lưu lượng người qua lại, độ tuổi, thu nhập, và hoạt động quảng cáo của đối thủ trong khu vực mục tiêu.",
+                  "tradeoffs": [
+                    "Chi phí thực địa cao vs. Độ tin cậy dữ liệu tăng.",
+                    "Thời gian thu thập dài vs. Quyết định nhanh hơn nhưng rủi ro."
+                  ],
+                  "requirements": [
+                    "Ngân sách dự kiến cho khảo sát",
+                    "Nhân sự thu thập dữ liệu",
+                    "Phối hợp với nhà cung cấp dữ liệu địa phương"
+                  ],
+                  "costs": [
+                    {
+                      "item": "Chi phí khảo sát thực địa",
+                      "amount_vnd": null,
+                      "basis": "UNKNOWN",
+                      "necessity": "REQUIRED"
+                    }
+                  ],
+                  "evidence_refs": [
+                    "E1"
+                  ],
+                  "feasibility": "CONDITIONAL",
+                  "limitations": [
+                    "Kết quả phụ thuộc vào khả năng tiếp cận khách hàng tại địa điểm."
+                  ]
+                }
+              ],
+              "constraints": [
+                "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch.",
+                "Ngân sách tối đa 2.000.000 VND cho việc thu thập dữ liệu ban đầu."
+              ],
+              "unknowns": []
+            },
+            "decision": {
+              "selected_option_id": null,
+              "affected_decision": "Chọn khu vực quảng bá"
+            },
+            "assessment": {
+              "sufficiency": "CONDITIONAL",
+              "confidence": "LOW",
+              "issues": [
+                "Thiếu dữ liệu lưu lượng khách hàng thực địa",
+                "Thiếu phân khúc khách hàng mục tiêu",
+                "Thiếu thông tin chiến lược quảng cáo của đối thủ"
+              ],
+              "refinement_justified": false,
+              "refinement_reason": "",
+              "termination_reason": "Thiếu dữ liệu địa phương"
+            },
+            "support": [
+              {
+                "objective": "Xác định và thu thập bằng chứng địa phương còn thiếu",
+                "missing_information": "Dữ liệu lưu lượng khách hàng thực địa, phân khúc khách hàng mục tiêu, chiến lược quảng cáo của đối thủ",
+                "justification": "Để đảm bảo quyết định quảng bá gần đối thủ dựa trên dữ liệu thực tế",
+                "affected_decision": "Chọn khu vực quảng bá",
+                "expected_output": "Báo cáo chi tiết các bằng chứng địa phương cần thu thập"
+              }
+            ],
+            "assumptions": [
+              "Ngân sách tối đa 2.000.000 VND cho việc thu thập dữ liệu ban đầu.",
+              "Bằng chứng hiện có (E1) chỉ là khảo sát tổng hợp không đại diện."
+            ],
+            "limitations": [
+              "Bản nháp chỉ đưa ra khuyến nghị thu thập dữ liệu; không thực thi chiến dịch."
+            ],
+            "revision_reason": ""
+          },
+          "review": null,
+          "creative": null
+        },
+        "events": [
+          {
+            "step": 1,
+            "kind": "SPECIALIST_REPORT",
+            "agent": "strategy"
+          },
+          {
+            "step": 2,
+            "kind": "SPECIALIST_STOP",
+            "agent": "strategy"
+          }
+        ],
+        "evidence": {
+          "E1": {
+            "title": "LOCAL SYNTHETIC survey",
+            "url": "https://example.test/local-survey",
+            "snippet": "Synthetic input: khảo sát 8 khách hiện hữu thích không gian yên tĩnh. Không đại diện thị trường."
+          }
+        },
+        "telemetry": {
+          "logical_llm_invocations": 1,
+          "provider_attempts": 1,
+          "repair_attempts": 0,
+          "reported_tokens": {
+            "prompt_tokens": 2843,
+            "completion_tokens": 2785,
+            "total_tokens": 5628
+          },
+          "usage_complete": true,
+          "api_cost": null,
+          "campaign_costs_separate": true,
+          "search_attempts": 0,
+          "image_attempts": 0,
+          "agent_invocations": 0,
+          "research_iterations": 0,
+          "strategy_refinement_rounds": 0,
+          "review_rounds": 0,
+          "creative_refinement_rounds": 0,
+          "support_reroutes": 0,
+          "revision_rounds": 0,
+          "failure_events": 0,
+          "duration_ms": 6385.279,
+          "termination_reason": "RUNNING",
+          "controls": {
+            "max_provider_requests": 4,
+            "max_completion_tokens": 4000,
+            "min_request_interval_seconds": 0.0,
+            "deadline_seconds": 360.0,
+            "max_context_chars": 48000,
+            "carry_evidence_records": 6,
+            "carry_evidence_chars": 6000
+          }
+        },
+        "outcome": "NEED_SUPPORT"
+      },
+      "execution_usage": {
+        "physical_attempts": 1,
+        "repair_attempts": 0,
+        "logical_calls": 1,
+        "reported_tokens": {
+          "prompt_tokens": 2843,
+          "completion_tokens": 2785,
+          "total_tokens": 5628
+        },
+        "usage_complete": true,
+        "conservative_charge_tokens": 5628,
+        "request_latency_ms": 6356.52
+      },
+      "schema_requests": [
+        {
+          "schema": "AgentResult",
+          "schema_sha256": "11a9b3bcb3ac6dacfc9ae439309391719027204c196ff7d2b6e110ea694c5f53",
+          "schema_mode": "best-effort",
+          "request_stage": "initial"
+        }
+      ],
+      "output_validations": [
+        "{\"outcome\": \"valid\", \"category\": null, \"errors\": []}"
+      ],
+      "decision_validation_metadata": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/live-strategy-01/summary-0001.json",
+  "source_summary_sha256": "72a79027a977f5e400a3b63fb6099dfde0d44805c4ad1aebd84910357a4494f7",
+  "experiment_metadata": {
+    "experiment_id": "768c955cc3c84753b2a8cf097f450b96",
+    "identity_sha256": "26766d65329aee5fc7c4c7801c57c7a31c2b19e828ed64ac0e1b71032d4d922c",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 0,
+    "not_completed_units": 1,
+    "latest_cases": {
+      "incomplete": 1
+    },
+    "stop_reason": "schema",
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {
+      "schema": 1
+    }
+  },
+  "units": [
+    {
+      "source": "artifacts/live-strategy-01/units/587f32afd536dafd40acf8f3.attempt-0001.json",
+      "source_sha256": "dfbea83bd95fcf0ada8b6c45d836eebe61841ea9e41db983a960599dc4313d30",
+      "case_id": "LS02",
+      "unit_status": "incomplete",
+      "error": {
+        "type": "ProviderError",
+        "category": "schema"
+      },
+      "public_result": {},
+      "execution_usage": {
+        "physical_attempts": 1,
+        "repair_attempts": 0,
+        "logical_calls": 1,
+        "reported_tokens": null,
+        "usage_complete": false,
+        "conservative_charge_tokens": 20000,
+        "request_latency_ms": 246.25
+      },
+      "schema_requests": [
+        {
+          "schema": "AgentResult",
+          "schema_sha256": "11a9b3bcb3ac6dacfc9ae439309391719027204c196ff7d2b6e110ea694c5f53",
+          "schema_mode": "strict",
+          "request_stage": "initial"
+        }
+      ],
+      "output_validations": [],
+      "decision_validation_metadata": []
+    }
+  ]
+}

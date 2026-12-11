@@ -1,0 +1,182 @@
+[
+  {
+    "file": "cs311-collaboration-demo-live-01.json",
+    "sha256": "ab2794dfccbfde500984ea4c89a15140f276ac1393d59448e4165fd21ee2ec89",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-creative-01.json",
+    "sha256": "476a1f7093c955ddf6edb48d0e5008b000605992db677d6df6f24fd92fb3e1e3",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-creative-02.json",
+    "sha256": "999881fb03e6ebc3ff1d94cf13efb6dc340b387c7c08431647d9c2e3d8aba88e",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-creative-03.json",
+    "sha256": "432bca4563db2e10fef718c3d3336c5bf6db50a7345635561ee691c6cb50185a",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-research-01.json",
+    "sha256": "8f6c3370a79f8ec377e8b6bc823666c4e0a79eadc224b3cba06dda5519803a62",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-research-02.json",
+    "sha256": "183fb73ff62414feb9e875877dc5cf1f4f1b6c906e2cd15708cb3050e2c6f150",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-research-03.json",
+    "sha256": "6d42ebddbdf4ec87265a57883d5c1672777dc1ad57dd275454de1566d75e28b4",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-risk-cost-01.json",
+    "sha256": "2cfe8a52815ab8281b65f5d046cc4ef5f30b4c710549d49e42a59d9904221daa",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-risk-cost-02.json",
+    "sha256": "735bc03decc412ea7eb7d5c8806cb38f6923e9a8b2230ad2e025b52996be5360",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-smoke-coordinator-02.json",
+    "sha256": "1f5f33f55f17cce92d1152d9397a99e7cfab02808cbab56b94e64212ee96bf08",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-smoke-coordinator-03.json",
+    "sha256": "7068dd2f38714988f7421ee0ae0485ee7c33490749c06e592e30e01304bfff8d",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-strategy-01.json",
+    "sha256": "04597899ec659088abfb21662fcc71e0fe00519fe7c400fe845291532501fdd1",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-strategy-02.json",
+    "sha256": "1814982ae347fff080f383333182efbdc2a116994991bad5c9ddb36a0e92f1dc",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-strategy-03.json",
+    "sha256": "bb56ca8d3aae7f3db37d639507932167899339ba7b3c74caaca449ad4cf65f7f",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-system-sys02-01.json",
+    "sha256": "620aa329f487ac692eacc519eeac1eff49e993f9dd14a0d1f270ea51ed5556a5",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "live-system-sys02-02.json",
+    "sha256": "421026ecea76a2106db0d74fc67564126e48a0a8d82a745d1534d4fcdcb38733",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "phase7e-rdv1-sys02-20261209-b348d46414-live.json",
+    "sha256": "825486a0ac78ef7c9234542880dcfae0ca365eb16de8a815da2e553320dbbd97",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "phase7e-rdv1-sys09-20261209-f3f054de60-live.json",
+    "sha256": "f74aef3dd1cf8247767827d13e70a6be6972618e2234e47f11b0dbacaa5cc52d",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "phase7e-repair-sys02-live-01.json",
+    "sha256": "905e59183147340b8a4a19e8e7db477c8c73944224b8b5965675b45afbbd2a51",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "phase7e-repair-sys09-20261210-live-01.json",
+    "sha256": "46834ee35c9e47f0ae830fafd24c9b3e42373b20d6572761fe995f06088fda17",
+    "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified"
+  },
+  {
+    "file": "offline-matrix-history--validation.json",
+    "sha256": "8aae48757517cf1bb9ced5d07894239a195554416251741e7b34691fe3ee82f8",
+    "classification": "OFFLINE_SCRIPTED_FIXTURE"
+  },
+  {
+    "file": "offline-matrix-history--system-natural-static--metrics.json",
+    "sha256": "820464cb78440cb3c9769909dfa06f3ac50a72dcafeea7a9bfb2de88f52a0aab",
+    "classification": "OFFLINE_SCRIPTED_FIXTURE"
+  },
+  {
+    "file": "offline-matrix-history--system-matched-agentic--metrics.json",
+    "sha256": "e5245aba95d804a1e1bf98e2ba8d1a2a7a968e1ea8d6ea7eb2b990ffe34093a2",
+    "classification": "OFFLINE_SCRIPTED_FIXTURE"
+  },
+  {
+    "file": "offline-matrix-history--ablation-research_refinement--metrics.json",
+    "sha256": "95af08357e7014071e35a08f6d0c8ab21b3166f0d0825488736182a5be1ca7bf",
+    "classification": "OFFLINE_SCRIPTED_FIXTURE"
+  },
+  {
+    "file": "offline-matrix-history--system-matched-static--metrics.json",
+    "sha256": "bd34e98742e3dbbad13017831e7d03ae576ce6da47b33a98552e67a3f837884e",
+    "classification": "OFFLINE_SCRIPTED_FIXTURE"
+  },
+  {
+    "file": "offline-matrix-history--ablation-dynamic_support--metrics.json",
+    "sha256": "7db51d43f17891fa62213f202469c5e6dc198ef36b24469be3b750beb4f4446a",
+    "classification": "OFFLINE_SCRIPTED_FIXTURE"
+  },
+  {
+    "file": "offline-matrix-history--system-natural-agentic--metrics.json",
+    "sha256": "d06f3093925ef61ea4d49861a5834d8b9e0af7bdaaafb96e016f29d966f20e02",
+    "classification": "OFFLINE_SCRIPTED_FIXTURE"
+  },
+  {
+    "file": "offline-matrix-history--ablation-cross_agent_feedback--metrics.json",
+    "sha256": "cca7516798e4376aa2c4d17b75dd60551ce1c0d3c5b4989863aed55ea52945a2",
+    "classification": "OFFLINE_SCRIPTED_FIXTURE"
+  },
+  {
+    "file": "offline-matrix-history--system-natural-single--metrics.json",
+    "sha256": "bd98768dbe2c355f5ce98cbd028e578dd926dc56f4495387fa4779546d225411",
+    "classification": "OFFLINE_SCRIPTED_FIXTURE"
+  },
+  {
+    "file": "offline-matrix-history--system-matched-single--metrics.json",
+    "sha256": "92786636ec174ade4a91d5829d1f633acba1017dc521d08487488872b832fcdb",
+    "classification": "OFFLINE_SCRIPTED_FIXTURE"
+  },
+  {
+    "source": "artifacts/phase7e-rdv1-sys02-20261209-b348d46414-dry/dry-run.json",
+    "source_sha256": "746a113b752e9cb525d6765c84b02fadb4f902d2b903269245f24b8c4ad00e14",
+    "classification": "DRY_RUN; no inference demonstrated; original retained locally"
+  },
+  {
+    "source": "artifacts/phase7e-rdv1-sys09-20261209-f3f054de60-dry/dry-run.json",
+    "source_sha256": "f5c3dba1b7f6743499f23138d7532c71cb58a424091dfe87ea46e76dc03a738d",
+    "classification": "DRY_RUN; no inference demonstrated; original retained locally"
+  },
+  {
+    "source": "artifacts/phase7e-repair-sys02-dry-01/dry-run.json",
+    "source_sha256": "746a113b752e9cb525d6765c84b02fadb4f902d2b903269245f24b8c4ad00e14",
+    "classification": "DRY_RUN; no inference demonstrated; original retained locally"
+  },
+  {
+    "source": "artifacts/stage3-dry-research-01/dry-run.json",
+    "source_sha256": "04c699374f27971fe58ad421beddfb2a0983e69f7d23645b503d2eaece44de05",
+    "classification": "DRY_RUN; no inference demonstrated; original retained locally"
+  },
+  {
+    "source": "artifacts/stage3-dry-retest-03/dry-run.json",
+    "source_sha256": "be840c1390f8f0788afa7c6225e279e65b1e6edcbbe9379ae3146ab847ab4734",
+    "classification": "DRY_RUN; no inference demonstrated; original retained locally"
+  },
+  {
+    "source": "artifacts/stage3-dry-smoke-new/dry-run.json",
+    "source_sha256": "f717cdd94353e16afb3dffa59152c7eeb8046a4fbf2beb43cb5eee11419cfae5",
+    "classification": "DRY_RUN; no inference demonstrated; original retained locally"
+  }
+]

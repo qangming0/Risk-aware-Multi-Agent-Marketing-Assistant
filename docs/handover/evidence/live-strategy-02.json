@@ -1,0 +1,71 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/live-strategy-02/summary-0001.json",
+  "source_summary_sha256": "7f9b5d3becf08140252fbc3b4aeff4457cbc59ca93b8df180bc9da58c3f03495",
+  "experiment_metadata": {
+    "experiment_id": "fbc31038be614782a3427623a8e8728e",
+    "identity_sha256": "0d32c33fb0f0ee00d48696b85fcfde9e5929b4edb4e8c2a36aa57ef25aae3080",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 0,
+    "not_completed_units": 1,
+    "latest_cases": {
+      "incomplete": 1
+    },
+    "stop_reason": null,
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {
+      "semantic_validation": 1,
+      "schema_validation": 1
+    }
+  },
+  "units": [
+    {
+      "source": "artifacts/live-strategy-02/units/587f32afd536dafd40acf8f3.attempt-0001.json",
+      "source_sha256": "08e10bed116e28ef8b9283f197dafcac07feca954423c649b3ed1f2f82493207",
+      "case_id": "LS02",
+      "unit_status": "incomplete",
+      "error": {
+        "type": "ProviderError",
+        "category": "structured_output"
+      },
+      "public_result": {},
+      "execution_usage": {
+        "physical_attempts": 2,
+        "repair_attempts": 1,
+        "logical_calls": 1,
+        "reported_tokens": {
+          "prompt_tokens": 5357,
+          "completion_tokens": 5533,
+          "total_tokens": 10890
+        },
+        "usage_complete": true,
+        "conservative_charge_tokens": 10890,
+        "request_latency_ms": 14584.288
+      },
+      "schema_requests": [
+        {
+          "schema": "AgentResult",
+          "schema_sha256": "11a9b3bcb3ac6dacfc9ae439309391719027204c196ff7d2b6e110ea694c5f53",
+          "schema_mode": "best-effort",
+          "request_stage": "initial"
+        },
+        {
+          "schema": "AgentResult",
+          "schema_sha256": "11a9b3bcb3ac6dacfc9ae439309391719027204c196ff7d2b6e110ea694c5f53",
+          "schema_mode": "best-effort",
+          "request_stage": "repair"
+        }
+      ],
+      "output_validations": [
+        "{\"outcome\": \"invalid\", \"category\": \"semantic_validation\", \"errors\": [{\"code\": \"value_error\", \"path\": [], \"category\": \"semantic_validation\"}]}",
+        "{\"outcome\": \"invalid\", \"category\": \"schema_validation\", \"errors\": [{\"code\": \"missing_explicit_fields\", \"path\": [], \"category\": \"schema_validation\"}]}"
+      ],
+      "decision_validation_metadata": []
+    }
+  ]
+}

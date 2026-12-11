@@ -1,0 +1,61 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/live-creative-02/summary-0001.json",
+  "source_summary_sha256": "974d0da8d60645f8c19bc056e490245aa45901ea46d8f2aaa4e11a1d37e6f09a",
+  "experiment_metadata": {
+    "experiment_id": "d0928339cec44a3d83ed904977bb1460",
+    "identity_sha256": "91004f23c1c830b9d3cafa4e4740ad85f5f6a3d6ae9452191ea4c37fa791e2df",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 0,
+    "not_completed_units": 1,
+    "latest_cases": {
+      "incomplete": 1
+    },
+    "stop_reason": null,
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {}
+  },
+  "units": [
+    {
+      "source": "artifacts/live-creative-02/units/805ccdb6f98eb0642ea2a9a8.attempt-0001.json",
+      "source_sha256": "d5f1b91384a6bc1c365ed35010a6a204c51405441a6d1258bb35c4f5c08cc6ba",
+      "case_id": "LV02",
+      "unit_status": "incomplete",
+      "error": {
+        "type": "ValueError",
+        "category": "validation"
+      },
+      "public_result": {},
+      "execution_usage": {
+        "physical_attempts": 1,
+        "repair_attempts": 0,
+        "logical_calls": 1,
+        "reported_tokens": {
+          "prompt_tokens": 2613,
+          "completion_tokens": 1674,
+          "total_tokens": 4287
+        },
+        "usage_complete": true,
+        "conservative_charge_tokens": 4287,
+        "request_latency_ms": 4035.83
+      },
+      "schema_requests": [
+        {
+          "schema": "AgentResult",
+          "schema_sha256": "f5dce93bec24a606a2c70b04409e25968ff483f2b6d9e4ba43390040aced080d",
+          "schema_mode": "best-effort",
+          "request_stage": "initial"
+        }
+      ],
+      "output_validations": [
+        "{\"outcome\": \"valid\", \"category\": null, \"errors\": []}"
+      ],
+      "decision_validation_metadata": []
+    }
+  ]
+}

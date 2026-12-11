@@ -1,0 +1,251 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/phase7e-rdv1-sys02-20261209-b348d46414-live/summary-0001.json",
+  "source_summary_sha256": "de08990146a5db7fb29ffffeab13aaacc94069b14961878dd548aa5424885db1",
+  "experiment_metadata": {
+    "experiment_id": "1bcb5e84c57c4b5693219d7deaa4d50d",
+    "identity_sha256": "9030f900299f79551f33eac2abf57b5dfdbf5706718da1da9071ec82973fe20c",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 0,
+    "not_completed_units": 1,
+    "latest_cases": {
+      "incomplete": 1
+    },
+    "stop_reason": null,
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {
+      "schema_validation": 1
+    }
+  },
+  "units": [
+    {
+      "source": "artifacts/phase7e-rdv1-sys02-20261209-b348d46414-live/units/f8aaff27cd3f97b8bf7c37c8.attempt-0001.json",
+      "source_sha256": "ff6b4eb54ec17ab31592adeda5ef88e54d06249f1a4d23f6a04c9f944a4a9a64",
+      "case_id": "SYS02",
+      "unit_status": "incomplete",
+      "error": null,
+      "public_result": {
+        "case_id": "SYS02",
+        "config": {
+          "architecture": "agentic",
+          "protocol": "matched",
+          "provider": "groq",
+          "policy": {
+            "research_refinement": true,
+            "cross_agent_feedback": true,
+            "dynamic_support": true
+          },
+          "limits": {
+            "llm": 5,
+            "image": 0,
+            "search": 5
+          },
+          "controls": {
+            "max_provider_requests": 6,
+            "max_completion_tokens": 4000,
+            "min_request_interval_seconds": 0.0,
+            "deadline_seconds": 660.0,
+            "max_context_chars": 48000,
+            "carry_evidence_records": 6,
+            "carry_evidence_chars": 6000
+          }
+        },
+        "answer": {
+          "outcome": "PARTIAL",
+          "text": "Chưa hoàn thành/không hợp lệ: content. Không xem phương án này là đã được duyệt.",
+          "assumptions": [],
+          "evidence_refs": [],
+          "costs": [],
+          "unknowns": [],
+          "limitations": []
+        },
+        "metrics": {
+          "common": {
+            "contract_valid": true,
+            "scope_compliance": null,
+            "evidence_reference_integrity": true,
+            "budget_compliance": true,
+            "unknown_cost_preservation": null,
+            "clarification_correctness": null,
+            "assumption_reporting": null,
+            "constraint_compliance": null,
+            "required_information_coverage": null,
+            "error_recovery": null,
+            "completion_expectation": null
+          },
+          "mechanisms": {
+            "delegations": 1,
+            "support_reroutes": 0,
+            "research_refinements": 0,
+            "revisions": 0,
+            "bounded_termination": true
+          }
+        },
+        "telemetry": {
+          "logical_llm_invocations": 2,
+          "provider_attempts": null,
+          "repairs": null,
+          "search_attempts": 0,
+          "image_attempts": 0,
+          "agent_invocations": 1,
+          "delegations": 1,
+          "support_reroutes": 0,
+          "research_refinements": 0,
+          "revisions": 0,
+          "duration_ms": 137235.538,
+          "tokens": null,
+          "termination_reason": "PARTIAL",
+          "failures": 1
+        },
+        "semantic_review": {
+          "reviewer": null,
+          "intent_alignment": null,
+          "factual_grounding": null,
+          "evidence_relevance": null,
+          "decision_quality": null,
+          "strategy_feasibility": null,
+          "assumption_quality": null,
+          "budget_realism": null,
+          "risk_coverage": null,
+          "creative_alignment": null,
+          "usefulness": null,
+          "notes": ""
+        },
+        "events": [
+          {
+            "step": 1,
+            "kind": "EXECUTION_POLICY",
+            "agent": "system"
+          },
+          {
+            "step": 2,
+            "kind": "ANALYZE",
+            "agent": "coordinator"
+          },
+          {
+            "step": 3,
+            "kind": "ANALYSIS_READY",
+            "agent": "coordinator"
+          },
+          {
+            "step": 4,
+            "kind": "DELEGATE",
+            "agent": "creative"
+          },
+          {
+            "step": 5,
+            "kind": "AGENT_FAILED",
+            "agent": "creative"
+          },
+          {
+            "step": 6,
+            "kind": "FINALIZE",
+            "agent": "coordinator"
+          },
+          {
+            "step": 7,
+            "kind": "TURN_STOP",
+            "agent": "system"
+          }
+        ]
+      },
+      "execution_usage": {
+        "physical_attempts": 3,
+        "repair_attempts": 1,
+        "logical_calls": 2,
+        "reported_tokens": {
+          "prompt_tokens": 6702,
+          "completion_tokens": 4017,
+          "total_tokens": 10719
+        },
+        "usage_complete": true,
+        "conservative_charge_tokens": 10719,
+        "request_latency_ms": 22533.144
+      },
+      "schema_requests": [
+        {
+          "schema": "Analysis",
+          "schema_sha256": "058589052963c77d79f361eec1524eaea54b03f08b46c8bf709d459b7aeebd54",
+          "schema_mode": "strict",
+          "request_stage": "initial"
+        },
+        {
+          "schema": "CreativeDecisionV1",
+          "schema_sha256": "63e0058f1ac915f55538b69c2b653cecb51a5bac588d5477866474bd3fccc8d9",
+          "schema_mode": "best-effort",
+          "request_stage": "initial"
+        },
+        {
+          "schema": "CreativeDecisionV1",
+          "schema_sha256": "63e0058f1ac915f55538b69c2b653cecb51a5bac588d5477866474bd3fccc8d9",
+          "schema_mode": "best-effort",
+          "request_stage": "repair"
+        }
+      ],
+      "output_validations": [
+        "{\"outcome\": \"valid\", \"category\": null, \"errors\": []}",
+        "{\"outcome\": \"invalid\", \"category\": \"schema_validation\", \"errors\": [{\"code\": \"model_type\", \"path\": [\"draft\", \"claims\", 1], \"category\": \"schema_validation\"}, {\"code\": \"string_too_short\", \"path\": [\"assessment\", \"termination_reason\"], \"category\": \"schema_validation\"}]}",
+        "{\"outcome\": \"valid\", \"category\": null, \"errors\": []}"
+      ],
+      "decision_validation_metadata": [
+        {
+          "schema": "CreativeDecisionV1",
+          "schema_sha256": "63e0058f1ac915f55538b69c2b653cecb51a5bac588d5477866474bd3fccc8d9",
+          "schema_mode": "best-effort",
+          "phase": "initial",
+          "interface_version": "role-decision-v1",
+          "adapter_version": "role-decision-v1.1",
+          "prompt_sha256": "992b2e38925ce8b1136894105b28ab5f524b4d148d1e160469daac15c4ebb9f6",
+          "validation": {
+            "outcome": "invalid",
+            "category": "schema_validation",
+            "errors": [
+              {
+                "code": "model_type",
+                "path": [
+                  "draft",
+                  "claims",
+                  1
+                ],
+                "category": "schema_validation"
+              },
+              {
+                "code": "string_too_short",
+                "path": [
+                  "assessment",
+                  "termination_reason"
+                ],
+                "category": "schema_validation"
+              }
+            ]
+          },
+          "contextual_validation": null
+        },
+        {
+          "schema": "CreativeDecisionV1",
+          "schema_sha256": "63e0058f1ac915f55538b69c2b653cecb51a5bac588d5477866474bd3fccc8d9",
+          "schema_mode": "best-effort",
+          "phase": "repair",
+          "interface_version": "role-decision-v1",
+          "adapter_version": "role-decision-v1.1",
+          "prompt_sha256": "992b2e38925ce8b1136894105b28ab5f524b4d148d1e160469daac15c4ebb9f6",
+          "validation": {
+            "outcome": "valid",
+            "category": null,
+            "errors": []
+          },
+          "contextual_validation": {
+            "outcome": "invalid",
+            "category": "contextual_validation",
+            "role": "creative"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-11 Asia/Ho_Chi_Minh",
+  "implementation_commit": "1196515d5a5bdcde1ef61fc134ed48cc546ba16a",
+  "command": ".venv/bin/python scripts/run_offline_matrix.py --output /tmp/cs311-handover-validation-20261211",
+  "pytest": {
+    "passed": 704,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 13.55
+  },
+  "jobs": [
+    {
+      "job": "pytest",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "research-dev",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "research-held_out",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "coordinator-dev-baseline",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "coordinator-dev-current",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "coordinator-held_out-current",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "strategy-dev",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "strategy-held_out",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "risk_cost-dev",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "risk_cost-held_out",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "creative-dev",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "creative-held_out",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "system-matched-single",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "system-matched-static",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "system-matched-agentic",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "system-natural-single",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "system-natural-static",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "system-natural-agentic",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "ablation-research_refinement",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "ablation-cross_agent_feedback",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "ablation-dynamic_support",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    },
+    {
+      "job": "cli-mock",
+      "exit_code": 0,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true
+    }
+  ],
+  "clean_checkout": {
+    "path": "/tmp/cs311-handover-clean-packaged",
+    "method": "git archive of committed tree; existing virtualenv reused",
+    "mock_cli": "passed; research + strategy + risk/cost; network attempts 0",
+    "fresh_dependency_installation": "not performed; declared version ranges are not a lockfile",
+    "initial_packaging_failure": "Missing 30 frozen historical integrity inputs; included unchanged in packaging commit. Essential mock CLI check then passed."
+  },
+  "whitespace_note": "Existing untracked tests/test_shared_schema_audit.py has a blank line at EOF; preserved byte-for-byte. Matrix git diff --check passes for original tracked changes. Full staged check reports this pre-existing warning. Historical frozen CSVs retain CRLF and produce trailing-whitespace diagnostics in staged diffs; no normalization applied.",
+  "packaged_implementation_commit": "91569f806eae1d9dc60740c32632d8bd8a3cf73c"
+}

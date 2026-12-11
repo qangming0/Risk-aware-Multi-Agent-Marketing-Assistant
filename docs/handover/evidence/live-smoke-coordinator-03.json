@@ -1,0 +1,55 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/live-smoke-coordinator-03/summary-0001.json",
+  "source_summary_sha256": "d666a8f3bbee4d1ff6555484244c3f1963fb3e04964414b94c8f87560d0c7620",
+  "experiment_metadata": {
+    "experiment_id": "4bf71436232b4a3da83b9cb99d5c7e0b",
+    "identity_sha256": "1011c82c356aa7059e5e8264d83ec2f9907442fc08bb70ac5d91d3f4978fee15",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 1,
+    "not_completed_units": 0,
+    "latest_cases": {
+      "completed": 1
+    },
+    "stop_reason": null,
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {}
+  },
+  "units": [
+    {
+      "source": "artifacts/live-smoke-coordinator-03/units/0096e6f84c72c99df8ef2e57.attempt-0001.json",
+      "source_sha256": "42d0e1d38215715f1cc452648c2de13d82b6f383608539da133d3c75b27d34ae",
+      "case_id": "dev-01",
+      "unit_status": "completed",
+      "error": null,
+      "public_result": {
+        "events": [],
+        "evidence": {},
+        "outcome": "VALID_ANALYSIS"
+      },
+      "execution_usage": {
+        "physical_attempts": 1,
+        "repair_attempts": 0,
+        "logical_calls": 1,
+        "reported_tokens": {
+          "prompt_tokens": 2646,
+          "completion_tokens": 1034,
+          "total_tokens": 3680
+        },
+        "usage_complete": true,
+        "conservative_charge_tokens": 3680,
+        "request_latency_ms": 2677.554
+      },
+      "schema_requests": null,
+      "output_validations": [
+        "{\"outcome\": \"valid\", \"category\": null, \"errors\": []}"
+      ],
+      "decision_validation_metadata": []
+    }
+  ]
+}

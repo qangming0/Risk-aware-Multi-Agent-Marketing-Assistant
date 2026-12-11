@@ -1,0 +1,217 @@
+{
+  "classification": "HISTORICAL_LIVE_LLM_RECORD; tools may use local fixtures; not independently vendor-verified",
+  "source_summary": "artifacts/live-risk-cost-02/summary-0001.json",
+  "source_summary_sha256": "ac1cd8b6acf22d49a07197817850172e19c9142b01f895302af384d8012a7532",
+  "experiment_metadata": {
+    "experiment_id": "de9128a78eb84dc89212b8d443c4dcda",
+    "identity_sha256": "1a800a8c7dae51ff80489abbb379d5b5f819a2b1a7b4e7f49fbbf8a2c93000aa",
+    "provider_mode": "groq",
+    "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05"
+  },
+  "summary": {
+    "planned_units": 1,
+    "completed_units": 1,
+    "not_completed_units": 0,
+    "latest_cases": {
+      "completed": 1
+    },
+    "stop_reason": null,
+    "semantic_quality": null,
+    "significance_claim": false,
+    "failure_categories": {
+      "semantic_validation": 1
+    }
+  },
+  "units": [
+    {
+      "source": "artifacts/live-risk-cost-02/units/163707ee5a3d9da86e891b88.attempt-0001.json",
+      "source_sha256": "a743aa9ae116d7a202a2f3fc71435798283119d33b15a33464db815ee2b4077d",
+      "case_id": "LK01",
+      "unit_status": "completed",
+      "error": null,
+      "public_result": {
+        "result": {
+          "status": "NEED_REVISION",
+          "text": "Đánh giá cho thấy chi phí thử nghiệm 2.500.000 VND vượt ngân sách 2.000.000 VND (OVER_CAP). Cần chỉnh sửa để đáp ứng giới hạn ngân sách hoặc bổ sung nguồn tài chính. Verdict: REVISION_REQUIRED.",
+          "assumptions": [],
+          "risks": [
+            {
+              "level": "HIGH",
+              "issue": "Ngân sách vượt mức",
+              "mitigation": "Rà soát lại phạm vi thử nghiệm, cắt giảm các yếu tố không cần thiết hoặc tìm nguồn tài trợ bổ sung."
+            }
+          ],
+          "costs": [
+            {
+              "item": "Thử nghiệm",
+              "amount_vnd": 2500000,
+              "basis": "ESTIMATE",
+              "necessity": "RECOMMENDED"
+            }
+          ],
+          "evidence_refs": [],
+          "requested_boxes": [],
+          "revision_target": "strategy",
+          "feedback": "NEED_REVISION\nTổng chi vượt ngân sách; cần điều chỉnh.",
+          "material_risk": true,
+          "assessment": "REVISION_REQUIRED",
+          "support_requests": [],
+          "reassessment_required": false,
+          "research": null,
+          "strategy": null,
+          "review": {
+            "proposal_id": "85aba4dedb7f9b5aad9b3bfe023ebfeeecd2c7cc09a134f2fe9456827cd1bd40",
+            "issues": [
+              {
+                "id": "FIN-001",
+                "category": "FINANCIAL",
+                "severity": "HIGH",
+                "likelihood": "HIGH",
+                "impact": "Chi phí thử nghiệm vượt ngân sách 2.000.000 VND, gây thiếu hụt tài chính.",
+                "affected_agent": "cost",
+                "proposal_element": "Chi phí thử nghiệm",
+                "supporting_facts": [
+                  "Chi phí đề xuất: 2.500.000 VND (ESTIMATE).",
+                  "Ngân sách tối đa: 2.000.000 VND."
+                ],
+                "evidence_refs": [],
+                "correction": "Giảm chi phí thử nghiệm xuống ≤2.000.000 VND hoặc đề xuất nguồn ngân sách bổ sung.",
+                "constraints": [
+                  "Ngân sách tối đa 2.000.000 VND."
+                ],
+                "blocking": true
+              }
+            ],
+            "costs": {
+              "currency": "VND",
+              "items": [
+                {
+                  "item": "Thử nghiệm",
+                  "amount_vnd": 2500000,
+                  "basis": "ESTIMATE",
+                  "necessity": "RECOMMENDED"
+                }
+              ],
+              "known_total_vnd": 2500000,
+              "unknown_items": [],
+              "conflicts": [
+                "Budget cap exceeded"
+              ],
+              "feasibility": "OVER_CAP"
+            },
+            "constraints": [
+              {
+                "constraint": "Ngân sách tối đa 2.000.000 VND",
+                "status": "FAIL",
+                "explanation": "Chi phí đề xuất 2.500.000 VND vượt giới hạn ngân sách."
+              }
+            ],
+            "verdict": "REVISION_REQUIRED",
+            "revision": {
+              "target": "cost",
+              "issue_ids": [
+                "FIN-001"
+              ],
+              "required_correction": "Giảm chi phí thử nghiệm xuống ≤2.000.000 VND hoặc đề xuất nguồn ngân sách bổ sung."
+            },
+            "missing_information": [],
+            "unsupported_claims": [],
+            "limitations": [],
+            "addressed_issue_ids": []
+          },
+          "creative": null
+        },
+        "events": [
+          {
+            "step": 1,
+            "kind": "SPECIALIST_REPORT",
+            "agent": "risk_cost"
+          },
+          {
+            "step": 2,
+            "kind": "SPECIALIST_STOP",
+            "agent": "risk_cost"
+          },
+          {
+            "step": 3,
+            "kind": "TOOL_CALL",
+            "agent": "risk_cost"
+          },
+          {
+            "step": 4,
+            "kind": "TOOL_RESULT",
+            "agent": "risk_cost"
+          }
+        ],
+        "evidence": {},
+        "telemetry": {
+          "logical_llm_invocations": 1,
+          "provider_attempts": 2,
+          "repair_attempts": 1,
+          "reported_tokens": {
+            "prompt_tokens": 6098,
+            "completion_tokens": 4205,
+            "total_tokens": 10303
+          },
+          "usage_complete": true,
+          "api_cost": null,
+          "campaign_costs_separate": true,
+          "search_attempts": 0,
+          "image_attempts": 0,
+          "agent_invocations": 0,
+          "research_iterations": 0,
+          "strategy_refinement_rounds": 0,
+          "review_rounds": 1,
+          "creative_refinement_rounds": 0,
+          "support_reroutes": 0,
+          "revision_rounds": 0,
+          "failure_events": 0,
+          "duration_ms": 73162.423,
+          "termination_reason": "RUNNING",
+          "controls": {
+            "max_provider_requests": 4,
+            "max_completion_tokens": 4000,
+            "min_request_interval_seconds": 0.0,
+            "deadline_seconds": 360.0,
+            "max_context_chars": 48000,
+            "carry_evidence_records": 6,
+            "carry_evidence_chars": 6000
+          }
+        },
+        "outcome": "NEED_REVISION"
+      },
+      "execution_usage": {
+        "physical_attempts": 2,
+        "repair_attempts": 1,
+        "logical_calls": 1,
+        "reported_tokens": {
+          "prompt_tokens": 6098,
+          "completion_tokens": 4205,
+          "total_tokens": 10303
+        },
+        "usage_complete": true,
+        "conservative_charge_tokens": 10303,
+        "request_latency_ms": 14448.869999999999
+      },
+      "schema_requests": [
+        {
+          "schema": "AgentResult",
+          "schema_sha256": "5478de08df5c967d4c3648f6974f6bf4bd9b0c161f572ebb44a7f1fc0ba3397b",
+          "schema_mode": "best-effort",
+          "request_stage": "initial"
+        },
+        {
+          "schema": "AgentResult",
+          "schema_sha256": "5478de08df5c967d4c3648f6974f6bf4bd9b0c161f572ebb44a7f1fc0ba3397b",
+          "schema_mode": "best-effort",
+          "request_stage": "repair"
+        }
+      ],
+      "output_validations": [
+        "{\"outcome\": \"invalid\", \"category\": \"semantic_validation\", \"errors\": [{\"code\": \"value_error\", \"path\": [\"review\"], \"category\": \"semantic_validation\"}]}",
+        "{\"outcome\": \"valid\", \"category\": null, \"errors\": []}"
+      ],
+      "decision_validation_metadata": []
+    }
+  ]
+}
