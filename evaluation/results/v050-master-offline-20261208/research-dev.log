@@ -1,0 +1,2 @@
+{"mode": "offline scripted fixtures — not evidence of LLM intelligence", "split": "dev", "cases": 12, "fixture_expectations_passed": 12, "live_calls": 0}
+{"offline_guard": true, "external_network_attempts": 0, "protected_assets_verified": true, "exit_code": 0, "runtime_directory": "/tmp/cs311-offline-6if2c45u"}

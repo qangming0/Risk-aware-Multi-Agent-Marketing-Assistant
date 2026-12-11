@@ -1,0 +1,222 @@
+{
+  "unit": "f8aaff27cd3f97b8bf7c37c8",
+  "case_id": "SYS02",
+  "configuration": "agentic",
+  "repetition": 0,
+  "status": "incomplete",
+  "error": null,
+  "result": {
+    "case_id": "SYS02",
+    "config": {
+      "architecture": "agentic",
+      "protocol": "matched",
+      "provider": "groq",
+      "policy": {
+        "research_refinement": true,
+        "cross_agent_feedback": true,
+        "dynamic_support": true
+      },
+      "limits": {
+        "llm": 4,
+        "image": 0,
+        "search": 5
+      },
+      "controls": {
+        "max_provider_requests": 5,
+        "max_completion_tokens": 4000,
+        "min_request_interval_seconds": 0.0,
+        "deadline_seconds": 540.0,
+        "max_context_chars": 48000,
+        "carry_evidence_records": 6,
+        "carry_evidence_chars": 6000
+      }
+    },
+    "answer": {
+      "outcome": "PARTIAL",
+      "text": "Chưa hoàn thành/không hợp lệ: strategy; content. Không xem phương án này là đã được duyệt.",
+      "assumptions": [],
+      "evidence_refs": [],
+      "costs": [],
+      "unknowns": [],
+      "limitations": []
+    },
+    "metrics": {
+      "common": {
+        "contract_valid": true,
+        "scope_compliance": null,
+        "evidence_reference_integrity": true,
+        "budget_compliance": true,
+        "unknown_cost_preservation": null,
+        "clarification_correctness": null,
+        "assumption_reporting": null,
+        "constraint_compliance": null,
+        "required_information_coverage": null,
+        "error_recovery": null,
+        "completion_expectation": null
+      },
+      "mechanisms": {
+        "delegations": 1,
+        "support_reroutes": 0,
+        "research_refinements": 0,
+        "revisions": 0,
+        "bounded_termination": true
+      }
+    },
+    "telemetry": {
+      "logical_llm_invocations": 2,
+      "provider_attempts": null,
+      "repairs": null,
+      "search_attempts": 0,
+      "image_attempts": 0,
+      "agent_invocations": 1,
+      "delegations": 1,
+      "support_reroutes": 0,
+      "research_refinements": 0,
+      "revisions": 0,
+      "duration_ms": 136013.877,
+      "tokens": null,
+      "termination_reason": "PARTIAL",
+      "failures": 1
+    },
+    "semantic_review": {
+      "reviewer": null,
+      "intent_alignment": null,
+      "factual_grounding": null,
+      "evidence_relevance": null,
+      "decision_quality": null,
+      "strategy_feasibility": null,
+      "assumption_quality": null,
+      "budget_realism": null,
+      "risk_coverage": null,
+      "creative_alignment": null,
+      "usefulness": null,
+      "notes": ""
+    },
+    "events": [
+      {
+        "step": 1,
+        "kind": "EXECUTION_POLICY",
+        "agent": "system",
+        "detail": "{\"research_refinement\":true,\"cross_agent_feedback\":true,\"dynamic_support\":true}"
+      },
+      {
+        "step": 2,
+        "kind": "ANALYZE",
+        "agent": "coordinator",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "kind": "ANALYSIS_READY",
+        "agent": "coordinator",
+        "detail": "Eight requirement boxes validated"
+      },
+      {
+        "step": 4,
+        "kind": "DELEGATE",
+        "agent": "strategy",
+        "detail": "strategy"
+      },
+      {
+        "step": 5,
+        "kind": "AGENT_FAILED",
+        "agent": "strategy",
+        "detail": "ProviderError"
+      },
+      {
+        "step": 6,
+        "kind": "DEPENDENCY_BLOCKED",
+        "agent": "system",
+        "detail": ""
+      },
+      {
+        "step": 7,
+        "kind": "FINALIZE",
+        "agent": "coordinator",
+        "detail": "PARTIAL"
+      },
+      {
+        "step": 8,
+        "kind": "TURN_STOP",
+        "agent": "system",
+        "detail": "PARTIAL"
+      }
+    ]
+  },
+  "review_answer": {
+    "outcome": "PARTIAL",
+    "text": "Chưa hoàn thành/không hợp lệ: strategy; content. Không xem phương án này là đã được duyệt.",
+    "assumptions": [],
+    "evidence_refs": [],
+    "costs": [],
+    "unknowns": [],
+    "limitations": []
+  },
+  "runtime_input": {
+    "query": "Viết caption giới thiệu cà phê",
+    "history": [],
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch."
+      ],
+      "budget_vnd": null,
+      "evidence": {}
+    }
+  },
+  "evidence": {},
+  "artifact": "units/f8aaff27cd3f97b8bf7c37c8.attempt-0001.json",
+  "request_ids": [
+    22,
+    23,
+    24
+  ],
+  "provider_diagnostics": [],
+  "schema_requests": [
+    {
+      "schema": "Analysis",
+      "schema_sha256": "058589052963c77d79f361eec1524eaea54b03f08b46c8bf709d459b7aeebd54",
+      "schema_mode": "strict",
+      "request_stage": "initial"
+    },
+    {
+      "schema": "AgentResult",
+      "schema_sha256": "11a9b3bcb3ac6dacfc9ae439309391719027204c196ff7d2b6e110ea694c5f53",
+      "schema_mode": "best-effort",
+      "request_stage": "initial"
+    },
+    {
+      "schema": "AgentResult",
+      "schema_sha256": "11a9b3bcb3ac6dacfc9ae439309391719027204c196ff7d2b6e110ea694c5f53",
+      "schema_mode": "best-effort",
+      "request_stage": "repair"
+    }
+  ],
+  "raw_public_outputs": [
+    {
+      "content": "{\"goal\": \"Viết caption giới thiệu cà phê cho quán cà phê\", \"scope\": \"IN_SCOPE\", \"constraints\": [\"Chỉ tư vấn; không thực thi chiến dịch.\"], \"information\": [{\"name\": \"constraint\", \"value\": \"Chỉ tư vấn; không thực thi chiến dịch.\", \"origin\": \"USER\", \"importance\": \"CRITICAL\", \"verification\": \"USER_STATED\", \"reason\": \"User constraint limiting work to advisory only\", \"affected_boxes\": [\"research\", \"strategy\", \"content\", \"image\", \"risk\", \"cost\", \"clarification\", \"direct_response\"], \"decision_impact\": \"BLOCKING\", \"question\": \"\"}], \"assumptions\": [], \"boxes\": [{\"box\": \"research\", \"necessity\": \"NOT_NEEDED\", \"origin\": \"NONE\", \"objective\": \"\", \"reason\": \"\", \"dependencies\": [], \"affects_conclusion\": false}, {\"box\": \"strategy\", \"necessity\": \"RECOMMENDED\", \"origin\": \"IMPLICIT\", \"objective\": \"Xác định tông giọng và thông điệp chính cho caption cà phê\", \"reason\": \"Đảm bảo caption phù hợp với thương hiệu và đối tượng khách hàng\", \"dependencies\": [], \"affects_conclusion\": false}, {\"box\": \"content\", \"necessity\": \"REQUIRED\", \"origin\": \"EXPLICIT\", \"objective\": \"Viết caption ngắn gọn, hấp dẫn giới thiệu cà phê cho quán\", \"reason\": \"Yêu cầu trực tiếp của người dùng\", \"dependencies\": [\"strategy\"], \"affects_conclusion\": false}, {\"box\": \"image\", \"necessity\": \"NOT_NEEDED\", \"origin\": \"NONE\", \"objective\": \"\", \"reason\": \"\", \"dependencies\": [], \"affects_conclusion\": false}, {\"box\": \"risk\", \"necessity\": \"RECOMMENDED\", \"origin\": \"POLICY\", \"objective\": \"Đánh giá rủi ro thương hiệu và tuân thủ nội dung caption\", \"reason\": \"Ngăn ngừa tuyên bố sai lệch hoặc vi phạm quy định\", \"dependencies\": [], \"affects_conclusion\": false}, {\"box\": \"cost\", \"necessity\": \"NOT_NEEDED\", \"origin\": \"NONE\", \"objective\": \"\", \"reason\": \"\", \"dependencies\": [], \"affects_conclusion\": false}, {\"box\": \"clarification\", \"necessity\": \"NOT_NEEDED\", \"origin\": \"NONE\", \"objective\": \"\", \"reason\": \"\", \"dependencies\": [], \"affects_conclusion\": false}, {\"box\": \"direct_response\", \"necessity\": \"REQUIRED\", \"origin\": \"EXPLICIT\", \"objective\": \"Cung cấp caption đã viết cho người dùng\", \"reason\": \"Trả lời yêu cầu viết caption\", \"dependencies\": [\"content\"], \"affects_conclusion\": false}], \"blocking_question\": \"\", \"budget_vnd\": null, \"material_risk\": false}",
+      "validation": "{\"outcome\": \"valid\", \"category\": null, \"errors\": []}"
+    },
+    {
+      "content": "{\"status\": \"COMPLETED\", \"text\": \"Đối với yêu cầu viết caption giới thiệu cà phê, chúng tôi đề xuất ba hướng tông giọng: ấm áp cộng đồng, sang trọng nghệ nhân, và năng động trẻ trung. Dựa trên mục tiêu tạo cảm giác thân thiện và phù hợp với khách hàng địa phương, chúng tôi chọn hướng ấm áp cộng đồng làm lựa chọn ưu tiên.\", \"assumptions\": [], \"risks\": [{\"issue\": \"Rủi ro tông giọng không phù hợp với đối tượng khách hàng\", \"level\": \"MEDIUM\", \"mitigation\": \"Thực hiện khảo sát phản hồi ngắn hạn trước khi đăng caption\"}], \"costs\": [], \"evidence_refs\": [], \"requested_boxes\": [\"strategy\"], \"revision_target\": null, \"feedback\": \"COMPLETED\", \"material_risk\": false, \"assessment\": \"ACCEPTABLE\", \"image_prompt\": \"\", \"artifact_path\": \"\", \"support_requests\": [], \"reassessment_required\": false, \"research\": null, \"strategy\": {\"plan\": {\"objective\": \"Xác định tông giọng và thông điệp chính cho caption cà phê\", \"constraints\": [\"Chỉ tư vấn; không thực thi chiến dịch.\"], \"options\": [{\"id\": \"warm_community\", \"approach\": \"Tông giọng ấm áp, thân thiện, nhấn mạnh không gian cộng đồng và sự gắn kết\", \"tradeoffs\": [\"Có thể không thu hút khách hàng muốn trải nghiệm cao cấp\"], \"requirements\": [\"Cần mô tả cảm giác ấm áp và sự chào đón\"], \"costs\": [], \"evidence_refs\": [], \"feasibility\": \"FEASIBLE\", \"limitations\": [\"Chỉ dùng cho đối tượng khách hàng địa phương\"]}, {\"id\": \"artisan_premium\", \"approach\": \"Tông giọng sang trọng, nhấn mạnh quy trình rang xay và nguồn gốc hạt cà phê\", \"tradeoffs\": [\"Có thể cảm giác quá xa vời với khách hàng bình dân\"], \"requirements\": [\"Cần thông tin chi tiết về nguồn gốc hạt\"], \"costs\": [], \"evidence_refs\": [], \"feasibility\": \"FEASIBLE\", \"limitations\": [\"Cần thông tin nguồn gốc thực tế\"]}, {\"id\": \"trendy_youth\", \"approach\": \"Tông giọng năng động, trẻ trung, sử dụng ngôn ngữ hiện đại và xu hướng mạng xã hội\", \"tradeoffs\": [\"Rủi ro mất đi cảm giác truyền thống của quán\"], \"requirements\": [\"Cần hiểu phong cách trang trí và âm nhạc\"], \"costs\": [], \"evidence_refs\": [], \"feasibility\": \"FEASIBLE\", \"limitations\": [\"Phù hợp với đối tượng trẻ tuổi\"]}], \"unknowns\": []}, \"decision\": {\"affected_decision\": \"tone_and_message_selection\", \"rationale\": \"Tone ấm áp phù hợp với khách hàng địa phương và tạo cảm giác thân thiện, đáp ứng mục tiêu quảng bá quán một cách gần gũi.\", \"selected_option_id\": \"warm_community\"}, \"assessment\": {\"sufficiency\": \"SUFFICIENT\", \"confidence\": \"HIGH\", \"issues\": [], \"refinement_justified\": false, \"refinement_reason\": \"\", \"termination_reason\": \"Chiến lược đã hoàn thành\"}, \"support\": [], \"assumptions\": [], \"limitations\": [\"Chỉ tư vấn; không thực thi chiến dịch.\"], \"revision_reason\": \"\"}, \"review\": null, \"creative\": null}",
+      "validation": "{\"outcome\": \"invalid\", \"category\": \"semantic_validation\", \"errors\": [{\"code\": \"value_error\", \"path\": [], \"category\": \"semantic_validation\", \"constraint\": \"support_consistency\", \"repair_instruction\": \"requested_boxes lists additional work requests, not the currently assigned task. For COMPLETED with no additional support needed, return requested_boxes=[], support_requests=[], reassessment_required=false. Genuine support fields require NEED_SUPPORT and an actionable reason. Do not merely change status to justify listing the current task; preserve the actual work decision.\"}]}"
+    },
+    {
+      "content": "{\"status\": \"COMPLETED\", \"text\": \"Cung cấp khung chiến lược để xác định tông giọng và thông điệp chính cho caption giới thiệu cà phê của quán, kèm các lựa chọn cụ thể và các yếu tố cần lưu ý.\", \"assumptions\": [\"Không có thông tin chi tiết về thương hiệu, phong cách hiện tại của quán hoặc đối tượng khách hàng mục tiêu.\"], \"risks\": [], \"costs\": [], \"evidence_refs\": [], \"requested_boxes\": [], \"revision_target\": null, \"feedback\": \"COMPLETED\", \"material_risk\": false, \"assessment\": \"ACCEPTABLE\", \"image_prompt\": \"\", \"artifact_path\": \"\", \"support_requests\": [], \"reassessment_required\": false, \"research\": null, \"strategy\": {\"plan\": {\"objective\": \"Xác định tông giọng và thông điệp chính cho caption cà phê\", \"constraints\": [\"Chỉ tư vấn; không thực thi chiến dịch.\"], \"options\": [{\"id\": \"opt1\", \"approach\": \"Tông giọng ấm áp, thân thiện, tập trung vào hương thơm và cảm giác thư giãn khi thưởng thức cà phê.\", \"tradeoffs\": [\"Có thể không thu hút khách trẻ tuổi ưa sự năng động\"], \"requirements\": [], \"costs\": [], \"evidence_refs\": [], \"feasibility\": \"FEASIBLE\", \"limitations\": [\"Cần phù hợp với hình ảnh hiện tại của quán nếu đã có branding\"]}, {\"id\": \"opt2\", \"approach\": \"Tông giọng năng động, hiện đại, nhấn mạnh vào chất lượng specialty và trải nghiệm mới lạ.\", \"tradeoffs\": [\"Có thể cảm giác quá trẻ trung đối với khách trung niên\"], \"requirements\": [], \"costs\": [], \"evidence_refs\": [], \"feasibility\": \"FEASIBLE\", \"limitations\": [\"Cần đảm bảo nguồn cung cấp specialty coffee ổn định\"]}], \"unknowns\": []}, \"decision\": {\"affected_decision\": \"tone_and_message\", \"rationale\": \"Cung cấp các lựa chọn để khách hàng tự lựa chọn phù hợp với thương hiệu và đối tượng mục tiêu\", \"selected_option_id\": null}, \"assessment\": {\"sufficiency\": \"SUFFICIENT\", \"confidence\": \"HIGH\", \"issues\": [], \"refinement_justified\": false, \"refinement_reason\": \"\", \"termination_reason\": \"Kết thúc cung cấp khung chiến lược\"}, \"assumptions\": [\"Không có thông tin chi tiết về thương hiệu, phong cách hiện tại của quán hoặc đối tượng khách hàng mục tiêu.\"], \"limitations\": [\"Thiếu dữ liệu về branding và khách hàng mục tiêu có thể ảnh hưởng đến độ phù hợp của tông giọng\"], \"support\": [], \"revision_reason\": \"\"}, \"review\": null, \"creative\": null}",
+      "validation": "{\"outcome\": \"invalid\", \"category\": \"semantic_validation\", \"errors\": [{\"code\": \"value_error\", \"path\": [\"strategy\"], \"category\": \"semantic_validation\", \"constraint\": \"strategy_sufficiency\", \"repair_instruction\": \"StrategyReport SUFFICIENT requires a selected_option_id referencing an existing non-INFEASIBLE option, empty plan.unknowns, empty assessment.issues and empty support. Keep the selection, sufficiency, top-level status, feedback and support routing consistent. Preserve unresolved information honestly; do not merely change labels, invent facts or delete real gaps to pass validation.\"}]}"
+    }
+  ],
+  "execution_usage": {
+    "physical_attempts": 3,
+    "repair_attempts": 1,
+    "logical_calls": 2,
+    "reported_tokens": {
+      "prompt_tokens": 8516,
+      "completion_tokens": 5774,
+      "total_tokens": 14290
+    },
+    "usage_complete": true,
+    "conservative_charge_tokens": 14290,
+    "request_latency_ms": 17829.908
+  }
+}

@@ -1,0 +1,13 @@
+id,split,provider,model,status,structured_valid,latency_ms,failure_categories,error_category,http_status,retry_after_seconds,initial_validation_category,final_validation_outcome,repair_attempted,repair_rate_limited,pacing_wait_ms,request_processing_latency_ms,api_diagnostics
+held-29,held_out,mock,,valid,True,0.68,context_preservation;requirement_classification,,,,,valid,False,False,0,,[]
+held-30,held_out,mock,,valid,True,0.212,fact_classification,,,,,valid,False,False,0,,[]
+held-31,held_out,mock,,valid,True,0.152,alternative_justification;requirement_classification;risk_detection,,,,,valid,False,False,0,,[]
+held-32,held_out,mock,,valid,True,0.148,fact_classification;requirement_classification,,,,,valid,False,False,0,,[]
+held-33,held_out,mock,,valid,True,0.158,alternative_justification;fact_classification;requirement_classification,,,,,valid,False,False,0,,[]
+held-34,held_out,mock,,valid,True,0.424,requirement_classification,,,,,valid,False,False,0,,[]
+held-35,held_out,mock,,valid,True,0.249,alternative_justification;context_preservation;requirement_classification,,,,,valid,False,False,0,,[]
+held-36,held_out,mock,,valid,True,0.141,alternative_justification;clarification;requirement_classification,,,,,valid,False,False,0,,[]
+held-37,held_out,mock,,valid,True,0.15,alternative_justification;scope,,,,,valid,False,False,0,,[]
+held-38,held_out,mock,,valid,True,0.138,requirement_classification;scope,,,,,valid,False,False,0,,[]
+held-39,held_out,mock,,valid,True,0.221,requirement_classification,,,,,valid,False,False,0,,[]
+held-40,held_out,mock,,valid,True,0.162,,,,,,valid,False,False,0,,[]

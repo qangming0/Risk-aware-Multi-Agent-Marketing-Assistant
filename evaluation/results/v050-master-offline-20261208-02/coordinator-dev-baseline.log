@@ -1,0 +1,2 @@
+{"provider": "mock", "model": null, "selected": 28, "attempted": 28, "valid": 28, "macro_f1": 0.5732674938803073, "api_calls": 0, "output": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/coordinator-dev-baseline"}
+{"offline_guard": true, "external_network_attempts": 0, "protected_assets_verified": true, "exit_code": 0, "runtime_directory": "/tmp/cs311-offline-6x5x2yy9"}

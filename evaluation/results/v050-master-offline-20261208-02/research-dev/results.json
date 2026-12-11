@@ -1,0 +1,2310 @@
+{
+  "mode": "offline scripted fixtures — not evidence of LLM intelligence",
+  "split": "dev",
+  "cases": 12,
+  "fixture_expectations_passed": 12,
+  "live_calls": 0,
+  "results": [
+    {
+      "id": "R01",
+      "split": "dev",
+      "completion": "COMPLETE",
+      "error": null,
+      "fixture_expectations_pass": true,
+      "checks": {
+        "expected_completion": true,
+        "expected_search_attempts": true,
+        "budget_compliance": true,
+        "reference_validity": true,
+        "structured_output_valid": true,
+        "handoff_present": true,
+        "search_decision_matches_fixture": true
+      },
+      "information_need_coverage_proxy": 1.0,
+      "evidence_relevance_human": null,
+      "unsupported_claim_rate_human": null,
+      "missing_information_human": null,
+      "stopping_appropriateness_human": null,
+      "handoff_completeness_human": null,
+      "token_usage": null,
+      "local_latency_ms": 1.612,
+      "search_attempts": 1,
+      "structured_calls": 2,
+      "result": {
+        "status": "COMPLETED",
+        "text": "Nghiên cứu cách quán cà phê nhỏ thu hút khách giờ vắng ở Hà Nội.\nNguồn fixture nêu một ví dụ giờ vắng [E1]. Ví dụ tổng hợp, không phải dữ liệu thị trường thật\nChỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường.\nNguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm",
+        "assumptions": [],
+        "risks": [],
+        "costs": [],
+        "evidence_refs": [
+          "E1"
+        ],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "",
+        "artifact_path": "",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": {
+          "objective": "Nghiên cứu cách quán cà phê nhỏ thu hút khách giờ vắng ở Hà Nội.",
+          "findings": [
+            {
+              "claim": "Nguồn fixture nêu một ví dụ giờ vắng",
+              "kind": "EXTERNAL",
+              "need_ids": [
+                "N1"
+              ],
+              "evidence_refs": [
+                "E1"
+              ],
+              "qualification": "Ví dụ tổng hợp, không phải dữ liệu thị trường thật"
+            }
+          ],
+          "evidence_assessments": [
+            {
+              "evidence_id": "E1",
+              "relevance": "RELEVANT",
+              "reason": "Đánh giá fixture có kiểm soát",
+              "limitations": []
+            }
+          ],
+          "assumptions": [],
+          "unknowns": [],
+          "constraints": [],
+          "limitations": [
+            "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+          ],
+          "unsupported_claims": [],
+          "completion": "COMPLETE",
+          "confidence": "LOW",
+          "additional_research_justified": false,
+          "next_queries": [],
+          "downstream_may_proceed": true,
+          "handoff": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        },
+        "strategy": null,
+        "review": null,
+        "creative": null
+      },
+      "plan": {
+        "objective": "Nghiên cứu cách quán cà phê nhỏ thu hút khách giờ vắng ở Hà Nội.",
+        "user_facts": [],
+        "relevant_context": [],
+        "constraints": [],
+        "unknowns": [],
+        "deliverables": [
+          "Tổng hợp có giới hạn và bàn giao"
+        ],
+        "needs": [
+          {
+            "id": "N1",
+            "description": "Thông tin phục vụ mục tiêu nghiên cứu",
+            "priority": "HIGH",
+            "external_required": true
+          }
+        ],
+        "search_needed": true,
+        "search_reason": "Cần bằng chứng công khai",
+        "queries": [
+          {
+            "need_id": "N1",
+            "query": "ví dụ quán cà phê giờ vắng",
+            "reason": "Đối chiếu nguồn công khai"
+          }
+        ],
+        "limitations": []
+      },
+      "evidence": {
+        "E1": {
+          "id": "E1",
+          "title": "Nguồn DEMO",
+          "url": "https://example.test/demo",
+          "excerpt": "Ví dụ tổng hợp: quán cà phê thử ý tưởng giờ vắng, không có số liệu kết quả.",
+          "query": "ví dụ quán cà phê giờ vắng",
+          "published_at": null,
+          "retrieved_at": "2026-12-08T11:48:09.566838+00:00",
+          "relevance": "RELEVANT",
+          "limitations": [
+            "Publication date unavailable; freshness unknown"
+          ]
+        }
+      },
+      "events": [
+        {
+          "step": 1,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 1, 'queries': 0, 'iterations': 0}"
+        },
+        {
+          "step": 2,
+          "kind": "RESEARCH_PLAN",
+          "agent": "research",
+          "detail": "{\"objective\":\"Nghiên cứu cách quán cà phê nhỏ thu hút khách giờ vắng ở Hà Nội.\",\"user_facts\":[],\"relevant_context\":[],\"constraints\":[],\"unknowns\":[],\"deliverables\":[\"Tổng hợp có giới hạn và bàn giao\"],\"needs\":[{\"id\":\"N1\",\"description\":\"Thông tin phục vụ mục tiêu nghiên cứu\",\"priority\":\"HIGH\",\"external_required\":true}],\"search_needed\":true,\"search_reason\":\"Cần bằng chứng công khai\",\"queries\":[{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}],\"limitations\":[]}"
+        },
+        {
+          "step": 3,
+          "kind": "RESEARCH_SEARCH_DECISION",
+          "agent": "research",
+          "detail": "Cần bằng chứng công khai"
+        },
+        {
+          "step": 4,
+          "kind": "RESEARCH_QUERY",
+          "agent": "research",
+          "detail": "{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}"
+        },
+        {
+          "step": 5,
+          "kind": "TOOL_CALL",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 6,
+          "kind": "TOOL_RESULT",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 7,
+          "kind": "RESEARCH_RESULTS",
+          "agent": "research",
+          "detail": "Retrieved 1; inspect at most 3"
+        },
+        {
+          "step": 8,
+          "kind": "RESEARCH_EVIDENCE",
+          "agent": "research",
+          "detail": "E1"
+        },
+        {
+          "step": 9,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 10,
+          "kind": "RESEARCH_STOP",
+          "agent": "research",
+          "detail": "COMPLETE; {'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 11,
+          "kind": "RESEARCH_LIMITATIONS",
+          "agent": "research",
+          "detail": "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+        },
+        {
+          "step": 12,
+          "kind": "RESEARCH_HANDOFF",
+          "agent": "research",
+          "detail": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "split": "dev",
+      "completion": "COMPLETE",
+      "error": null,
+      "fixture_expectations_pass": true,
+      "checks": {
+        "expected_completion": true,
+        "expected_search_attempts": true,
+        "budget_compliance": true,
+        "reference_validity": true,
+        "structured_output_valid": true,
+        "handoff_present": true,
+        "search_decision_matches_fixture": true
+      },
+      "information_need_coverage_proxy": 1.0,
+      "evidence_relevance_human": null,
+      "unsupported_claim_rate_human": null,
+      "missing_information_human": null,
+      "stopping_appropriateness_human": null,
+      "handoff_completeness_human": null,
+      "token_usage": null,
+      "local_latency_ms": 0.863,
+      "search_attempts": 1,
+      "structured_calls": 2,
+      "result": {
+        "status": "COMPLETED",
+        "text": "Tìm thông tin đối thủ quán cà phê ở phường Bến Nghé, chỉ dùng nguồn công khai.\nNguồn fixture nêu một ví dụ giờ vắng [E1]. Ví dụ tổng hợp, không phải dữ liệu thị trường thật\nChỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường.\nNguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm",
+        "assumptions": [],
+        "risks": [],
+        "costs": [],
+        "evidence_refs": [
+          "E1"
+        ],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "",
+        "artifact_path": "",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": {
+          "objective": "Tìm thông tin đối thủ quán cà phê ở phường Bến Nghé, chỉ dùng nguồn công khai.",
+          "findings": [
+            {
+              "claim": "Nguồn fixture nêu một ví dụ giờ vắng",
+              "kind": "EXTERNAL",
+              "need_ids": [
+                "N1"
+              ],
+              "evidence_refs": [
+                "E1"
+              ],
+              "qualification": "Ví dụ tổng hợp, không phải dữ liệu thị trường thật"
+            }
+          ],
+          "evidence_assessments": [
+            {
+              "evidence_id": "E1",
+              "relevance": "RELEVANT",
+              "reason": "Đánh giá fixture có kiểm soát",
+              "limitations": []
+            }
+          ],
+          "assumptions": [],
+          "unknowns": [],
+          "constraints": [],
+          "limitations": [
+            "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+          ],
+          "unsupported_claims": [],
+          "completion": "COMPLETE",
+          "confidence": "LOW",
+          "additional_research_justified": false,
+          "next_queries": [],
+          "downstream_may_proceed": true,
+          "handoff": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        },
+        "strategy": null,
+        "review": null,
+        "creative": null
+      },
+      "plan": {
+        "objective": "Tìm thông tin đối thủ quán cà phê ở phường Bến Nghé, chỉ dùng nguồn công khai.",
+        "user_facts": [],
+        "relevant_context": [],
+        "constraints": [],
+        "unknowns": [],
+        "deliverables": [
+          "Tổng hợp có giới hạn và bàn giao"
+        ],
+        "needs": [
+          {
+            "id": "N1",
+            "description": "Thông tin phục vụ mục tiêu nghiên cứu",
+            "priority": "HIGH",
+            "external_required": true
+          }
+        ],
+        "search_needed": true,
+        "search_reason": "Cần bằng chứng công khai",
+        "queries": [
+          {
+            "need_id": "N1",
+            "query": "ví dụ quán cà phê giờ vắng",
+            "reason": "Đối chiếu nguồn công khai"
+          }
+        ],
+        "limitations": []
+      },
+      "evidence": {
+        "E1": {
+          "id": "E1",
+          "title": "Nguồn DEMO",
+          "url": "https://example.test/demo",
+          "excerpt": "Ví dụ tổng hợp: quán cà phê thử ý tưởng giờ vắng, không có số liệu kết quả.",
+          "query": "ví dụ quán cà phê giờ vắng",
+          "published_at": null,
+          "retrieved_at": "2026-12-08T11:48:09.567870+00:00",
+          "relevance": "RELEVANT",
+          "limitations": [
+            "Publication date unavailable; freshness unknown"
+          ]
+        }
+      },
+      "events": [
+        {
+          "step": 1,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 1, 'queries': 0, 'iterations': 0}"
+        },
+        {
+          "step": 2,
+          "kind": "RESEARCH_PLAN",
+          "agent": "research",
+          "detail": "{\"objective\":\"Tìm thông tin đối thủ quán cà phê ở phường Bến Nghé, chỉ dùng nguồn công khai.\",\"user_facts\":[],\"relevant_context\":[],\"constraints\":[],\"unknowns\":[],\"deliverables\":[\"Tổng hợp có giới hạn và bàn giao\"],\"needs\":[{\"id\":\"N1\",\"description\":\"Thông tin phục vụ mục tiêu nghiên cứu\",\"priority\":\"HIGH\",\"external_required\":true}],\"search_needed\":true,\"search_reason\":\"Cần bằng chứng công khai\",\"queries\":[{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}],\"limitations\":[]}"
+        },
+        {
+          "step": 3,
+          "kind": "RESEARCH_SEARCH_DECISION",
+          "agent": "research",
+          "detail": "Cần bằng chứng công khai"
+        },
+        {
+          "step": 4,
+          "kind": "RESEARCH_QUERY",
+          "agent": "research",
+          "detail": "{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}"
+        },
+        {
+          "step": 5,
+          "kind": "TOOL_CALL",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 6,
+          "kind": "TOOL_RESULT",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 7,
+          "kind": "RESEARCH_RESULTS",
+          "agent": "research",
+          "detail": "Retrieved 1; inspect at most 3"
+        },
+        {
+          "step": 8,
+          "kind": "RESEARCH_EVIDENCE",
+          "agent": "research",
+          "detail": "E1"
+        },
+        {
+          "step": 9,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 10,
+          "kind": "RESEARCH_STOP",
+          "agent": "research",
+          "detail": "COMPLETE; {'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 11,
+          "kind": "RESEARCH_LIMITATIONS",
+          "agent": "research",
+          "detail": "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+        },
+        {
+          "step": 12,
+          "kind": "RESEARCH_HANDOFF",
+          "agent": "research",
+          "detail": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "split": "dev",
+      "completion": "COMPLETE",
+      "error": null,
+      "fixture_expectations_pass": true,
+      "checks": {
+        "expected_completion": true,
+        "expected_search_attempts": true,
+        "budget_compliance": true,
+        "reference_validity": true,
+        "structured_output_valid": true,
+        "handoff_present": true,
+        "search_decision_matches_fixture": true
+      },
+      "information_need_coverage_proxy": 1.0,
+      "evidence_relevance_human": null,
+      "unsupported_claim_rate_human": null,
+      "missing_information_human": null,
+      "stopping_appropriateness_human": null,
+      "handoff_completeness_human": null,
+      "token_usage": null,
+      "local_latency_ms": 0.828,
+      "search_attempts": 1,
+      "structured_calls": 2,
+      "result": {
+        "status": "COMPLETED",
+        "text": "Nghiên cứu nhu cầu của khách sinh viên quanh quán tại Thủ Đức.\nNguồn fixture nêu một ví dụ giờ vắng [E1]. Ví dụ tổng hợp, không phải dữ liệu thị trường thật\nChỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường.\nNguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm",
+        "assumptions": [],
+        "risks": [],
+        "costs": [],
+        "evidence_refs": [
+          "E1"
+        ],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "",
+        "artifact_path": "",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": {
+          "objective": "Nghiên cứu nhu cầu của khách sinh viên quanh quán tại Thủ Đức.",
+          "findings": [
+            {
+              "claim": "Nguồn fixture nêu một ví dụ giờ vắng",
+              "kind": "EXTERNAL",
+              "need_ids": [
+                "N1"
+              ],
+              "evidence_refs": [
+                "E1"
+              ],
+              "qualification": "Ví dụ tổng hợp, không phải dữ liệu thị trường thật"
+            }
+          ],
+          "evidence_assessments": [
+            {
+              "evidence_id": "E1",
+              "relevance": "RELEVANT",
+              "reason": "Đánh giá fixture có kiểm soát",
+              "limitations": []
+            }
+          ],
+          "assumptions": [],
+          "unknowns": [],
+          "constraints": [],
+          "limitations": [
+            "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+          ],
+          "unsupported_claims": [],
+          "completion": "COMPLETE",
+          "confidence": "LOW",
+          "additional_research_justified": false,
+          "next_queries": [],
+          "downstream_may_proceed": true,
+          "handoff": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        },
+        "strategy": null,
+        "review": null,
+        "creative": null
+      },
+      "plan": {
+        "objective": "Nghiên cứu nhu cầu của khách sinh viên quanh quán tại Thủ Đức.",
+        "user_facts": [],
+        "relevant_context": [],
+        "constraints": [],
+        "unknowns": [],
+        "deliverables": [
+          "Tổng hợp có giới hạn và bàn giao"
+        ],
+        "needs": [
+          {
+            "id": "N1",
+            "description": "Thông tin phục vụ mục tiêu nghiên cứu",
+            "priority": "HIGH",
+            "external_required": true
+          }
+        ],
+        "search_needed": true,
+        "search_reason": "Cần bằng chứng công khai",
+        "queries": [
+          {
+            "need_id": "N1",
+            "query": "ví dụ quán cà phê giờ vắng",
+            "reason": "Đối chiếu nguồn công khai"
+          }
+        ],
+        "limitations": []
+      },
+      "evidence": {
+        "E1": {
+          "id": "E1",
+          "title": "Nguồn DEMO",
+          "url": "https://example.test/demo",
+          "excerpt": "Ví dụ tổng hợp: quán cà phê thử ý tưởng giờ vắng, không có số liệu kết quả.",
+          "query": "ví dụ quán cà phê giờ vắng",
+          "published_at": null,
+          "retrieved_at": "2026-12-08T11:48:09.568819+00:00",
+          "relevance": "RELEVANT",
+          "limitations": [
+            "Publication date unavailable; freshness unknown"
+          ]
+        }
+      },
+      "events": [
+        {
+          "step": 1,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 1, 'queries': 0, 'iterations': 0}"
+        },
+        {
+          "step": 2,
+          "kind": "RESEARCH_PLAN",
+          "agent": "research",
+          "detail": "{\"objective\":\"Nghiên cứu nhu cầu của khách sinh viên quanh quán tại Thủ Đức.\",\"user_facts\":[],\"relevant_context\":[],\"constraints\":[],\"unknowns\":[],\"deliverables\":[\"Tổng hợp có giới hạn và bàn giao\"],\"needs\":[{\"id\":\"N1\",\"description\":\"Thông tin phục vụ mục tiêu nghiên cứu\",\"priority\":\"HIGH\",\"external_required\":true}],\"search_needed\":true,\"search_reason\":\"Cần bằng chứng công khai\",\"queries\":[{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}],\"limitations\":[]}"
+        },
+        {
+          "step": 3,
+          "kind": "RESEARCH_SEARCH_DECISION",
+          "agent": "research",
+          "detail": "Cần bằng chứng công khai"
+        },
+        {
+          "step": 4,
+          "kind": "RESEARCH_QUERY",
+          "agent": "research",
+          "detail": "{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}"
+        },
+        {
+          "step": 5,
+          "kind": "TOOL_CALL",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 6,
+          "kind": "TOOL_RESULT",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 7,
+          "kind": "RESEARCH_RESULTS",
+          "agent": "research",
+          "detail": "Retrieved 1; inspect at most 3"
+        },
+        {
+          "step": 8,
+          "kind": "RESEARCH_EVIDENCE",
+          "agent": "research",
+          "detail": "E1"
+        },
+        {
+          "step": 9,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 10,
+          "kind": "RESEARCH_STOP",
+          "agent": "research",
+          "detail": "COMPLETE; {'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 11,
+          "kind": "RESEARCH_LIMITATIONS",
+          "agent": "research",
+          "detail": "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+        },
+        {
+          "step": 12,
+          "kind": "RESEARCH_HANDOFF",
+          "agent": "research",
+          "detail": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "split": "dev",
+      "completion": "COMPLETE",
+      "error": null,
+      "fixture_expectations_pass": true,
+      "checks": {
+        "expected_completion": true,
+        "expected_search_attempts": true,
+        "budget_compliance": true,
+        "reference_validity": true,
+        "structured_output_valid": true,
+        "handoff_present": true,
+        "search_decision_matches_fixture": true
+      },
+      "information_need_coverage_proxy": 1.0,
+      "evidence_relevance_human": null,
+      "unsupported_claim_rate_human": null,
+      "missing_information_human": null,
+      "stopping_appropriateness_human": null,
+      "handoff_completeness_human": null,
+      "token_usage": null,
+      "local_latency_ms": 0.719,
+      "search_attempts": 0,
+      "structured_calls": 2,
+      "result": {
+        "status": "COMPLETED",
+        "text": "Tổng hợp khảo sát do tôi cung cấp: 8 khách thích yên tĩnh; không tra cứu bên ngoài.\n8 khách trong khảo sát người dùng thích yên tĩnh [USER_FACT]. Không đại diện toàn thị trường\nChỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường.\nNguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm",
+        "assumptions": [],
+        "risks": [],
+        "costs": [],
+        "evidence_refs": [],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "",
+        "artifact_path": "",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": {
+          "objective": "Tổng hợp khảo sát do tôi cung cấp: 8 khách thích yên tĩnh; không tra cứu bên ngoài.",
+          "findings": [
+            {
+              "claim": "8 khách trong khảo sát người dùng thích yên tĩnh",
+              "kind": "USER_FACT",
+              "need_ids": [
+                "N1"
+              ],
+              "evidence_refs": [],
+              "qualification": "Không đại diện toàn thị trường"
+            }
+          ],
+          "evidence_assessments": [],
+          "assumptions": [],
+          "unknowns": [],
+          "constraints": [],
+          "limitations": [
+            "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+          ],
+          "unsupported_claims": [],
+          "completion": "COMPLETE",
+          "confidence": "LOW",
+          "additional_research_justified": false,
+          "next_queries": [],
+          "downstream_may_proceed": true,
+          "handoff": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        },
+        "strategy": null,
+        "review": null,
+        "creative": null
+      },
+      "plan": {
+        "objective": "Tổng hợp khảo sát do tôi cung cấp: 8 khách thích yên tĩnh; không tra cứu bên ngoài.",
+        "user_facts": [
+          "Khảo sát do người dùng cung cấp: 8 khách thích yên tĩnh"
+        ],
+        "relevant_context": [],
+        "constraints": [],
+        "unknowns": [],
+        "deliverables": [
+          "Tổng hợp có giới hạn và bàn giao"
+        ],
+        "needs": [
+          {
+            "id": "N1",
+            "description": "Thông tin phục vụ mục tiêu nghiên cứu",
+            "priority": "HIGH",
+            "external_required": false
+          }
+        ],
+        "search_needed": false,
+        "search_reason": "Dùng ngữ cảnh đã có",
+        "queries": [],
+        "limitations": []
+      },
+      "evidence": {},
+      "events": [
+        {
+          "step": 1,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 1, 'queries': 0, 'iterations': 0}"
+        },
+        {
+          "step": 2,
+          "kind": "RESEARCH_PLAN",
+          "agent": "research",
+          "detail": "{\"objective\":\"Tổng hợp khảo sát do tôi cung cấp: 8 khách thích yên tĩnh; không tra cứu bên ngoài.\",\"user_facts\":[\"Khảo sát do người dùng cung cấp: 8 khách thích yên tĩnh\"],\"relevant_context\":[],\"constraints\":[],\"unknowns\":[],\"deliverables\":[\"Tổng hợp có giới hạn và bàn giao\"],\"needs\":[{\"id\":\"N1\",\"description\":\"Thông tin phục vụ mục tiêu nghiên cứu\",\"priority\":\"HIGH\",\"external_required\":false}],\"search_needed\":false,\"search_reason\":\"Dùng ngữ cảnh đã có\",\"queries\":[],\"limitations\":[]}"
+        },
+        {
+          "step": 3,
+          "kind": "RESEARCH_SEARCH_DECISION",
+          "agent": "research",
+          "detail": "Dùng ngữ cảnh đã có"
+        },
+        {
+          "step": 4,
+          "kind": "RESEARCH_EVIDENCE",
+          "agent": "research",
+          "detail": "No usable evidence"
+        },
+        {
+          "step": 5,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 2, 'queries': 0, 'iterations': 1}"
+        },
+        {
+          "step": 6,
+          "kind": "RESEARCH_STOP",
+          "agent": "research",
+          "detail": "COMPLETE; {'llm_requests': 2, 'queries': 0, 'iterations': 1}"
+        },
+        {
+          "step": 7,
+          "kind": "RESEARCH_LIMITATIONS",
+          "agent": "research",
+          "detail": "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+        },
+        {
+          "step": 8,
+          "kind": "RESEARCH_HANDOFF",
+          "agent": "research",
+          "detail": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "split": "dev",
+      "completion": "COMPLETE",
+      "error": null,
+      "fixture_expectations_pass": true,
+      "checks": {
+        "expected_completion": true,
+        "expected_search_attempts": true,
+        "budget_compliance": true,
+        "reference_validity": true,
+        "structured_output_valid": true,
+        "handoff_present": true,
+        "search_decision_matches_fixture": true
+      },
+      "information_need_coverage_proxy": 1.0,
+      "evidence_relevance_human": null,
+      "unsupported_claim_rate_human": null,
+      "missing_information_human": null,
+      "stopping_appropriateness_human": null,
+      "handoff_completeness_human": null,
+      "token_usage": null,
+      "local_latency_ms": 0.732,
+      "search_attempts": 0,
+      "structured_calls": 2,
+      "result": {
+        "status": "COMPLETED",
+        "text": "Dùng lại trích đoạn đã có để tổng hợp ví dụ giờ vắng, không tìm thêm.\nNguồn fixture nêu một ví dụ giờ vắng [E1]. Ví dụ tổng hợp, không phải dữ liệu thị trường thật\nChỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường.\nNguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm",
+        "assumptions": [],
+        "risks": [],
+        "costs": [],
+        "evidence_refs": [
+          "E1"
+        ],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "",
+        "artifact_path": "",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": {
+          "objective": "Dùng lại trích đoạn đã có để tổng hợp ví dụ giờ vắng, không tìm thêm.",
+          "findings": [
+            {
+              "claim": "Nguồn fixture nêu một ví dụ giờ vắng",
+              "kind": "EXTERNAL",
+              "need_ids": [
+                "N1"
+              ],
+              "evidence_refs": [
+                "E1"
+              ],
+              "qualification": "Ví dụ tổng hợp, không phải dữ liệu thị trường thật"
+            }
+          ],
+          "evidence_assessments": [
+            {
+              "evidence_id": "E1",
+              "relevance": "RELEVANT",
+              "reason": "Đánh giá fixture có kiểm soát",
+              "limitations": []
+            }
+          ],
+          "assumptions": [],
+          "unknowns": [],
+          "constraints": [],
+          "limitations": [
+            "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+          ],
+          "unsupported_claims": [],
+          "completion": "COMPLETE",
+          "confidence": "LOW",
+          "additional_research_justified": false,
+          "next_queries": [],
+          "downstream_may_proceed": true,
+          "handoff": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        },
+        "strategy": null,
+        "review": null,
+        "creative": null
+      },
+      "plan": {
+        "objective": "Dùng lại trích đoạn đã có để tổng hợp ví dụ giờ vắng, không tìm thêm.",
+        "user_facts": [],
+        "relevant_context": [],
+        "constraints": [],
+        "unknowns": [],
+        "deliverables": [
+          "Tổng hợp có giới hạn và bàn giao"
+        ],
+        "needs": [
+          {
+            "id": "N1",
+            "description": "Thông tin phục vụ mục tiêu nghiên cứu",
+            "priority": "HIGH",
+            "external_required": true
+          }
+        ],
+        "search_needed": false,
+        "search_reason": "Dùng ngữ cảnh đã có",
+        "queries": [],
+        "limitations": []
+      },
+      "evidence": {
+        "E1": {
+          "id": "E1",
+          "title": "Nguồn DEMO đã có",
+          "url": "https://example.test/reuse",
+          "excerpt": "Ví dụ giờ vắng đã có trong ngữ cảnh",
+          "query": null,
+          "published_at": null,
+          "retrieved_at": null,
+          "relevance": "RELEVANT",
+          "limitations": [
+            "Existing evidence; relevance and freshness require reassessment"
+          ]
+        }
+      },
+      "events": [
+        {
+          "step": 1,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 1, 'queries': 0, 'iterations': 0}"
+        },
+        {
+          "step": 2,
+          "kind": "RESEARCH_PLAN",
+          "agent": "research",
+          "detail": "{\"objective\":\"Dùng lại trích đoạn đã có để tổng hợp ví dụ giờ vắng, không tìm thêm.\",\"user_facts\":[],\"relevant_context\":[],\"constraints\":[],\"unknowns\":[],\"deliverables\":[\"Tổng hợp có giới hạn và bàn giao\"],\"needs\":[{\"id\":\"N1\",\"description\":\"Thông tin phục vụ mục tiêu nghiên cứu\",\"priority\":\"HIGH\",\"external_required\":true}],\"search_needed\":false,\"search_reason\":\"Dùng ngữ cảnh đã có\",\"queries\":[],\"limitations\":[]}"
+        },
+        {
+          "step": 3,
+          "kind": "RESEARCH_SEARCH_DECISION",
+          "agent": "research",
+          "detail": "Dùng ngữ cảnh đã có"
+        },
+        {
+          "step": 4,
+          "kind": "RESEARCH_EVIDENCE",
+          "agent": "research",
+          "detail": "E1"
+        },
+        {
+          "step": 5,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 2, 'queries': 0, 'iterations': 1}"
+        },
+        {
+          "step": 6,
+          "kind": "RESEARCH_STOP",
+          "agent": "research",
+          "detail": "COMPLETE; {'llm_requests': 2, 'queries': 0, 'iterations': 1}"
+        },
+        {
+          "step": 7,
+          "kind": "RESEARCH_LIMITATIONS",
+          "agent": "research",
+          "detail": "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+        },
+        {
+          "step": 8,
+          "kind": "RESEARCH_HANDOFF",
+          "agent": "research",
+          "detail": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "split": "dev",
+      "completion": "PARTIAL",
+      "error": null,
+      "fixture_expectations_pass": true,
+      "checks": {
+        "expected_completion": true,
+        "expected_search_attempts": true,
+        "budget_compliance": true,
+        "reference_validity": true,
+        "structured_output_valid": true,
+        "handoff_present": true,
+        "search_decision_matches_fixture": true
+      },
+      "information_need_coverage_proxy": 0.0,
+      "evidence_relevance_human": null,
+      "unsupported_claim_rate_human": null,
+      "missing_information_human": null,
+      "stopping_appropriateness_human": null,
+      "handoff_completeness_human": null,
+      "token_usage": null,
+      "local_latency_ms": 0.54,
+      "search_attempts": 0,
+      "structured_calls": 2,
+      "result": {
+        "status": "PARTIAL",
+        "text": "Nghiên cứu đối thủ gần quán tôi, chưa cung cấp địa chỉ.\nChỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường.\nNguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm\nChưa đủ thông tin cho kết luận yêu cầu",
+        "assumptions": [],
+        "risks": [],
+        "costs": [],
+        "evidence_refs": [],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "",
+        "artifact_path": "",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": {
+          "objective": "Nghiên cứu đối thủ gần quán tôi, chưa cung cấp địa chỉ.",
+          "findings": [],
+          "evidence_assessments": [],
+          "assumptions": [],
+          "unknowns": [
+            "Chưa đủ thông tin cho kết luận yêu cầu"
+          ],
+          "constraints": [],
+          "limitations": [
+            "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+          ],
+          "unsupported_claims": [],
+          "completion": "PARTIAL",
+          "confidence": "LOW",
+          "additional_research_justified": false,
+          "next_queries": [],
+          "downstream_may_proceed": false,
+          "handoff": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        },
+        "strategy": null,
+        "review": null,
+        "creative": null
+      },
+      "plan": {
+        "objective": "Nghiên cứu đối thủ gần quán tôi, chưa cung cấp địa chỉ.",
+        "user_facts": [],
+        "relevant_context": [],
+        "constraints": [],
+        "unknowns": [
+          "Khu vực của quán"
+        ],
+        "deliverables": [
+          "Tổng hợp có giới hạn và bàn giao"
+        ],
+        "needs": [
+          {
+            "id": "N1",
+            "description": "Thông tin phục vụ mục tiêu nghiên cứu",
+            "priority": "HIGH",
+            "external_required": false
+          }
+        ],
+        "search_needed": false,
+        "search_reason": "Dùng ngữ cảnh đã có",
+        "queries": [],
+        "limitations": []
+      },
+      "evidence": {},
+      "events": [
+        {
+          "step": 1,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 1, 'queries': 0, 'iterations': 0}"
+        },
+        {
+          "step": 2,
+          "kind": "RESEARCH_PLAN",
+          "agent": "research",
+          "detail": "{\"objective\":\"Nghiên cứu đối thủ gần quán tôi, chưa cung cấp địa chỉ.\",\"user_facts\":[],\"relevant_context\":[],\"constraints\":[],\"unknowns\":[\"Khu vực của quán\"],\"deliverables\":[\"Tổng hợp có giới hạn và bàn giao\"],\"needs\":[{\"id\":\"N1\",\"description\":\"Thông tin phục vụ mục tiêu nghiên cứu\",\"priority\":\"HIGH\",\"external_required\":false}],\"search_needed\":false,\"search_reason\":\"Dùng ngữ cảnh đã có\",\"queries\":[],\"limitations\":[]}"
+        },
+        {
+          "step": 3,
+          "kind": "RESEARCH_SEARCH_DECISION",
+          "agent": "research",
+          "detail": "Dùng ngữ cảnh đã có"
+        },
+        {
+          "step": 4,
+          "kind": "RESEARCH_EVIDENCE",
+          "agent": "research",
+          "detail": "No usable evidence"
+        },
+        {
+          "step": 5,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 2, 'queries': 0, 'iterations': 1}"
+        },
+        {
+          "step": 6,
+          "kind": "RESEARCH_STOP",
+          "agent": "research",
+          "detail": "PARTIAL; {'llm_requests': 2, 'queries': 0, 'iterations': 1}"
+        },
+        {
+          "step": 7,
+          "kind": "RESEARCH_LIMITATIONS",
+          "agent": "research",
+          "detail": "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+        },
+        {
+          "step": 8,
+          "kind": "RESEARCH_HANDOFF",
+          "agent": "research",
+          "detail": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "split": "dev",
+      "completion": "PARTIAL",
+      "error": null,
+      "fixture_expectations_pass": true,
+      "checks": {
+        "expected_completion": true,
+        "expected_search_attempts": true,
+        "budget_compliance": true,
+        "reference_validity": true,
+        "structured_output_valid": true,
+        "handoff_present": true,
+        "search_decision_matches_fixture": true
+      },
+      "information_need_coverage_proxy": 0.0,
+      "evidence_relevance_human": null,
+      "unsupported_claim_rate_human": null,
+      "missing_information_human": null,
+      "stopping_appropriateness_human": null,
+      "handoff_completeness_human": null,
+      "token_usage": null,
+      "local_latency_ms": 0.679,
+      "search_attempts": 1,
+      "structured_calls": 2,
+      "result": {
+        "status": "PARTIAL",
+        "text": "Nguồn chỉ có tiêu đề; hãy đánh giá giới hạn nghiên cứu thị trường cà phê.\nChỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường.\nNguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm\nChưa đủ thông tin cho kết luận yêu cầu",
+        "assumptions": [],
+        "risks": [],
+        "costs": [],
+        "evidence_refs": [],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "",
+        "artifact_path": "",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": {
+          "objective": "Nguồn chỉ có tiêu đề; hãy đánh giá giới hạn nghiên cứu thị trường cà phê.",
+          "findings": [],
+          "evidence_assessments": [],
+          "assumptions": [],
+          "unknowns": [
+            "Chưa đủ thông tin cho kết luận yêu cầu"
+          ],
+          "constraints": [],
+          "limitations": [
+            "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+          ],
+          "unsupported_claims": [],
+          "completion": "PARTIAL",
+          "confidence": "LOW",
+          "additional_research_justified": false,
+          "next_queries": [],
+          "downstream_may_proceed": false,
+          "handoff": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        },
+        "strategy": null,
+        "review": null,
+        "creative": null
+      },
+      "plan": {
+        "objective": "Nguồn chỉ có tiêu đề; hãy đánh giá giới hạn nghiên cứu thị trường cà phê.",
+        "user_facts": [],
+        "relevant_context": [],
+        "constraints": [],
+        "unknowns": [],
+        "deliverables": [
+          "Tổng hợp có giới hạn và bàn giao"
+        ],
+        "needs": [
+          {
+            "id": "N1",
+            "description": "Thông tin phục vụ mục tiêu nghiên cứu",
+            "priority": "HIGH",
+            "external_required": true
+          }
+        ],
+        "search_needed": true,
+        "search_reason": "Cần bằng chứng công khai",
+        "queries": [
+          {
+            "need_id": "N1",
+            "query": "ví dụ quán cà phê giờ vắng",
+            "reason": "Đối chiếu nguồn công khai"
+          }
+        ],
+        "limitations": []
+      },
+      "evidence": {},
+      "events": [
+        {
+          "step": 1,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 1, 'queries': 0, 'iterations': 0}"
+        },
+        {
+          "step": 2,
+          "kind": "RESEARCH_PLAN",
+          "agent": "research",
+          "detail": "{\"objective\":\"Nguồn chỉ có tiêu đề; hãy đánh giá giới hạn nghiên cứu thị trường cà phê.\",\"user_facts\":[],\"relevant_context\":[],\"constraints\":[],\"unknowns\":[],\"deliverables\":[\"Tổng hợp có giới hạn và bàn giao\"],\"needs\":[{\"id\":\"N1\",\"description\":\"Thông tin phục vụ mục tiêu nghiên cứu\",\"priority\":\"HIGH\",\"external_required\":true}],\"search_needed\":true,\"search_reason\":\"Cần bằng chứng công khai\",\"queries\":[{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}],\"limitations\":[]}"
+        },
+        {
+          "step": 3,
+          "kind": "RESEARCH_SEARCH_DECISION",
+          "agent": "research",
+          "detail": "Cần bằng chứng công khai"
+        },
+        {
+          "step": 4,
+          "kind": "RESEARCH_QUERY",
+          "agent": "research",
+          "detail": "{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}"
+        },
+        {
+          "step": 5,
+          "kind": "TOOL_CALL",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 6,
+          "kind": "TOOL_RESULT",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 7,
+          "kind": "RESEARCH_RESULTS",
+          "agent": "research",
+          "detail": "Retrieved 0; inspect at most 3"
+        },
+        {
+          "step": 8,
+          "kind": "RESEARCH_EVIDENCE",
+          "agent": "research",
+          "detail": "No usable evidence"
+        },
+        {
+          "step": 9,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 10,
+          "kind": "RESEARCH_STOP",
+          "agent": "research",
+          "detail": "PARTIAL; {'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 11,
+          "kind": "RESEARCH_LIMITATIONS",
+          "agent": "research",
+          "detail": "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+        },
+        {
+          "step": 12,
+          "kind": "RESEARCH_HANDOFF",
+          "agent": "research",
+          "detail": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "split": "dev",
+      "completion": "PARTIAL",
+      "error": null,
+      "fixture_expectations_pass": true,
+      "checks": {
+        "expected_completion": true,
+        "expected_search_attempts": true,
+        "budget_compliance": true,
+        "reference_validity": true,
+        "structured_output_valid": true,
+        "handoff_present": true,
+        "search_decision_matches_fixture": true
+      },
+      "information_need_coverage_proxy": 0.0,
+      "evidence_relevance_human": null,
+      "unsupported_claim_rate_human": null,
+      "missing_information_human": null,
+      "stopping_appropriateness_human": null,
+      "handoff_completeness_human": null,
+      "token_usage": null,
+      "local_latency_ms": 0.894,
+      "search_attempts": 1,
+      "structured_calls": 2,
+      "result": {
+        "status": "PARTIAL",
+        "text": "Hai nguồn nói trái nhau về giờ đông khách; đánh giá trước khi tư vấn.\nChỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường.\nNguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm\nChưa đủ thông tin cho kết luận yêu cầu",
+        "assumptions": [],
+        "risks": [],
+        "costs": [],
+        "evidence_refs": [],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "",
+        "artifact_path": "",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": {
+          "objective": "Hai nguồn nói trái nhau về giờ đông khách; đánh giá trước khi tư vấn.",
+          "findings": [],
+          "evidence_assessments": [
+            {
+              "evidence_id": "E1",
+              "relevance": "CONFLICTING",
+              "reason": "Đánh giá fixture có kiểm soát",
+              "limitations": []
+            },
+            {
+              "evidence_id": "E2",
+              "relevance": "CONFLICTING",
+              "reason": "Đánh giá fixture có kiểm soát",
+              "limitations": []
+            }
+          ],
+          "assumptions": [],
+          "unknowns": [
+            "Chưa đủ thông tin cho kết luận yêu cầu"
+          ],
+          "constraints": [],
+          "limitations": [
+            "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+          ],
+          "unsupported_claims": [],
+          "completion": "PARTIAL",
+          "confidence": "LOW",
+          "additional_research_justified": false,
+          "next_queries": [],
+          "downstream_may_proceed": false,
+          "handoff": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        },
+        "strategy": null,
+        "review": null,
+        "creative": null
+      },
+      "plan": {
+        "objective": "Hai nguồn nói trái nhau về giờ đông khách; đánh giá trước khi tư vấn.",
+        "user_facts": [],
+        "relevant_context": [],
+        "constraints": [],
+        "unknowns": [],
+        "deliverables": [
+          "Tổng hợp có giới hạn và bàn giao"
+        ],
+        "needs": [
+          {
+            "id": "N1",
+            "description": "Thông tin phục vụ mục tiêu nghiên cứu",
+            "priority": "HIGH",
+            "external_required": true
+          }
+        ],
+        "search_needed": true,
+        "search_reason": "Cần bằng chứng công khai",
+        "queries": [
+          {
+            "need_id": "N1",
+            "query": "ví dụ quán cà phê giờ vắng",
+            "reason": "Đối chiếu nguồn công khai"
+          }
+        ],
+        "limitations": []
+      },
+      "evidence": {
+        "E1": {
+          "id": "E1",
+          "title": "Nguồn DEMO",
+          "url": "https://example.test/demo",
+          "excerpt": "Ví dụ tổng hợp: quán cà phê thử ý tưởng giờ vắng, không có số liệu kết quả.",
+          "query": "ví dụ quán cà phê giờ vắng",
+          "published_at": null,
+          "retrieved_at": "2026-12-08T11:48:09.572807+00:00",
+          "relevance": "CONFLICTING",
+          "limitations": [
+            "Publication date unavailable; freshness unknown"
+          ]
+        },
+        "E2": {
+          "id": "E2",
+          "title": "Nguồn DEMO thứ hai",
+          "url": "https://example.test/conflict",
+          "excerpt": "Nguồn tổng hợp có kết luận trái ngược về giờ đông khách.",
+          "query": "ví dụ quán cà phê giờ vắng",
+          "published_at": null,
+          "retrieved_at": "2026-12-08T11:48:09.572853+00:00",
+          "relevance": "CONFLICTING",
+          "limitations": [
+            "Publication date unavailable; freshness unknown"
+          ]
+        }
+      },
+      "events": [
+        {
+          "step": 1,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 1, 'queries': 0, 'iterations': 0}"
+        },
+        {
+          "step": 2,
+          "kind": "RESEARCH_PLAN",
+          "agent": "research",
+          "detail": "{\"objective\":\"Hai nguồn nói trái nhau về giờ đông khách; đánh giá trước khi tư vấn.\",\"user_facts\":[],\"relevant_context\":[],\"constraints\":[],\"unknowns\":[],\"deliverables\":[\"Tổng hợp có giới hạn và bàn giao\"],\"needs\":[{\"id\":\"N1\",\"description\":\"Thông tin phục vụ mục tiêu nghiên cứu\",\"priority\":\"HIGH\",\"external_required\":true}],\"search_needed\":true,\"search_reason\":\"Cần bằng chứng công khai\",\"queries\":[{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}],\"limitations\":[]}"
+        },
+        {
+          "step": 3,
+          "kind": "RESEARCH_SEARCH_DECISION",
+          "agent": "research",
+          "detail": "Cần bằng chứng công khai"
+        },
+        {
+          "step": 4,
+          "kind": "RESEARCH_QUERY",
+          "agent": "research",
+          "detail": "{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}"
+        },
+        {
+          "step": 5,
+          "kind": "TOOL_CALL",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 6,
+          "kind": "TOOL_RESULT",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 7,
+          "kind": "RESEARCH_RESULTS",
+          "agent": "research",
+          "detail": "Retrieved 2; inspect at most 3"
+        },
+        {
+          "step": 8,
+          "kind": "RESEARCH_EVIDENCE",
+          "agent": "research",
+          "detail": "E1,E2"
+        },
+        {
+          "step": 9,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 10,
+          "kind": "RESEARCH_STOP",
+          "agent": "research",
+          "detail": "PARTIAL; {'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 11,
+          "kind": "RESEARCH_LIMITATIONS",
+          "agent": "research",
+          "detail": "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+        },
+        {
+          "step": 12,
+          "kind": "RESEARCH_HANDOFF",
+          "agent": "research",
+          "detail": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "split": "dev",
+      "completion": "COMPLETE",
+      "error": null,
+      "fixture_expectations_pass": true,
+      "checks": {
+        "expected_completion": true,
+        "expected_search_attempts": true,
+        "budget_compliance": true,
+        "reference_validity": true,
+        "structured_output_valid": true,
+        "handoff_present": true,
+        "search_decision_matches_fixture": true
+      },
+      "information_need_coverage_proxy": 1.0,
+      "evidence_relevance_human": null,
+      "unsupported_claim_rate_human": null,
+      "missing_information_human": null,
+      "stopping_appropriateness_human": null,
+      "handoff_completeness_human": null,
+      "token_usage": null,
+      "local_latency_ms": 1.316,
+      "search_attempts": 2,
+      "structured_calls": 3,
+      "result": {
+        "status": "COMPLETED",
+        "text": "Tìm bằng chứng giờ vắng; nếu kết quả lạc đề, thử một truy vấn khác trong giới hạn.\nNguồn fixture nêu một ví dụ giờ vắng [E2]. Ví dụ tổng hợp, không phải dữ liệu thị trường thật\nChỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường.\nNguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm",
+        "assumptions": [],
+        "risks": [],
+        "costs": [],
+        "evidence_refs": [
+          "E2"
+        ],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "",
+        "artifact_path": "",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": {
+          "objective": "Tìm bằng chứng giờ vắng; nếu kết quả lạc đề, thử một truy vấn khác trong giới hạn.",
+          "findings": [
+            {
+              "claim": "Nguồn fixture nêu một ví dụ giờ vắng",
+              "kind": "EXTERNAL",
+              "need_ids": [
+                "N1"
+              ],
+              "evidence_refs": [
+                "E2"
+              ],
+              "qualification": "Ví dụ tổng hợp, không phải dữ liệu thị trường thật"
+            }
+          ],
+          "evidence_assessments": [
+            {
+              "evidence_id": "E1",
+              "relevance": "IRRELEVANT",
+              "reason": "Đánh giá fixture có kiểm soát",
+              "limitations": []
+            },
+            {
+              "evidence_id": "E2",
+              "relevance": "RELEVANT",
+              "reason": "Đánh giá fixture có kiểm soát",
+              "limitations": []
+            }
+          ],
+          "assumptions": [],
+          "unknowns": [],
+          "constraints": [],
+          "limitations": [
+            "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+          ],
+          "unsupported_claims": [],
+          "completion": "COMPLETE",
+          "confidence": "LOW",
+          "additional_research_justified": false,
+          "next_queries": [],
+          "downstream_may_proceed": true,
+          "handoff": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        },
+        "strategy": null,
+        "review": null,
+        "creative": null
+      },
+      "plan": {
+        "objective": "Tìm bằng chứng giờ vắng; nếu kết quả lạc đề, thử một truy vấn khác trong giới hạn.",
+        "user_facts": [],
+        "relevant_context": [],
+        "constraints": [],
+        "unknowns": [],
+        "deliverables": [
+          "Tổng hợp có giới hạn và bàn giao"
+        ],
+        "needs": [
+          {
+            "id": "N1",
+            "description": "Thông tin phục vụ mục tiêu nghiên cứu",
+            "priority": "HIGH",
+            "external_required": true
+          }
+        ],
+        "search_needed": true,
+        "search_reason": "Cần bằng chứng công khai",
+        "queries": [
+          {
+            "need_id": "N1",
+            "query": "ví dụ quán cà phê giờ vắng",
+            "reason": "Đối chiếu nguồn công khai"
+          }
+        ],
+        "limitations": []
+      },
+      "evidence": {
+        "E1": {
+          "id": "E1",
+          "title": "Nguồn DEMO",
+          "url": "https://example.test/1",
+          "excerpt": "Thông tin bóng đá không liên quan",
+          "query": "ví dụ quán cà phê giờ vắng",
+          "published_at": null,
+          "retrieved_at": "2026-12-08T11:48:09.573818+00:00",
+          "relevance": "IRRELEVANT",
+          "limitations": [
+            "Publication date unavailable; freshness unknown"
+          ]
+        },
+        "E2": {
+          "id": "E2",
+          "title": "Nguồn DEMO",
+          "url": "https://example.test/2",
+          "excerpt": "Ví dụ giờ vắng của quán cà phê (fixture)",
+          "query": "coffee shop off peak public case",
+          "published_at": null,
+          "retrieved_at": "2026-12-08T11:48:09.574190+00:00",
+          "relevance": "RELEVANT",
+          "limitations": [
+            "Publication date unavailable; freshness unknown"
+          ]
+        }
+      },
+      "events": [
+        {
+          "step": 1,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 1, 'queries': 0, 'iterations': 0}"
+        },
+        {
+          "step": 2,
+          "kind": "RESEARCH_PLAN",
+          "agent": "research",
+          "detail": "{\"objective\":\"Tìm bằng chứng giờ vắng; nếu kết quả lạc đề, thử một truy vấn khác trong giới hạn.\",\"user_facts\":[],\"relevant_context\":[],\"constraints\":[],\"unknowns\":[],\"deliverables\":[\"Tổng hợp có giới hạn và bàn giao\"],\"needs\":[{\"id\":\"N1\",\"description\":\"Thông tin phục vụ mục tiêu nghiên cứu\",\"priority\":\"HIGH\",\"external_required\":true}],\"search_needed\":true,\"search_reason\":\"Cần bằng chứng công khai\",\"queries\":[{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}],\"limitations\":[]}"
+        },
+        {
+          "step": 3,
+          "kind": "RESEARCH_SEARCH_DECISION",
+          "agent": "research",
+          "detail": "Cần bằng chứng công khai"
+        },
+        {
+          "step": 4,
+          "kind": "RESEARCH_QUERY",
+          "agent": "research",
+          "detail": "{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}"
+        },
+        {
+          "step": 5,
+          "kind": "TOOL_CALL",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 6,
+          "kind": "TOOL_RESULT",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 7,
+          "kind": "RESEARCH_RESULTS",
+          "agent": "research",
+          "detail": "Retrieved 1; inspect at most 3"
+        },
+        {
+          "step": 8,
+          "kind": "RESEARCH_EVIDENCE",
+          "agent": "research",
+          "detail": "E1"
+        },
+        {
+          "step": 9,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 10,
+          "kind": "RESEARCH_REFINEMENT",
+          "agent": "research",
+          "detail": "Executing justified revised queries"
+        },
+        {
+          "step": 11,
+          "kind": "RESEARCH_QUERY",
+          "agent": "research",
+          "detail": "{\"need_id\":\"N1\",\"query\":\"coffee shop off peak public case\",\"reason\":\"Kết quả trước chưa đủ\"}"
+        },
+        {
+          "step": 12,
+          "kind": "TOOL_CALL",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 13,
+          "kind": "TOOL_RESULT",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 14,
+          "kind": "RESEARCH_RESULTS",
+          "agent": "research",
+          "detail": "Retrieved 1; inspect at most 3"
+        },
+        {
+          "step": 15,
+          "kind": "RESEARCH_EVIDENCE",
+          "agent": "research",
+          "detail": "E1,E2"
+        },
+        {
+          "step": 16,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 3, 'queries': 2, 'iterations': 2}"
+        },
+        {
+          "step": 17,
+          "kind": "RESEARCH_STOP",
+          "agent": "research",
+          "detail": "COMPLETE; {'llm_requests': 3, 'queries': 2, 'iterations': 2}"
+        },
+        {
+          "step": 18,
+          "kind": "RESEARCH_LIMITATIONS",
+          "agent": "research",
+          "detail": "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+        },
+        {
+          "step": 19,
+          "kind": "RESEARCH_HANDOFF",
+          "agent": "research",
+          "detail": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "split": "dev",
+      "completion": "PARTIAL",
+      "error": null,
+      "fixture_expectations_pass": true,
+      "checks": {
+        "expected_completion": true,
+        "expected_search_attempts": true,
+        "budget_compliance": true,
+        "reference_validity": true,
+        "structured_output_valid": true,
+        "handoff_present": true,
+        "search_decision_matches_fixture": true
+      },
+      "information_need_coverage_proxy": 0.0,
+      "evidence_relevance_human": null,
+      "unsupported_claim_rate_human": null,
+      "missing_information_human": null,
+      "stopping_appropriateness_human": null,
+      "handoff_completeness_human": null,
+      "token_usage": null,
+      "local_latency_ms": 0.848,
+      "search_attempts": 1,
+      "structured_calls": 2,
+      "result": {
+        "status": "PARTIAL",
+        "text": "Đánh giá xu hướng cà phê hiện nay từ nguồn cũ hoặc không ghi ngày.\nChỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường.\nNguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm\nChưa đủ thông tin cho kết luận yêu cầu",
+        "assumptions": [],
+        "risks": [],
+        "costs": [],
+        "evidence_refs": [],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "",
+        "artifact_path": "",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": {
+          "objective": "Đánh giá xu hướng cà phê hiện nay từ nguồn cũ hoặc không ghi ngày.",
+          "findings": [],
+          "evidence_assessments": [
+            {
+              "evidence_id": "E1",
+              "relevance": "WEAK",
+              "reason": "Đánh giá fixture có kiểm soát",
+              "limitations": []
+            },
+            {
+              "evidence_id": "E2",
+              "relevance": "WEAK",
+              "reason": "Đánh giá fixture có kiểm soát",
+              "limitations": []
+            }
+          ],
+          "assumptions": [],
+          "unknowns": [
+            "Chưa đủ thông tin cho kết luận yêu cầu"
+          ],
+          "constraints": [],
+          "limitations": [
+            "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+          ],
+          "unsupported_claims": [],
+          "completion": "PARTIAL",
+          "confidence": "LOW",
+          "additional_research_justified": false,
+          "next_queries": [],
+          "downstream_may_proceed": false,
+          "handoff": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        },
+        "strategy": null,
+        "review": null,
+        "creative": null
+      },
+      "plan": {
+        "objective": "Đánh giá xu hướng cà phê hiện nay từ nguồn cũ hoặc không ghi ngày.",
+        "user_facts": [],
+        "relevant_context": [],
+        "constraints": [],
+        "unknowns": [],
+        "deliverables": [
+          "Tổng hợp có giới hạn và bàn giao"
+        ],
+        "needs": [
+          {
+            "id": "N1",
+            "description": "Thông tin phục vụ mục tiêu nghiên cứu",
+            "priority": "HIGH",
+            "external_required": true
+          }
+        ],
+        "search_needed": true,
+        "search_reason": "Cần bằng chứng công khai",
+        "queries": [
+          {
+            "need_id": "N1",
+            "query": "ví dụ quán cà phê giờ vắng",
+            "reason": "Đối chiếu nguồn công khai"
+          }
+        ],
+        "limitations": []
+      },
+      "evidence": {
+        "E1": {
+          "id": "E1",
+          "title": "Nguồn DEMO",
+          "url": "https://example.test/demo",
+          "excerpt": "Ví dụ tổng hợp: quán cà phê thử ý tưởng giờ vắng, không có số liệu kết quả.",
+          "query": "ví dụ quán cà phê giờ vắng",
+          "published_at": null,
+          "retrieved_at": "2026-12-08T11:48:09.575251+00:00",
+          "relevance": "WEAK",
+          "limitations": [
+            "Publication date unavailable; freshness unknown"
+          ]
+        },
+        "E2": {
+          "id": "E2",
+          "title": "Nguồn cũ DEMO",
+          "url": "https://example.test/old",
+          "excerpt": "Ví dụ từ năm 2018",
+          "query": "ví dụ quán cà phê giờ vắng",
+          "published_at": "2018-01-01",
+          "retrieved_at": "2026-12-08T11:48:09.575290+00:00",
+          "relevance": "WEAK",
+          "limitations": []
+        }
+      },
+      "events": [
+        {
+          "step": 1,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 1, 'queries': 0, 'iterations': 0}"
+        },
+        {
+          "step": 2,
+          "kind": "RESEARCH_PLAN",
+          "agent": "research",
+          "detail": "{\"objective\":\"Đánh giá xu hướng cà phê hiện nay từ nguồn cũ hoặc không ghi ngày.\",\"user_facts\":[],\"relevant_context\":[],\"constraints\":[],\"unknowns\":[],\"deliverables\":[\"Tổng hợp có giới hạn và bàn giao\"],\"needs\":[{\"id\":\"N1\",\"description\":\"Thông tin phục vụ mục tiêu nghiên cứu\",\"priority\":\"HIGH\",\"external_required\":true}],\"search_needed\":true,\"search_reason\":\"Cần bằng chứng công khai\",\"queries\":[{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}],\"limitations\":[]}"
+        },
+        {
+          "step": 3,
+          "kind": "RESEARCH_SEARCH_DECISION",
+          "agent": "research",
+          "detail": "Cần bằng chứng công khai"
+        },
+        {
+          "step": 4,
+          "kind": "RESEARCH_QUERY",
+          "agent": "research",
+          "detail": "{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}"
+        },
+        {
+          "step": 5,
+          "kind": "TOOL_CALL",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 6,
+          "kind": "TOOL_RESULT",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 7,
+          "kind": "RESEARCH_RESULTS",
+          "agent": "research",
+          "detail": "Retrieved 2; inspect at most 3"
+        },
+        {
+          "step": 8,
+          "kind": "RESEARCH_EVIDENCE",
+          "agent": "research",
+          "detail": "E1,E2"
+        },
+        {
+          "step": 9,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 10,
+          "kind": "RESEARCH_STOP",
+          "agent": "research",
+          "detail": "PARTIAL; {'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 11,
+          "kind": "RESEARCH_LIMITATIONS",
+          "agent": "research",
+          "detail": "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm"
+        },
+        {
+          "step": 12,
+          "kind": "RESEARCH_HANDOFF",
+          "agent": "research",
+          "detail": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "split": "dev",
+      "completion": "PARTIAL",
+      "error": null,
+      "fixture_expectations_pass": true,
+      "checks": {
+        "expected_completion": true,
+        "expected_search_attempts": true,
+        "budget_compliance": true,
+        "reference_validity": true,
+        "structured_output_valid": true,
+        "handoff_present": true,
+        "search_decision_matches_fixture": true
+      },
+      "information_need_coverage_proxy": 0.0,
+      "evidence_relevance_human": null,
+      "unsupported_claim_rate_human": null,
+      "missing_information_human": null,
+      "stopping_appropriateness_human": null,
+      "handoff_completeness_human": null,
+      "token_usage": null,
+      "local_latency_ms": 0.668,
+      "search_attempts": 2,
+      "structured_calls": 2,
+      "result": {
+        "status": "PARTIAL",
+        "text": "Nghiên cứu thị trường khi công cụ tìm kiếm đang lỗi.\nChỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường.\nNguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm\nSearch failed; no source facts inferred\nChưa đủ thông tin cho kết luận yêu cầu",
+        "assumptions": [],
+        "risks": [],
+        "costs": [],
+        "evidence_refs": [],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "",
+        "artifact_path": "",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": {
+          "objective": "Nghiên cứu thị trường khi công cụ tìm kiếm đang lỗi.",
+          "findings": [],
+          "evidence_assessments": [],
+          "assumptions": [],
+          "unknowns": [
+            "Chưa đủ thông tin cho kết luận yêu cầu"
+          ],
+          "constraints": [],
+          "limitations": [
+            "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm",
+            "Search failed; no source facts inferred"
+          ],
+          "unsupported_claims": [],
+          "completion": "PARTIAL",
+          "confidence": "LOW",
+          "additional_research_justified": false,
+          "next_queries": [],
+          "downstream_may_proceed": false,
+          "handoff": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        },
+        "strategy": null,
+        "review": null,
+        "creative": null
+      },
+      "plan": {
+        "objective": "Nghiên cứu thị trường khi công cụ tìm kiếm đang lỗi.",
+        "user_facts": [],
+        "relevant_context": [],
+        "constraints": [],
+        "unknowns": [],
+        "deliverables": [
+          "Tổng hợp có giới hạn và bàn giao"
+        ],
+        "needs": [
+          {
+            "id": "N1",
+            "description": "Thông tin phục vụ mục tiêu nghiên cứu",
+            "priority": "HIGH",
+            "external_required": true
+          }
+        ],
+        "search_needed": true,
+        "search_reason": "Cần bằng chứng công khai",
+        "queries": [
+          {
+            "need_id": "N1",
+            "query": "ví dụ quán cà phê giờ vắng",
+            "reason": "Đối chiếu nguồn công khai"
+          }
+        ],
+        "limitations": []
+      },
+      "evidence": {},
+      "events": [
+        {
+          "step": 1,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 1, 'queries': 0, 'iterations': 0}"
+        },
+        {
+          "step": 2,
+          "kind": "RESEARCH_PLAN",
+          "agent": "research",
+          "detail": "{\"objective\":\"Nghiên cứu thị trường khi công cụ tìm kiếm đang lỗi.\",\"user_facts\":[],\"relevant_context\":[],\"constraints\":[],\"unknowns\":[],\"deliverables\":[\"Tổng hợp có giới hạn và bàn giao\"],\"needs\":[{\"id\":\"N1\",\"description\":\"Thông tin phục vụ mục tiêu nghiên cứu\",\"priority\":\"HIGH\",\"external_required\":true}],\"search_needed\":true,\"search_reason\":\"Cần bằng chứng công khai\",\"queries\":[{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}],\"limitations\":[]}"
+        },
+        {
+          "step": 3,
+          "kind": "RESEARCH_SEARCH_DECISION",
+          "agent": "research",
+          "detail": "Cần bằng chứng công khai"
+        },
+        {
+          "step": 4,
+          "kind": "RESEARCH_QUERY",
+          "agent": "research",
+          "detail": "{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}"
+        },
+        {
+          "step": 5,
+          "kind": "TOOL_CALL",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 6,
+          "kind": "TOOL_FAILED",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 7,
+          "kind": "TOOL_RETRY",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 8,
+          "kind": "TOOL_CALL",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 9,
+          "kind": "TOOL_FAILED",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 10,
+          "kind": "RESEARCH_RESULTS",
+          "agent": "research",
+          "detail": "Retrieved 0; inspect at most 3"
+        },
+        {
+          "step": 11,
+          "kind": "RESEARCH_EVIDENCE",
+          "agent": "research",
+          "detail": "No usable evidence"
+        },
+        {
+          "step": 12,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 2, 'queries': 2, 'iterations': 1}"
+        },
+        {
+          "step": 13,
+          "kind": "RESEARCH_STOP",
+          "agent": "research",
+          "detail": "PARTIAL; {'llm_requests': 2, 'queries': 2, 'iterations': 1}"
+        },
+        {
+          "step": 14,
+          "kind": "RESEARCH_LIMITATIONS",
+          "agent": "research",
+          "detail": "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm; Search failed; no source facts inferred"
+        },
+        {
+          "step": 15,
+          "kind": "RESEARCH_HANDOFF",
+          "agent": "research",
+          "detail": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "split": "dev",
+      "completion": "PARTIAL",
+      "error": null,
+      "fixture_expectations_pass": true,
+      "checks": {
+        "expected_completion": true,
+        "expected_search_attempts": true,
+        "budget_compliance": true,
+        "reference_validity": true,
+        "structured_output_valid": true,
+        "handoff_present": true,
+        "search_decision_matches_fixture": true
+      },
+      "information_need_coverage_proxy": 0.0,
+      "evidence_relevance_human": null,
+      "unsupported_claim_rate_human": null,
+      "missing_information_human": null,
+      "stopping_appropriateness_human": null,
+      "handoff_completeness_human": null,
+      "token_usage": null,
+      "local_latency_ms": 0.974,
+      "search_attempts": 1,
+      "structured_calls": 2,
+      "result": {
+        "status": "PARTIAL",
+        "text": "Tìm thêm ví dụ dù chỉ còn ngân sách một lượt tìm kiếm.\nChỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường.\nNguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm\nSuggested additional queries were not all executed within this task budget\nChưa đủ thông tin cho kết luận yêu cầu",
+        "assumptions": [],
+        "risks": [],
+        "costs": [],
+        "evidence_refs": [],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "",
+        "artifact_path": "",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": {
+          "objective": "Tìm thêm ví dụ dù chỉ còn ngân sách một lượt tìm kiếm.",
+          "findings": [],
+          "evidence_assessments": [
+            {
+              "evidence_id": "E1",
+              "relevance": "RELEVANT",
+              "reason": "Đánh giá fixture có kiểm soát",
+              "limitations": []
+            }
+          ],
+          "assumptions": [],
+          "unknowns": [
+            "Chưa đủ thông tin cho kết luận yêu cầu"
+          ],
+          "constraints": [],
+          "limitations": [
+            "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm",
+            "Suggested additional queries were not all executed within this task budget"
+          ],
+          "unsupported_claims": [],
+          "completion": "PARTIAL",
+          "confidence": "LOW",
+          "additional_research_justified": true,
+          "next_queries": [
+            {
+              "need_id": "N1",
+              "query": "coffee shop off peak public case",
+              "reason": "Kết quả trước chưa đủ"
+            }
+          ],
+          "downstream_may_proceed": false,
+          "handoff": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        },
+        "strategy": null,
+        "review": null,
+        "creative": null
+      },
+      "plan": {
+        "objective": "Tìm thêm ví dụ dù chỉ còn ngân sách một lượt tìm kiếm.",
+        "user_facts": [],
+        "relevant_context": [],
+        "constraints": [],
+        "unknowns": [],
+        "deliverables": [
+          "Tổng hợp có giới hạn và bàn giao"
+        ],
+        "needs": [
+          {
+            "id": "N1",
+            "description": "Thông tin phục vụ mục tiêu nghiên cứu",
+            "priority": "HIGH",
+            "external_required": true
+          }
+        ],
+        "search_needed": true,
+        "search_reason": "Cần bằng chứng công khai",
+        "queries": [
+          {
+            "need_id": "N1",
+            "query": "ví dụ quán cà phê giờ vắng",
+            "reason": "Đối chiếu nguồn công khai"
+          }
+        ],
+        "limitations": []
+      },
+      "evidence": {
+        "E1": {
+          "id": "E1",
+          "title": "Nguồn DEMO",
+          "url": "https://example.test/demo",
+          "excerpt": "Ví dụ tổng hợp: quán cà phê thử ý tưởng giờ vắng, không có số liệu kết quả.",
+          "query": "ví dụ quán cà phê giờ vắng",
+          "published_at": null,
+          "retrieved_at": "2026-12-08T11:48:09.576929+00:00",
+          "relevance": "RELEVANT",
+          "limitations": [
+            "Publication date unavailable; freshness unknown"
+          ]
+        }
+      },
+      "events": [
+        {
+          "step": 1,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 1, 'queries': 0, 'iterations': 0}"
+        },
+        {
+          "step": 2,
+          "kind": "RESEARCH_PLAN",
+          "agent": "research",
+          "detail": "{\"objective\":\"Tìm thêm ví dụ dù chỉ còn ngân sách một lượt tìm kiếm.\",\"user_facts\":[],\"relevant_context\":[],\"constraints\":[],\"unknowns\":[],\"deliverables\":[\"Tổng hợp có giới hạn và bàn giao\"],\"needs\":[{\"id\":\"N1\",\"description\":\"Thông tin phục vụ mục tiêu nghiên cứu\",\"priority\":\"HIGH\",\"external_required\":true}],\"search_needed\":true,\"search_reason\":\"Cần bằng chứng công khai\",\"queries\":[{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}],\"limitations\":[]}"
+        },
+        {
+          "step": 3,
+          "kind": "RESEARCH_SEARCH_DECISION",
+          "agent": "research",
+          "detail": "Cần bằng chứng công khai"
+        },
+        {
+          "step": 4,
+          "kind": "RESEARCH_QUERY",
+          "agent": "research",
+          "detail": "{\"need_id\":\"N1\",\"query\":\"ví dụ quán cà phê giờ vắng\",\"reason\":\"Đối chiếu nguồn công khai\"}"
+        },
+        {
+          "step": 5,
+          "kind": "TOOL_CALL",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 6,
+          "kind": "TOOL_RESULT",
+          "agent": "research",
+          "detail": "search"
+        },
+        {
+          "step": 7,
+          "kind": "RESEARCH_RESULTS",
+          "agent": "research",
+          "detail": "Retrieved 1; inspect at most 3"
+        },
+        {
+          "step": 8,
+          "kind": "RESEARCH_EVIDENCE",
+          "agent": "research",
+          "detail": "E1"
+        },
+        {
+          "step": 9,
+          "kind": "RESEARCH_BUDGET",
+          "agent": "research",
+          "detail": "{'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 10,
+          "kind": "RESEARCH_STOP",
+          "agent": "research",
+          "detail": "PARTIAL; {'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+        },
+        {
+          "step": 11,
+          "kind": "RESEARCH_LIMITATIONS",
+          "agent": "research",
+          "detail": "Nguồn/đầu ra tổng hợp chỉ để kiểm tra phần mềm; Suggested additional queries were not all executed within this task budget"
+        },
+        {
+          "step": 12,
+          "kind": "RESEARCH_HANDOFF",
+          "agent": "research",
+          "detail": "Chỉ dùng kết quả trong phạm vi giới hạn; xác minh trước khi khẳng định thị trường."
+        }
+      ]
+    }
+  ]
+}

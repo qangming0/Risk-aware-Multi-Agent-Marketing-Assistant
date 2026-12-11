@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "architecture": "agentic",
+    "protocol": "matched",
+    "provider": "mock",
+    "policy": {
+      "research_refinement": true,
+      "cross_agent_feedback": true,
+      "dynamic_support": true
+    },
+    "limits": {
+      "llm": 32,
+      "search": 5,
+      "image": 2,
+      "agent": 8
+    },
+    "controls": {
+      "max_provider_requests": 48,
+      "max_completion_tokens": 4000,
+      "min_request_interval_seconds": 0.0,
+      "deadline_seconds": 180.0,
+      "max_context_chars": 48000,
+      "carry_evidence_records": 6,
+      "carry_evidence_chars": 6000
+    }
+  },
+  "effective_policy": {
+    "research_refinement": true,
+    "cross_agent_feedback": true,
+    "dynamic_support": true
+  },
+  "dataset_sha256": "d6d2ef32f327e5305625a27fb879fb20d9158a84ac488b8336a39ac26d4c9229",
+  "prompt_assets": {
+    "marketing_team/agents.py": "acfe3cfb516608394cec45a4f5c7a049cd8d43d352a7b4621e2ac5b0f2c400cf",
+    "marketing_team/prompts/creative_v1.txt": "1fdd649ea844726a4f1640ddaba492ad28b47f23d702c7e4ecc2865fc097a2d2",
+    "marketing_team/prompts/research_plan_v1.txt": "5cb0b777ab667cc57fa60625440fd4377730c2668ce0e52e0bb51da51b626b04",
+    "marketing_team/prompts/research_synthesis_v1.txt": "12edcc199e9ba9124b248af83dda6f2593eb5787cde972e0f5c90c4145a22263",
+    "marketing_team/prompts/risk_cost_v1.txt": "98faf4230b451492fe14d56e71996b73759aedab7d385ca4da8c02642af0013f",
+    "marketing_team/prompts/strategy_v1.txt": "8926f219868b1edc983a2f027d1fa9fb1ac2c2e5a585896d26eee3ee450f43e2"
+  },
+  "provider": "offline-system-script",
+  "git_head": "85801580c4fe26abb6cf099a74dd9020b6dc5a05",
+  "git_dirty": true,
+  "semantic_quality": "NOT_EVALUATED",
+  "experimental_policy": "Same runtime input/evidence/tool adapters; matched caps or natural bounded execution.",
+  "source_sha256": {
+    "marketing_team/__init__.py": "cdbdd739d8b1d43c3fa167f36a8c7aec41fd4c9779c2973d1a50e7daf10fdd20",
+    "marketing_team/agents.py": "acfe3cfb516608394cec45a4f5c7a049cd8d43d352a7b4621e2ac5b0f2c400cf",
+    "marketing_team/creative.py": "233093fe1764a59166230bfd1aa0b9ed9c17994c80e20b94b27a3434a1296907",
+    "marketing_team/engine.py": "e7ac7883375fd3413ea854f83100eae4d8917dbf1aa3a495d8a1d2c315a6d6ff",
+    "marketing_team/models.py": "1b451818ce2cf73d8bd897781b107a945570094893bb6abef56ffaf68b8dda2a",
+    "marketing_team/policy.py": "f0b870ef96cb8f8d50ccd751e3c66d23abcf6021d86cdfb60c0c1d69b07d3fc4",
+    "marketing_team/providers.py": "e43c9b48dcfb359e7eb21f7b285c906829d352da20e461cb092d1b5fcebd1b00",
+    "marketing_team/research.py": "c2bb7a6440f7e1afb5c89c0dd981b031bdce3f057136bc8512deca9744829d14",
+    "marketing_team/research_fixtures.py": "863462ea5c25dfb3bbff7e8b2c486996160a0493453fc2ff6c2d0ae2abd5aa74",
+    "marketing_team/resources.py": "1035c0bdaa388803d0a1354d30e904071aedd65b6ca98c3d025d4d7b508ab1e9",
+    "marketing_team/review.py": "8cd305abf7e50c70bc0f63b645280a396516b550a5d51a3e895b5cd6eca4e6e3",
+    "marketing_team/runtime.py": "3b86695a49a3161f295e2a3ac943d1305332e2e0078abea4f3719be38986b289",
+    "marketing_team/specialists.py": "4792fe073d6a070de0810882ff0b12ad33d429a05f5a2c0a188ee2439ee4ab62",
+    "marketing_team/strategy.py": "670fff9b9f52956260905d8a2d7a87e3fa367bec3741e8d81de6d7a44b692dd5",
+    "evaluation/system/__init__.py": "448f2878b8bc47e58dafb17904be213cfc0a3c236741603588d34b66d1fbde5b",
+    "evaluation/system/__main__.py": "b227b2765274f2166cece546f72a0cf97a8a59ded7db82030f45cf409e2bcf99",
+    "evaluation/system/fixtures.py": "9af0bbdd7fd17e7b4c8699a3e0e51750734b5697c8eb5fffe9296be567c998be",
+    "evaluation/system/models.py": "66f05d4949ecc46b16921d48c489da014ce70188c3bee5b5486c4f61ae4346f5",
+    "evaluation/system/runner.py": "e07d26baa22d3e802ac146fd1214709daf0ba05cf371ba0cc0f756f80b64a376"
+  }
+}

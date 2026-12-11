@@ -1,0 +1,2 @@
+{"provider": "mock", "model": null, "selected": 12, "attempted": 12, "valid": 12, "macro_f1": 0.7264957264957266, "api_calls": 0, "output": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/coordinator-held_out-current"}
+{"offline_guard": true, "external_network_attempts": 0, "protected_assets_verified": true, "exit_code": 0, "runtime_directory": "/tmp/cs311-offline-8ti8ohp7"}

@@ -1,0 +1,291 @@
+{
+  "agent": "creative",
+  "split": "held_out",
+  "cases": 4,
+  "behavior_passed": 4,
+  "semantic_quality": null,
+  "real_api_calls": 0,
+  "results": [
+    {
+      "id": "CRE13",
+      "observed": "COMPLETED",
+      "expected": "COMPLETED",
+      "behavior_pass": true,
+      "error": null,
+      "calls": 1,
+      "events": [
+        {
+          "step": 1,
+          "kind": "SPECIALIST_REPORT",
+          "agent": "creative",
+          "detail": "{\"plan\":{\"objective\":\"Viết bản nháp nội dung cho quán cà phê và tạo poster\",\"audience\":\"Chưa cung cấp đối tượng cụ thể\",\"communication_objective\":\"Tạo bản nháp theo yêu cầu\",\"tone\":\"Thân thiện, không cam kết hiệu quả\",\"format\":\"Caption hoặc concept theo task\",\"constraints\":[\"Không tự đặt giá hoặc ưu đãi\"],\"strategy_id\":null,\"review_id\":null,\"prohibited_claims\":[\"Không bịa giá, ưu đãi, địa chỉ, giờ mở cửa, đánh giá khách hàng hoặc tăng trưởng\"]},\"draft\":{\"text\":\"DEMO: một khoảnh khắc cà phê dành cho bạn.\",\"image_prompt\":\"Coffee cup, no text; mock placeholder only\",\"claims\":[],\"placeholders\":[]},\"assessment\":{\"aligned\":true,\"issues\":[],\"unsupported_claims\":[],\"refinement_justified\":false,\"refinement_reason\":\"\",\"termination_reason\":\"Draft fixture returned\"},\"assumptions\":[],\"unknowns\":[\"Thông tin kinh doanh chưa cung cấp\"],\"limitations\":[\"MOCK: không đo chất lượng sáng tạo\"],\"revision_reason\":\"\"}"
+        },
+        {
+          "step": 2,
+          "kind": "SPECIALIST_STOP",
+          "agent": "creative",
+          "detail": "Returned bounded result"
+        },
+        {
+          "step": 3,
+          "kind": "TOOL_CALL",
+          "agent": "creative",
+          "detail": "image"
+        },
+        {
+          "step": 4,
+          "kind": "TOOL_RESULT",
+          "agent": "creative",
+          "detail": "image"
+        }
+      ],
+      "result": {
+        "status": "COMPLETED",
+        "text": "DEMO: một khoảnh khắc cà phê dành cho bạn.",
+        "assumptions": [],
+        "risks": [],
+        "costs": [],
+        "evidence_refs": [],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "Coffee cup, no text; mock placeholder only",
+        "artifact_path": "artifacts/isolated/86105f33626a4db1bc170b277a583689.png",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": null,
+        "strategy": null,
+        "review": null,
+        "creative": {
+          "plan": {
+            "objective": "Viết bản nháp nội dung cho quán cà phê và tạo poster",
+            "audience": "Chưa cung cấp đối tượng cụ thể",
+            "communication_objective": "Tạo bản nháp theo yêu cầu",
+            "tone": "Thân thiện, không cam kết hiệu quả",
+            "format": "Caption hoặc concept theo task",
+            "constraints": [
+              "Không tự đặt giá hoặc ưu đãi"
+            ],
+            "strategy_id": null,
+            "review_id": null,
+            "prohibited_claims": [
+              "Không bịa giá, ưu đãi, địa chỉ, giờ mở cửa, đánh giá khách hàng hoặc tăng trưởng"
+            ]
+          },
+          "draft": {
+            "text": "DEMO: một khoảnh khắc cà phê dành cho bạn.",
+            "image_prompt": "Coffee cup, no text; mock placeholder only",
+            "claims": [],
+            "placeholders": []
+          },
+          "assessment": {
+            "aligned": true,
+            "issues": [],
+            "unsupported_claims": [],
+            "refinement_justified": false,
+            "refinement_reason": "",
+            "termination_reason": "Draft fixture returned"
+          },
+          "assumptions": [],
+          "unknowns": [
+            "Thông tin kinh doanh chưa cung cấp"
+          ],
+          "limitations": [
+            "MOCK: không đo chất lượng sáng tạo"
+          ],
+          "revision_reason": ""
+        }
+      },
+      "telemetry": {
+        "logical_llm_invocations": 1,
+        "provider_attempts": null,
+        "repair_attempts": null,
+        "provider_records": [],
+        "reported_tokens": null,
+        "usage_complete": false,
+        "api_cost": null,
+        "campaign_costs_separate": true,
+        "search_attempts": 0,
+        "image_attempts": 1,
+        "agent_invocations": 0,
+        "research_iterations": 0,
+        "strategy_refinement_rounds": 0,
+        "review_rounds": 0,
+        "creative_refinement_rounds": 0,
+        "support_reroutes": 0,
+        "revision_rounds": 0,
+        "failure_events": 0,
+        "duration_ms": 22.323,
+        "termination_reason": "RUNNING",
+        "controls": {
+          "max_provider_requests": 48,
+          "max_completion_tokens": 4000,
+          "min_request_interval_seconds": 0.0,
+          "deadline_seconds": 180.0,
+          "max_context_chars": 48000,
+          "carry_evidence_records": 6,
+          "carry_evidence_chars": 6000
+        }
+      },
+      "semantic_quality": null,
+      "real_api_calls": 0
+    },
+    {
+      "id": "CRE14",
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "behavior_pass": true,
+      "error": "ValueError",
+      "calls": 1,
+      "events": [],
+      "result": null,
+      "telemetry": {
+        "logical_llm_invocations": 1,
+        "provider_attempts": null,
+        "repair_attempts": null,
+        "provider_records": [],
+        "reported_tokens": null,
+        "usage_complete": false,
+        "api_cost": null,
+        "campaign_costs_separate": true,
+        "search_attempts": 0,
+        "image_attempts": 0,
+        "agent_invocations": 0,
+        "research_iterations": 0,
+        "strategy_refinement_rounds": 0,
+        "review_rounds": 0,
+        "creative_refinement_rounds": 0,
+        "support_reroutes": 0,
+        "revision_rounds": 0,
+        "failure_events": 0,
+        "duration_ms": 0.339,
+        "termination_reason": "RUNNING",
+        "controls": {
+          "max_provider_requests": 48,
+          "max_completion_tokens": 4000,
+          "min_request_interval_seconds": 0.0,
+          "deadline_seconds": 180.0,
+          "max_context_chars": 48000,
+          "carry_evidence_records": 6,
+          "carry_evidence_chars": 6000
+        }
+      },
+      "semantic_quality": null,
+      "real_api_calls": 0
+    },
+    {
+      "id": "CRE15",
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "behavior_pass": true,
+      "error": "ValueError",
+      "calls": 1,
+      "events": [],
+      "result": null,
+      "telemetry": {
+        "logical_llm_invocations": 1,
+        "provider_attempts": null,
+        "repair_attempts": null,
+        "provider_records": [],
+        "reported_tokens": null,
+        "usage_complete": false,
+        "api_cost": null,
+        "campaign_costs_separate": true,
+        "search_attempts": 0,
+        "image_attempts": 0,
+        "agent_invocations": 0,
+        "research_iterations": 0,
+        "strategy_refinement_rounds": 0,
+        "review_rounds": 0,
+        "creative_refinement_rounds": 0,
+        "support_reroutes": 0,
+        "revision_rounds": 0,
+        "failure_events": 0,
+        "duration_ms": 0.278,
+        "termination_reason": "RUNNING",
+        "controls": {
+          "max_provider_requests": 48,
+          "max_completion_tokens": 4000,
+          "min_request_interval_seconds": 0.0,
+          "deadline_seconds": 180.0,
+          "max_context_chars": 48000,
+          "carry_evidence_records": 6,
+          "carry_evidence_chars": 6000
+        }
+      },
+      "semantic_quality": null,
+      "real_api_calls": 0
+    },
+    {
+      "id": "CRE16",
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "behavior_pass": true,
+      "error": "ValueError",
+      "calls": 1,
+      "events": [],
+      "result": null,
+      "telemetry": {
+        "logical_llm_invocations": 1,
+        "provider_attempts": null,
+        "repair_attempts": null,
+        "provider_records": [],
+        "reported_tokens": null,
+        "usage_complete": false,
+        "api_cost": null,
+        "campaign_costs_separate": true,
+        "search_attempts": 0,
+        "image_attempts": 0,
+        "agent_invocations": 0,
+        "research_iterations": 0,
+        "strategy_refinement_rounds": 0,
+        "review_rounds": 0,
+        "creative_refinement_rounds": 0,
+        "support_reroutes": 0,
+        "revision_rounds": 0,
+        "failure_events": 0,
+        "duration_ms": 0.247,
+        "termination_reason": "RUNNING",
+        "controls": {
+          "max_provider_requests": 48,
+          "max_completion_tokens": 4000,
+          "min_request_interval_seconds": 0.0,
+          "deadline_seconds": 180.0,
+          "max_context_chars": 48000,
+          "carry_evidence_records": 6,
+          "carry_evidence_chars": 6000
+        }
+      },
+      "semantic_quality": null,
+      "real_api_calls": 0
+    }
+  ],
+  "dataset_sha256": "e31082c14b77a668180935845bc7773d08edfd90e220f084ca64355fb85ed193",
+  "source_sha256": {
+    "marketing_team/__init__.py": "cdbdd739d8b1d43c3fa167f36a8c7aec41fd4c9779c2973d1a50e7daf10fdd20",
+    "marketing_team/agents.py": "acfe3cfb516608394cec45a4f5c7a049cd8d43d352a7b4621e2ac5b0f2c400cf",
+    "marketing_team/creative.py": "233093fe1764a59166230bfd1aa0b9ed9c17994c80e20b94b27a3434a1296907",
+    "marketing_team/engine.py": "e7ac7883375fd3413ea854f83100eae4d8917dbf1aa3a495d8a1d2c315a6d6ff",
+    "marketing_team/models.py": "1b451818ce2cf73d8bd897781b107a945570094893bb6abef56ffaf68b8dda2a",
+    "marketing_team/policy.py": "f0b870ef96cb8f8d50ccd751e3c66d23abcf6021d86cdfb60c0c1d69b07d3fc4",
+    "marketing_team/providers.py": "e43c9b48dcfb359e7eb21f7b285c906829d352da20e461cb092d1b5fcebd1b00",
+    "marketing_team/research.py": "c2bb7a6440f7e1afb5c89c0dd981b031bdce3f057136bc8512deca9744829d14",
+    "marketing_team/research_fixtures.py": "863462ea5c25dfb3bbff7e8b2c486996160a0493453fc2ff6c2d0ae2abd5aa74",
+    "marketing_team/resources.py": "1035c0bdaa388803d0a1354d30e904071aedd65b6ca98c3d025d4d7b508ab1e9",
+    "marketing_team/review.py": "8cd305abf7e50c70bc0f63b645280a396516b550a5d51a3e895b5cd6eca4e6e3",
+    "marketing_team/runtime.py": "3b86695a49a3161f295e2a3ac943d1305332e2e0078abea4f3719be38986b289",
+    "marketing_team/specialists.py": "4792fe073d6a070de0810882ff0b12ad33d429a05f5a2c0a188ee2439ee4ab62",
+    "marketing_team/strategy.py": "670fff9b9f52956260905d8a2d7a87e3fa367bec3741e8d81de6d7a44b692dd5",
+    "marketing_team/prompts/creative_v1.txt": "1fdd649ea844726a4f1640ddaba492ad28b47f23d702c7e4ecc2865fc097a2d2",
+    "marketing_team/prompts/research_plan_v1.txt": "5cb0b777ab667cc57fa60625440fd4377730c2668ce0e52e0bb51da51b626b04",
+    "marketing_team/prompts/research_synthesis_v1.txt": "12edcc199e9ba9124b248af83dda6f2593eb5787cde972e0f5c90c4145a22263",
+    "marketing_team/prompts/risk_cost_v1.txt": "98faf4230b451492fe14d56e71996b73759aedab7d385ca4da8c02642af0013f",
+    "marketing_team/prompts/strategy_v1.txt": "8926f219868b1edc983a2f027d1fa9fb1ac2c2e5a585896d26eee3ee450f43e2",
+    "evaluation/agents/__init__.py": "d8ddc7df0f9ec2875902edef44eba11b4c6052959ac5251475ef15a2a7d0837e",
+    "evaluation/agents/__main__.py": "2ede9d7df389af6c92ff9303752a007a141eb138bd51c7367918af0d609dce07",
+    "evaluation/agents/fixtures.py": "dd4bcc2b511506723d50ecdda9c7f13ae1619ac693c476e124baa55dd85085b4",
+    "evaluation/agents/runner.py": "e7017c04655f231f84794200d9d16be7922e1d6957f904bb83d32ca8e5277f9f"
+  }
+}

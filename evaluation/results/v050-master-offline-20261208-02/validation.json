@@ -1,0 +1,518 @@
+[
+  {
+    "job": "pytest",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-u7z_rx8n"
+    }
+  },
+  {
+    "job": "research-dev",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.research",
+      "--split",
+      "dev",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/research-dev"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-w3wdymsr"
+    }
+  },
+  {
+    "job": "research-held_out",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.research",
+      "--split",
+      "held_out",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/research-held_out"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-dttt3x6p"
+    }
+  },
+  {
+    "job": "coordinator-dev-baseline",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.coordinator",
+      "--provider",
+      "mock",
+      "--split",
+      "dev",
+      "--prompt",
+      "baseline",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/coordinator-dev-baseline"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-6x5x2yy9"
+    }
+  },
+  {
+    "job": "coordinator-dev-current",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.coordinator",
+      "--provider",
+      "mock",
+      "--split",
+      "dev",
+      "--prompt",
+      "current",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/coordinator-dev-current"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-2aisypnj"
+    }
+  },
+  {
+    "job": "coordinator-held_out-current",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.coordinator",
+      "--provider",
+      "mock",
+      "--split",
+      "held_out",
+      "--prompt",
+      "current",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/coordinator-held_out-current"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-8ti8ohp7"
+    }
+  },
+  {
+    "job": "strategy-dev",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.agents",
+      "--agent",
+      "strategy",
+      "--split",
+      "dev",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/strategy-dev"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-x_h4n45c"
+    }
+  },
+  {
+    "job": "strategy-held_out",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.agents",
+      "--agent",
+      "strategy",
+      "--split",
+      "held_out",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/strategy-held_out"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-m2lej8lb"
+    }
+  },
+  {
+    "job": "risk_cost-dev",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.agents",
+      "--agent",
+      "risk_cost",
+      "--split",
+      "dev",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/risk_cost-dev"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-zt_ljoxy"
+    }
+  },
+  {
+    "job": "risk_cost-held_out",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.agents",
+      "--agent",
+      "risk_cost",
+      "--split",
+      "held_out",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/risk_cost-held_out"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-zcgoqqso"
+    }
+  },
+  {
+    "job": "creative-dev",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.agents",
+      "--agent",
+      "creative",
+      "--split",
+      "dev",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/creative-dev"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-pk2ek_ep"
+    }
+  },
+  {
+    "job": "creative-held_out",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.agents",
+      "--agent",
+      "creative",
+      "--split",
+      "held_out",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/creative-held_out"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-3ngo_8lz"
+    }
+  },
+  {
+    "job": "system-matched-single",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.system",
+      "--configuration",
+      "single",
+      "--protocol",
+      "matched",
+      "--split",
+      "all",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/system-matched-single"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-l456ftdb"
+    }
+  },
+  {
+    "job": "system-matched-static",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.system",
+      "--configuration",
+      "static",
+      "--protocol",
+      "matched",
+      "--split",
+      "all",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/system-matched-static"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-k78skjv0"
+    }
+  },
+  {
+    "job": "system-matched-agentic",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.system",
+      "--configuration",
+      "agentic",
+      "--protocol",
+      "matched",
+      "--split",
+      "all",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/system-matched-agentic"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-s_aeshst"
+    }
+  },
+  {
+    "job": "system-natural-single",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.system",
+      "--configuration",
+      "single",
+      "--protocol",
+      "natural",
+      "--split",
+      "all",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/system-natural-single"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-i438_h80"
+    }
+  },
+  {
+    "job": "system-natural-static",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.system",
+      "--configuration",
+      "static",
+      "--protocol",
+      "natural",
+      "--split",
+      "all",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/system-natural-static"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-o07uf_bg"
+    }
+  },
+  {
+    "job": "system-natural-agentic",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.system",
+      "--configuration",
+      "agentic",
+      "--protocol",
+      "natural",
+      "--split",
+      "all",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/system-natural-agentic"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-p74pz1c4"
+    }
+  },
+  {
+    "job": "ablation-research_refinement",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.system",
+      "--configuration",
+      "agentic",
+      "--split",
+      "all",
+      "--ablation",
+      "research_refinement",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/ablation-research_refinement"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-xh06n1p4"
+    }
+  },
+  {
+    "job": "ablation-cross_agent_feedback",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.system",
+      "--configuration",
+      "agentic",
+      "--split",
+      "all",
+      "--ablation",
+      "cross_agent_feedback",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/ablation-cross_agent_feedback"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-w_9cc7h1"
+    }
+  },
+  {
+    "job": "ablation-dynamic_support",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "evaluation.system",
+      "--configuration",
+      "agentic",
+      "--split",
+      "all",
+      "--ablation",
+      "dynamic_support",
+      "--output",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/evaluation/results/v050-master-offline-20261208-02/ablation-dynamic_support"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-boa1uv8w"
+    }
+  },
+  {
+    "job": "cli-mock",
+    "command": [
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+      "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/scripts/offline_validate.py",
+      "module",
+      "cli",
+      "Nghiên cứu thị trường và lập kế hoạch ngân sách 5 triệu",
+      "--json"
+    ],
+    "exit_code": 0,
+    "guard": {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 0,
+      "runtime_directory": "/tmp/cs311-offline-1wcqyfxd"
+    }
+  }
+]
