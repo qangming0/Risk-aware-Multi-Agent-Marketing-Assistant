@@ -1,10 +1,16 @@
 """Experiment journaling: immutable case attempts, budget-pinned resume and no live default."""
-import fcntl
+import errno
 import json
+import os
 from pathlib import Path
 import subprocess
 import time
 import uuid
+
+if os.name == 'nt':
+    import msvcrt
+else:
+    import fcntl
 
 from marketing_team.providers import MockProvider,ProviderError
 from marketing_team.runtime import ExecutionPolicy
@@ -14,7 +20,33 @@ from .cases import execute_specialist,controls
 from .provider import ExperimentProvider
 from .quota import UsageLedger,QuotaController,QuotaStop
 from .security import ROOT,authorize,digest,sanitize,source_identity,strategy_prompt_identity,risk_cost_prompt_identity,creative_prompt_identity,interface_identity
+from evaluation.hash_utils import sha256_text_file
 from .review import export_review,analyze
+
+
+def _acquire_run_lock(lock):
+    if os.name == 'nt':
+        lock.seek(0, os.SEEK_END)
+        if lock.tell() == 0:
+            lock.write(b'\0')
+            lock.flush()
+        lock.seek(0)
+        try:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError as exc:
+            if exc.errno in (errno.EACCES, errno.EAGAIN) or getattr(exc, 'winerror', None) in (33, 36):
+                raise BlockingIOError('Experiment lock is already held') from exc
+            raise
+    else:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def _release_run_lock(lock):
+    if os.name == 'nt':
+        lock.seek(0)
+        msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+    else:
+        fcntl.flock(lock, fcntl.LOCK_UN)
 
 
 class LocalMock(MockProvider):
@@ -87,7 +119,7 @@ def plan(cases,settings,budget,dataset):
       'warnings':(['Selected workload may be underfunded; the controller will stop, never expand budgets.'] if budget and minimum>budget.max_requests else [])+
                  (['Minimum logical workload exceeds the approved logical-call cap.'] if budget and minimum>budget.max_logical_calls else [])+
                  (['Preflight byte allowance exceeds the input bound for at least one case; inspect schema/payload sizes before authorization.'] if budget and max(input_estimates.values(),default=0)>budget.max_input_tokens_per_request else []),
-      'dataset_sha256':digest(Path(dataset).read_bytes())}
+      'dataset_sha256':sha256_text_file(dataset)}
 
 
 def execute_case(case,configuration,settings,budget,provider):
@@ -124,26 +156,26 @@ def run(cases,settings,budget,dataset,output,ledger_path,*,opt_in=False,approval
                   'provider_mode':settings.provider,'created_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
                   'git_head':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()}
         (output/'experiment.json').write_text(json.dumps(sanitize(manifest),ensure_ascii=False,indent=2)+'\n')
-    lock=(output/'run.lock').open('a')
-    try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    lock=(output/'run.lock').open('a+b')
+    try:_acquire_run_lock(lock)
     except BlockingIOError:
         lock.close();raise ValueError('Experiment is already running')
     try:ledger=UsageLedger(ledger_path)
     except BaseException:
-        fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
+        _release_run_lock(lock);lock.close()
         raise
     controller=QuotaController(ledger,manifest['experiment_id'],budget,settings.provider,settings.model,
                                settings.quota_scope,clock=clock,sleep=sleep)
     controller.per_case_requests=settings.per_case_requests
     controller.per_case_logical_calls=settings.per_case_logical_calls
     if resume and ledger.db.execute('SELECT id FROM experiments WHERE id=?',(controller.exp,)).fetchone() is None:
-        ledger.db.close();fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
+        ledger.db.close();_release_run_lock(lock);lock.close()
         raise ValueError('Original experiment missing from usage ledger')
     try:
         ledger.register(controller.exp,fingerprint,controller.clock())
         if settings.provider!='mock':ledger.bind_authorization(controller.exp,digest(authorization_id))
     except BaseException:
-        ledger.db.close();fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
+        ledger.db.close();_release_run_lock(lock);lock.close()
         raise
     if resume and retry_incomplete and ledger.experiment(controller.exp)['stop_reason'] in ('authentication','consecutive_failures'):
         ledger.db.execute('UPDATE experiments SET stop_reason=NULL,consecutive_failures=0 WHERE id=?',(controller.exp,))
@@ -245,4 +277,4 @@ def run(cases,settings,budget,dataset,output,ledger_path,*,opt_in=False,approval
         export_review(output/f'review-{index:04}',[r for r in latest.values() if r['result'] is not None],controller.exp+str(index))
         return summary
     finally:
-        ledger.db.close();fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
+        ledger.db.close();_release_run_lock(lock);lock.close()

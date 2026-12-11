@@ -17,6 +17,7 @@ from marketing_team.agents import ANALYZE, mock_analysis
 from marketing_team.models import Analysis
 from marketing_team.policy import clean
 from marketing_team.providers import CallBudgetExceeded, ProviderStopped, create_provider, MockProvider, ProviderError
+from .hash_utils import sha256_text_file
 from .dataset import DEFAULT_DATASET, load_dataset
 from .scoring import aggregate, score_case
 
@@ -237,7 +238,7 @@ def main(argv=None):
                 'split':args.split,'prompt':args.prompt,'prompt_used':provider.mode == 'live',
                 'provider':provider.name,
                 'prompt_sha256':hashlib.sha256(instructions.encode()).hexdigest(),
-                'dataset_sha256':hashlib.sha256(args.dataset.read_bytes()).hexdigest(),
+                'dataset_sha256':sha256_text_file(args.dataset),
                 'eligible_cases':eligible,'selected_cases':len(selected),'model':clean(getattr(provider,'model',None)),
                 'max_live_cases':args.max_live_cases,'max_api_calls':args.max_api_calls,
                 'max_completion_tokens':args.max_completion_tokens,'run_status':'completed',

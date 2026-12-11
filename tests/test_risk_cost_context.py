@@ -54,7 +54,7 @@ def test_unchanged_real_response_is_provider_valid_but_contextually_invalid(tmp_
     with pytest.raises(ValueError,match='^Review verdict and handoff disagree$') as e:
         execute_specialist(case(),p,budget())
     last=traceback.extract_tb(e.value.__traceback__)[-1]
-    assert last.filename.endswith('/marketing_team/review.py') and last.name=='enforce_review'
+    assert Path(last.filename).as_posix().endswith('/marketing_team/review.py') and last.name=='enforce_review'
     assert len(sent)==len(c.ledger.rows(c.exp))==1
     assert p.call_records[0]['outcome']=='valid' and 'diagnostic' not in p.call_records[0]
     assert c.ledger.rows(c.exp)[0]['status']=='valid'

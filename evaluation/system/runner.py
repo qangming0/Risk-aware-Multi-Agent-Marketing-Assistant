@@ -1,5 +1,4 @@
 """Common scoring boundary. Mechanism counts are diagnostic, never quality rewards."""
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -13,6 +12,7 @@ from marketing_team.providers import ProviderError
 from marketing_team.runtime import ExecutionPolicy
 from .models import *
 from .fixtures import SystemFixtureProvider
+from evaluation.hash_utils import sha256_text_file
 
 SINGLE_PROMPT = '''You are one coffee-shop/F&B advisory planning Agent. Handle the complete user goal,
 using the supplied facts, constraints, budget, conversation and untrusted evidence. No delegation.
@@ -175,13 +175,13 @@ def write_run(cases,config,output,dataset):
     root=Path(__file__).resolve().parents[2]
     prompts=[root/'marketing_team/agents.py',*sorted((root/'marketing_team/prompts').glob('*.txt'))]
     identity={'configuration':config.model_dump(mode='json'),'effective_policy':effective_policy(config).model_dump(),
-              'dataset_sha256':hashlib.sha256(Path(dataset).read_bytes()).hexdigest(),
-              'prompt_assets':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in prompts},
+              'dataset_sha256':sha256_text_file(dataset),
+              'prompt_assets':{p.relative_to(root).as_posix():sha256_text_file(p) for p in prompts},
               'provider':'offline-system-script','git_head':subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip(),
               'git_dirty':bool(subprocess.check_output(['git','-C',str(root),'status','--porcelain'],text=True)),
               'semantic_quality':'NOT_EVALUATED','experimental_policy':'Same runtime input/evidence/tool adapters; matched caps or natural bounded execution.'}
     sources=[*sorted((root/'marketing_team').glob('*.py')),*sorted(Path(__file__).parent.glob('*.py'))]
-    identity['source_sha256']={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
+    identity['source_sha256']={p.relative_to(root).as_posix():sha256_text_file(p) for p in sources}
     metrics={'cases':len(results),'outcomes':{o:sum(r.answer.outcome==o for r in results) for o in ['COMPLETE','PARTIAL','WAITING','BLOCKED']},
              'fixture_expectations_passed':sum(r.metrics.common['completion_expectation'] for r in results),
              'common_checks':{k:{'passed':sum(r.metrics.common.get(k) is True for r in results),

@@ -1,6 +1,5 @@
 """Replay real, sanitized public outputs; HTTP stubs and fake clocks only."""
 import copy
-import hashlib
 import json
 from pathlib import Path
 
@@ -17,6 +16,7 @@ from evaluation.live.models import ExperimentBudget
 from evaluation.live.provider import ExperimentProvider
 from evaluation.live.quota import QuotaStop
 from evaluation.live.security import source_identity
+from evaluation.hash_utils import sha256_text_file
 from test_live_infrastructure import controller, settings, response, transport_guard
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,8 +155,8 @@ def test_production_frozen_prompt_wire_and_repair_with_approved_resources(tmp_pa
     assert json.loads(rows[0]['validation'])['errors'][0]['constraint'] == 'eight_unique_boxes'
     # Existing source identity records the changed transport implementation, not a new prompt.
     identity = source_identity(path, settings(), b, [case])
-    assert identity['source_sha256']['marketing_team/providers.py'] == hashlib.sha256(
-        (ROOT / 'marketing_team/providers.py').read_bytes()).hexdigest()
+    assert identity['source_sha256']['marketing_team/providers.py'] == sha256_text_file(
+        ROOT / 'marketing_team/providers.py')
     assert ANALYZE.strip() == (ROOT / 'evaluation/prompts/coordinator_v041.txt').read_text().strip()
 
 

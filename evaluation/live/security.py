@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 from marketing_team.policy import redact,PATTERNS
+from evaluation.hash_utils import sha256_text_file
 
 ROOT=Path(__file__).resolve().parents[2]
 PRIVATE={'chain_of_thought','reasoning_content','reasoning','thinking','private_reasoning'}
@@ -52,37 +53,37 @@ def content_only(response):
 def strategy_prompt_identity(settings):
     if settings.interface_version=='role-decision-v1':return decision_prompt_identity('strategy')
     baseline=ROOT/'marketing_team/prompts/strategy_v1.txt'
-    assets={'baseline':digest(baseline.read_bytes())}
+    assets={'baseline':sha256_text_file(baseline)}
     if settings.strategy_prompt=='contract-v2':
-        assets['candidate']=digest((ROOT/'marketing_team/prompts/strategy_contract_v2.txt').read_bytes())
+        assets['candidate']=sha256_text_file(ROOT/'marketing_team/prompts/strategy_contract_v2.txt')
     return {'id':'strategy-contract-v2' if settings.strategy_prompt=='contract-v2' else 'strategy-v1',
             'prompt_assets':assets}
 
 
 def risk_cost_prompt_identity(settings):
     if settings.interface_version=='role-decision-v1':return decision_prompt_identity('risk_cost')
-    assets={'baseline':digest((ROOT/'marketing_team/prompts/risk_cost_v1.txt').read_bytes())}
+    assets={'baseline':sha256_text_file(ROOT/'marketing_team/prompts/risk_cost_v1.txt')}
     if settings.risk_cost_prompt=='context-v2':
-        assets['candidate']=digest((ROOT/'marketing_team/prompts/risk_cost_context_v2.txt').read_bytes())
+        assets['candidate']=sha256_text_file(ROOT/'marketing_team/prompts/risk_cost_context_v2.txt')
     return {'id':'risk-cost-context-v2' if settings.risk_cost_prompt=='context-v2' else 'risk-cost-v1',
             'prompt_assets':assets}
 
 
 def creative_prompt_identity(settings):
     if settings.interface_version=='role-decision-v1':return decision_prompt_identity('creative')
-    assets={'baseline':digest((ROOT/'marketing_team/prompts/creative_v1.txt').read_bytes())}
+    assets={'baseline':sha256_text_file(ROOT/'marketing_team/prompts/creative_v1.txt')}
     if settings.creative_prompt=='contract-v3':
-        assets['contract-v2']=digest((ROOT/'marketing_team/prompts/creative_contract_v2.txt').read_bytes())
-        assets['candidate']=digest((ROOT/'marketing_team/prompts/creative_contract_v3.txt').read_bytes())
+        assets['contract-v2']=sha256_text_file(ROOT/'marketing_team/prompts/creative_contract_v2.txt')
+        assets['candidate']=sha256_text_file(ROOT/'marketing_team/prompts/creative_contract_v3.txt')
     elif settings.creative_prompt=='contract-v2':
-        assets['candidate']=digest((ROOT/'marketing_team/prompts/creative_contract_v2.txt').read_bytes())
+        assets['candidate']=sha256_text_file(ROOT/'marketing_team/prompts/creative_contract_v2.txt')
     return {'id':{'baseline':'creative-v1','contract-v2':'creative-contract-v2','contract-v3':'creative-contract-v3'}[settings.creative_prompt],
             'prompt_assets':assets}
 
 
 def decision_prompt_identity(role):
     return {'id':role+'-decision-v1','prompt_assets':{
-        'decision':digest((ROOT/'marketing_team/prompts'/f'{role}_decision_v1.txt').read_bytes())}}
+        'decision':sha256_text_file(ROOT/'marketing_team/prompts'/f'{role}_decision_v1.txt')}}
 
 
 def interface_identity(settings):
@@ -90,7 +91,7 @@ def interface_identity(settings):
     from marketing_team.decisions import ROLE_SCHEMAS,ADAPTER_VERSION
     from marketing_team.providers import strict_schema
     return {'interface_version':settings.interface_version,'adapter_version':ADAPTER_VERSION,
-            'adapter_sha256':digest((ROOT/'marketing_team/decisions.py').read_bytes()),
+            'adapter_sha256':sha256_text_file(ROOT/'marketing_team/decisions.py'),
             'wire_schema_sha256':{r:digest(strict_schema(s)) for r,s in ROLE_SCHEMAS.items()}}
 
 
@@ -105,11 +106,11 @@ def source_identity(dataset,settings,budget,cases):
             'strategy_prompt':strategy_prompt_identity(settings),
             'risk_cost_prompt':risk_cost_prompt_identity(settings),
             'creative_prompt':creative_prompt_identity(settings),
-            'dataset_path':str(Path(dataset).resolve()),'dataset_sha256':digest(Path(dataset).read_bytes()),
+            'dataset_path':str(Path(dataset).resolve()),'dataset_sha256':sha256_text_file(dataset),
             'selected_case_ids':[c.id for c in cases],'runtime_sha256':{c.id:digest(c.runtime_input()) for c in cases},
             'settings':settings.model_dump(mode='json'),
             'budget':budget.model_dump(mode='json'),
-            'source_sha256':{str(p.relative_to(ROOT)):digest(p.read_bytes()) for p in paths}}
+            'source_sha256':{p.relative_to(ROOT).as_posix():sha256_text_file(p) for p in paths}}
 
 
 def authorize(settings,budget,*,opt_in,approval_sha,authorization_id):

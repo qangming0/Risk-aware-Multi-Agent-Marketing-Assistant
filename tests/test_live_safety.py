@@ -1,5 +1,4 @@
 """Additional Stage 3 safety gates; all transport is synthetic."""
-import hashlib
 import json
 from pathlib import Path
 import pytest
@@ -11,6 +10,7 @@ from evaluation.live.provider import ExperimentProvider
 from evaluation.live.quota import QuotaStop,UsageLedger,QuotaController
 from evaluation.live.runner import run
 from evaluation.live.security import digest,sanitize
+from scripts.offline_validate import matches_integrity_hash
 from test_live_infrastructure import budget,settings,Clock,response,install,controller,transport_guard
 from test_live_resume_review import execute
 
@@ -21,7 +21,7 @@ def test_all_426_original_tests_and_historical_assets_preserved():
     data=json.loads((ROOT/'docs/development/v0.5.0-live-baseline.json').read_text())
     assert data['original_tests']==14
     for path,digest_value in data['protected_sha256'].items():
-        assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest_value,path
+        assert matches_integrity_hash(ROOT/path,digest_value),path
 
 
 @pytest.mark.parametrize('category',['network','server'])

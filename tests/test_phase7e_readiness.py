@@ -40,7 +40,7 @@ def test_exact_historical_creative_context_error_and_not_null_assessment(tmp_pat
     run,p,c=replay(tmp_path,monkeypatch,data)
     with pytest.raises(ValueError,match='^Creative draft and handoff disagree$') as e:run()
     frame=traceback.extract_tb(e.value.__traceback__)[-1]
-    assert frame.filename.endswith('/marketing_team/creative.py') and frame.name=='enforce_creative'
+    assert Path(frame.filename).as_posix().endswith('/marketing_team/creative.py') and frame.name=='enforce_creative'
     assert p.call_records[0]['outcome']=='valid' and c.ledger.rows(c.exp)[0]['status']=='valid'
     assert data==NEGATIVE['response']
 
@@ -69,7 +69,8 @@ def test_v3_keeps_v2_identity_and_explicit_layer_hash(tmp_path,monkeypatch):
     s3=creative_settings();meta=creative_prompt_identity(s3)
     assert meta['id']=='creative-contract-v3'
     assert meta['prompt_assets']['contract-v2']==creative_prompt_identity(s2)['prompt_assets']['candidate']
-    assert meta['prompt_assets']['candidate']==digest((ROOT/'marketing_team/prompts/creative_contract_v3.txt').read_bytes())
+    from evaluation.hash_utils import sha256_text_file
+    assert meta['prompt_assets']['candidate']==sha256_text_file(ROOT/'marketing_team/prompts/creative_contract_v3.txt')
     sent=[];c,_=controller(tmp_path,budget())
     def post(url,key,payload):sent.append(copy.deepcopy(payload));return response(json.dumps(NEGATIVE['response']))
     monkeypatch.setattr('marketing_team.providers.post',post)

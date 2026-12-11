@@ -1,9 +1,9 @@
 import json
-import hashlib
 from pathlib import Path
 from marketing_team.engine import Engine
 from marketing_team.models import Box
 from marketing_team.providers import ProviderError
+from evaluation.hash_utils import sha256_text_file
 from .fixtures import AgentFixtureProvider,scenario_state
 
 
@@ -37,9 +37,9 @@ def write_run(agent,split,output):
     result={'agent':agent,'split':split,'cases':len(rows),'behavior_passed':sum(r['behavior_pass'] for r in rows),
             'semantic_quality':None,'real_api_calls':0,'results':rows}
     dataset=Path(__file__).with_name(f'{agent}.vi.json')
-    result['dataset_sha256']=hashlib.sha256(dataset.read_bytes()).hexdigest()
+    result['dataset_sha256']=sha256_text_file(dataset)
     root=Path(__file__).resolve().parents[2]
-    result['source_sha256']={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
+    result['source_sha256']={p.relative_to(root).as_posix():sha256_text_file(p)
                              for p in [*sorted((root/'marketing_team').glob('*.py')),
                                        *sorted((root/'marketing_team/prompts').glob('*.txt')),
                                        *sorted(Path(__file__).parent.glob('*.py'))]}
