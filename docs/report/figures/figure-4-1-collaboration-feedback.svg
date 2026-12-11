@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1310" viewBox="0 0 1500 1310" role="img" aria-labelledby="title desc">
+<title id="title">Figure 4.1 · Bounded support, review and revision</title><desc id="desc">Support, review and revision are conditional; invalid requests and exhausted limits remain incomplete.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="35" font-family="DejaVu Sans,Arial,sans-serif" font-size="26" font-weight="bold" fill="#17212f">Figure 4.1 · Bounded support, review and revision</text>
+<polyline points="320,170.0 390,170.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="690,170.0 760,170.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1060,170.0 1130,170.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1290,220 1290,390 1060,390" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="340,790.0 420,790.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="750,790 800,790 800,700 840,700" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="585,840 585,950 840,950" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1140,950.0 1190,950.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1190,950 1050,950 1050,1140 750,1140" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1320.0,1000 1320.0,1090" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="420,1140 380,1140 380,790 420,790" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="120" width="280" height="100" rx="5" fill="#eaf1f9" stroke="#284a70" stroke-width="2"/>
+<text x="180.0" y="162.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Strategy / Creative</text>
+<text x="180.0" y="192.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">task needs support</text>
+<rect x="390" y="120" width="300" height="100" rx="5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="540.0" y="162.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">NEED_SUPPORT</text>
+<text x="540.0" y="192.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17.325800376647834" font-weight="normal" fill="#17212f">target / objective / reason</text>
+<rect x="760" y="120" width="300" height="100" rx="5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="910.0" y="162.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Engine validates</text>
+<text x="910.0" y="192.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">scope / DAG / caps</text>
+<rect x="1130" y="120" width="320" height="100" rx="5" fill="#eaf1f9" stroke="#284a70" stroke-width="2"/>
+<text x="1290.0" y="162.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Research</text>
+<text x="1290.0" y="192.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">evidence + limitations</text>
+<rect x="760" y="340" width="300" height="100" rx="5" fill="#f3f4f6" stroke="#52525b" stroke-width="2"/>
+<text x="910.0" y="382.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Resume dependent task</text>
+<text x="910.0" y="412.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20.33898305084746" font-weight="normal" fill="#17212f">bounded support context</text>
+<rect x="40" y="740" width="300" height="100" rx="5" fill="#eaf1f9" stroke="#284a70" stroke-width="2"/>
+<text x="190.0" y="782.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Strategy proposal</text>
+<text x="190.0" y="812.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">identity + costs</text>
+<rect x="420" y="740" width="330" height="100" rx="5" fill="#eaf1f9" stroke="#284a70" stroke-width="2"/>
+<text x="585.0" y="782.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Risk &amp; Cost review</text>
+<text x="585.0" y="812.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20.74576271186441" font-weight="normal" fill="#17212f">current proposal identity</text>
+<rect x="840" y="650" width="300" height="100" rx="5" fill="#f3f4f6" stroke="#52525b" stroke-width="2"/>
+<text x="990.0" y="692.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20.33898305084746" font-weight="bold" fill="#17212f">Accept current proposal</text>
+<text x="990.0" y="722.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">or continue workflow</text>
+<rect x="840" y="900" width="300" height="100" rx="5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="990.0" y="942.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">NEED_REVISION</text>
+<text x="990.0" y="972.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">target + issues</text>
+<rect x="1190" y="900" width="260" height="100" rx="5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="1320.0" y="942.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="12.903225806451614" font-weight="bold" fill="#17212f">Engine validates target / quota</text>
+<text x="1320.0" y="972.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18.181818181818183" font-weight="normal" fill="#17212f">invalidates dependents</text>
+<rect x="420" y="1090" width="330" height="100" rx="5" fill="#eaf1f9" stroke="#284a70" stroke-width="2"/>
+<text x="585.0" y="1132.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20.74576271186441" font-weight="bold" fill="#17212f">Strategy revises proposal</text>
+<text x="585.0" y="1162.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">retains review context</text>
+<rect x="1190" y="1090" width="260" height="100" rx="5" fill="#f3f4f6" stroke="#52525b" stroke-width="2"/>
+<text x="1320.0" y="1132.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">PARTIAL / stop</text>
+<text x="1320.0" y="1162.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16.666666666666668" font-weight="normal" fill="#17212f">invalid request or limit</text>
+<text x="355.0" y="161.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">support request</text>
+<text x="1095.0" y="161.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">valid</text>
+<text x="1175.0" y="381.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">evidence / limitations</text>
+<text x="380.0" y="781.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">proposal handoff</text>
+<text x="800.0" y="736.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">ACCEPT</text>
+<text x="712.5" y="941.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">NEED_REVISION</text>
+<text x="900.0" y="1131.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">valid + within limits</text>
+<text x="1320.0" y="1036.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">invalid / exhausted</text>
+<text x="392.0" y="956.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" transform="rotate(-90 392.0 956.0)" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">re-review current identity</text>
+<text x="40" y="1292" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#334155">Support, review and revision are conditional; invalid requests and exhausted limits remain incomplete.</text></svg>

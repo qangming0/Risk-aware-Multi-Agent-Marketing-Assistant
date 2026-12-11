@@ -1,0 +1,27 @@
+flowchart TB
+    agent["Strategy / Creative<br/>task needs support"]:::semantic
+    request["NEED_SUPPORT<br/>target / objective / reason"]:::control
+    support_gate["Engine validates<br/>scope / DAG / caps"]:::control
+    research["Research<br/>evidence + limitations"]:::semantic
+    resume["Resume dependent task<br/>bounded support context"]:::data
+    proposal["Strategy proposal<br/>identity + costs"]:::semantic
+    review["Risk & Cost review<br/>current proposal identity"]:::semantic
+    accepted["Accept current proposal<br/>or continue workflow"]:::data
+    revision["NEED_REVISION<br/>target + issues"]:::control
+    revision_gate["Engine validates target / quota<br/>invalidates dependents"]:::control
+    revised["Strategy revises proposal<br/>retains review context"]:::semantic
+    partial["PARTIAL / stop<br/>invalid request or limit"]:::data
+    agent -->|"support request"| request
+    request --> support_gate
+    support_gate -->|"valid"| research
+    research -->|"evidence / limitations"| resume
+    proposal -->|"proposal handoff"| review
+    review -->|"ACCEPT"| accepted
+    review -->|"NEED_REVISION"| revision
+    revision --> revision_gate
+    revision_gate -->|"valid + within limits"| revised
+    revision_gate -->|"invalid / exhausted"| partial
+    revised -->|"re-review current identity"| review
+    classDef control fill:#ffffff,stroke:#334155,color:#17212f;
+    classDef semantic fill:#eaf1f9,stroke:#284a70,color:#17212f;
+    classDef data fill:#f3f4f6,stroke:#52525b,color:#17212f;

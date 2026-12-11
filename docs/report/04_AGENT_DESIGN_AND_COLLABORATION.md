@@ -61,6 +61,10 @@ Khi có task thiếu thông tin, `information_decision` xem xét mức ảnh hư
 
 ## 4.5. Cộng tác qua support, review và revision
 
+![Hình 4.1 — Vòng phản hồi support, review và revision](figures/figure-4-1-collaboration-feedback.svg)
+
+**Hình 4.1.** Support được xác thực trước khi chạy Research; review/revision chỉ diễn ra khi cần. Mỗi proposal được review theo identity hiện tại. Revision hợp lệ làm vô hiệu kết quả downstream cũ; request sai hoặc hết giới hạn không được coi là hoàn tất.
+
 ### 4.5.1. Dynamic support
 
 Nếu một vai trò cần đầu vào chuyên môn khác, nó có thể trả `NEED_SUPPORT` cùng các `SupportRequest`. Engine xác thực target, objective, reason và affected task; dựng candidate Analysis; kiểm lại dependency/cycle/policy rồi mới thêm công việc cần thiết. Khi hỗ trợ hoàn tất, task phụ thuộc được lên lịch lại với support context. Yêu cầu không hợp lệ, target không phù hợp, chu trình hoặc vượt giới hạn sẽ bị từ chối và ghi event thay vì được thực thi ngầm.
@@ -109,7 +113,7 @@ Trace/events cho biết box nào được lập lịch, Agent nào được gọ
 .\.venv\Scripts\python.exe -X utf8 scripts\offline_validate.py pytest -q
 ```
 
-Kết quả quan sát được: **707 passed, 0 failed/skipped**, protected assets verified và **0 external network attempts**. Bộ test bao gồm contracts, routing, feedback/revision, budgets, Windows/POSIX locking, integrity, UI AppTest và network guard. Đây là bằng chứng regression/software behavior trên fixtures và stub providers; nó không đo accuracy, entailment, factuality, usefulness hoặc superiority của LLM.
+Kết quả quan sát được: **709 passed, 0 failed/skipped**, protected assets verified và **0 external network attempts**. Bộ test bao gồm contracts, routing, feedback/revision, budgets, Windows/POSIX locking, integrity, UI AppTest và network guard. Đây là bằng chứng regression/software behavior trên fixtures và stub providers; nó không đo accuracy, entailment, factuality, usefulness hoặc superiority của LLM.
 
 Live provider/model compatibility, live market search/image, full successful five-role workflow, human semantic ratings và so sánh chất lượng single/static/agentic cần bằng chứng riêng. Các artifact live có sẵn là lịch sử của từng lần chạy, có cả lỗi/partial; không thay thế một pilot được cấp phép và review. B09 cross-evaluation cũng không thể tạo ratings trung thực khi chưa có rubric và output được cung cấp từ người phụ trách đánh giá.
 
@@ -117,7 +121,7 @@ Một số giới hạn đã xác định:
 
 - Role separation không chứng minh independence; cùng model/provider có thể tạo lỗi tương quan.
 - Evidence IDs/URL hợp lệ không chứng minh snippet entail claim, còn mới hoặc đáng tin.
-- Creative kiểm các claims được khai báo; prose ngoài danh sách claim có thể chứa business facts chưa kiểm.
+- Creative đối chiếu EXTERNAL claims với literal text trong snippet được dẫn và thay một số mẫu business claim đã biết bằng placeholder. Đây là bộ lọc heuristic có phạm vi hẹp, không phải entailment/factuality checker; phát biểu ngoài các mẫu nhận diện vẫn cần review.
 - Mock/fixture và authored evaluation cases chỉ kiểm đường thực thi, không đại diện live distribution.
 - Redaction theo pattern không phải DLP đầy đủ; prompt injection, authentication và public deployment hardening nằm ngoài bảo đảm này.
 - Revision/support caps giới hạn vòng lặp nhưng không đảm bảo kết quả cuối đúng hoặc tối ưu.
@@ -125,3 +129,27 @@ Một số giới hạn đã xác định:
 ## 4.8. Tổng kết
 
 Cộng tác giữa Agents trong implementation là handoff typed được Engine điều phối trên một shared state có phạm vi, không phải đối thoại tự do giữa các mô hình. Coordinator đề xuất phân nhiệm; Python kiểm graph, policy và invariants; các specialist tạo report/draft; support và review/revision cung cấp vòng phản hồi có giới hạn. Kiến trúc này giúp trace execution và kiểm lỗi định dạng/tài chính ở mức code. Lợi ích về chất lượng và mức độ an toàn ngữ nghĩa vẫn là giả thuyết cần đánh giá live/human, không phải kết quả đã được chứng minh.
+
+## 4.9. Phụ lục — Cài đặt, chạy Mock và kiểm thử offline
+
+Các lệnh sau chạy từ thư mục gốc repository. Python 3.10+ được khai báo; môi trường phải cài được các dependency từ `requirements-dev.txt` và `requirements-ui.txt`. Không cần API key cho Mock hay offline tests.
+
+Windows PowerShell:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt -r requirements-ui.txt
+.\.venv\Scripts\python.exe -X utf8 scripts\offline_validate.py module cli "Viết caption giới thiệu cà phê" --json
+.\.venv\Scripts\python.exe -X utf8 scripts\offline_validate.py pytest -q
+```
+
+macOS/Linux:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt -r requirements-ui.txt
+.venv/bin/python scripts/offline_validate.py module cli "Viết caption giới thiệu cà phê" --json
+.venv/bin/python scripts/offline_validate.py pytest -q
+```
+
+Lệnh cuối chạy toàn bộ offline tests qua network guard; kết quả hợp lệ phải báo `external_network_attempts=0` và `protected_assets_verified=true`. Không đổi sang live mode trong quy trình này. Live provider/model, tool budgets và authorization là các điều kiện riêng; dry-run không thực hiện request trả phí và không thay thế phê duyệt live.

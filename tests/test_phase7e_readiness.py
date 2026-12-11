@@ -27,10 +27,11 @@ def creative_settings():
         groq_compatibility='shared-best-effort',creative_prompt='contract-v3')
 
 
-def replay(tmp_path,monkeypatch,data):
+def replay(tmp_path,monkeypatch,data,runtime_input=None):
     c,_=controller(tmp_path,budget());p=ExperimentProvider(creative_settings(),c)
     monkeypatch.setattr('marketing_team.providers.post',lambda *a:response(json.dumps(data,ensure_ascii=False)))
-    case=LiveCase(id='LV02',split='dev',agent='creative',**copy.deepcopy(NEGATIVE['runtime_input']))
+    case=LiveCase(id='LV02',split='dev',agent='creative',
+                  **copy.deepcopy(runtime_input or NEGATIVE['runtime_input']))
     return lambda:execute_specialist(case,p,budget()),p,c
 
 
@@ -52,15 +53,41 @@ def test_declared_claim_span_guard_is_separate_from_original_failure(tmp_path,mo
     with pytest.raises(ValueError,match='Declared creative claim not present in draft'):run()
 
 
-def test_existing_guard_does_not_detect_unlisted_full_draft_assertions(tmp_path,monkeypatch):
-    # Deliberate negative counterexample documents a limitation, not a new valid live result.
+def test_unverified_business_assertions_are_replaced_when_claims_are_omitted(tmp_path,monkeypatch):
     data=copy.deepcopy(NEGATIVE['response']);data['text']=data['creative']['draft']['text']
     data['creative']['draft']['claims']=[]
     run,_,_=replay(tmp_path,monkeypatch,data);out=run()['result']
-    assert out['status']=='COMPLETED' and '8:00 - 22:00' in out['text']
-    assert out['creative']['assessment']['unsupported_claims']==[]
+    assert out['status']=='PARTIAL'
+    assert '8:00 - 22:00' not in out['text']
+    assert 'Thực đơn đa dạng' not in out['text']
+    assert 'Dịch vụ nhanh chóng' not in out['text']
+    assert '[CẦN XÁC MINH:' in out['text']
+    assert out['creative']['assessment']['unsupported_claims']
+    assert out['creative']['draft']['text']==out['text']
     assert NEGATIVE['runtime_input']['context']['facts']==[]
-    assert NEGATIVE['response']['text']!=data['text']
+
+
+@pytest.mark.parametrize(('snippet','expected'),[
+    ('Quán có không gian hiện đại.', 'COMPLETED'),
+    ('Quán nằm ở khu vực trung tâm.', 'PARTIAL'),
+])
+def test_external_creative_claim_must_appear_in_its_cited_excerpt(tmp_path,monkeypatch,snippet,expected):
+    data=copy.deepcopy(NEGATIVE['response'])
+    text='Không gian hiện đại.'
+    data['text']=data['creative']['draft']['text']=text
+    data['evidence_refs']=['E1']
+    data['creative']['draft']['claims']=[CreativeClaim(
+        text='Không gian hiện đại',kind='EXTERNAL',evidence_refs=['E1'],
+        qualification='Claim cần khớp với excerpt được dẫn').model_dump(mode='json')]
+    runtime=copy.deepcopy(NEGATIVE['runtime_input'])
+    runtime['context']['evidence']={'E1':{'title':'Nguồn fixture','url':'https://example.test/source','snippet':snippet}}
+    run,_,_=replay(tmp_path,monkeypatch,data,runtime)
+
+    result=run()['result']
+    assert result['status']==expected
+    if expected=='PARTIAL':
+        assert 'Không gian hiện đại' not in result['text']
+        assert '[CẦN XÁC MINH:' in result['text']
 
 
 def test_v3_keeps_v2_identity_and_explicit_layer_hash(tmp_path,monkeypatch):

@@ -152,11 +152,13 @@ def test_unauthorized_image_and_forged_evidence_remain_errors():
     with pytest.raises(ValueError,match='reference'):enforce_creative(r,s,[Box.CONTENT])
 
 
-def test_unlisted_business_assertion_limitation_is_explicit():
+def test_unverified_business_pattern_is_replaced_with_placeholder():
     c=creative(draft=CreativeDraft(text='Quán mở cửa 8:00 - 22:00.',claims=[]))
     r=adapt_decision(c,payload('content'));s,_=state_for_review();s.results={}
-    # Negative counterexample: passing structural guards is NOT grounding success.
-    enforce_creative(r,s,[Box.CONTENT]);assert '8:00' in r.text and not s.analysis.information
+    enforce_creative(r,s,[Box.CONTENT])
+    assert r.status==Feedback.PARTIAL
+    assert '8:00' not in r.text and '[CẦN XÁC MINH: giờ hoạt động]' in r.text
+    assert not s.analysis.information
 
 
 @pytest.mark.parametrize('architecture',['static','agentic'])

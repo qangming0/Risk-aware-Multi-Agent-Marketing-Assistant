@@ -90,7 +90,29 @@ FIGURES = [
   ('execution','tools','allowed call / state update',None),('tools','llm','observations',[(40,915),(15,915),(15,395),(40,395)]),
   ('policy','execution','enforce limits',[(800,930),(710,930),(710,785),(320,785),(320,735)]),
   ('policy','python','enforce caps',[(1360,930),(1380,930),(1380,395),(1360,395)])],
- 'Mock uses authored rules/fixtures. Validation success is software consistency, not proof of semantic correctness.')
+ 'Mock uses authored rules/fixtures. Validation success is software consistency, not proof of semantic correctness.'),
+('figure-4-1-collaboration-feedback', 'Figure 4.1 · Bounded support, review and revision', 1500, 1310,
+ [node('agent',40,120,280,100,'Strategy / Creative|task needs support','semantic'),
+  node('request',390,120,300,100,'NEED_SUPPORT|target / objective / reason'),
+  node('support_gate',760,120,300,100,'Engine validates|scope / DAG / caps'),
+  node('research',1130,120,320,100,'Research|evidence + limitations','semantic'),
+  node('resume',760,340,300,100,'Resume dependent task|bounded support context','data'),
+  node('proposal',40,740,300,100,'Strategy proposal|identity + costs','semantic'),
+  node('review',420,740,330,100,'Risk & Cost review|current proposal identity','semantic'),
+  node('accepted',840,650,300,100,'Accept current proposal|or continue workflow','data'),
+  node('revision',840,900,300,100,'NEED_REVISION|target + issues'),
+  node('revision_gate',1190,900,260,100,'Engine validates target / quota|invalidates dependents'),
+  node('revised',420,1090,330,100,'Strategy revises proposal|retains review context','semantic'),
+  node('partial',1190,1090,260,100,'PARTIAL / stop|invalid request or limit','data')],
+ [('agent','request','support request',None),('request','support_gate','',None),
+  ('support_gate','research','valid',None),
+  ('research','resume','evidence / limitations',[(1290,220),(1290,390),(1060,390)]),
+  ('proposal','review','proposal handoff',None),('review','accepted','ACCEPT',[(750,790),(800,790),(800,700),(840,700)]),
+  ('review','revision','NEED_REVISION',[(585,840),(585,950),(840,950)]),
+  ('revision','revision_gate','',None),('revision_gate','revised','valid + within limits',[(1190,950),(1050,950),(1050,1140),(750,1140)]),
+  ('revision_gate','partial','invalid / exhausted',None),
+  ('revised','review','re-review current identity',[(420,1140),(380,1140),(380,790),(420,790)])],
+ 'Support, review and revision are conditional; invalid requests and exhausted limits remain incomplete.')
 ]
 
 PALETTE = {'control':('#ffffff','#334155'), 'semantic':('#eaf1f9','#284a70'), 'data':('#f3f4f6','#52525b')}
@@ -132,13 +154,13 @@ def render(stem,title,width,height,nodes,edges,note):
         x=x+12 if vertical else min(width-len(label)*4.6-8,max(len(label)*4.6+8,x))
         svg.append(f'<text x="{x}" y="{y}" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16"{transform} fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">{escape(label)}</text>')
     svg.append(f'<text x="40" y="{height-18}" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#334155">{escape(note)}</text></svg>')
-    (ROOT/(stem+'.svg')).write_text('\n'.join(svg)+'\n')
+    (ROOT/(stem+'.svg')).write_text('\n'.join(svg)+'\n', encoding='utf-8')
     mmd=['flowchart TB']
     for key,_,_,_,_,lines,kind in nodes:
         mmd.append(f'    {key}["'+ '<br/>'.join(lines).replace('"','&quot;')+f'"]:::{kind}')
     for a,b,label,_ in edges:mmd.append(f'    {a} '+('<-->' if label=='read / write' else '-->')+(f'|"{label}"|' if label else '')+f' {b}')
     for kind,(fill,stroke) in PALETTE.items():mmd.append(f'    classDef {kind} fill:{fill},stroke:{stroke},color:#17212f;')
-    (ROOT/(stem+'.mmd')).write_text('\n'.join(mmd)+'\n')
+    (ROOT/(stem+'.mmd')).write_text('\n'.join(mmd)+'\n', encoding='utf-8')
 
 
 if __name__=='__main__':
