@@ -178,5 +178,10 @@
     "source": "artifacts/stage3-dry-smoke-new/dry-run.json",
     "source_sha256": "f717cdd94353e16afb3dffa59152c7eeb8046a4fbf2beb43cb5eee11419cfae5",
     "classification": "DRY_RUN; no inference demonstrated; original retained locally"
+  },
+  {
+    "file": "offline-role-decision-integrity.json",
+    "sha256": "7722a1c7536205d585bae88058d2fbc10e5eb9dd9c15d0db5a70a997c41eef5e",
+    "classification": "HISTORICAL_OFFLINE_SCRIPTED_VALIDATION"
   }
 ]

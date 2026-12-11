@@ -1,0 +1,22 @@
+{
+  "classification": "HISTORICAL_OFFLINE_SCRIPTED_VALIDATION; no model intelligence established",
+  "source": "evaluation/results/role-decision-v1-offline-20261209/integrity.json",
+  "source_sha256": "54ffd94476f02069ecacd27d21356c24566bb3ff286e827b6e69619397f632ea",
+  "data": {
+    "baseline_changed_files": [
+      "marketing_team/specialists.py",
+      "marketing_team/engine.py",
+      "marketing_team/providers.py",
+      "evaluation/live/runner.py",
+      "evaluation/live/provider.py",
+      "evaluation/live/security.py",
+      "evaluation/live/__main__.py",
+      "evaluation/live/models.py"
+    ],
+    "original_test_files_unchanged": true,
+    "canonical_and_contextual_guard_sources_unchanged": true,
+    "persistent_ledger_sha256_unchanged": true,
+    "frozen_prompts_unchanged": true,
+    "datasets_unchanged": true
+  }
+}
