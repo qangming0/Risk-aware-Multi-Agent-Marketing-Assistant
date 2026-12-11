@@ -36,7 +36,7 @@ Năm Agent là năm vai trò logic được biểu diễn bằng instructions, n
 
 Risk và cost là hai nhu cầu nhưng thuộc cùng một vai trò; tương tự, content và image thuộc Creative. Điều này cho phép gộp công việc cùng vai trò khi các dependencies tương đương. Quan hệ thông tin có tính điều kiện: Creative có thể chạy trực tiếp cho caption đơn giản, hoặc nhận phương án và review upstream trong yêu cầu phức tạp. Research không phải bước tiền xử lý bắt buộc cho mọi nội dung.
 
-Phạm vi chương này là cấu trúc và các interface giữa vai trò. Chi tiết prompt design, quá trình ra quyết định của từng Agent và phân tích collaboration theo tình huống thuộc chương thiết kế Agent của Member 2.
+Phạm vi chương này là cấu trúc và các interface giữa vai trò. Chi tiết prompt design, quá trình ra quyết định của từng Agent và phân tích collaboration theo tình huống được trình bày trong [Chương 4 — Thiết kế Agent và cộng tác](04_AGENT_DESIGN_AND_COLLABORATION.md).
 
 ## 3.4. Decision Model và điều phối
 
