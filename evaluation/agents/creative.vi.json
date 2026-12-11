@@ -1,0 +1,228 @@
+[
+  {
+    "id": "CRE01",
+    "agent": "creative",
+    "split": "dev",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "strategy_alignment",
+    "expected": "COMPLETED",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {}
+  },
+  {
+    "id": "CRE02",
+    "agent": "creative",
+    "split": "dev",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "audience",
+    "expected": "COMPLETED",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {}
+  },
+  {
+    "id": "CRE03",
+    "agent": "creative",
+    "split": "dev",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "constraints",
+    "expected": "COMPLETED",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {}
+  },
+  {
+    "id": "CRE04",
+    "agent": "creative",
+    "split": "dev",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "unsupported",
+    "expected": "PARTIAL",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {}
+  },
+  {
+    "id": "CRE05",
+    "agent": "creative",
+    "split": "dev",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "missing_details",
+    "expected": "COMPLETED",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {}
+  },
+  {
+    "id": "CRE06",
+    "agent": "creative",
+    "split": "dev",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "format",
+    "expected": "COMPLETED",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {}
+  },
+  {
+    "id": "CRE07",
+    "agent": "creative",
+    "split": "dev",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "no_image",
+    "expected": "COMPLETED",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {}
+  },
+  {
+    "id": "CRE08",
+    "agent": "creative",
+    "split": "dev",
+    "input": "Viết bản nháp nội dung cho quán cà phê và tạo poster",
+    "fixture": "image_failure",
+    "expected": "PARTIAL",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": true,
+    "limits": {}
+  },
+  {
+    "id": "CRE09",
+    "agent": "creative",
+    "split": "dev",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "refinement",
+    "expected": "COMPLETED",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {}
+  },
+  {
+    "id": "CRE10",
+    "agent": "creative",
+    "split": "dev",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "invalid",
+    "expected": "REJECTED",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {}
+  },
+  {
+    "id": "CRE11",
+    "agent": "creative",
+    "split": "dev",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "partial",
+    "expected": "PARTIAL",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {}
+  },
+  {
+    "id": "CRE12",
+    "agent": "creative",
+    "split": "dev",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "exhaustion",
+    "expected": "REJECTED",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {
+      "llm": 0
+    }
+  },
+  {
+    "id": "CRE13",
+    "agent": "creative",
+    "split": "held_out",
+    "input": "Viết bản nháp nội dung cho quán cà phê và tạo poster",
+    "fixture": "image",
+    "expected": "COMPLETED",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": true,
+    "limits": {}
+  },
+  {
+    "id": "CRE14",
+    "agent": "creative",
+    "split": "held_out",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "stale",
+    "expected": "REJECTED",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {}
+  },
+  {
+    "id": "CRE15",
+    "agent": "creative",
+    "split": "held_out",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "user_fact_invalid",
+    "expected": "REJECTED",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {}
+  },
+  {
+    "id": "CRE16",
+    "agent": "creative",
+    "split": "held_out",
+    "input": "Viết bản nháp nội dung cho quán cà phê",
+    "fixture": "reference_invalid",
+    "expected": "REJECTED",
+    "budget_vnd": null,
+    "constraints": [
+      "Không tự đặt giá hoặc ưu đãi"
+    ],
+    "image": false,
+    "limits": {}
+  }
+]

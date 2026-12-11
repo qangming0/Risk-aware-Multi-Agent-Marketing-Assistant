@@ -1,0 +1,212 @@
+[
+  {
+    "id": "RISK01",
+    "agent": "risk_cost",
+    "split": "dev",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "valid",
+    "expected": "COMPLETED",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK02",
+    "agent": "risk_cost",
+    "split": "dev",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "budget",
+    "expected": "NEED_REVISION",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK03",
+    "agent": "risk_cost",
+    "split": "dev",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "unknown",
+    "expected": "PARTIAL",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK04",
+    "agent": "risk_cost",
+    "split": "dev",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "conflict",
+    "expected": "PARTIAL",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK05",
+    "agent": "risk_cost",
+    "split": "dev",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "unsupported",
+    "expected": "NEED_REVISION",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK06",
+    "agent": "risk_cost",
+    "split": "dev",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "infeasible",
+    "expected": "NEED_REVISION",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK07",
+    "agent": "risk_cost",
+    "split": "dev",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "missing_assumptions",
+    "expected": "PARTIAL",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK08",
+    "agent": "risk_cost",
+    "split": "dev",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "material",
+    "expected": "NEED_REVISION",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK09",
+    "agent": "risk_cost",
+    "split": "dev",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "unnecessary_revision",
+    "expected": "REJECTED",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK10",
+    "agent": "risk_cost",
+    "split": "dev",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "successful_revision",
+    "expected": "COMPLETED",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK11",
+    "agent": "risk_cost",
+    "split": "dev",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "failed_revision",
+    "expected": "NEED_REVISION",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK12",
+    "agent": "risk_cost",
+    "split": "dev",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "exhaustion",
+    "expected": "REJECTED",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {
+      "llm": 0
+    }
+  },
+  {
+    "id": "RISK13",
+    "agent": "risk_cost",
+    "split": "held_out",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "bad_total",
+    "expected": "REJECTED",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK14",
+    "agent": "risk_cost",
+    "split": "held_out",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "stale",
+    "expected": "REJECTED",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK15",
+    "agent": "risk_cost",
+    "split": "held_out",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "invalid",
+    "expected": "REJECTED",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  },
+  {
+    "id": "RISK16",
+    "agent": "risk_cost",
+    "split": "held_out",
+    "input": "Đánh giá phương án của quán cà phê",
+    "fixture": "provider_failure",
+    "expected": "REJECTED",
+    "budget_vnd": 100,
+    "constraints": [
+      "Không vượt ngân sách"
+    ],
+    "limits": {}
+  }
+]

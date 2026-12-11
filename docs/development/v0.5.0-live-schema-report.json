@@ -1,0 +1,136 @@
+{
+  "Analysis": {
+    "wire_sha256": "1bd03daca2ab8887bad8ba205b67de8e52505c1d79469bac3f87fbaa218c32df",
+    "objects_visited": 3,
+    "nullable_branches": 2,
+    "wire_utf8_bytes": 2983,
+    "enum_nodes": 10,
+    "maximum_structural_depth": 8,
+    "constraint_keywords": [
+      "anyOf",
+      "minLength",
+      "minimum"
+    ],
+    "live_compatibility": "UNVERIFIED"
+  },
+  "ResearchPlan": {
+    "wire_sha256": "5dc1ca5a1b414ffb2321702652e8310c7dddd7795170198730fd5ad84440f698",
+    "objects_visited": 3,
+    "nullable_branches": 0,
+    "wire_utf8_bytes": 2160,
+    "enum_nodes": 1,
+    "maximum_structural_depth": 6,
+    "constraint_keywords": [
+      "maxItems",
+      "maxLength",
+      "minItems",
+      "minLength"
+    ],
+    "live_compatibility": "UNVERIFIED"
+  },
+  "ResearchReport": {
+    "wire_sha256": "9ee32c99cebf5300361ffb4061b7474f3d1232c2dc49a43a6c000f721a53c82a",
+    "objects_visited": 4,
+    "nullable_branches": 0,
+    "wire_utf8_bytes": 3237,
+    "enum_nodes": 4,
+    "maximum_structural_depth": 7,
+    "constraint_keywords": [
+      "maxItems",
+      "maxLength",
+      "minItems",
+      "minLength"
+    ],
+    "live_compatibility": "UNVERIFIED"
+  },
+  "StrategyReport": {
+    "wire_sha256": "dd5d52cc7f66770a167d7db23f07175cd9944f4ab269545c5479950a9983d0c7",
+    "objects_visited": 7,
+    "nullable_branches": 2,
+    "wire_utf8_bytes": 4509,
+    "enum_nodes": 5,
+    "maximum_structural_depth": 15,
+    "constraint_keywords": [
+      "anyOf",
+      "maxItems",
+      "minItems",
+      "minLength",
+      "minimum"
+    ],
+    "live_compatibility": "UNVERIFIED"
+  },
+  "ReviewReport": {
+    "wire_sha256": "a4ef93240ca14c74c90ceb621772531ed512239ebfa0e197e8fb62deeed6ff8d",
+    "objects_visited": 6,
+    "nullable_branches": 2,
+    "wire_utf8_bytes": 4706,
+    "enum_nodes": 10,
+    "maximum_structural_depth": 11,
+    "constraint_keywords": [
+      "anyOf",
+      "minItems",
+      "minLength",
+      "minimum"
+    ],
+    "live_compatibility": "UNVERIFIED"
+  },
+  "CreativeReport": {
+    "wire_sha256": "26d0c373250ab4d1291f627ccaec1b41f8b7d1d16396ab0e1568a61f09507f12",
+    "objects_visited": 5,
+    "nullable_branches": 3,
+    "wire_utf8_bytes": 3440,
+    "enum_nodes": 1,
+    "maximum_structural_depth": 11,
+    "constraint_keywords": [
+      "anyOf",
+      "minLength"
+    ],
+    "live_compatibility": "UNVERIFIED"
+  },
+  "AgentResult": {
+    "wire_sha256": "489238860fe26d55c6dab97420bac302317c973ad440e5bc6011e371fa0230a8",
+    "objects_visited": 26,
+    "nullable_branches": 14,
+    "wire_utf8_bytes": 18298,
+    "enum_nodes": 29,
+    "maximum_structural_depth": 20,
+    "constraint_keywords": [
+      "anyOf",
+      "maxItems",
+      "maxLength",
+      "minItems",
+      "minLength",
+      "minimum"
+    ],
+    "live_compatibility": "UNVERIFIED"
+  },
+  "SingleDecision": {
+    "wire_sha256": "de4539e76a947cbf1ca75f0cc17b52e68c61fac92cc74bdb058fa712982a68b0",
+    "objects_visited": 3,
+    "nullable_branches": 1,
+    "wire_utf8_bytes": 1689,
+    "enum_nodes": 3,
+    "maximum_structural_depth": 11,
+    "constraint_keywords": [
+      "anyOf",
+      "maxItems",
+      "minLength",
+      "minimum"
+    ],
+    "live_compatibility": "UNVERIFIED"
+  },
+  "SystemAnswer": {
+    "wire_sha256": "276070f7a46f615ff9a9dad201f5557d79748443266ecfe13ebc977c77cf67c3",
+    "objects_visited": 2,
+    "nullable_branches": 1,
+    "wire_utf8_bytes": 1308,
+    "enum_nodes": 3,
+    "maximum_structural_depth": 8,
+    "constraint_keywords": [
+      "anyOf",
+      "minLength",
+      "minimum"
+    ],
+    "live_compatibility": "UNVERIFIED"
+  }
+}

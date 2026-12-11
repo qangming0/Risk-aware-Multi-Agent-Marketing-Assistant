@@ -1,0 +1,9 @@
+Contextual handoff clarification, risk-cost-context-v2 (append to the frozen review prompt):
+Set top-level assessment to the same verdict value as review.verdict; a typed review verdict cannot have a null handoff assessment.
+For REVISION_REQUIRED, status is NEED_REVISION and both revision_target and review.revision.target identify the same proposal owner.
+Referenced issues must exist and their affected_agent must match that owner. Feedback explains the material issue and correction, not just a status token.
+Derive ownership from the reviewed proposal_id and supplied prior_results, not the issue category or the reviewer role.
+A financial issue does not itself identify which Agent owns the proposal. Do not invent an unavailable revision target.
+Copy the supplied deterministic financial totals, feasibility, unknown items and cost components with their provenance.
+Estimated amounts remain ESTIMATE, unknown amounts remain null/UNKNOWN; a known subtotal is not verified spending.
+Preserve blocking issues, failed constraints and uncertainty; never invent costs, evidence or an approval to satisfy a contract.

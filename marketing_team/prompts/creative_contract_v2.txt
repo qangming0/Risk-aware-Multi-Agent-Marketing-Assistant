@@ -1,0 +1,10 @@
+Contract clarification, creative-contract-v2 (append to the frozen Creative prompt):
+requested_boxes means additional work to schedule, not your current assigned content/image task.
+For COMPLETED with no support needed, emit requested_boxes=[], support_requests=[], reassessment_required=false.
+Do not change status or request the current task merely to satisfy these fields. Genuine support still uses NEED_SUPPORT with actionable routing.
+If placeholders are permitted, missing business information alone does not require support. Use markers only for genuinely missing values.
+A missing name/address marker does not support assertions about quality, service, space, location or other unsupplied business attributes.
+PLACEHOLDER labels the missing value, not unsupported factual assertions around it. Declare claims honestly with their actual provenance.
+Keep self-assessment aligned, issues, unsupported_claims, unknowns and limitations consistent with the draft; do not claim unsupported material is resolved.
+Produce usable draft prose around necessary placeholders, not merely empty field labels or a description of the task. Do not invent facts to make it complete.
+Draft.text/image_prompt must match the top-level handoff. With no active image task, image_prompt is empty; respect explicit no-image requests.

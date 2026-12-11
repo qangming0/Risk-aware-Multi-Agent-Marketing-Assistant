@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-09",
+  "tests_collected": 519,
+  "tests_passed": 519,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "reported_pytest_warnings": 0,
+  "pytest_duration_seconds": 5.89,
+  "original_tests_preserved": 426,
+  "original_test_modules": 14,
+  "new_tests": 93,
+  "protected_files_verified": 248,
+  "guarded_jobs": 35,
+  "old_matrix_jobs": 22,
+  "new_preparation_jobs": 13,
+  "external_network_attempts": 0,
+  "real_api_calls": 0,
+  "semantic_quality": null,
+  "schema_inventory": [
+    "Analysis",
+    "ResearchPlan",
+    "ResearchReport",
+    "StrategyReport",
+    "ReviewReport",
+    "CreativeReport",
+    "AgentResult",
+    "SingleDecision",
+    "SystemAnswer"
+  ],
+  "actual_live_schema_compatibility": "UNVERIFIED",
+  "artifact_directory": "evaluation/results/v050-stage3-preparation-20261209-03",
+  "credential_scan": {
+    "findings": [],
+    "scope": "All existing evaluation/results files, including local SQLite demonstration",
+    "limitations": "Pattern and known-environment-value scan, not complete DLP"
+  }
+}

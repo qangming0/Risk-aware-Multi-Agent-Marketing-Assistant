@@ -1,0 +1,19 @@
+{
+  "max_requests": 2,
+  "max_logical_calls": 1,
+  "max_repairs": 1,
+  "max_completion_tokens": 4000,
+  "max_input_tokens_per_request": 16000,
+  "max_total_tokens": 40000,
+  "requests_per_minute": 1,
+  "tokens_per_minute": 20000,
+  "requests_per_day": 2,
+  "min_interval_seconds": 65,
+  "max_search_requests": 0,
+  "max_image_requests": 0,
+  "max_case_seconds": 240,
+  "max_experiment_seconds": 300,
+  "max_consecutive_failures": 2,
+  "max_transport_retries": 0,
+  "max_backoff_seconds": 70
+}

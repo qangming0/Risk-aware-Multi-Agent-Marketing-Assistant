@@ -261,7 +261,23 @@ def trace_timeline(state):
             '<ol class="trace-timeline">' + ''.join(rows) + '</ol>')
 
 
+EVENT_LABELS.update({
+    "RESEARCH_PLAN": "Kế hoạch nghiên cứu", "RESEARCH_SEARCH_DECISION": "Quyết định tìm kiếm",
+    "RESEARCH_QUERY": "Truy vấn nghiên cứu", "RESEARCH_QUERY_SKIPPED": "Bỏ qua truy vấn",
+    "RESEARCH_RESULTS": "Số kết quả tìm kiếm", "RESEARCH_EVIDENCE": "Chọn bằng chứng",
+    "RESEARCH_REFINEMENT": "Điều chỉnh truy vấn", "RESEARCH_BUDGET": "Ngân sách nghiên cứu",
+    "RESEARCH_STOP": "Dừng nghiên cứu", "RESEARCH_LIMITATIONS": "Giới hạn nghiên cứu",
+    "RESEARCH_HANDOFF": "Bàn giao nghiên cứu",
+})
+
 TOOL_LABELS = {"search": "Tìm kiếm", "image": "Tạo hình ảnh", "sum_budget": "Tính ngân sách"}
+EVENT_LABELS.update({
+    'EXECUTION_POLICY':'Cấu hình thực thi', 'SPECIALIST_REPORT':'Quyết định & tự đánh giá',
+    'SPECIALIST_REFINEMENT':'Hiệu chỉnh chuyên môn', 'SPECIALIST_STOP':'Dừng chuyên môn',
+    'SPECIALIST_RECOVERY':'Giữ bản nháp hợp lệ', 'LEGACY_RESULT':'Kết quả tương thích cũ',
+    'MECHANISM_DISABLED':'Cơ chế đã tắt trong thí nghiệm', 'IMAGE_PARTIAL':'Giữ nội dung khi ảnh lỗi',
+    'TURN_STOP':'Kết thúc lượt xử lý',
+})
 
 
 def event_description(event):
@@ -285,7 +301,8 @@ def timeline_groups(state):
             groups.append([event])
             assignment_open = True
         elif (assignment_open and event.agent == groups[-1][0].agent
-              and event.kind in {"TOOL_CALL", "TOOL_RESULT", "TOOL_FAILED", "TOOL_RETRY", "TOOL_BLOCKED", "AGENT_RESULT", "REVISION", "REROUTE", "AGENT_FAILED", "ASK_USER"}):
+              and (event.kind in {"TOOL_CALL", "TOOL_RESULT", "TOOL_FAILED", "TOOL_RETRY", "TOOL_BLOCKED", "AGENT_RESULT", "REVISION", "REROUTE", "AGENT_FAILED", "ASK_USER"}
+                   or event.kind.startswith(("RESEARCH_", "SPECIALIST_")) or event.kind == 'LEGACY_RESULT')):
             groups[-1].append(event)
         elif groups and event.kind == "ANALYSIS_READY" and groups[-1][0].kind == "ANALYZE":
             groups[-1].append(event)

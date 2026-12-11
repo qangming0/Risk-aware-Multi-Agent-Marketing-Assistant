@@ -1,0 +1,243 @@
+{
+  "source": "SYS02 historical public outputs, requests 25-27; immutable negative replay",
+  "query": "Viết caption giới thiệu cà phê",
+  "context": {
+    "facts": [],
+    "constraints": [
+      "Chỉ tư vấn; không thực thi chiến dịch."
+    ],
+    "budget_vnd": null,
+    "evidence": {}
+  },
+  "outputs": [
+    {
+      "goal": "Cung cấp một caption giới thiệu cà phê cho cửa hàng",
+      "scope": "IN_SCOPE",
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch."
+      ],
+      "information": [
+        {
+          "name": "request",
+          "value": "Viết caption giới thiệu cà phê",
+          "origin": "USER",
+          "importance": "CRITICAL",
+          "verification": "USER_STATED",
+          "reason": "Yêu cầu trực tiếp từ người dùng",
+          "affected_boxes": [
+            "content"
+          ],
+          "decision_impact": "BLOCKING",
+          "question": ""
+        },
+        {
+          "name": "constraint",
+          "value": "Chỉ tư vấn; không thực thi chiến dịch.",
+          "origin": "USER",
+          "importance": "NECESSARY",
+          "verification": "USER_STATED",
+          "reason": "Quy định do người dùng đưa ra",
+          "affected_boxes": [],
+          "decision_impact": "NONESSENTIAL",
+          "question": ""
+        }
+      ],
+      "assumptions": [],
+      "boxes": [
+        {
+          "box": "research",
+          "necessity": "NOT_NEEDED",
+          "origin": "NONE",
+          "objective": "",
+          "reason": "",
+          "dependencies": [],
+          "affects_conclusion": false
+        },
+        {
+          "box": "strategy",
+          "necessity": "NOT_NEEDED",
+          "origin": "NONE",
+          "objective": "",
+          "reason": "",
+          "dependencies": [],
+          "affects_conclusion": false
+        },
+        {
+          "box": "content",
+          "necessity": "REQUIRED",
+          "origin": "EXPLICIT",
+          "objective": "Soạn một caption ngắn gọn, hấp dẫn để giới thiệu cà phê của cửa hàng.",
+          "reason": "Người dùng yêu cầu viết caption giới thiệu cà phê.",
+          "dependencies": [],
+          "affects_conclusion": false
+        },
+        {
+          "box": "image",
+          "necessity": "NOT_NEEDED",
+          "origin": "NONE",
+          "objective": "",
+          "reason": "",
+          "dependencies": [],
+          "affects_conclusion": false
+        },
+        {
+          "box": "risk",
+          "necessity": "NOT_NEEDED",
+          "origin": "NONE",
+          "objective": "",
+          "reason": "",
+          "dependencies": [],
+          "affects_conclusion": false
+        },
+        {
+          "box": "cost",
+          "necessity": "NOT_NEEDED",
+          "origin": "NONE",
+          "objective": "",
+          "reason": "",
+          "dependencies": [],
+          "affects_conclusion": false
+        },
+        {
+          "box": "clarification",
+          "necessity": "NOT_NEEDED",
+          "origin": "NONE",
+          "objective": "",
+          "reason": "",
+          "dependencies": [],
+          "affects_conclusion": false
+        },
+        {
+          "box": "direct_response",
+          "necessity": "NOT_NEEDED",
+          "origin": "NONE",
+          "objective": "",
+          "reason": "",
+          "dependencies": [],
+          "affects_conclusion": false
+        }
+      ],
+      "blocking_question": "",
+      "budget_vnd": null,
+      "material_risk": false
+    },
+    {
+      "action": {
+        "kind": "DELIVER",
+        "message": "Caption delivered.",
+        "requests": []
+      },
+      "plan": {
+        "objective": "Soạn một caption ngắn gọn, hấp dẫn để giới thiệu cà phê của cửa hàng.",
+        "audience": "Khách hàng tiềm năng của cửa hàng cà phê",
+        "communication_objective": "Giới thiệu sản phẩm cà phê và kích thích khách hàng muốn thử",
+        "tone": "Thân thiện, hiện đại",
+        "format": "Một câu ngắn, tối đa 20 từ",
+        "constraints": [
+          "Chỉ tư vấn; không thực thi chiến dịch."
+        ],
+        "prohibited_claims": [
+          "Khẳng định lợi ích sức khỏe không có bằng chứng"
+        ]
+      },
+      "draft": {
+        "text": "Khám phá hương vị đậm đà của [Tên Cửa Hàng] – mỗi ngụm là một chuyến phiêu lưu!",
+        "image_prompt": "A stylish coffee cup with rising steam in a modern coffee shop setting, vibrant warm colors, focus on aroma, high detail, cinematic lighting",
+        "claims": [
+          {
+            "text": "Đáp ứng yêu cầu của người dùng: Viết caption giới thiệu cà phê",
+            "kind": "USER_FACT",
+            "fact_name": "request",
+            "evidence_refs": [],
+            "qualification": "Yêu cầu trực tiếp từ người dùng"
+          },
+          "{\"text\":\"Cam kết chỉ cung cấp tư vấn, không thực thi chiến dịch\",\"kind\":\"USER_FACT\",\"fact_name\":\"constraint\",\"evidence_refs\":[],\"qualification\":\"Quy định do người dùng đưa ra\"}"
+        ],
+        "placeholders": [
+          "[Tên Cửa Hàng]"
+        ]
+      },
+      "assessment": {
+        "aligned": true,
+        "issues": [],
+        "refinement_justified": false,
+        "refinement_reason": "",
+        "termination_reason": "",
+        "unsupported_claims": []
+      },
+      "assumptions": [],
+      "unknowns": [
+        "Tên cửa hàng",
+        "Đặc điểm nổi bật của cà phê"
+      ],
+      "limitations": [
+        "Không thể đảm bảo caption sẽ thu hút mọi đối tượng"
+      ],
+      "revision_reason": "",
+      "risks": [
+        {
+          "issue": "Caption có thể quá chung chung và không nổi bật",
+          "level": "LOW",
+          "mitigation": "Khi có thông tin chi tiết hơn (tên cửa hàng, đặc điểm cà phê), chỉnh sửa để tăng tính cá nhân hoá"
+        }
+      ],
+      "costs": [],
+      "material_risk": false
+    },
+    {
+      "action": {
+        "kind": "DELIVER",
+        "message": "Delivering the caption draft",
+        "requests": []
+      },
+      "plan": {
+        "objective": "Soạn một caption ngắn gọn, hấp dẫn để giới thiệu cà phê của cửa hàng.",
+        "audience": "Khách hàng tiềm năng của cửa hàng cà phê.",
+        "communication_objective": "Giới thiệu và thu hút sự quan tâm đến sản phẩm cà phê.",
+        "tone": "Thân thiện, hấp dẫn, đầy cảm hứng.",
+        "format": "Một câu ngắn, không quá 20 từ, có thể dùng trên mạng xã hội.",
+        "constraints": [
+          "Chỉ tư vấn; không thực thi chiến dịch."
+        ],
+        "prohibited_claims": []
+      },
+      "draft": {
+        "text": "[Tên cửa hàng] – Trải nghiệm hương vị cà phê [Loại cà phê] tinh tế, đánh thức mọi giác quan!",
+        "image_prompt": "",
+        "claims": [
+          {
+            "text": "Cà phê của chúng tôi mang hương vị tinh tế và hấp dẫn.",
+            "kind": "PLACEHOLDER",
+            "fact_name": null,
+            "evidence_refs": [],
+            "qualification": "Placeholder claim; cần xác nhận thực tế."
+          }
+        ],
+        "placeholders": [
+          "[Tên cửa hàng]",
+          "[Loại cà phê]"
+        ]
+      },
+      "assessment": {
+        "aligned": true,
+        "issues": [],
+        "refinement_justified": false,
+        "refinement_reason": "None",
+        "termination_reason": "N/A",
+        "unsupported_claims": []
+      },
+      "assumptions": [],
+      "unknowns": [
+        "Tên cửa hàng",
+        "Loại cà phê cụ thể"
+      ],
+      "limitations": [
+        "Chỉ cung cấp lời khuyên nội dung, không thực hiện chiến dịch quảng cáo."
+      ],
+      "revision_reason": "Repair JSON and schema compliance",
+      "risks": [],
+      "costs": [],
+      "material_risk": false
+    }
+  ]
+}

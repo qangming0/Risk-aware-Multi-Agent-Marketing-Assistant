@@ -163,6 +163,322 @@ class SupportRequest(Contract):
             raise ValueError('Invalid support target')
         return self
 
+class ResearchQuery(Contract):
+    need_id: str = Field(min_length=1, max_length=80)
+    query: str = Field(min_length=3, max_length=240)
+    reason: str = Field(min_length=3)
+
+
+class ResearchInformationNeed(Contract):
+    id: str = Field(min_length=1, max_length=80)
+    description: str = Field(min_length=3)
+    priority: Literal['HIGH', 'MEDIUM', 'LOW']
+    external_required: bool
+
+
+class ResearchPlan(Contract):
+    objective: str = Field(min_length=3)
+    user_facts: list[str] = Field(default_factory=list)
+    relevant_context: list[str] = Field(default_factory=list)
+    constraints: list[str] = Field(default_factory=list)
+    unknowns: list[str] = Field(default_factory=list)
+    deliverables: list[str] = Field(min_length=1)
+    needs: list[ResearchInformationNeed] = Field(min_length=1, max_length=12)
+    search_needed: bool
+    search_reason: str = Field(min_length=3)
+    queries: list[ResearchQuery] = Field(default_factory=list, max_length=8)
+    limitations: list[str] = Field(default_factory=list)
+
+    @model_validator(mode='after')
+    def valid_plan(self):
+        ids = {n.id for n in self.needs}
+        if len(ids) != len(self.needs) or any(q.need_id not in ids for q in self.queries):
+            raise ValueError('Research queries require unique existing information needs')
+        if self.queries and not self.search_needed:
+            raise ValueError('No-search plan cannot request searches')
+        if self.search_needed and not self.queries:
+            raise ValueError('Search decision needs actionable queries')
+        return self
+
+
+class ResearchEvidence(Contract):
+    id: str = Field(min_length=1)
+    title: str = Field(min_length=1)
+    url: str | None = None
+    excerpt: str = Field(min_length=1)
+    query: str | None = None
+    published_at: str | None = None
+    retrieved_at: str | None = None
+    relevance: Literal['UNASSESSED', 'RELEVANT', 'WEAK', 'IRRELEVANT', 'CONFLICTING'] = 'UNASSESSED'
+    limitations: list[str] = Field(default_factory=list)
+
+    @model_validator(mode='after')
+    def public_url(self):
+        from urllib.parse import urlsplit
+        if self.url:
+            parsed = urlsplit(self.url)
+            if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
+                raise ValueError('Evidence URL must be a credential-free HTTP URL')
+        return self
+
+
+class ResearchFinding(Contract):
+    claim: str = Field(min_length=3)
+    kind: Literal['EXTERNAL', 'USER_FACT', 'BACKGROUND', 'HYPOTHESIS', 'RECOMMENDATION']
+    need_ids: list[str] = Field(min_length=1)
+    evidence_refs: list[str] = Field(default_factory=list)
+    qualification: str = Field(min_length=3)
+
+    @model_validator(mode='after')
+    def cited_external_claim(self):
+        if self.kind == 'EXTERNAL' and not self.evidence_refs:
+            raise ValueError('External findings require evidence')
+        return self
+
+
+class ResearchEvidenceAssessment(Contract):
+    evidence_id: str = Field(min_length=1)
+    relevance: Literal['RELEVANT', 'WEAK', 'IRRELEVANT', 'CONFLICTING']
+    reason: str = Field(min_length=3)
+    limitations: list[str] = Field(default_factory=list)
+
+
+class ResearchReport(Contract):
+    objective: str = Field(min_length=3)
+    findings: list[ResearchFinding] = Field(default_factory=list)
+    evidence_assessments: list[ResearchEvidenceAssessment] = Field(default_factory=list)
+    assumptions: list[str] = Field(default_factory=list)
+    unknowns: list[str] = Field(default_factory=list)
+    constraints: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
+    unsupported_claims: list[str] = Field(default_factory=list)
+    completion: Literal['COMPLETE', 'PARTIAL', 'BLOCKED']
+    confidence: Literal['LOW', 'MODERATE', 'HIGH']
+    additional_research_justified: bool
+    next_queries: list[ResearchQuery] = Field(default_factory=list, max_length=8)
+    downstream_may_proceed: bool
+    handoff: str = Field(min_length=3)
+
+    @model_validator(mode='after')
+    def honest_completion(self):
+        if self.completion == 'COMPLETE' and (self.unknowns or self.unsupported_claims or not self.findings):
+            raise ValueError('Complete research cannot have unresolved gaps or unsupported claims')
+        if self.next_queries and not self.additional_research_justified:
+            raise ValueError('Query refinement needs justification')
+        if self.completion == 'BLOCKED' and self.downstream_may_proceed:
+            raise ValueError('Blocked research cannot authorize handoff')
+        if self.completion != 'COMPLETE' and not (self.unknowns or self.limitations):
+            raise ValueError('Incomplete research needs an explanation')
+        return self
+
+
+class StrategyOption(Contract):
+    id: str = Field(min_length=1)
+    approach: str = Field(min_length=3)
+    tradeoffs: list[str] = Field(min_length=1)
+    requirements: list[str] = Field(default_factory=list)
+    costs: list[Cost] = Field(default_factory=list)
+    evidence_refs: list[str] = Field(default_factory=list)
+    feasibility: Literal['FEASIBLE', 'CONDITIONAL', 'INFEASIBLE']
+    limitations: list[str] = Field(default_factory=list)
+
+
+class StrategyPlan(Contract):
+    objective: str = Field(min_length=3)
+    options: list[StrategyOption] = Field(default_factory=list, max_length=4)
+    constraints: list[str] = Field(default_factory=list)
+    unknowns: list[str] = Field(default_factory=list)
+
+
+class StrategyDecision(Contract):
+    selected_option_id: str | None = None
+    rationale: str = Field(min_length=3)
+    affected_decision: str = Field(min_length=3)
+
+
+class StrategyAssessment(Contract):
+    sufficiency: Literal['SUFFICIENT', 'CONDITIONAL', 'BLOCKING']
+    confidence: Literal['LOW', 'MODERATE', 'HIGH']
+    issues: list[str] = Field(default_factory=list)
+    refinement_justified: bool
+    refinement_reason: str = ''
+    termination_reason: str = Field(min_length=3)
+
+    @model_validator(mode='after')
+    def justified_refinement(self):
+        if self.refinement_justified and not meaningful(self.refinement_reason):
+            raise ValueError('Refinement requires an actionable reason')
+        return self
+
+
+class StrategySupport(Contract):
+    objective: str = Field(min_length=3)
+    missing_information: str = Field(min_length=3)
+    justification: str = Field(min_length=3)
+    affected_decision: str = Field(min_length=3)
+    expected_output: str = Field(min_length=3)
+
+
+class StrategyReport(Contract):
+    plan: StrategyPlan
+    decision: StrategyDecision
+    assessment: StrategyAssessment
+    support: list[StrategySupport] = Field(default_factory=list, max_length=1)
+    assumptions: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
+    revision_reason: str = ''
+
+    @model_validator(mode='after')
+    def selected_option_exists(self):
+        ids = [o.id for o in self.plan.options]
+        if len(ids) != len(set(ids)):
+            raise ValueError('Duplicate option IDs')
+        selected = self.decision.selected_option_id
+        if selected is not None:
+            option = next((o for o in self.plan.options if o.id == selected), None)
+            if option is None or option.feasibility == 'INFEASIBLE':
+                raise ValueError('Select an available, non-infeasible option')
+        if self.assessment.sufficiency == 'SUFFICIENT' and (selected is None or self.plan.unknowns or self.assessment.issues):
+            raise ValueError('Sufficient strategy needs a selection without unresolved gaps')
+        if self.support and self.assessment.sufficiency == 'SUFFICIENT':
+            raise ValueError('Support request contradicts sufficiency')
+        return self
+
+
+class ReviewIssue(Contract):
+    id: str = Field(min_length=1)
+    category: Literal['FINANCIAL', 'OPERATIONAL', 'BRAND', 'EVIDENCE', 'CONSTRAINT']
+    severity: Literal['LOW', 'MEDIUM', 'HIGH']
+    likelihood: Literal['UNKNOWN', 'LOW', 'MODERATE', 'HIGH']
+    impact: str = Field(min_length=3)
+    affected_agent: Box
+    proposal_element: str = Field(min_length=3)
+    supporting_facts: list[str] = Field(default_factory=list)
+    evidence_refs: list[str] = Field(default_factory=list)
+    correction: str = Field(min_length=3)
+    constraints: list[str] = Field(default_factory=list)
+    blocking: bool
+
+
+class ConstraintAssessment(Contract):
+    constraint: str = Field(min_length=3)
+    status: Literal['PASS', 'FAIL', 'UNKNOWN']
+    explanation: str = Field(min_length=3)
+
+
+class CostAssessment(Contract):
+    currency: Literal['VND'] = 'VND'
+    items: list[Cost] = Field(default_factory=list)
+    known_total_vnd: int = Field(ge=0, strict=True)
+    unknown_items: list[str] = Field(default_factory=list)
+    conflicts: list[str] = Field(default_factory=list)
+    feasibility: Literal['WITHIN_CAP', 'OVER_CAP', 'UNKNOWN']
+
+
+class RevisionRequest(Contract):
+    target: Box
+    issue_ids: list[str] = Field(min_length=1)
+    required_correction: str = Field(min_length=3)
+
+    @model_validator(mode='after')
+    def specialist_target(self):
+        if self.target in (Box.DIRECT, Box.CLARIFICATION):
+            raise ValueError('Revision must target a specialist proposal')
+        return self
+
+
+class ReviewReport(Contract):
+    proposal_id: str = Field(min_length=3)
+    issues: list[ReviewIssue] = Field(default_factory=list)
+    costs: CostAssessment
+    constraints: list[ConstraintAssessment] = Field(default_factory=list)
+    verdict: Literal['ACCEPTABLE', 'ACCEPTABLE_WITH_CONDITIONS', 'REVISION_REQUIRED', 'INSUFFICIENT_INFORMATION', 'NOT_RECOMMENDED']
+    revision: RevisionRequest | None = None
+    missing_information: list[str] = Field(default_factory=list)
+    unsupported_claims: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
+    addressed_issue_ids: list[str] = Field(default_factory=list)
+
+    @model_validator(mode='after')
+    def actionable_review(self):
+        ids=[i.id for i in self.issues]
+        if len(ids)!=len(set(ids)):
+            raise ValueError('Duplicate review issues')
+        if self.verdict=='REVISION_REQUIRED':
+            if self.revision is None or not set(self.revision.issue_ids)<=set(ids):
+                raise ValueError('Revision needs existing issues and actionable correction')
+            if not any(i.severity in ('HIGH','MEDIUM') for i in self.issues if i.id in self.revision.issue_ids):
+                raise ValueError('Revision requires a material issue')
+            if any(i.affected_agent != self.revision.target for i in self.issues if i.id in self.revision.issue_ids):
+                raise ValueError('Revision target must match affected proposal')
+        elif self.revision is not None:
+            raise ValueError('Revision contradicts verdict')
+        if self.verdict=='ACCEPTABLE' and (self.missing_information or self.unsupported_claims or
+                any(i.blocking for i in self.issues) or self.costs.feasibility!='WITHIN_CAP'):
+            raise ValueError('Unconditional acceptance contradicts unresolved constraints')
+        return self
+
+
+class CreativeClaim(Contract):
+    text: str = Field(min_length=3)
+    kind: Literal['USER_FACT', 'EXTERNAL', 'HYPOTHESIS', 'PLACEHOLDER']
+    fact_name: str | None = None
+    evidence_refs: list[str] = Field(default_factory=list)
+    qualification: str = Field(min_length=3)
+
+    @model_validator(mode='after')
+    def grounded_claim(self):
+        if self.kind=='EXTERNAL' and not self.evidence_refs:
+            raise ValueError('External creative claims require evidence')
+        if self.kind=='USER_FACT' and not self.fact_name:
+            raise ValueError('User fact requires provenance')
+        return self
+
+
+class CreativePlan(Contract):
+    objective: str = Field(min_length=3)
+    audience: str = Field(min_length=3)
+    communication_objective: str = Field(min_length=3)
+    tone: str = Field(min_length=3)
+    format: str = Field(min_length=3)
+    constraints: list[str] = Field(default_factory=list)
+    strategy_id: str | None = None
+    review_id: str | None = None
+    prohibited_claims: list[str] = Field(default_factory=list)
+
+
+class CreativeDraft(Contract):
+    text: str = ''
+    image_prompt: str = ''
+    claims: list[CreativeClaim] = Field(default_factory=list)
+    placeholders: list[str] = Field(default_factory=list)
+
+
+class CreativeAssessment(Contract):
+    aligned: bool
+    issues: list[str] = Field(default_factory=list)
+    unsupported_claims: list[str] = Field(default_factory=list)
+    refinement_justified: bool
+    refinement_reason: str = ''
+    termination_reason: str = Field(min_length=3)
+
+    @model_validator(mode='after')
+    def justified_refinement(self):
+        if self.refinement_justified and not meaningful(self.refinement_reason):
+            raise ValueError('Creative refinement requires reason')
+        return self
+
+
+class CreativeReport(Contract):
+    plan: CreativePlan
+    draft: CreativeDraft
+    assessment: CreativeAssessment
+    assumptions: list[str] = Field(default_factory=list)
+    unknowns: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
+    revision_reason: str = ''
+
+
 class AgentResult(Contract):
     status: Feedback = Feedback.COMPLETED
     text: str = ''
@@ -179,9 +495,20 @@ class AgentResult(Contract):
     artifact_path: str = ''
     support_requests: list[SupportRequest] = Field(default_factory=list)
     reassessment_required: bool = False
+    research: ResearchReport | None = None
+    strategy: StrategyReport | None = None
+    review: ReviewReport | None = None
+    creative: CreativeReport | None = None
 
     @model_validator(mode='after')
     def valid_feedback(self):
+        if self.research:
+            expected = {'COMPLETE': Feedback.COMPLETED, 'PARTIAL': Feedback.PARTIAL, 'BLOCKED': Feedback.BLOCKED}
+            if self.status != expected[self.research.completion]:
+                raise ValueError('Agent status contradicts research completion')
+            cited = {ref for finding in self.research.findings for ref in finding.evidence_refs}
+            if set(self.evidence_refs) != cited:
+                raise ValueError('Research handoff references must match finding citations')
         if len({cost.item.casefold() for cost in self.costs}) != len(self.costs):
             raise ValueError('Cost items in one result need distinct names')
         if len(set(self.requested_boxes)) != len(self.requested_boxes):
@@ -251,6 +578,8 @@ class State(BaseModel):
     statuses: dict[Box, Status] = Field(default_factory=dict)
     results: dict[Box, AgentResult] = Field(default_factory=dict)
     evidence: dict[str, dict[str, str]] = Field(default_factory=dict)
+    research_evidence: dict[str, ResearchEvidence] = Field(default_factory=dict)
+    research_plans: list[ResearchPlan] = Field(default_factory=list)
     events: list[Event] = Field(default_factory=list)
     history: list[dict[str,str]] = Field(default_factory=list)
     counters: dict[str,int] = Field(default_factory=dict)
@@ -261,3 +590,38 @@ class State(BaseModel):
     financial: BudgetAssessment | None = None
     feedback_records: list[FeedbackRecord] = Field(default_factory=list)
     support_context: dict[Box, list[dict[str,str]]] = Field(default_factory=dict)
+    revision_context: dict[Box, list[dict]] = Field(default_factory=dict)
+    evidence_provenance: dict[str, str] = Field(default_factory=dict)
+    telemetry: dict = Field(default_factory=dict)
+    termination_reason: str = ''
+
+
+class SpecialistContext(Contract):
+    goal: str
+    tasks: list[Requirement]
+    constraints: list[str] = Field(default_factory=list)
+    information: list[Information] = Field(default_factory=list)
+    assumptions: list[str] = Field(default_factory=list)
+    budget_vnd: int | None = Field(default=None, ge=0, strict=True)
+    prior_results: dict[str, AgentResult] = Field(default_factory=dict)
+    evidence: dict[str, dict[str, str]] = Field(default_factory=dict)
+    feedback: str = ''
+    conditions: list[str] = Field(default_factory=list)
+    financial_context: BudgetAssessment | None = None
+    support_context: list[dict[str, str]] = Field(default_factory=list)
+    revision_context: list[dict] = Field(default_factory=list)
+    proposal_id: str | None = None
+    strategy_id: str | None = None
+    review_id: str | None = None
+
+
+class StrategyContext(SpecialistContext):
+    pass
+
+
+class ReviewContext(SpecialistContext):
+    pass
+
+
+class CreativeContext(SpecialistContext):
+    pass

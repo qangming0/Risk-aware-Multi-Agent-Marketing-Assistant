@@ -35,6 +35,10 @@ class Stub:
         self.calls.append((schema, deepcopy(payload)))
         if schema is Analysis:
             return (self.reassessed if 'affected_tasks' in payload else self.initial).model_copy(deep=True)
+        from marketing_team.models import ResearchPlan, ResearchReport
+        if schema in (ResearchPlan, ResearchReport):
+            from marketing_team.research_fixtures import mock_research
+            return mock_research(payload, schema)
         if 'tasks' in payload and self.respond:
             return self.respond(payload)
         return AgentResult(text='Phản hồi tư vấn hợp lệ')

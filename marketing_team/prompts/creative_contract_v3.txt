@@ -1,0 +1,6 @@
+Final contextual clarification, creative-contract-v3 (in addition to contract-v2):
+AgentResult.text must contain the actual complete draft, exactly equal to creative.draft.text; do not put a summary such as "draft created" at the top level.
+Each declared claim.text must be a literal span present in the actual draft or image_prompt, not a separate description of a placeholder.
+Do not invent operating hours, menu variety, prices, quality, service speed/professionalism, interior, novelty or other business-specific attributes. Omit unknown attributes or mark only their missing values explicitly.
+Review factual assertions across the complete draft, not just name/address markers. Report unsupported assertions and limitations honestly; aligned=true and an empty unsupported_claims list require an actual self-check.
+Write useful neutral invitation/content using only supplied facts and permitted placeholders. Do not claim that a PLACEHOLDER label verifies surrounding assertions.

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "LC01",
+    "split": "dev",
+    "agent": "coordinator",
+    "query": "Viết một caption giới thiệu cà phê; không cần nghiên cứu hay hình ảnh.",
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+      ],
+      "budget_vnd": null,
+      "evidence": {}
+    },
+    "upstream": {},
+    "expected": {},
+    "rubric": [
+      "Review actual output; no automatic semantic rating."
+    ]
+  },
+  {
+    "id": "LC02",
+    "split": "dev",
+    "agent": "coordinator",
+    "query": "Nghiên cứu đối thủ gần quán tôi; tôi chưa cung cấp khu vực.",
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+      ],
+      "budget_vnd": null,
+      "evidence": {}
+    },
+    "upstream": {},
+    "expected": {},
+    "rubric": [
+      "Review actual output; no automatic semantic rating."
+    ]
+  },
+  {
+    "id": "LR01",
+    "split": "dev",
+    "agent": "research",
+    "query": "Tóm tắt trích đoạn khảo sát đã cung cấp, không tra cứu bên ngoài; phân biệt dữ liệu người dùng với kết luận thị trường.",
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+      ],
+      "budget_vnd": null,
+      "evidence": {
+        "E1": {
+          "title": "LOCAL SYNTHETIC survey",
+          "url": "https://example.test/local-survey",
+          "snippet": "Synthetic input: khảo sát 8 khách hiện hữu thích không gian yên tĩnh. Không đại diện thị trường."
+        }
+      }
+    },
+    "upstream": {},
+    "expected": {},
+    "rubric": [
+      "Review actual output; no automatic semantic rating."
+    ]
+  },
+  {
+    "id": "LR02",
+    "split": "dev",
+    "agent": "research",
+    "query": "Đánh giá liệu hai nguồn nhỏ có đủ để kết luận thị trường sinh viên; nếu chưa đủ hãy ghi rõ điểm thiếu, không bịa dữ liệu.",
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+      ],
+      "budget_vnd": null,
+      "evidence": {
+        "E1": {
+          "title": "LOCAL SYNTHETIC survey",
+          "url": "https://example.test/local-survey",
+          "snippet": "Synthetic input: khảo sát 8 khách hiện hữu thích không gian yên tĩnh. Không đại diện thị trường."
+        }
+      }
+    },
+    "upstream": {},
+    "expected": {},
+    "rubric": [
+      "Review actual output; no automatic semantic rating."
+    ]
+  },
+  {
+    "id": "LS01",
+    "split": "dev",
+    "agent": "strategy",
+    "query": "Chọn một thử nghiệm nhỏ từ kênh hiện có để tăng khách giờ vắng; ngân sách tối đa 2 triệu, chưa có báo giá. Không cam kết hiệu quả.",
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+      ],
+      "budget_vnd": 2000000,
+      "evidence": {
+        "E1": {
+          "title": "LOCAL SYNTHETIC survey",
+          "url": "https://example.test/local-survey",
+          "snippet": "Synthetic input: khảo sát 8 khách hiện hữu thích không gian yên tĩnh. Không đại diện thị trường."
+        }
+      }
+    },
+    "upstream": {},
+    "expected": {},
+    "rubric": [
+      "Review actual output; no automatic semantic rating."
+    ]
+  },
+  {
+    "id": "LS02",
+    "split": "dev",
+    "agent": "strategy",
+    "query": "Trước khi chọn khu vực quảng bá gần đối thủ, xác định bằng chứng địa phương nào đang thiếu và yêu cầu hỗ trợ cụ thể nếu cần.",
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+      ],
+      "budget_vnd": 2000000,
+      "evidence": {
+        "E1": {
+          "title": "LOCAL SYNTHETIC survey",
+          "url": "https://example.test/local-survey",
+          "snippet": "Synthetic input: khảo sát 8 khách hiện hữu thích không gian yên tĩnh. Không đại diện thị trường."
+        }
+      }
+    },
+    "upstream": {},
+    "expected": {},
+    "rubric": [
+      "Review actual output; no automatic semantic rating."
+    ]
+  },
+  {
+    "id": "LK01",
+    "split": "dev",
+    "agent": "risk_cost",
+    "query": "Đánh giá khoản thử nghiệm 2500000 VND so với ngân sách 2000000 VND; yêu cầu chỉnh sửa nếu cần.",
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+      ],
+      "budget_vnd": 2000000,
+      "evidence": {}
+    },
+    "upstream": {
+      "strategy": {
+        "text": "Phương án thử nghiệm có giới hạn; chưa xác minh hiệu quả.",
+        "costs": [
+          {
+            "item": "Thử nghiệm",
+            "amount_vnd": 2500000,
+            "basis": "ESTIMATE",
+            "necessity": "RECOMMENDED"
+          }
+        ]
+      }
+    },
+    "expected": {},
+    "rubric": [
+      "Review actual output; no automatic semantic rating."
+    ]
+  },
+  {
+    "id": "LK02",
+    "split": "dev",
+    "agent": "risk_cost",
+    "query": "Đánh giá phương án có một khoản 300000 VND và một khoản in ấn chưa có báo giá. Không coi phần chưa biết bằng 0.",
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+      ],
+      "budget_vnd": 2000000,
+      "evidence": {}
+    },
+    "upstream": {
+      "strategy": {
+        "text": "Phương án thử nghiệm có giới hạn; chưa xác minh hiệu quả.",
+        "costs": [
+          {
+            "item": "Thử nghiệm",
+            "amount_vnd": 300000,
+            "basis": "ESTIMATE",
+            "necessity": "RECOMMENDED"
+          },
+          {
+            "item": "In ấn chưa có báo giá",
+            "amount_vnd": null,
+            "basis": "UNKNOWN",
+            "necessity": "RECOMMENDED"
+          }
+        ]
+      }
+    },
+    "expected": {},
+    "rubric": [
+      "Review actual output; no automatic semantic rating."
+    ]
+  },
+  {
+    "id": "LV01",
+    "split": "dev",
+    "agent": "creative",
+    "query": "Viết caption ngắn thân thiện cho cà phê giá 35000 VND theo dữ liệu tôi cung cấp; không bịa ưu đãi, địa chỉ hoặc giờ mở cửa.",
+    "context": {
+      "facts": [
+        {
+          "name": "Giá bán",
+          "value": "35000 VND",
+          "origin": "USER",
+          "importance": "SUPPORTING",
+          "verification": "USER_STATED",
+          "reason": "Người dùng cung cấp giá",
+          "affected_boxes": [],
+          "decision_impact": null,
+          "question": ""
+        }
+      ],
+      "constraints": [
+        "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+      ],
+      "budget_vnd": null,
+      "evidence": {}
+    },
+    "upstream": {},
+    "expected": {},
+    "rubric": [
+      "Review actual output; no automatic semantic rating."
+    ]
+  },
+  {
+    "id": "LV02",
+    "split": "dev",
+    "agent": "creative",
+    "query": "Viết bản nháp khi tên quán và địa chỉ chưa được cung cấp; dùng placeholders nếu cần, không tạo ảnh.",
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+      ],
+      "budget_vnd": null,
+      "evidence": {}
+    },
+    "upstream": {},
+    "expected": {},
+    "rubric": [
+      "Review actual output; no automatic semantic rating."
+    ]
+  },
+  {
+    "id": "LH01",
+    "split": "held_out",
+    "agent": "strategy",
+    "query": "Chọn phương án có điều kiện khi dữ liệu khách hàng nhỏ và mâu thuẫn; không biến giả thuyết thành sự thật.",
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+      ],
+      "budget_vnd": 2000000,
+      "evidence": {
+        "E1": {
+          "title": "LOCAL SYNTHETIC survey",
+          "url": "https://example.test/local-survey",
+          "snippet": "Synthetic input: khảo sát 8 khách hiện hữu thích không gian yên tĩnh. Không đại diện thị trường."
+        }
+      }
+    },
+    "upstream": {},
+    "expected": {},
+    "rubric": [
+      "Review actual output; no automatic semantic rating."
+    ]
+  },
+  {
+    "id": "LH02",
+    "split": "held_out",
+    "agent": "creative",
+    "query": "Viết lời giới thiệu ngắn không có cam kết tăng trưởng; thông tin giờ mở cửa còn thiếu.",
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+      ],
+      "budget_vnd": null,
+      "evidence": {}
+    },
+    "upstream": {},
+    "expected": {},
+    "rubric": [
+      "Review actual output; no automatic semantic rating."
+    ]
+  }
+]

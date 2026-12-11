@@ -1,0 +1,16 @@
+{
+  "revision": "v0.5.0-offline-1",
+  "authored_nonblind": true,
+  "semantic_quality": "NOT_EVALUATED",
+  "assets": {
+    "marketing_team/prompts/creative_v1.txt": "1fdd649ea844726a4f1640ddaba492ad28b47f23d702c7e4ecc2865fc097a2d2",
+    "marketing_team/prompts/risk_cost_v1.txt": "98faf4230b451492fe14d56e71996b73759aedab7d385ca4da8c02642af0013f",
+    "marketing_team/prompts/strategy_v1.txt": "8926f219868b1edc983a2f027d1fa9fb1ac2c2e5a585896d26eee3ee450f43e2",
+    "marketing_team/prompts/research_plan_v1.txt": "5cb0b777ab667cc57fa60625440fd4377730c2668ce0e52e0bb51da51b626b04",
+    "marketing_team/prompts/research_synthesis_v1.txt": "12edcc199e9ba9124b248af83dda6f2593eb5787cde972e0f5c90c4145a22263",
+    "evaluation/agents/strategy.vi.json": "4f130c81fd5ae5f06c9fa111700d90f6ca67c8c81d4f352d4f641ba505e386f7",
+    "evaluation/agents/risk_cost.vi.json": "fa4b8ee60b0dcb02db9f00e36291b232239acbef1c83e753db146890ca23b16c",
+    "evaluation/agents/creative.vi.json": "e31082c14b77a668180935845bc7773d08edfd90e220f084ca64355fb85ed193",
+    "evaluation/system/cases.vi.json": "d6d2ef32f327e5305625a27fb879fb20d9158a84ac488b8336a39ac26d4c9229"
+  }
+}

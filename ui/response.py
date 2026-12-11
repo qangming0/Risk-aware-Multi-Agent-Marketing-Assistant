@@ -27,6 +27,14 @@ def render_response(state, key):
             st.html(result_heading(boxes))
             if result.text:
                 st.write(display_text(result.text))
+            if result.research:
+                with st.expander("Nghiên cứu: bằng chứng, giới hạn & bàn giao"):
+                    st.json(result.research.model_dump(mode='json'))
+            for field, label in [('strategy', 'Chiến lược'), ('review', 'Đánh giá rủi ro & chi phí'), ('creative', 'Kế hoạch & bản nháp')]:
+                report = getattr(result, field, None)
+                if report:
+                    with st.expander(label + ': quyết định & giới hạn'):
+                        st.json(report.model_dump(mode='json'))
             facts = result_facts(result)
             if facts:
                 st.html(facts)
@@ -35,12 +43,21 @@ def render_response(state, key):
         with st.expander("Giả định & giới hạn của yêu cầu"):
             for assumption in state.analysis.assumptions:
                 st.write(display_text(assumption))
+    if state.research_plans:
+        with st.expander("Kế hoạch nghiên cứu"):
+            for plan in state.research_plans:
+                st.json(plan.model_dump(mode='json'))
     if state.evidence:
         with st.expander("Nguồn & bằng chứng"):
             for ref, evidence in state.evidence.items():
                 st.write(f"{ref}: {evidence.get('title', '')}")
                 st.write(evidence.get("url", ""))
+                if ref in state.research_evidence:
+                    st.json(state.research_evidence[ref].model_dump(mode="json"))
     if state.analysis and state.analysis.scope == "MIXED":
         st.info("Chỉ xử lý phần tư vấn được phép; không thực hiện hành động bên ngoài.")
     with st.expander("Phản hồi gốc", icon=":material/data_object:"):
         st.code(state.response, language=None, wrap_lines=True)
+    if state.telemetry:
+        with st.expander('Tài nguyên & điều kiện dừng'):
+            st.json(state.telemetry)

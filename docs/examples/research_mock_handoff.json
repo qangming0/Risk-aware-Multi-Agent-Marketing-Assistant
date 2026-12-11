@@ -1,0 +1,369 @@
+{
+  "label": "OFFLINE MOCK — synthetic fixture, not real research or evidence of LLM intelligence",
+  "mode": "mock",
+  "outcome": "COMPLETE",
+  "agents": [
+    "research",
+    "strategy",
+    "risk_cost",
+    "strategy",
+    "risk_cost"
+  ],
+  "research_plan": {
+    "objective": "DEMO: kiểm tra luồng nghiên cứu bằng fixture",
+    "user_facts": [
+      "Ngân sách: 5000000"
+    ],
+    "relevant_context": [
+      "Mục tiêu đầu vào: Nghiên cứu thị trường và lập kế hoạch marketing ngân sách 5 triệu"
+    ],
+    "constraints": [],
+    "unknowns": [],
+    "deliverables": [
+      "Minh họa handoff có nguồn fixture"
+    ],
+    "needs": [
+      {
+        "id": "N1",
+        "description": "Ví dụ tổng hợp cho kiểm tra phần mềm",
+        "priority": "HIGH",
+        "external_required": false
+      }
+    ],
+    "search_needed": true,
+    "search_reason": "Fixture yêu cầu kiểm tra adapter search, không phải quyết định LLM",
+    "queries": [
+      {
+        "need_id": "N1",
+        "query": "coffee shop quiet hours public example",
+        "reason": "Truy vấn cố định chỉ để kiểm tra phần mềm"
+      }
+    ],
+    "limitations": [
+      "MOCK fixture: không phải nghiên cứu thị trường thật hoặc bằng chứng trí tuệ LLM"
+    ]
+  },
+  "research_result": {
+    "status": "COMPLETED",
+    "text": "DEMO: kiểm tra luồng nghiên cứu bằng fixture\nCó thể cân nhắc thử nghiệm nhỏ ở giờ vắng [E1]. Giả thuyết minh họa, không phải kết luận về thị trường\nStrategy/Risk/Creative chỉ dùng như giả thuyết; không tuyên bố dữ liệu thị trường đã được xác minh.\nMOCK fixture: không phải nghiên cứu thị trường thật hoặc bằng chứng trí tuệ LLM\nChỉ hoàn thành kiểm tra fixture; chưa xác minh thị trường thực tế",
+    "assumptions": [],
+    "risks": [],
+    "costs": [],
+    "evidence_refs": [
+      "E1"
+    ],
+    "requested_boxes": [],
+    "revision_target": null,
+    "feedback": "",
+    "material_risk": false,
+    "assessment": null,
+    "image_prompt": "",
+    "artifact_path": "",
+    "support_requests": [],
+    "reassessment_required": false,
+    "research": {
+      "objective": "DEMO: kiểm tra luồng nghiên cứu bằng fixture",
+      "findings": [
+        {
+          "claim": "Có thể cân nhắc thử nghiệm nhỏ ở giờ vắng",
+          "kind": "HYPOTHESIS",
+          "need_ids": [
+            "N1"
+          ],
+          "evidence_refs": [
+            "E1"
+          ],
+          "qualification": "Giả thuyết minh họa, không phải kết luận về thị trường"
+        }
+      ],
+      "evidence_assessments": [
+        {
+          "evidence_id": "E1",
+          "relevance": "WEAK",
+          "reason": "Dữ liệu thử nghiệm không xác minh thị trường thực tế",
+          "limitations": []
+        }
+      ],
+      "assumptions": [],
+      "unknowns": [],
+      "constraints": [],
+      "limitations": [
+        "MOCK fixture: không phải nghiên cứu thị trường thật hoặc bằng chứng trí tuệ LLM",
+        "Chỉ hoàn thành kiểm tra fixture; chưa xác minh thị trường thực tế"
+      ],
+      "unsupported_claims": [],
+      "completion": "COMPLETE",
+      "confidence": "LOW",
+      "additional_research_justified": false,
+      "next_queries": [],
+      "downstream_may_proceed": true,
+      "handoff": "Strategy/Risk/Creative chỉ dùng như giả thuyết; không tuyên bố dữ liệu thị trường đã được xác minh."
+    }
+  },
+  "evidence": {
+    "E1": {
+      "id": "E1",
+      "title": "DEMO fixture – not a real market source",
+      "url": null,
+      "excerpt": "Synthetic example: a coffee shop may test a limited student offer during quiet hours. No current market claim.",
+      "query": "coffee shop quiet hours public example",
+      "published_at": null,
+      "retrieved_at": "2026-12-07T05:36:52.782180+00:00",
+      "relevance": "WEAK",
+      "limitations": [
+        "Publication date unavailable; freshness unknown"
+      ]
+    }
+  },
+  "strategy_result": {
+    "status": "COMPLETED",
+    "text": "Đề xuất thử nghiệm nhỏ trong giờ vắng, đo số khách và điều chỉnh. Ưu tiên kênh hiện có; không cần mở mọi nền tảng.",
+    "assumptions": [
+      "Chưa có dữ liệu vận hành thực tế."
+    ],
+    "risks": [],
+    "costs": [
+      {
+        "item": "Ngân sách thử nghiệm (minh họa)",
+        "amount_vnd": 4000000,
+        "basis": "ESTIMATE",
+        "necessity": "RECOMMENDED"
+      }
+    ],
+    "evidence_refs": [],
+    "requested_boxes": [],
+    "revision_target": null,
+    "feedback": "",
+    "material_risk": true,
+    "assessment": null,
+    "image_prompt": "",
+    "artifact_path": "",
+    "support_requests": [],
+    "reassessment_required": false,
+    "research": null
+  },
+  "risk_result": {
+    "status": "COMPLETED",
+    "text": "Chỉ nên cân nhắc thử nghiệm giới hạn. Chưa thể kết luận lợi nhuận khi thiếu giá vốn hoặc lượng khách tăng thêm.",
+    "assumptions": [],
+    "risks": [
+      {
+        "level": "UNKNOWN",
+        "issue": "Chưa đủ dữ liệu để kết luận lợi nhuận",
+        "mitigation": "Xác minh giá vốn, giá bán và chi phí tăng thêm trước khi quyết định."
+      }
+    ],
+    "costs": [],
+    "evidence_refs": [],
+    "requested_boxes": [],
+    "revision_target": null,
+    "feedback": "",
+    "material_risk": false,
+    "assessment": "ACCEPTABLE_WITH_CONDITIONS",
+    "image_prompt": "",
+    "artifact_path": "",
+    "support_requests": [],
+    "reassessment_required": false,
+    "research": null
+  },
+  "counters": {
+    "decision": 5,
+    "agent": 5,
+    "search": 1,
+    "revision": 1
+  },
+  "events": [
+    {
+      "step": 1,
+      "kind": "ANALYZE",
+      "agent": "coordinator",
+      "detail": ""
+    },
+    {
+      "step": 2,
+      "kind": "ANALYSIS_READY",
+      "agent": "coordinator",
+      "detail": "Eight requirement boxes validated"
+    },
+    {
+      "step": 3,
+      "kind": "DELEGATE",
+      "agent": "research",
+      "detail": "research"
+    },
+    {
+      "step": 4,
+      "kind": "RESEARCH_BUDGET",
+      "agent": "research",
+      "detail": "{'llm_requests': 1, 'queries': 0, 'iterations': 0}"
+    },
+    {
+      "step": 5,
+      "kind": "RESEARCH_PLAN",
+      "agent": "research",
+      "detail": "{\"objective\":\"DEMO: kiểm tra luồng nghiên cứu bằng fixture\",\"user_facts\":[\"Ngân sách: 5000000\"],\"relevant_context\":[\"Mục tiêu đầu vào: Nghiên cứu thị trường và lập kế hoạch marketing ngân sách 5 triệu\"],\"constraints\":[],\"unknowns\":[],\"deliverables\":[\"Minh họa handoff có nguồn fixture\"],\"needs\":[{\"id\":\"N1\",\"description\":\"Ví dụ tổng hợp cho kiểm tra phần mềm\",\"priority\":\"HIGH\",\"external_required\":false}],\"search_needed\":true,\"search_reason\":\"Fixture yêu cầu kiểm tra adapter search, không phải quyết định LLM\",\"queries\":[{\"need_id\":\"N1\",\"query\":\"coffee shop quiet hours public example\",\"reason\":\"Truy vấn cố định chỉ để kiểm tra phần mềm\"}],\"limitations\":[\"MOCK fixture: không phải nghiên cứu thị trường thật hoặc bằng chứng trí tuệ LLM\"]}"
+    },
+    {
+      "step": 6,
+      "kind": "RESEARCH_SEARCH_DECISION",
+      "agent": "research",
+      "detail": "Fixture yêu cầu kiểm tra adapter search, không phải quyết định LLM"
+    },
+    {
+      "step": 7,
+      "kind": "RESEARCH_QUERY",
+      "agent": "research",
+      "detail": "{\"need_id\":\"N1\",\"query\":\"coffee shop quiet hours public example\",\"reason\":\"Truy vấn cố định chỉ để kiểm tra phần mềm\"}"
+    },
+    {
+      "step": 8,
+      "kind": "TOOL_CALL",
+      "agent": "research",
+      "detail": "search"
+    },
+    {
+      "step": 9,
+      "kind": "TOOL_RESULT",
+      "agent": "research",
+      "detail": "search"
+    },
+    {
+      "step": 10,
+      "kind": "RESEARCH_RESULTS",
+      "agent": "research",
+      "detail": "Retrieved 1; inspect at most 3"
+    },
+    {
+      "step": 11,
+      "kind": "RESEARCH_EVIDENCE",
+      "agent": "research",
+      "detail": "E1"
+    },
+    {
+      "step": 12,
+      "kind": "RESEARCH_BUDGET",
+      "agent": "research",
+      "detail": "{'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+    },
+    {
+      "step": 13,
+      "kind": "RESEARCH_STOP",
+      "agent": "research",
+      "detail": "COMPLETE; {'llm_requests': 2, 'queries': 1, 'iterations': 1}"
+    },
+    {
+      "step": 14,
+      "kind": "RESEARCH_LIMITATIONS",
+      "agent": "research",
+      "detail": "MOCK fixture: không phải nghiên cứu thị trường thật hoặc bằng chứng trí tuệ LLM; Chỉ hoàn thành kiểm tra fixture; chưa xác minh thị trường thực tế"
+    },
+    {
+      "step": 15,
+      "kind": "RESEARCH_HANDOFF",
+      "agent": "research",
+      "detail": "Strategy/Risk/Creative chỉ dùng như giả thuyết; không tuyên bố dữ liệu thị trường đã được xác minh."
+    },
+    {
+      "step": 16,
+      "kind": "AGENT_RESULT",
+      "agent": "research",
+      "detail": "COMPLETED"
+    },
+    {
+      "step": 17,
+      "kind": "DELEGATE",
+      "agent": "strategy",
+      "detail": "strategy"
+    },
+    {
+      "step": 18,
+      "kind": "AGENT_RESULT",
+      "agent": "strategy",
+      "detail": "COMPLETED"
+    },
+    {
+      "step": 19,
+      "kind": "RISK_GATE",
+      "agent": "system",
+      "detail": "Mandatory review activated"
+    },
+    {
+      "step": 20,
+      "kind": "DELEGATE",
+      "agent": "risk_cost",
+      "detail": "risk,cost"
+    },
+    {
+      "step": 21,
+      "kind": "TOOL_CALL",
+      "agent": "risk_cost",
+      "detail": "sum_budget"
+    },
+    {
+      "step": 22,
+      "kind": "TOOL_RESULT",
+      "agent": "risk_cost",
+      "detail": "sum_budget"
+    },
+    {
+      "step": 23,
+      "kind": "AGENT_RESULT",
+      "agent": "risk_cost",
+      "detail": "NEED_REVISION"
+    },
+    {
+      "step": 24,
+      "kind": "REVISION",
+      "agent": "risk_cost",
+      "detail": "strategy"
+    },
+    {
+      "step": 25,
+      "kind": "DELEGATE",
+      "agent": "strategy",
+      "detail": "strategy"
+    },
+    {
+      "step": 26,
+      "kind": "AGENT_RESULT",
+      "agent": "strategy",
+      "detail": "COMPLETED"
+    },
+    {
+      "step": 27,
+      "kind": "RISK_GATE",
+      "agent": "system",
+      "detail": "Mandatory review activated"
+    },
+    {
+      "step": 28,
+      "kind": "DELEGATE",
+      "agent": "risk_cost",
+      "detail": "risk,cost"
+    },
+    {
+      "step": 29,
+      "kind": "TOOL_CALL",
+      "agent": "risk_cost",
+      "detail": "sum_budget"
+    },
+    {
+      "step": 30,
+      "kind": "TOOL_RESULT",
+      "agent": "risk_cost",
+      "detail": "sum_budget"
+    },
+    {
+      "step": 31,
+      "kind": "AGENT_RESULT",
+      "agent": "risk_cost",
+      "detail": "COMPLETED"
+    },
+    {
+      "step": 32,
+      "kind": "FINALIZE",
+      "agent": "coordinator",
+      "detail": "COMPLETE"
+    }
+  ]
+}

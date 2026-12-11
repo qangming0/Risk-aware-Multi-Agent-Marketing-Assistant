@@ -5,7 +5,7 @@ from pathlib import Path
 import streamlit as st
 
 from marketing_team.engine import Engine
-from marketing_team.providers import LiveProvider, MockProvider
+from marketing_team.providers import create_provider, MockProvider
 from ui.presentation import (
     BOX_LABELS, agent_roster, display_text, empty_conversation, requirement_ledger, run_summary,
     trace_timeline, workspace_header,
@@ -59,8 +59,8 @@ with st.sidebar:
             '<p>Không đăng bài, chạy quảng cáo hoặc chi tiền.</p></div>')
     with st.expander("Thông tin chế độ", icon=":material/info:"):
         st.caption("Mock: phân loại theo fixture/rule, nguồn và ảnh minh họa, "
-                   "không phải kết quả AI thực. Live: cần OPENAI_API_KEY; "
-                   "research cần TAVILY_API_KEY.")
+                   "không phải kết quả AI thực. Live: dùng OpenAI hoặc Groq đã cấu hình; "
+                   "Research cần Tavily. Groq không hỗ trợ tạo ảnh.")
 
 if st.session_state.get("mode") != mode:
     new_session()
@@ -157,7 +157,7 @@ if inspector is not None:
 
 query = query or st.session_state.pop("pending_query", None)
 if query:
-    engine = Engine(LiveProvider() if mode.startswith("Live") else MockProvider(),
+    engine = Engine(create_provider() if mode.startswith("Live") else MockProvider(),
                     include_recommended=recommend)
     with conversation:
         with st.spinner("Đội ngũ đang xử lý yêu cầu…"):

@@ -1,9 +1,65 @@
-import os, json, base64, urllib.request, uuid, time
+import os, json, base64, urllib.request, urllib.error, uuid, time, math, re
+import hashlib
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from pydantic import ValidationError
 from .policy import clean, redact
+from .models import Analysis, AgentResult, AGENTS, Box, Need, ResearchPlan
 
-class ProviderError(RuntimeError): pass
+# Trusted contract text only: never interpolate model output or validator messages.
+ANALYSIS_BOX_REPAIR = (
+    'Return exactly eight entries in boxes, one for each identity exactly once: '
+    + ', '.join(box.value for box in Box) + '. '
+    'Include inactive boxes with necessity ' + Need.NOT_NEEDED.value + ', origin NONE, '
+    'empty objective and reason, and empty dependencies. Emit every schema field. '
+    'Active or uncertain boxes still need meaningful objectives and reasons. '
+    'Do not return only selected boxes or duplicate any box identity.'
+)
+
+SUPPORT_REPAIR = (
+    'NEED_SUPPORT requires meaningful feedback explaining why help is needed, plus requested_boxes, '
+    'support_requests, or reassessment_required=true. A status label alone is not an actionable reason. '
+    'For targeted work prefer support_requests entries with box, objective, reason, affected_task and context. '
+    'Do not target direct_response, clarification, or the affected task itself. '
+    'Concrete support and semantic reassessment cannot be combined. Support fields require status NEED_SUPPORT. '
+    'A nested strategy.support does not replace top-level routing; encode the same intended request consistently '
+    'at both levels. Preserve genuine information gaps; SUFFICIENT cannot coexist with gaps, issues or support. '
+    'Do not invent support work or merely relabel status to bypass validation.'
+)
+SUPPORT_FIELDS_REPAIR = (
+    'requested_boxes lists additional work requests, not the currently assigned task. '
+    'For COMPLETED with no additional support needed, return requested_boxes=[], support_requests=[], '
+    'reassessment_required=false. Genuine support fields require NEED_SUPPORT and an actionable reason. '
+    'Do not merely change status to justify listing the current task; preserve the actual work decision.'
+)
+STRATEGY_SUFFICIENCY_REPAIR = (
+    'StrategyReport SUFFICIENT requires a selected_option_id referencing an existing non-INFEASIBLE option, '
+    'empty plan.unknowns, empty assessment.issues and empty support. Keep the selection, sufficiency, '
+    'top-level status, feedback and support routing consistent. Preserve unresolved information honestly; '
+    'do not merely change labels, invent facts or delete real gaps to pass validation.'
+)
+
+class ProviderError(RuntimeError):
+    def __init__(self, message='Provider request failed', *, category='provider', status=None, retry_after=None, rate_limit_headers=None, schema_details=None):
+        super().__init__(message)
+        self.category = category
+        self.status = status
+        self.retry_after = retry_after
+        self.rate_limit_headers = rate_limit_headers or {}
+        # Only controlled summaries produced below, never raw upstream error text.
+        self.schema_details = schema_details or {}
+
+    def diagnostic(self):
+        result = {'category': self.category, 'http_status': self.status, 'retry_after_seconds': self.retry_after}
+        if self.rate_limit_headers:
+            result['rate_limit_headers'] = self.rate_limit_headers
+        result.update(self.schema_details)
+        return result
+
+
+class ProviderStopped(ProviderError):
+    """The provider stopped locally after a terminal upstream failure."""
 
 
 class CallBudgetExceeded(ProviderError):
@@ -13,6 +69,12 @@ class CallBudgetExceeded(ProviderError):
 def strict_schema(schema):
     """Keep the Pydantic contract; require explicit defaults on the API wire."""
     result = schema.model_json_schema()
+    if schema is Analysis:
+        # Array length is expressible in the existing strict-schema vocabulary.
+        # uniqueItems compares whole objects, not the box identity; canonical
+        # Analysis validation still enforces identity coverage and uniqueness.
+        result['properties']['boxes'].update(
+            minItems=len(Box), maxItems=len(Box), description=ANALYSIS_BOX_REPAIR)
     def walk(node):
         if isinstance(node, dict):
             node.pop('default', None)
@@ -27,57 +89,482 @@ def strict_schema(schema):
     walk(result)
     return result
 
+
+def groq_specialist_schema(schema, payload):
+    """Constrain the wire to the role already enforced by validate_specialist.
+
+    Return None outside an unambiguous specialist task. Never infer the role from
+    free text. Other required fields remain explicit; canonical validation follows.
+    """
+    if schema is not AgentResult:
+        return None
+    tasks = payload.get('tasks', [])
+    try:
+        roles = {AGENTS[Box(task['box'])] for task in tasks}
+    except (KeyError, ValueError, TypeError):
+        return None
+    if len(roles) != 1:
+        return None
+    role = roles.pop()
+    field = {'strategy':'strategy', 'risk_cost':'review', 'creative':'creative'}.get(role)
+    if field is None:
+        return None
+    return _groq_report_schema(field)
+
+
+def groq_coordinator_schema(schema, payload):
+    """Only the two existing internal Engine coordinator handoff shapes.
+
+    Keep all canonical fields and financial/safety metadata, but foreign typed
+    specialist reports must be null. Do not infer a role from user text.
+    """
+    if schema is AgentResult and set(payload) in (
+            {'goal','findings','incomplete'}, {'query','history','analysis','conditions'}):
+        return _groq_report_schema(None)
+    return None
+
+
+def _groq_report_schema(field):
+    wire = strict_schema(AgentResult)
+    for report in ('research', 'strategy', 'review', 'creative'):
+        if report != field:
+            wire['properties'][report] = {'type':'null'}
+    # Keep precisely the transitive local definitions still reachable from the root.
+    used = set()
+    def visit(node):
+        if isinstance(node, dict):
+            ref = node.get('$ref')
+            if ref and ref not in used:
+                used.add(ref)
+                visit(wire['$defs'][ref.split('/')[-1]])
+            for value in node.values():
+                visit(value)
+        elif isinstance(node, list):
+            for value in node:
+                visit(value)
+    for key, value in wire.items():
+        if key != '$defs':
+            visit(value)
+    wire['$defs'] = {key:value for key,value in wire['$defs'].items() if '#/$defs/'+key in used}
+    return wire
+
+def safe_rate_limit_headers(headers):
+    """Allow only numeric quotas/delays and duration strings, never arbitrary headers."""
+    result = {}
+    for name in ('retry-after', 'x-ratelimit-limit-tokens', 'x-ratelimit-remaining-tokens',
+                 'x-ratelimit-reset-tokens', 'x-ratelimit-limit-requests',
+                 'x-ratelimit-remaining-requests', 'x-ratelimit-reset-requests'):
+        value = headers.get(name) if headers else None
+        if not isinstance(value, str) or len(value) > 80:
+            continue
+        value = value.strip()
+        if name == 'retry-after':
+            seconds = retry_after_seconds(value)
+            if seconds is not None:
+                result[name] = seconds
+        elif '-reset-' in name:
+            if re.fullmatch(r'(?:\d+(?:\.\d+)?(?:ms|s|m|h|d))+|\d+(?:\.\d+)?', value):
+                result[name] = value
+        elif re.fullmatch(r'\d{1,20}', value):
+            result[name] = int(value)
+    return result
+
+
+def safe_schema_error_details(code, message):
+    """Retain actionable evidence without echoing user/model content from error bodies.
+
+    Category 'schema' historically includes both rejection and constrained-generation
+    failure. An ambiguous message must remain ambiguous, not a compiler diagnosis.
+    """
+    known_codes = {'json_validate_failed', 'invalid_json_schema', 'invalid_request_error',
+                   'unsupported_schema', 'unsupported_response_format', 'schema_validation_error'}
+    details = {}
+    if code:
+        details['provider_error_code'] = code if code in known_codes else 'other'
+    if code == 'json_validate_failed':
+        kind = 'constrained_generation_failure'
+        summary = 'Provider reported failure to generate output conforming to the requested schema.'
+    elif code in {'invalid_json_schema', 'unsupported_schema', 'unsupported_response_format'} or any(
+            phrase in message for phrase in ('invalid schema', 'schema is invalid',
+                                            'unsupported schema', 'unsupported keyword',
+                                            'does not support response_format')):
+        kind = 'schema_request_rejection'
+        summary = 'Provider reported an invalid or unsupported schema/response format.'
+    else:
+        kind = 'schema_or_generation_unknown'
+        summary = 'Provider reported a schema-related error; rejection versus generation failure is unknown.'
+    keywords = [key for key in ('minLength', 'maxLength', 'minItems', 'maxItems',
+        'minimum', 'maximum', 'additionalProperties', 'required', '$ref', 'anyOf',
+        'uniqueItems', 'patternProperties') if re.search(
+            r'(?<![a-zA-Z0-9_])' + re.escape(key.lower()) + r'(?![a-zA-Z0-9_])', message)]
+    details.update(schema_failure_kind=kind, sanitized_error_message=summary)
+    if keywords:
+        details['schema_keywords_mentioned'] = keywords
+    return details
+
+
+class TransportResponse(dict):
+    """Response JSON with out-of-band, sanitized HTTP telemetry."""
+    def __init__(self, data, headers):
+        super().__init__(data)
+        self.rate_limit_headers = safe_rate_limit_headers(headers)
+
+
 def post(url, key, payload):
     # Never log payloads, credentials or raw provider error bodies.
-    if not key: raise ProviderError('Missing API key')
+    if not key.strip(): raise ProviderError('Missing API key', category='authentication')
     req=urllib.request.Request(url, data=json.dumps(clean(payload),ensure_ascii=False).encode(),
-        headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'},method='POST')
+        headers={'Content-Type':'application/json', 'Accept':'application/json',
+                 'User-Agent':'CS311-Marketing-Assistant/0.4.1'},method='POST')
+    # urllib must never forward a credential to a redirect target.
+    req.add_unredirected_header('Authorization', 'Bearer ' + key)
     try:
-        with urllib.request.urlopen(req, timeout=45) as r: return json.load(r)
-    except Exception as e: raise ProviderError(f'External API failed: {type(e).__name__}') from None
+        with urllib.request.urlopen(req, timeout=45) as r:
+            data = json.load(r)
+            return TransportResponse(data, getattr(r, 'headers', None)) if isinstance(data, dict) else data
+    except urllib.error.HTTPError as exc:
+        # Inspect a bounded body only for classification; never retain it or server messages.
+        body = b''
+        try:
+            body = exc.read(16384)
+            error = json.loads(body).get('error', {})
+            code = str(error.get('code', '')).lower()
+            message = str(error.get('message', '')).lower()
+        except Exception:
+            code = message = ''
+        status = exc.code
+        if status == 403 and re.search(rb'\berror(?:\s+code)?\s*:?\s*1010\b', body, re.IGNORECASE):
+            category = 'cloudflare_1010'
+        elif status in (401, 403): category = 'authentication'
+        elif status == 402 or code in ('insufficient_quota', 'quota_exceeded', 'billing_hard_limit_reached') or (
+                status == 429 and any(term in message for term in ('quota', 'daily limit', 'tokens per day', 'requests per day'))):
+            category = 'quota'
+        elif status == 429: category = 'rate_limit'
+        elif status in (400, 422) and any(term in code + ' ' + message for term in ('schema', 'response_format', 'json_validate_failed')):
+            category = 'schema'
+        elif code in ('model_not_found', 'model_not_supported') or (status in (400, 404) and 'model' in message):
+            category = 'unsupported_model'
+        elif status >= 500: category = 'server'
+        else: category = 'request'
+        retry_after = retry_after_seconds(exc.headers.get('Retry-After')) if exc.headers else None
+        raise ProviderError('External API failed: ' + category, category=category,
+                            status=status, retry_after=retry_after,
+                            rate_limit_headers=safe_rate_limit_headers(exc.headers),
+                            schema_details=safe_schema_error_details(code, message) if category == 'schema' else None) from None
+    except (urllib.error.URLError, TimeoutError, OSError):
+        raise ProviderError('External API failed: network', category='network') from None
+    except Exception:
+        raise ProviderError('External API failed: response', category='response') from None
+
+
+def retry_after_seconds(value):
+    if value is None:
+        return None
+    try:
+        seconds = float(value)
+    except (ValueError, TypeError):
+        try:
+            seconds = (parsedate_to_datetime(value) - datetime.now(timezone.utc)).total_seconds()
+        except (ValueError, TypeError, OverflowError):
+            return None
+    return max(0, seconds) if math.isfinite(seconds) else None
+
+
+def validation_diagnostic(exc, wire_schema):
+    """Keep codes and schema-owned paths only; omit inputs, contexts and messages."""
+    fields = set()
+    def collect(node):
+        if isinstance(node, dict):
+            fields.update(node.get('properties', {}))
+            for child in node.values():
+                collect(child)
+        elif isinstance(node, list):
+            for child in node:
+                collect(child)
+    collect(wire_schema)
+    def resolve(node):
+        seen=set()
+        while isinstance(node,dict):
+            ref=node.get('$ref')
+            if ref:
+                if ref in seen:return {}
+                seen.add(ref);node=wire_schema.get('$defs',{}).get(ref.split('/')[-1],{})
+            elif 'anyOf' in node:
+                node=next((branch for branch in node['anyOf'] if branch.get('type')!='null'),{})
+            else:break
+        return node
+    def at_path(path):
+        node=wire_schema
+        for part in path:
+            node=resolve(node)
+            node=node.get('items',{}) if isinstance(part,int) else node.get('properties',{}).get(part,{})
+        return resolve(node)
+    safe_codes = {'json_invalid', 'missing', 'extra_forbidden', 'enum', 'literal_error',
+                  'int_type', 'int_parsing', 'int_from_float', 'greater_than_equal',
+                  'string_type', 'string_too_short', 'list_type', 'model_type', 'dict_type',
+                  'bool_type', 'bool_parsing', 'value_error', 'assertion_error', 'finite_number'}
+    errors = []
+    categories = set()
+    for error in exc.errors(include_url=False, include_context=False, include_input=False)[:20]:
+        code = error['type'] if error['type'] in safe_codes else 'validation_error'
+        # The existing explicit-wire-fields validator raises ValueError before field validation.
+        missing_fields = code == 'value_error' and error.get('msg', '').startswith('Value error, Missing output fields: ')
+        category = ('json_parsing' if code == 'json_invalid' else 'semantic_validation'
+                    if code in ('value_error', 'assertion_error') and not missing_fields else 'schema_validation')
+        categories.add(category)
+        path = [part if isinstance(part, int) or part in fields else '<field>' for part in error['loc']]
+        diagnostic = {'code':'missing_explicit_fields' if missing_fields else code, 'path':path, 'category':category}
+        node=at_path(error['loc'])
+        if missing_fields:
+            # The validator emits schema field names; intersect with this exact node,
+            # never reflect arbitrary exception prose or fields from another model.
+            names=set(error['msg'].removeprefix('Value error, Missing output fields: ').split(', '))
+            missing=sorted(names & set(node.get('properties',{})))
+            if missing:
+                diagnostic['missing_fields']=missing
+                diagnostic['missing_field_paths']=[path+[name] for name in missing]
+        elif code=='missing' and path and path[-1]!='<field>':
+            diagnostic['missing_fields']=[path[-1]]
+            diagnostic['missing_field_paths']=[path]
+        if diagnostic.get('missing_field_paths'):
+            diagnostic['repair_instruction']=(
+                'Return the complete response object with every required field, including nullable fields '
+                'explicitly as null when unused. Missing schema paths: '
+                +json.dumps(diagnostic['missing_field_paths'],ensure_ascii=False)+'.')
+        message=error.get('msg','')
+        if node.get('title')=='AgentResult' and message in {
+                'Value error, Support feedback needs a reason and requested work or reassessment',
+                'Value error, Support fields require NEED_SUPPORT',
+                'Value error, Use concrete support or semantic reassessment, not both'}:
+            diagnostic.update(constraint='support_consistency',repair_instruction=SUPPORT_REPAIR)
+            if message=='Value error, Support fields require NEED_SUPPORT':
+                diagnostic['repair_instruction']=SUPPORT_FIELDS_REPAIR
+        if node.get('title')=='StrategyReport' and message in {
+                'Value error, Sufficient strategy needs a selection without unresolved gaps',
+                'Value error, Support request contradicts sufficiency',
+                'Value error, Select an available, non-infeasible option'}:
+            diagnostic.update(constraint='strategy_sufficiency',repair_instruction=STRATEGY_SUFFICIENCY_REPAIR)
+        if (wire_schema.get('title') == 'Analysis' and not error['loc']
+                and code == 'value_error'
+                and error.get('msg') == 'Value error, Expected exactly eight unique boxes'):
+            diagnostic.update(constraint='eight_unique_boxes', repair_instruction=ANALYSIS_BOX_REPAIR)
+        errors.append(diagnostic)
+    category = ('json_parsing' if 'json_parsing' in categories else 'schema_validation'
+                if 'schema_validation' in categories else 'semantic_validation')
+    return {'outcome':'invalid', 'category':category, 'errors':errors}
+
+
+# Role-decision repairs use schema-owned paths and fixed instructions. Never copy
+# exception prose, input values, or rejected model output into the next prompt.
+ROLE_REPAIR_HINTS = {
+    'model_type': 'Use a JSON object, not a string containing JSON.',
+    'dict_type': 'Use a JSON object, not a string or list.',
+    'list_type': 'Use a JSON array.',
+    'string_type': 'Use a JSON string.',
+    'string_too_short': 'Supply a nonempty meaningful string satisfying minLength.',
+    'bool_type': 'Use a JSON boolean.',
+    'bool_parsing': 'Use a JSON boolean.',
+    'int_type': 'Use an integer.',
+    'int_parsing': 'Use an integer.',
+    'int_from_float': 'Use an integer without a fractional part.',
+    'greater_than_equal': 'Respect the schema minimum.',
+    'enum': 'Use an allowed enum value from the schema.',
+    'literal_error': 'Use an allowed literal from the schema.',
+    'extra_forbidden': 'Remove fields not declared by this schema.',
+    'json_invalid': 'Return one valid JSON object without prose or code fences.',
+    'finite_number': 'Use a finite number.'
+}
+
+# Exact allowlisted exceptions from existing guards. Unknown exceptions are not
+# given invented explanations. Unknown contextual failures are not retried.
+ROLE_GUARD_REPAIR = {
+    'Declared creative claim not present in draft': ('claim_span',
+        'Each draft.claims[].text must be an exact substring of draft.text or draft.image_prompt. '
+        'Use actual placeholder spans for unknown facts. Do not invent a fact or omit a real factual claim to pass.'),
+    'Creative user fact lacks supplied provenance': ('user_fact_provenance',
+        'USER_FACT requires an existing supplied fact_name and the supplied value in the exact claim span. '
+        'Qualify or omit unsupported assertions; never invent provenance.'),
+    'Creative reference unavailable': ('creative_reference',
+        'Use only supplied evidence IDs for actual supporting evidence; qualify unsupported claims.'),
+    'Creative image prompt without active image task': ('image_authorization',
+        'Return an empty image_prompt unless the assigned tasks explicitly include image.'),
+    'Unauthorized image request': ('image_authorization',
+        'Return an empty draft.image_prompt unless the assigned tasks explicitly include image.'),
+    'Strategy cites unavailable evidence': ('strategy_reference',
+        'Use only supplied evidence IDs and preserve genuine uncertainty.'),
+    'Unsupported feasibility claim': ('strategy_feasibility',
+        'Do not label an over-budget option or an option with unknown costs FEASIBLE. Preserve all costs and uncertainty.'),
+    'Completed strategy needs a selected option': ('strategy_selection',
+        'DELIVER requires a genuine selected feasible option; if none is justified, express the actual incomplete intent.'),
+    'Do not repeat already completed Research support; qualify limitations or ask user': ('repeat_research_support',
+        'Research is already completed in the supplied context. Use its limitations or ask the user when genuinely necessary.'),
+    'Review references unavailable evidence': ('review_reference',
+        'Use only supplied evidence IDs; do not invent supporting facts.'),
+    'Addressed issues must refer to actual prior review feedback': ('review_issue_identity',
+        'Use only issue IDs from actual prior revision feedback in addressed_issue_ids.'),
+    'An unresolved blocking issue cannot be marked addressed': ('review_issue_unresolved',
+        'Keep unresolved blocking issues open; do not mark them addressed or approve an unresolved proposal.'),
+    'Revision target does not own the bound proposal': ('revision_owner',
+        'Revision target must own the supplied proposal. Do not invent an owner or correction.'),
+    'Reviewer cost has no user-stated provenance': ('cost_provenance',
+        'Do not label a new or modified estimate USER_STATED. Preserve amounts, provenance, and unknowns.'),
+    'Acceptance contradicts financial guard': ('financial_acceptance',
+        'Do not approve over-cap or unknown-cost proposals. Preserve real costs; choose a justified verdict and next action.'),
+    'Support must target additional work and an assigned affected task': ('support_target',
+        'Request only additional work for an assigned affected task, not the current task itself.')
+}
+
+
+def role_guard_diagnostic(exc, category):
+    # Exact matches only, no arbitrary exception text leaves the process.
+    hint = ROLE_GUARD_REPAIR.get(str(exc)) if type(exc) is ValueError else None
+    errors = [] if hint is None else [{'code':'value_error', 'path':[], 'category':category,
+                                      'constraint':hint[0], 'repair_instruction':hint[1]}]
+    return {'outcome':'invalid', 'category':category, 'errors':errors}
+
+
+def role_repair_feedback(validation):
+    instructions = []
+    for error in validation['errors']:
+        if error.get('repair_instruction'):
+            instructions.append(error['repair_instruction'])
+            continue
+        hint = ROLE_REPAIR_HINTS.get(error['code'])
+        if hint:
+            instructions.append('Schema path ' + json.dumps(error['path'],ensure_ascii=False) + ': ' + hint)
+    return ' '.join(dict.fromkeys(instructions))
+
+
+ROLE_REPAIR_CHECKS = {
+    'creative': ('Check every draft.claims entry is an object whose text is an exact draft span; '
+                 'use actual placeholder spans, not paraphrases or unsupported business assertions. '
+                 'Do not invent facts or omit material factual claims. Only assigned image tasks permit image_prompt. '
+                 'Give an actual nonempty termination_reason.'),
+    'strategy': ('Keep the actual selection, sufficiency, and intent consistent. '
+                 'Never invent a selection, evidence, or support; preserve unresolved gaps and financial constraints.'),
+    'risk_cost': ('Keep verdict, revision ownership, issue IDs, cost provenance, and incomplete action consistent. '
+                  'Never approve unresolved financial or safety issues.')
+}
+
 
 class LiveProvider:
     mode='live'
-    def __init__(self, max_api_calls=None, max_completion_tokens=None):
+    require_specialist_reports = True
+    def __init__(self, max_api_calls=None, max_completion_tokens=None, provider=None, min_request_interval_seconds=0):
         if max_api_calls is not None and (not isinstance(max_api_calls, int) or isinstance(max_api_calls, bool) or max_api_calls < 0):
             raise ValueError('API call limit must be nonnegative')
         if max_completion_tokens is not None and (not isinstance(max_completion_tokens, int) or isinstance(max_completion_tokens, bool) or max_completion_tokens <= 0):
             raise ValueError('Completion token limit must be positive')
-        self.key=os.getenv('OPENAI_API_KEY','')
-        self.model=os.getenv('OPENAI_MODEL','gpt-4o-mini')
+        if (isinstance(min_request_interval_seconds, bool) or not isinstance(min_request_interval_seconds, (int, float))
+                or not math.isfinite(min_request_interval_seconds) or min_request_interval_seconds < 0):
+            raise ValueError('Request interval must be finite and nonnegative')
+        self.name = (provider or os.getenv('LLM_PROVIDER', 'openai')).strip().lower()
+        if self.name not in ('openai', 'groq'):
+            raise ValueError('Live provider must be openai or groq')
+        groq = self.name == 'groq'
+        self.base_url = 'https://api.groq.com/openai/v1' if groq else 'https://api.openai.com/v1'
+        self.key=os.getenv('GROQ_API_KEY' if groq else 'OPENAI_API_KEY','')
+        self.model=os.getenv('GROQ_MODEL' if groq else 'OPENAI_MODEL',
+                             'openai/gpt-oss-120b' if groq else 'gpt-4o-mini')
         self.image_model=os.getenv('OPENAI_IMAGE_MODEL','gpt-image-1')
         self.search_key=os.getenv('TAVILY_API_KEY','')
         # Set false for an explicitly selected legacy model without schema support.
-        self.schema_enforcement=os.getenv('OPENAI_SCHEMA_ENFORCEMENT','true').lower() != 'false'
+        self.schema_enforcement=groq or os.getenv('OPENAI_SCHEMA_ENFORCEMENT','true').lower() != 'false'
+        self.research_plan_schema_mode='strict'
+        self.schema_modes={}
+        self.interface_version='legacy'
+        self._decision_binding=None
         self.max_api_calls = max_api_calls
         self.max_completion_tokens = max_completion_tokens
         self.call_records = []
+        self.stopped = None
+        self.min_request_interval_seconds = min_request_interval_seconds
+        self._last_request_start = None
 
     def _completion(self, payload, attempt, schema_name):
+        if self.stopped is not None:
+            raise ProviderStopped('Provider stopped; start a new run after resolving the failure',
+                                  category=self.stopped.category, status=self.stopped.status,
+                                  retry_after=self.stopped.retry_after,
+                                  rate_limit_headers=self.stopped.rate_limit_headers,
+                                  schema_details=self.stopped.schema_details)
         if self.max_api_calls is not None and len(self.call_records) >= self.max_api_calls:
             raise CallBudgetExceeded('Configured API call limit reached')
+        pacing_wait_ms = 0
+        if self._last_request_start is not None and self.min_request_interval_seconds:
+            remaining = self.min_request_interval_seconds - (time.monotonic() - self._last_request_start)
+            while remaining > 0:
+                wait_start = time.monotonic()
+                time.sleep(remaining)
+                pacing_wait_ms += (time.monotonic() - wait_start) * 1000
+                remaining = self.min_request_interval_seconds - (time.monotonic() - self._last_request_start)
         record = {'attempt':attempt + 1, 'schema':schema_name, 'outcome':'provider_error',
+                  'provider':self.name, 'model':clean(self.model),
+                  'phase':'initial' if attempt == 0 else 'repair', 'response_received':False,
+                  'pacing_wait_ms':round(pacing_wait_ms, 3), 'rate_limit_headers':{},
                   'latency_ms':None, 'usage':None}
+        wire = payload.get('response_format', {}).get('json_schema', {}).get('schema')
+        if wire is not None:
+            record['schema_mode'] = ('strict' if payload['response_format']['json_schema']['strict'] else 'best-effort')
+            record['schema_sha256'] = hashlib.sha256(json.dumps(
+                wire, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         self.call_records.append(record)
+        self._last_request_start = time.monotonic()
         start = time.perf_counter()
         try:
-            data = post('https://api.openai.com/v1/chat/completions', self.key, payload)
+            data = post(self.base_url + '/chat/completions', self.key, payload)
+            record['response_received'] = True
+            record['rate_limit_headers'] = getattr(data, 'rate_limit_headers', {})
+            record['response_model'] = clean(data.get('model')) if isinstance(data, dict) and isinstance(data.get('model'), str) else None
             usage = data.get('usage') if isinstance(data, dict) else None
             if isinstance(usage, dict):
                 observed = {name:usage.get(name) for name in ('prompt_tokens','completion_tokens','total_tokens')}
                 if all(isinstance(n, int) and not isinstance(n, bool) and n >= 0 for n in observed.values()):
                     record['usage'] = observed
             return data, record
+        except ProviderError as exc:
+            record['diagnostic'] = exc.diagnostic()
+            record['rate_limit_headers'] = exc.rate_limit_headers
+            if exc.category in ('authentication', 'quota', 'rate_limit', 'unsupported_model', 'schema', 'cloudflare_1010'):
+                # No automatic retry, sleep, or provider fallback. In particular, a 429
+                # stops this instance even after Retry-After, avoiding daily-quota loops.
+                self.stopped = exc
+            raise
         finally:
             record['latency_ms'] = round((time.perf_counter() - start) * 1000, 3)
+    def structured_bound(self, instructions, payload, schema, *, state, group):
+        """Bind a snapshot outside the model payload; restore it even on quota failure."""
+        previous = self._decision_binding
+        self._decision_binding = (state.model_copy(deep=True), list(group or []))
+        try:
+            return self.structured(instructions, payload, schema)
+        finally:
+            self._decision_binding = previous
+
     def structured(self, instructions, payload, schema):
-        wire_schema = strict_schema(schema)
+        from .decisions import ROLE_SCHEMAS, INTERFACE_VERSION, ADAPTER_VERSION, specialist_role, adapt_decision
+        role = specialist_role(schema, payload) if self.interface_version == INTERFACE_VERSION else None
+        canonical_schema = schema
+        if role:
+            schema = ROLE_SCHEMAS[role]
+            instructions = (Path(__file__).with_name('prompts') / (role + '_decision_v1.txt')).read_text()
+        adapted = (groq_specialist_schema(schema, payload)
+                   if self.name == 'groq' and self.schema_enforcement else None)
+        if adapted is None and self.name == 'groq' and self.schema_enforcement:
+            adapted = groq_coordinator_schema(schema,payload)
+        wire_schema = adapted if adapted is not None else strict_schema(schema)
+        # Explicit per-schema modes only; failures never change the selected mode.
+        schema_mode = (self.schema_modes.get(schema.__name__,
+            self.research_plan_schema_mode if schema is ResearchPlan else 'strict')
+            if self.name == 'groq' else 'strict')
         response_format = ({'type':'json_schema','json_schema':{'name':schema.__name__,
-                            'strict':True,'schema':wire_schema}} if self.schema_enforcement
+                            'strict':schema_mode == 'strict',
+                            'schema':wire_schema}} if self.schema_enforcement
                            else {'type':'json_object'})
-        messages = [{'role':'system','content':instructions +
-                     ' Return only a JSON object matching this schema, including all fields: ' +
-                     json.dumps(wire_schema,ensure_ascii=False)},
+        schema_instruction = (' Return only a JSON object matching the response_format schema, including every field.'
+            if adapted is not None or role else
+            ' Return only a JSON object matching this schema, including all fields: ' + json.dumps(wire_schema,ensure_ascii=False))
+        messages = [{'role':'system','content':instructions + schema_instruction},
                     {'role':'user','content':json.dumps(clean(payload),ensure_ascii=False)}]
         for attempt in range(2):
             # Transport/auth failures and refusals are not repaired or retried here.
@@ -85,39 +572,86 @@ class LiveProvider:
             if self.max_completion_tokens is not None:
                 request['max_completion_tokens'] = self.max_completion_tokens
             data, record = self._completion(request, attempt, schema.__name__)
+            if role:
+                record.update(interface_version=INTERFACE_VERSION, adapter_version=ADAPTER_VERSION,
+                    canonical_schema=canonical_schema.__name__,
+                    prompt_sha256=hashlib.sha256(instructions.encode()).hexdigest())
+            failure_category = 'response_envelope'
             try:
                 choice = data['choices'][0]
                 message = choice['message']
+                finish_reason = choice.get('finish_reason')
+                record['finish_reason'] = finish_reason if finish_reason in (None, 'stop', 'length', 'content_filter', 'tool_calls', 'function_call') else 'other'
                 if not isinstance(message, dict):
                     raise ValueError('Invalid message envelope')
                 if message.get('refusal'):
                     record['outcome'] = 'refused'
-                    raise ProviderError('Provider refused structured request')
+                    record['validation'] = {'outcome':'not_validated', 'category':'refusal', 'errors':[]}
+                    raise ProviderError('Provider refused structured request', category='refusal')
                 if choice.get('finish_reason') == 'content_filter':
                     record['outcome'] = 'filtered'
-                    raise ProviderError('Provider filtered structured request')
+                    record['validation'] = {'outcome':'not_validated', 'category':'refusal', 'errors':[]}
+                    raise ProviderError('Provider filtered structured request', category='refusal')
                 if choice.get('finish_reason') not in (None, 'stop'):
+                    failure_category = 'completion_truncated' if finish_reason == 'length' else 'completion_incomplete'
                     raise ValueError('Incomplete model output')
                 content = message.get('content')
                 if not isinstance(content, str) or not content.strip():
+                    failure_category = 'empty_response'
                     raise ValueError('Missing model content')
                 result = schema.model_validate_json(content, context={'llm':True})
+                if role:
+                    record['raw_decision'] = result.model_dump(mode='json')
+                    binding = self._decision_binding or (None, None)
+                    failure_category = 'adapter_validation'
+                    result = adapt_decision(result, payload, state=binding[0], group=binding[1])
+                    record['canonical_mapped_output'] = result.model_dump(mode='json')
+                    if binding[0] is not None and binding[1] is not None:
+                        from .specialists import validate_bound_specialist
+                        failure_category = 'contextual_validation'
+                        validate_bound_specialist(self, binding[0], binding[1], role, result)
+                        record['contextual_validation'] = {'outcome':'valid','category':None,'role':role}
                 record['outcome'] = 'valid'
+                record['validation'] = {'outcome':'valid', 'category':None, 'errors':[]}
                 return result
-            except (ValidationError, ValueError, KeyError, IndexError, TypeError):
+            except (ValidationError, ValueError, KeyError, IndexError, TypeError) as exc:
                 record['outcome'] = 'invalid_output'
+                if role and failure_category in ('adapter_validation','contextual_validation'):
+                    record['validation'] = role_guard_diagnostic(exc, failure_category)
+                    if failure_category == 'contextual_validation':
+                        record['contextual_validation'] = {'outcome':'invalid','category':failure_category,'role':role}
+                        # Unknown runtime/integrity failures remain fail-closed; do not
+                        # spend a model repair on a defect with no actionable model hint.
+                        if not record['validation']['errors']:
+                            raise
+                else:
+                    record['validation'] = validation_diagnostic(exc, wire_schema) if isinstance(exc, ValidationError) else {
+                        'outcome':'invalid','category':failure_category,'errors':[]}
                 if attempt:
-                    raise ProviderError('Invalid structured output after one repair') from None
+                    raise ProviderError('Invalid structured output after one repair', category='structured_output') from None
+                contract_feedback = ' '.join(dict.fromkeys(
+                    error['repair_instruction'] for error in record['validation']['errors']
+                    if error.get('repair_instruction')))
+                if role:
+                    contract_feedback = role_repair_feedback(record['validation']) + ' ' + ROLE_REPAIR_CHECKS[role]
                 # Do not echo untrusted output, validation values, or provider error bodies.
                 messages.append({'role':'user','content':
                     'The previous response failed JSON, schema, or semantic validation. '
                     'Re-evaluate the original request and return a complete valid JSON object. '
-                    'Include objectives and reasons for active requirements; obey feedback contracts. '
-                    'Do not invent missing information. This is the only repair attempt.'})
+                    + ('Follow the decision intent and the actual response_format fields. ' if role else
+                       'Include objectives and reasons for active requirements; obey feedback contracts. ')
+                    + 'Do not invent missing information. This is the only repair attempt.'
+                    ' Preserve supported decisions where possible; correct contract violations and return the complete object.'
+                    + (' ' + contract_feedback if contract_feedback else '')})
     def search(self, query):
-        data=post('https://api.tavily.com/search',self.search_key,{'query':redact(query),'max_results':4,'search_depth':'basic'})
-        return [{'title':redact(str(x.get('title',''))),'url':str(x.get('url','')),'snippet':redact(str(x.get('content','')))[:1800]} for x in data.get('results',[]) if str(x.get('url','')).startswith(('https://','http://'))]
+        return self.search_limited(query, 4)
+
+    def search_limited(self, query, max_results):
+        data=post('https://api.tavily.com/search',self.search_key,{'query':redact(query),'max_results':max_results,'search_depth':'basic'})
+        return [{'title':redact(str(x.get('title',''))),'url':str(x.get('url','')),'snippet':redact(str(x.get('content','')))[:1800], 'published_at':x.get('published_date') or None} for x in data.get('results',[]) if str(x.get('url','')).startswith(('https://','http://'))]
     def image(self,prompt,folder):
+        if self.name == 'groq':
+            raise ProviderError('Groq image generation is unavailable', category='unsupported_capability')
         data=post('https://api.openai.com/v1/images/generations',self.key,{'model':self.image_model,'prompt':redact(prompt),'size':'1024x1024','n':1})
         path=Path(folder)/(uuid.uuid4().hex+'.png'); path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(base64.b64decode(data['data'][0]['b64_json']))
@@ -125,6 +659,11 @@ class LiveProvider:
 
 class MockProvider:
     mode='mock'
+    name='mock'
+    def structured(self, instructions, payload, schema):
+        # Explicit deterministic fixtures; the engine still plans/tools/validates normally.
+        from .research_fixtures import mock_research
+        return mock_research(payload, schema)
     def search(self,query):
         return [{'title':'DEMO fixture – not a real market source','url':'','snippet':'Synthetic example: a coffee shop may test a limited student offer during quiet hours. No current market claim.'}]
     def image(self,prompt,folder):
@@ -134,3 +673,24 @@ class MockProvider:
         d.ellipse((225,170,560,505),fill='#6f4430'); d.ellipse((250,195,535,480),fill='#bd936f'); d.ellipse((285,230,500,445),fill='#4c3027')
         d.text((40,40),'DEMO / MOCK IMAGE',fill='#35231c'); d.text((40,650),'COFFEE CONCEPT - NOT AI GENERATED',fill='#35231c')
         im.save(path); return str(path)
+
+
+class OpenAIProvider(LiveProvider):
+    def __init__(self, **kwargs):
+        super().__init__(provider='openai', **kwargs)
+
+
+class GroqProvider(LiveProvider):
+    def __init__(self, **kwargs):
+        super().__init__(provider='groq', **kwargs)
+
+
+def create_provider(name=None, **kwargs):
+    selected = (name or os.getenv('LLM_PROVIDER', 'openai')).strip().lower()
+    if selected == 'mock':
+        return MockProvider()
+    if selected == 'openai':
+        return OpenAIProvider(**kwargs)
+    if selected == 'groq':
+        return GroqProvider(**kwargs)
+    raise ValueError('Unknown LLM_PROVIDER; choose mock, openai or groq')

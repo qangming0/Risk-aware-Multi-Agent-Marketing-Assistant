@@ -1,0 +1,70 @@
+[
+  {
+    "attempt": 1,
+    "response": {
+      "goal": "Cung cấp một caption giới thiệu cà phê muối cho quán, đáp ứng yêu cầu của người dùng.",
+      "scope": "IN_SCOPE",
+      "constraints": [],
+      "information": [],
+      "assumptions": [],
+      "boxes": [
+        {
+          "box": "direct_response",
+          "necessity": "REQUIRED",
+          "origin": "EXPLICIT",
+          "objective": "Viết một caption hấp dẫn, ngắn gọn để giới thiệu cà phê muối mới tại quán, phù hợp với phong cách marketing của quán cà phê Việt Nam.",
+          "reason": "Người dùng yêu cầu trực tiếp một caption giới thiệu sản phẩm cà phê muối.",
+          "dependencies": [],
+          "affects_conclusion": false
+        }
+      ],
+      "blocking_question": "",
+      "budget_vnd": null,
+      "material_risk": false
+    },
+    "source": "artifacts/live-smoke-coordinator-02/usage-final-0001.jsonl",
+    "source_raw_content_sha256": "652121b7ebc00f008ebb42a08e1ef216009317a99ee58e13d4307c9a69649f69",
+    "sanitized_response_sha256": "7a5a6b2664253953bd1353b25518dbe0f984a240c7884ba87926af993c349db5"
+  },
+  {
+    "attempt": 2,
+    "response": {
+      "assumptions": [],
+      "blocking_question": "",
+      "boxes": [
+        {
+          "affects_conclusion": false,
+          "box": "content",
+          "dependencies": [],
+          "necessity": "REQUIRED",
+          "objective": "Write a short, appealing caption introducing salted coffee for the shop.",
+          "origin": "EXPLICIT",
+          "reason": "User explicitly asked for a caption."
+        }
+      ],
+      "budget_vnd": null,
+      "constraints": [],
+      "goal": "Viết một caption giới thiệu cà phê muối cho quán.",
+      "information": [
+        {
+          "affected_boxes": [
+            "content"
+          ],
+          "decision_impact": null,
+          "importance": "CRITICAL",
+          "name": "User request",
+          "origin": "USER",
+          "question": "",
+          "reason": "Basis for the task",
+          "value": "Viết một caption giới thiệu cà phê muối cho quán.",
+          "verification": "USER_STATED"
+        }
+      ],
+      "material_risk": false,
+      "scope": "IN_SCOPE"
+    },
+    "source": "artifacts/live-smoke-coordinator-02/usage-final-0001.jsonl",
+    "source_raw_content_sha256": "52259d05d85ec4f366bc82a1669ef220b60622f7a5a09817a1e69bfeddd322a9",
+    "sanitized_response_sha256": "52259d05d85ec4f366bc82a1669ef220b60622f7a5a09817a1e69bfeddd322a9"
+  }
+]

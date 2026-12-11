@@ -1,0 +1,15 @@
+{
+  "status": "DRAFT_NOT_APPLIED",
+  "real_development_experiment": null,
+  "case_ids": [],
+  "evidence_artifact_sha256": null,
+  "human_review_reference": null,
+  "root_cause": null,
+  "hypothesis": null,
+  "new_versioned_prompt_path": null,
+  "baseline_prompt_sha256": null,
+  "candidate_prompt_sha256": null,
+  "same_model_data_resource_conditions": null,
+  "frozen_before_holdout": false,
+  "notes": "No candidate prompt or optimization is created without real development evidence."
+}

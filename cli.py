@@ -1,12 +1,25 @@
 import argparse, json
 from marketing_team.engine import Engine
-from marketing_team.providers import LiveProvider, MockProvider
+from marketing_team.providers import create_provider, MockProvider
 
 def main():
     p=argparse.ArgumentParser(description='CS311 Marketing Team baseline')
     p.add_argument('query',nargs='?',help='Vietnamese marketing question')
     p.add_argument('--live',action='store_true');p.add_argument('--recommended',action='store_true');p.add_argument('--json',action='store_true')
-    args=p.parse_args();engine=Engine(LiveProvider() if args.live else MockProvider(),include_recommended=args.recommended)
+    p.add_argument('--max-llm-calls',type=int,default=32)
+    p.add_argument('--max-provider-requests',type=int,default=48)
+    p.add_argument('--max-completion-tokens',type=int,default=4000)
+    p.add_argument('--max-search-calls',type=int,default=5)
+    p.add_argument('--min-request-interval-seconds',type=float,default=0)
+    p.add_argument('--deadline-seconds',type=float,default=180)
+    args=p.parse_args()
+    try:
+        engine=Engine(create_provider() if args.live else MockProvider(),include_recommended=args.recommended,
+            limits={'llm':args.max_llm_calls,'search':args.max_search_calls},
+            controls={'max_provider_requests':args.max_provider_requests,'max_completion_tokens':args.max_completion_tokens,
+                      'min_request_interval_seconds':args.min_request_interval_seconds,'deadline_seconds':args.deadline_seconds})
+    except ValueError:
+        p.error('Invalid resource controls')
     previous=None
     while True:
         q=args.query if args.query is not None else input('Bạn (exit để thoát): ').strip()

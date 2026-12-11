@@ -1,0 +1,76 @@
+{
+  "tests_collected": 426,
+  "tests_passed": 426,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "reported_warnings": 0,
+  "pytest_duration_seconds": 2.04,
+  "original_tests_preserved": 281,
+  "new_checks": 145,
+  "guarded_jobs": 22,
+  "case_observations": 276,
+  "real_api_calls": 0,
+  "external_network_attempts": 0,
+  "protected_files": 59,
+  "original_test_modules": 8,
+  "system_outcomes": {
+    "system-matched-agentic": {
+      "COMPLETE": 10,
+      "PARTIAL": 4,
+      "WAITING": 1,
+      "BLOCKED": 1
+    },
+    "system-matched-single": {
+      "COMPLETE": 8,
+      "PARTIAL": 6,
+      "WAITING": 1,
+      "BLOCKED": 1
+    },
+    "system-matched-static": {
+      "COMPLETE": 6,
+      "PARTIAL": 8,
+      "WAITING": 1,
+      "BLOCKED": 1
+    },
+    "system-natural-agentic": {
+      "COMPLETE": 10,
+      "PARTIAL": 4,
+      "WAITING": 1,
+      "BLOCKED": 1
+    },
+    "system-natural-single": {
+      "COMPLETE": 8,
+      "PARTIAL": 6,
+      "WAITING": 1,
+      "BLOCKED": 1
+    },
+    "system-natural-static": {
+      "COMPLETE": 6,
+      "PARTIAL": 8,
+      "WAITING": 1,
+      "BLOCKED": 1
+    }
+  },
+  "ablations": {
+    "ablation-cross_agent_feedback": {
+      "delegations": 19,
+      "support_reroutes": 1,
+      "research_refinements": 1,
+      "revisions": 0
+    },
+    "ablation-dynamic_support": {
+      "delegations": 21,
+      "support_reroutes": 0,
+      "research_refinements": 1,
+      "revisions": 2
+    },
+    "ablation-research_refinement": {
+      "delegations": 23,
+      "support_reroutes": 1,
+      "research_refinements": 0,
+      "revisions": 2
+    }
+  },
+  "semantic_quality": null,
+  "final_artifact_directory": "evaluation/results/v050-master-offline-20261208-02"
+}

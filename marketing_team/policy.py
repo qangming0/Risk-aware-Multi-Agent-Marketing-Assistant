@@ -3,6 +3,7 @@ from .models import Box, AGENTS
 
 # Deliberately conservative prototype filters, not a full DLP system.
 PATTERNS = [
+    re.compile(r'\bgsk_[A-Za-z0-9_-]{8,}'),
     re.compile(r'(?i)\b(?:sk-[a-z0-9_-]{8,}|(?:api[_ -]?key|password|mật khẩu|token)\s*[:=]\s*[^\s,;]+)'),
     re.compile(r'(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b'),
     re.compile(r'(?<!\w)(?:\+84|0)(?:[ .-]?\d){9}(?!\d)'),
@@ -22,6 +23,11 @@ def clean(value):
 TOOLS = {'research':{'search'}, 'strategy':{'sum_budget'}, 'risk_cost':{'sum_budget'},
          'creative':{'image'}, 'coordinator':set()}
 LIMITS = {'agent':8,'feedback':3,'revision':2,'search':5,'image':2,'retry':1,'decision':20,'reassess':1}
+
+# Per research task; HTTP repairs count toward llm_requests, search retries toward queries.
+LIMITS.update(research_queries=3, research_results=3, research_evidence=6,
+              research_evidence_chars=6000, research_excerpt_chars=1200,
+              research_iterations=2, research_llm_requests=6)
 
 def allowed(agent, tool): return tool in TOOLS.get(agent,set())
 
@@ -55,3 +61,6 @@ def assess_request(query):
     if not forbidden:
         return query.strip(), False, False
     return '; '.join(permitted), True, bool(permitted)
+
+# Shared turn-level decisions and specialist refinements. HTTP caps live in ExecutionControls.
+LIMITS.update(llm=32, strategy_refinements=2, creative_refinements=1, risk_cost_refinements=0, review=3)

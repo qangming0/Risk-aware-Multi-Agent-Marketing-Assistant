@@ -1,0 +1,144 @@
+{
+  "source": "artifacts/live-risk-cost-01/usage-final-0001.jsonl",
+  "raw_content_sha256": "0718e0426428a26912be5c783f4aa8f8fc5e1f297dd9cad7339ef6a2e5541d09",
+  "runtime_input": {
+    "query": "Đánh giá khoản thử nghiệm 2500000 VND so với ngân sách 2000000 VND; yêu cầu chỉnh sửa nếu cần.",
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn và tạo bản nháp; không thực thi chiến dịch."
+      ],
+      "budget_vnd": 2000000,
+      "evidence": {}
+    },
+    "history": [],
+    "previous_analysis": null,
+    "upstream": {
+      "strategy": {
+        "status": "COMPLETED",
+        "text": "Phương án thử nghiệm có giới hạn; chưa xác minh hiệu quả.",
+        "assumptions": [],
+        "risks": [],
+        "costs": [
+          {
+            "item": "Thử nghiệm",
+            "amount_vnd": 2500000,
+            "basis": "ESTIMATE",
+            "necessity": "RECOMMENDED"
+          }
+        ],
+        "evidence_refs": [],
+        "requested_boxes": [],
+        "revision_target": null,
+        "feedback": "",
+        "material_risk": false,
+        "assessment": null,
+        "image_prompt": "",
+        "artifact_path": "",
+        "support_requests": [],
+        "reassessment_required": false,
+        "research": null,
+        "strategy": null,
+        "review": null,
+        "creative": null
+      }
+    },
+    "feedback": ""
+  },
+  "response": {
+    "status": "NEED_REVISION",
+    "feedback": "NEED_REVISION",
+    "text": "Đề xuất chi phí 2,500,000 VND vượt ngân sách 2,000,000 VND; cần điều chỉnh.",
+    "assumptions": [],
+    "risks": [
+      {
+        "issue": "Vượt ngân sách",
+        "level": "HIGH",
+        "mitigation": "Điều chỉnh chi phí hoặc tìm nguồn tài trợ bổ sung."
+      }
+    ],
+    "costs": [
+      {
+        "item": "Thử nghiệm",
+        "amount_vnd": 2500000,
+        "basis": "ESTIMATE",
+        "necessity": "RECOMMENDED"
+      }
+    ],
+    "creative": null,
+    "evidence_refs": [],
+    "support_requests": [],
+    "requested_boxes": [],
+    "revision_target": "cost",
+    "research": null,
+    "strategy": null,
+    "review": {
+      "proposal_id": "85aba4dedb7f9b5aad9b3bfe023ebfeeecd2c7cc09a134f2fe9456827cd1bd40",
+      "issues": [
+        {
+          "id": "ISSUE-001",
+          "category": "FINANCIAL",
+          "severity": "HIGH",
+          "likelihood": "HIGH",
+          "impact": "Vượt ngân sách và không thực hiện được chiến dịch",
+          "blocking": true,
+          "affected_agent": "cost",
+          "proposal_element": "Cost Estimate",
+          "supporting_facts": [
+            "Financial context shows feasibility OVER_CAP",
+            "Budget cap is 2,000,000 VND"
+          ],
+          "evidence_refs": [],
+          "correction": "Giảm chi phí thử nghiệm xuống ≤2,000,000 VND hoặc tìm nguồn tài trợ bổ sung.",
+          "constraints": [
+            "Chi phí không vượt quá ngân sách 2,000,000 VND"
+          ]
+        }
+      ],
+      "addressed_issue_ids": [],
+      "costs": {
+        "currency": "VND",
+        "items": [
+          {
+            "item": "Thử nghiệm",
+            "amount_vnd": 2500000,
+            "basis": "ESTIMATE",
+            "necessity": "RECOMMENDED"
+          }
+        ],
+        "known_total_vnd": 2500000,
+        "unknown_items": [],
+        "conflicts": [],
+        "feasibility": "OVER_CAP"
+      },
+      "constraints": [
+        {
+          "constraint": "Chi phí không vượt quá ngân sách 2,000,000 VND",
+          "status": "FAIL",
+          "explanation": "Chi phí đề xuất 2,500,000 VND vượt mức ngân sách."
+        }
+      ],
+      "limitations": [],
+      "missing_information": [],
+      "unsupported_claims": [],
+      "verdict": "REVISION_REQUIRED",
+      "revision": {
+        "target": "cost",
+        "issue_ids": [
+          "ISSUE-001"
+        ],
+        "required_correction": "Giảm chi phí thử nghiệm xuống ≤2,000,000 VND hoặc tìm nguồn tài trợ bổ sung."
+      }
+    },
+    "material_risk": true,
+    "assessment": null,
+    "image_prompt": "",
+    "artifact_path": "",
+    "reassessment_required": false
+  },
+  "recorded_usage": {
+    "prompt_tokens": 2812,
+    "completion_tokens": 1689,
+    "total_tokens": 4501
+  }
+}

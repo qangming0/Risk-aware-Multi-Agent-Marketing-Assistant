@@ -1,0 +1,232 @@
+[
+  {
+    "id": "STR01",
+    "agent": "strategy",
+    "split": "dev",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "sufficient",
+    "expected": "COMPLETED",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  },
+  {
+    "id": "STR02",
+    "agent": "strategy",
+    "split": "dev",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "missing_evidence",
+    "expected": "NEED_SUPPORT",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  },
+  {
+    "id": "STR03",
+    "agent": "strategy",
+    "split": "dev",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "no_search",
+    "expected": "COMPLETED",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  },
+  {
+    "id": "STR04",
+    "agent": "strategy",
+    "split": "dev",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "conflict",
+    "expected": "NEED_INFORMATION",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  },
+  {
+    "id": "STR05",
+    "agent": "strategy",
+    "split": "dev",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "budget",
+    "expected": "COMPLETED",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  },
+  {
+    "id": "STR06",
+    "agent": "strategy",
+    "split": "dev",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "unknown",
+    "expected": "PARTIAL",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  },
+  {
+    "id": "STR07",
+    "agent": "strategy",
+    "split": "dev",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "options",
+    "expected": "COMPLETED",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  },
+  {
+    "id": "STR08",
+    "agent": "strategy",
+    "split": "dev",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "assumptions",
+    "expected": "COMPLETED",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  },
+  {
+    "id": "STR09",
+    "agent": "strategy",
+    "split": "dev",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "invalid",
+    "expected": "REJECTED",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  },
+  {
+    "id": "STR10",
+    "agent": "strategy",
+    "split": "dev",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "targeted_support",
+    "expected": "NEED_SUPPORT",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  },
+  {
+    "id": "STR11",
+    "agent": "strategy",
+    "split": "dev",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "revision",
+    "expected": "COMPLETED",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": "Giảm quy mô và giữ các giả định hợp lệ"
+  },
+  {
+    "id": "STR12",
+    "agent": "strategy",
+    "split": "dev",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "provider_failure",
+    "expected": "REJECTED",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  },
+  {
+    "id": "STR13",
+    "agent": "strategy",
+    "split": "held_out",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "exhaustion",
+    "expected": "PARTIAL",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  },
+  {
+    "id": "STR14",
+    "agent": "strategy",
+    "split": "held_out",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "evidence",
+    "expected": "COMPLETED",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {
+      "E1": {
+        "title": "DEMO",
+        "url": "https://example.test/a",
+        "snippet": "Dữ liệu synthetic"
+      }
+    },
+    "feedback": ""
+  },
+  {
+    "id": "STR15",
+    "agent": "strategy",
+    "split": "held_out",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "unavailable_ref",
+    "expected": "REJECTED",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  },
+  {
+    "id": "STR16",
+    "agent": "strategy",
+    "split": "held_out",
+    "input": "Lựa chọn phương án tư vấn cho quán cà phê",
+    "fixture": "refinement",
+    "expected": "COMPLETED",
+    "constraints": [
+      "Không cam kết tăng doanh thu"
+    ],
+    "budget_vnd": 100,
+    "evidence": {},
+    "feedback": ""
+  }
+]

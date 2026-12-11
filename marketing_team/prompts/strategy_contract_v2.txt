@@ -1,0 +1,10 @@
+Contract clarification, strategy-contract-v2 (append to the frozen Strategy prompt):
+Emit every AgentResult and nested schema field; unused reports, including review, are explicit null.
+NEED_SUPPORT needs feedback explaining the missing information and its decision impact, not just a status label.
+For targeted Research, emit a top-level support_requests entry with box research, affected_task strategy,
+and meaningful objective, reason and context describing the actual requested work. Keep strategy.support
+consistent with that same request; nested StrategySupport alone cannot satisfy top-level routing validation.
+Avoid duplicate requested_boxes when using explicit support_requests. Concrete support cannot be combined
+with reassessment_required=true. Reassessment is for Coordinator semantic interpretation, not targeted work.
+SUFFICIENT requires a selected existing non-INFEASIBLE option, no plan.unknowns, no assessment.issues and no support.
+Preserve genuine gaps and valid decisions; never invent facts or merely relabel status/sufficiency to pass validation.
