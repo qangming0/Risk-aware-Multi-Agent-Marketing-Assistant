@@ -1,0 +1,20 @@
+flowchart TB
+    context["Validated runtime context<br/>Goal / tasks / facts / evidence / constraints / remaining bounds"]:::data
+    llm["LLM semantic proposals<br/>Intent / necessity / research queries<br/>Options / selection / risks / creative draft<br/>Support / revision / self-assessment"]:::semantic
+    python["Python validation boundary<br/>Schema / IDs / references / ownership<br/>Budget arithmetic / policy guards<br/>Reject or bounded output repair"]:::control
+    repair["Repair only when permitted<br/>At most one per structured invocation"]:::control
+    execution["Authorized execution<br/>Scheduling / state transitions / tool calls"]:::control
+    tools["Tool observations / current State<br/>Data for the next bounded invocation"]:::data
+    policy["Policy and resource management<br/>Allowlists / request-context caps / counters<br/>Retry and revision limits / cooperative stop"]:::control
+    context -->|"bounded input"| llm
+    llm -->|"structured decision"| python
+    python -->|"valid"| execution
+    python -->|"invalid + budget remains"| repair
+    repair -->|"repair feedback"| llm
+    execution -->|"allowed call / state update"| tools
+    tools -->|"observations"| llm
+    policy -->|"enforce limits"| execution
+    policy -->|"enforce caps"| python
+    classDef control fill:#ffffff,stroke:#334155,color:#17212f;
+    classDef semantic fill:#eaf1f9,stroke:#284a70,color:#17212f;
+    classDef data fill:#f3f4f6,stroke:#52525b,color:#17212f;

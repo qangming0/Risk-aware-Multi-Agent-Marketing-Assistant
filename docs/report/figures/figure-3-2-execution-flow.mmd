@@ -1,0 +1,30 @@
+flowchart TB
+    input["User input + prior session context"]:::data
+    policy["Redact / scope and policy checks"]:::control
+    analysis["Coordinator analysis<br/>Eight requirement boxes"]:::semantic
+    clarify["Blocking information?"]:::control
+    wait["Clarification → WAITING"]:::data
+    graph["Normalize / validate dependencies"]:::control
+    task["Schedule ready task / run specialist"]:::semantic
+    feedback["Validate / update Shared State<br/>Handle support or revision"]:::control
+    review["Review gate when required<br/>Risk & Cost + financial guards"]:::control
+    final["Finalize + honest outcome<br/>COMPLETE / PARTIAL / WAITING / BLOCKED"]:::data
+    block["Out of scope → BLOCKED"]:::data
+    failure["Invalid analysis → PARTIAL"]:::data
+    input --> policy
+    policy -->|"permitted"| analysis
+    policy -->|"blocked"| block
+    analysis -->|"valid"| clarify
+    analysis -->|"validation failed"| failure
+    clarify -->|"yes"| wait
+    clarify -->|"no / conditional"| graph
+    graph -->|"dependencies ready"| task
+    task -->|"typed result"| feedback
+    feedback -->|"accepted support / revision"| graph
+    feedback -->|"review / completion checks"| review
+    review -->|"new review work / correction"| graph
+    review -->|"no pending work / bounded stop"| final
+    graph -->|"direct path / no ready work"| final
+    classDef control fill:#ffffff,stroke:#334155,color:#17212f;
+    classDef semantic fill:#eaf1f9,stroke:#284a70,color:#17212f;
+    classDef data fill:#f3f4f6,stroke:#52525b,color:#17212f;

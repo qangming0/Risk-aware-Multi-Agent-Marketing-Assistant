@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1100" viewBox="0 0 1400 1100" role="img" aria-labelledby="title desc">
+<title id="title">Figure 3.4 · Semantic decisions and deterministic control</title><desc id="desc">Mock uses authored rules/fixtures. Validation success is software consistency, not proof of semantic correctness.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="35" font-family="DejaVu Sans,Arial,sans-serif" font-size="26" font-weight="bold" fill="#17212f">Figure 3.4 · Semantic decisions and deterministic control</text>
+<polyline points="320,155 320,285" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="600,395.0 800,395.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="800,455 700,455 700,600 320,600 320,635" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1080.0,505 1080.0,635" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="800,685 680,685 680,540 570,540 570,505" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="320.0,735 320.0,865" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="40,915 15,915 15,395 40,395" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="800,930 710,930 710,785 320,785 320,735" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1360,930 1380,930 1380,395 1360,395" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="65" width="1320" height="90" rx="5" fill="#f3f4f6" stroke="#52525b" stroke-width="2"/>
+<text x="700.0" y="102.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Validated runtime context</text>
+<text x="700.0" y="132.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">Goal / tasks / facts / evidence / constraints / remaining bounds</text>
+<rect x="40" y="285" width="560" height="220" rx="5" fill="#eaf1f9" stroke="#284a70" stroke-width="2"/>
+<text x="320.0" y="357.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">LLM semantic proposals</text>
+<text x="320.0" y="387.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">Intent / necessity / research queries</text>
+<text x="320.0" y="417.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20.647149460708786" font-weight="normal" fill="#17212f">Options / selection / risks / creative draft</text>
+<text x="320.0" y="447.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">Support / revision / self-assessment</text>
+<rect x="800" y="285" width="560" height="220" rx="5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="1080.0" y="357.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Python validation boundary</text>
+<text x="1080.0" y="387.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">Schema / IDs / references / ownership</text>
+<text x="1080.0" y="417.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">Budget arithmetic / policy guards</text>
+<text x="1080.0" y="447.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">Reject or bounded output repair</text>
+<rect x="800" y="635" width="560" height="100" rx="5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="1080.0" y="677.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Repair only when permitted</text>
+<text x="1080.0" y="707.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">At most one per structured invocation</text>
+<rect x="40" y="635" width="560" height="100" rx="5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="320.0" y="677.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Authorized execution</text>
+<text x="320.0" y="707.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21.127315727236898" font-weight="normal" fill="#17212f">Scheduling / state transitions / tool calls</text>
+<rect x="40" y="865" width="560" height="100" rx="5" fill="#f3f4f6" stroke="#52525b" stroke-width="2"/>
+<text x="320.0" y="907.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Tool observations / current State</text>
+<text x="320.0" y="937.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">Data for the next bounded invocation</text>
+<rect x="800" y="865" width="560" height="130" rx="5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="1080.0" y="907.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Policy and resource management</text>
+<text x="1080.0" y="937.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20.647149460708786" font-weight="normal" fill="#17212f">Allowlists / request-context caps / counters</text>
+<text x="1080.0" y="967.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20.647149460708786" font-weight="normal" fill="#17212f">Retry and revision limits / cooperative stop</text>
+<text x="320.0" y="211.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">bounded input</text>
+<text x="700.0" y="386.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">structured decision</text>
+<text x="510.0" y="591.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">valid</text>
+<text x="1080.0" y="561.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">invalid + budget remains</text>
+<text x="680.0" y="603.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">repair feedback</text>
+<text x="320.0" y="791.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">allowed call / state update</text>
+<text x="27.0" y="646.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" transform="rotate(-90 27.0 646.0)" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">observations</text>
+<text x="515.0" y="776.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">enforce limits</text>
+<text x="1392.0" y="653.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" transform="rotate(-90 1392.0 653.5)" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">enforce caps</text>
+<text x="40" y="1082" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#334155">Mock uses authored rules/fixtures. Validation success is software consistency, not proof of semantic correctness.</text></svg>

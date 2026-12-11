@@ -1,0 +1,32 @@
+flowchart TB
+    user["User request"]:::control
+    ui["Interface layer<br/>CLI / Streamlit"]:::control
+    co["Coordinator Agent<br/>Analysis / optional synthesis"]:::semantic
+    dm["Decision Model / Engine<br/>Deterministic orchestration"]:::control
+    state["Shared State<br/>Results / evidence / feedback"]:::data
+    research["Research Agent"]:::semantic
+    strategy["Strategy Agent"]:::semantic
+    risk["Risk & Cost Agent"]:::semantic
+    creative["Creative Agent"]:::semantic
+    provider["Provider layer<br/>Mock / OpenAI / Groq"]:::control
+    tools["External tools via authorized adapters<br/>Public search / optional image generation"]:::control
+    output["Final outputs<br/>Advice / draft / status / execution trace"]:::data
+    eval["Evaluation and trace infrastructure<br/>Offline fixtures / gated live runner / quota ledger"]:::data
+    user -->|"query"| ui
+    ui -->|"input"| co
+    co -->|"Analysis"| dm
+    dm <-->|"read / write"| state
+    dm -->|"schedule"| research
+    dm -->|"schedule"| strategy
+    dm -->|"schedule"| risk
+    dm -->|"schedule"| creative
+    research -->|"structured / tool calls"| provider
+    strategy -->|"structured"| provider
+    risk -->|"structured"| provider
+    creative -->|"structured"| provider
+    provider -->|"allowlist + budgets"| tools
+    co -->|"finalize via Engine"| output
+    state -->|"trace export"| eval
+    classDef control fill:#ffffff,stroke:#334155,color:#17212f;
+    classDef semantic fill:#eaf1f9,stroke:#284a70,color:#17212f;
+    classDef data fill:#f3f4f6,stroke:#52525b,color:#17212f;

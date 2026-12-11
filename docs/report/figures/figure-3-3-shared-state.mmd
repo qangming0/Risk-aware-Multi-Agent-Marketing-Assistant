@@ -1,0 +1,23 @@
+flowchart TB
+    input["Query / facts / constraints / budget<br/>Prior Analysis + bounded history"]:::data
+    analysis["Coordinator → typed Analysis<br/>Tasks / necessity / dependencies"]:::semantic
+    state["Shared State<br/>Analysis · statuses · typed results · evidence · feedback contexts · counters · events"]:::data
+    context["Engine constructs task-specific context<br/>Relevant prior results + evidence + identities"]:::control
+    agent["Selected specialist<br/>Research / Strategy / Risk & Cost / Creative"]:::semantic
+    validation["Python validation before state update<br/>Schemas / references / context / financial guards"]:::control
+    result["Structured output<br/>AgentResult + role report + evidence refs"]:::data
+    feedback["Support / revision contexts<br/>Prior proposal + critique → later invocation"]:::data
+    downstream["Downstream handoff<br/>Research → Strategy → Review → Creative*"]:::data
+    input -->|"input context"| analysis
+    analysis -->|"validated Analysis"| state
+    state -->|"select relevant data"| context
+    context -->|"bounded payload"| agent
+    agent -->|"structured generation"| result
+    result -->|"typed handoff"| validation
+    validation -->|"validated write"| state
+    validation -->|"feedback records"| feedback
+    result -->|"dependency outputs"| downstream
+    feedback -->|"next invocation"| context
+    classDef control fill:#ffffff,stroke:#334155,color:#17212f;
+    classDef semantic fill:#eaf1f9,stroke:#284a70,color:#17212f;
+    classDef data fill:#f3f4f6,stroke:#52525b,color:#17212f;

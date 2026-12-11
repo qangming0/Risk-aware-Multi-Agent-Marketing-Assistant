@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1190" viewBox="0 0 1400 1190" role="img" aria-labelledby="title desc">
+<title id="title">Figure 3.3 · Agent data flow and Shared State</title><desc id="desc">* Dependencies are conditional; a caption may bypass Research, Strategy and Review. Evidence IDs do not prove entailment.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="35" font-family="DejaVu Sans,Arial,sans-serif" font-size="26" font-weight="bold" fill="#17212f">Figure 3.3 · Agent data flow and Shared State</text>
+<polyline points="610,110.0 790,110.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1075,155 1075,300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="325,430 325,570" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="610,625.0 790,625.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1075.0,680 1075.0,830" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="790,885.0 610,885.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="40,885 15,885 15,365 40,365" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="325.0,940 325.0,1030" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1075.0,940 1075.0,1030" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="610,1080 700,1080 700,700 570,700 570,680" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="65" width="570" height="90" rx="5" fill="#f3f4f6" stroke="#52525b" stroke-width="2"/>
+<text x="325.0" y="102.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Query / facts / constraints / budget</text>
+<text x="325.0" y="132.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">Prior Analysis + bounded history</text>
+<rect x="790" y="65" width="570" height="90" rx="5" fill="#eaf1f9" stroke="#284a70" stroke-width="2"/>
+<text x="1075.0" y="102.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Coordinator → typed Analysis</text>
+<text x="1075.0" y="132.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">Tasks / necessity / dependencies</text>
+<rect x="40" y="300" width="1320" height="130" rx="5" fill="#f3f4f6" stroke="#52525b" stroke-width="2"/>
+<text x="700.0" y="357.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Shared State</text>
+<text x="700.0" y="387.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">Analysis · statuses · typed results · evidence · feedback contexts · counters · events</text>
+<rect x="40" y="570" width="570" height="110" rx="5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="325.0" y="617.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Engine constructs task-specific context</text>
+<text x="325.0" y="647.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20.117907148120857" font-weight="normal" fill="#17212f">Relevant prior results + evidence + identities</text>
+<rect x="790" y="570" width="570" height="110" rx="5" fill="#eaf1f9" stroke="#284a70" stroke-width="2"/>
+<text x="1075.0" y="617.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Selected specialist</text>
+<text x="1075.0" y="647.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21.032357473035443" font-weight="normal" fill="#17212f">Research / Strategy / Risk &amp; Cost / Creative</text>
+<rect x="40" y="830" width="570" height="110" rx="5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="325.0" y="877.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Python validation before state update</text>
+<text x="325.0" y="907.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18.886198547215496" font-weight="normal" fill="#17212f">Schemas / references / context / financial guards</text>
+<rect x="790" y="830" width="570" height="110" rx="5" fill="#f3f4f6" stroke="#52525b" stroke-width="2"/>
+<text x="1075.0" y="877.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Structured output</text>
+<text x="1075.0" y="907.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">AgentResult + role report + evidence refs</text>
+<rect x="40" y="1030" width="570" height="100" rx="5" fill="#f3f4f6" stroke="#52525b" stroke-width="2"/>
+<text x="325.0" y="1072.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Support / revision contexts</text>
+<text x="325.0" y="1102.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21.032357473035443" font-weight="normal" fill="#17212f">Prior proposal + critique → later invocation</text>
+<rect x="790" y="1030" width="570" height="100" rx="5" fill="#f3f4f6" stroke="#52525b" stroke-width="2"/>
+<text x="1075.0" y="1072.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17212f">Downstream handoff</text>
+<text x="1075.0" y="1102.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" fill="#17212f">Research → Strategy → Review → Creative*</text>
+<text x="700.0" y="101.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">input context</text>
+<text x="1075.0" y="218.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">validated Analysis</text>
+<text x="325.0" y="491.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">select relevant data</text>
+<text x="700.0" y="616.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">bounded payload</text>
+<text x="1075.0" y="746.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">structured generation</text>
+<text x="700.0" y="876.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">typed handoff</text>
+<text x="27.0" y="616.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" transform="rotate(-90 27.0 616.0)" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">validated write</text>
+<text x="325.0" y="976.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">feedback records</text>
+<text x="1075.0" y="976.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">dependency outputs</text>
+<text x="712.0" y="881.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" transform="rotate(-90 712.0 881.0)" fill="#334155" stroke="white" stroke-width="6" paint-order="stroke">next invocation</text>
+<text x="40" y="1172" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#334155">* Dependencies are conditional; a caption may bypass Research, Strategy and Review. Evidence IDs do not prove entailment.</text></svg>
