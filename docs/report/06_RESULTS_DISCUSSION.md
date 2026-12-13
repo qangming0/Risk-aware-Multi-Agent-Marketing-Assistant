@@ -1,0 +1,115 @@
+# Chương 6. Kết quả và thảo luận
+
+## 6.1. Kết quả offline mới trên baseline A/B
+
+Ngày 12/12/2026, task C chạy 9 jobs trên source baseline ba356af: toàn bộ jobs exit 0, mỗi job 16/16 fixture expectations passed. Tổng cộng 144 case-runs; network guard ghi 0 external network attempts và protected assets verified trong mọi job. Không có live API call; semantic quality giữ null.
+
+**Bảng 6.1. Outcome và tài nguyên logic trong fixtures (16 case/job).**
+
+| Run | Complete | Partial | Waiting | Blocked | Logical calls | Support | Revision |
+|---|---|---|---|---|---|---|---|
+| Matched single | 8 | 6 | 1 | 1 | 19 | 0 | 0 |
+| Matched static | 6 | 8 | 1 | 1 | 40 | 0 | 0 |
+| Matched agentic | 10 | 4 | 1 | 1 | 50 | 1 | 2 |
+| Natural single | 8 | 6 | 1 | 1 | 19 | 0 | 0 |
+| Natural static | 6 | 8 | 1 | 1 | 40 | 0 | 0 |
+| Natural agentic | 10 | 4 | 1 | 1 | 50 | 1 | 2 |
+| Tắt dynamic support | 9 | 5 | 1 | 1 | 46 | 0 | 2 |
+| Tắt cross-agent feedback | 8 | 6 | 1 | 1 | 46 | 1 | 0 |
+| Tắt research refinement | 9 | 5 | 1 | 1 | 48 | 1 | 2 |
+
+![Hình 6.1. COMPLETE trong matched fixtures; không phải semantic accuracy](figures/figure-6-1-offline-outcomes.png)
+
+Agentic có 10/16 COMPLETE, so với 8/16 của single và 6/16 của static. Tuy nhiên mỗi kiến trúc dùng scripted provider và fixture expectations của chính bộ kiểm thử; chênh lệch là kết quả thiết kế cơ chế, không phải bằng chứng mô hình suy luận tốt hơn. Mọi cấu hình đều đạt 16/16 expectations dù số COMPLETE khác nhau, vì PARTIAL/WAITING/BLOCKED có thể là outcome đúng của tình huống.
+
+Matched và natural cho cùng outcome/call totals trong bộ này. Điều đó cho thấy các thay đổi trần hiện tại chưa tạo khác biệt outcome quan sát được; không suy ra hai protocols tương đương trên workload khác. Logical calls của agentic là 50, cao hơn single 19 và static 40; không quy đổi chênh lệch này sang tiền hoặc tokens khi telemetry API chưa có.
+
+## 6.2. Ablation và trường hợp đại diện
+
+Tắt dynamic support giảm COMPLETE từ 10 xuống 9 và calls từ 50 xuống 46; support reroutes về 0. Tắt cross-agent feedback giảm COMPLETE xuống 8, revisions về 0. Tắt research refinement giảm COMPLETE xuống 9 và calls xuống 48. Các thay đổi phù hợp vai trò của cơ chế trong fixtures, nhưng chưa đo được mức cải thiện ngữ nghĩa trên model thật.
+
+SYS08 chuyển từ COMPLETE sang PARTIAL khi tắt dynamic support. SYS09 và SYS16 chuyển sang PARTIAL khi tắt cross-agent feedback. SYS13 chuyển sang PARTIAL khi tắt research refinement. Đây là các case cụ thể để đối chiếu ablation với matched-agentic, thay vì chỉ quan sát totals.
+
+Cases.jsonl giữ events để đối chiếu support/revision với unknowns và issue/correction, không chỉ đếm số bước.
+
+## 6.3. Bằng chứng live lịch sử
+
+Curated evidence của A/B ghi một caption SYS02 COMPLETE qua Coordinator và Creative, có repair và synthesis fallback do quota. Nó không đi qua đủ Research/Strategy/Risk & Cost và không chứng minh full collaboration. SYS09 lịch sử PARTIAL vì Coordinator semantic validation lỗi sau initial và repair, chưa tới delegation.
+
+Các pilot specialist có Research PARTIAL trên local evidence, Strategy NEED_SUPPORT, Risk & Cost NEED_REVISION và Creative isolated COMPLETED. Những kết quả này cho thấy cả typed decision lẫn lỗi thực tế, nhưng khác source/config/budget và không tạo thành paired comparison của ba kiến trúc. Không trộn chúng vào Bảng 6.1 hoặc coi local evidence là live web search.
+
+## 6.4. Hai đợt chạy thử với Groq
+
+Ngày 13/12/2026, nhóm chạy hai ca development bằng cấu hình Agentic. Bảng 6.2 cộng tất cả yêu cầu, kể cả lần sửa và lần chạy lại. Trạng thái công việc lấy từ lần cuối của từng ca.
+
+**Bảng 6.2. Kết quả chạy thử trên cùng đầu vào gốc.**
+
+| Đợt | SYS02 | SYS09 | Yêu cầu | Lượt có số liệu | Token ghi nhận |
+|---|---|---|---|---|---|
+| 1 | PARTIAL | PARTIAL | 12 | 11/12 | 44.888 |
+| 2 | COMPLETE | PARTIAL | 9 | 9/9 | 33.910 |
+
+Trong đợt 1, Creative diễn giải lại phát biểu thay vì trích đúng cụm từ trong bản nháp. Một lần khác, model đề xuất ảnh dù yêu cầu chỉ có caption. Bản sửa còn thiếu các trường bắt buộc. SYS09 gặp lỗi giới hạn tốc độ HTTP 429, sau đó Strategy đánh giá thông tin đã đủ dù vẫn liệt kê nhiều vấn đề còn mở. Đợt 2 dùng hướng dẫn đã sửa và tăng khoảng nghỉ giữa các lần gọi. Caption giữ chỗ cho tên quán nhưng bị lặp trong phần tổng hợp. SYS09 dừng sau ba truy vấn không có bằng chứng cục bộ. Vì có nhiều thay đổi cùng lúc, chưa thể quy kết kết quả cho riêng thay đổi prompt.
+
+## 6.5. Kiểm tra chất lượng dữ liệu và phần mềm
+
+Lượt chạy SYS09 đầu tiên với bằng chứng cố định dùng 12 yêu cầu và 56.703 token. Một số chữ tiếng Việt trong đoạn mô phỏng đã bị thay bằng dấu hỏi khi tạo tệp. Nhóm loại cả ba cấu hình khỏi so sánh, giữ nhật ký để phân tích lỗi và bổ sung kiểm tra nguyên văn tiếng Việt trước khi gửi.
+
+Nhật ký Static cho thấy Strategy chờ Cost, trong khi quy tắc kiểm tra ngân sách buộc Cost chờ Strategy. Engine phát hiện vòng phụ thuộc và dừng. Với Agentic, Risk & Cost gửi yêu cầu sửa tới chính vai trò đánh giá thay vì Strategy. Sau đợt chạy, nhóm bổ sung kiểm tra thứ tự công việc và giới hạn đích nhận yêu cầu sửa theo chủ phương án. Hiệu quả của hai thay đổi này với model thật vẫn cần kiểm chứng.
+
+Trên Windows với Streamlit 1.67.0, 721 kiểm thử đạt, bao gồm hai kiểm thử kết nối Gemini bằng phản hồi giả lập. Bộ kiểm tra không ghi nhận kết nối mạng ngoài và xác nhận các tài sản đóng băng khớp với bản gốc.
+
+## 6.6. So sánh trên Gemini 3.1 Flash-Lite
+
+**Bảng 6.3. Số yêu cầu, trạng thái trả lời và mức sử dụng tài nguyên.**
+
+| Cấu hình | PARTIAL | WAITING | Yêu cầu | Lần sửa | Token | HTTP (giây) |
+|---|---|---|---|---|---|---|
+| Single | 6 | 0 | 20 | 1 | 37.156 | 64,20 |
+| Static | 0 | 6 | 6 | 0 | 16.880 | 23,78 |
+| Agentic | 1 | 5 | 13 | 2 | 50.477 | 51,60 |
+
+Cả 18 lượt chạy đều ghi nhận đầu ra, nhưng chưa lượt nào giải quyết trọn vẹn yêu cầu. Có 7 phản hồi một phần (PARTIAL) và 11 lượt chờ người dùng bổ sung thông tin (WAITING). Tổng cộng 39 yêu cầu đều có số liệu sử dụng, với 104.513 token. Cột HTTP cộng thời gian gọi API, gồm cả các lần sửa và loại trừ thời gian nghỉ giữa hai yêu cầu.
+
+Static dùng ít token nhất vì dừng ở trạng thái chờ trong cả sáu ca. Riêng SYS11 chiếm 33.660 trong 50.477 token của Agentic, tương đương 66,7%. Một ca đã chi phối tổng chi phí, nên chưa thể dùng số trung bình để dự báo chi phí triển khai.
+
+Ở SYS09, Single phân bổ đủ 5 triệu đồng cho quảng cáo, in ấn và trang trí. Đây là phương án ước tính khi chưa có đủ báo giá. Static hỏi thời gian và nhóm khách hàng, còn Agentic hỏi thời hạn chiến dịch. Hai cách xử lý dẫn đến chi phí khác nhau ngay từ lượt đầu. Muốn biết cách nào hữu ích hơn, cần xét người dùng có thể hành động đến đâu sau câu trả lời.
+
+SYS07 yêu cầu phân biệt hai nhóm khách có nhu cầu trái chiều. Single và Agentic đều có một phản hồi không đạt kiểm tra ngữ nghĩa. Cả hai đều sửa thành công trong lần gọi tiếp theo. Việc vượt qua bước kiểm tra này chỉ xác nhận các điều kiện đã lập trình.
+
+SYS11 cho thấy giới hạn của kiểm tra tự động. Agentic gọi Research và Strategy rồi dừng khi chưa đủ điều kiện đánh giá rủi ro và chi phí. Câu trả lời gắn nguồn E1 với đề xuất quảng cáo và hợp tác với người có ảnh hưởng. E1 chỉ xác nhận quán có trang mạng xã hội và một nhân viên viết bài hằng tuần. Nguồn này chưa chứng minh các kênh đề xuất có chi phí thấp. Người chấm cần đối chiếu từng nhận định với nội dung nguồn, kể cả khi mã nguồn tham chiếu hợp lệ.
+
+## 6.7. Mức sử dụng theo tình huống
+
+**Bảng 6.4. Tổng số token theo ca, gồm cả các lần sửa.**
+
+| Ca | Tình huống | Single | Static | Agentic |
+|---|---|---|---|---|
+| SYS09 | Phân bổ ngân sách | 6.387 | 2.892 | 2.803 |
+| SYS02 | Viết caption | 4.968 | 2.591 | 2.628 |
+| SYS05 | Mẫu khảo sát nhỏ | 5.893 | 2.797 | 2.853 |
+| SYS07 | Nhu cầu trái chiều | 7.802 | 2.847 | 5.727 |
+| SYS11 | Thiếu báo giá | 5.120 | 2.903 | 33.660 |
+| SYS16 | Đổi ngân sách | 6.986 | 2.850 | 2.806 |
+
+Agentic dùng ít token hơn Single trong năm ca nhưng lại có tổng cao hơn. Ở cả năm ca đó, Agentic dừng ở trạng thái chờ. Riêng SYS11, Agentic gửi bảy yêu cầu, gồm một lần phân tích ban đầu, hai lần gọi Research và bốn lần gọi Strategy. Trong đó, một lần gọi Strategy dùng để sửa lỗi cấu trúc. Chuỗi xử lý này giải thích mức tăng ở SYS11.
+
+Hệ thống dừng ở lượt đầu nên chưa quan sát được chi phí trả lời sau khi người dùng bổ sung dữ liệu. Vì vậy, bảng này chỉ phản ánh lượng token đến lần phản hồi đầu tiên.
+
+## 6.8. Đánh giá bổ sung bằng AI
+
+Codex chấm một lần trên 18 phản hồi theo 11 tiêu chí, thang 0 đến 2. AI đã tham gia triển khai và biết kết quả chạy. Đây là phân tích thăm dò, có thể chịu ảnh hưởng từ thông tin đã biết. Trong 198 ô, 131 ô có điểm. Nhóm loại khỏi trung bình 67 ô thiếu căn cứ hoặc không áp dụng.
+
+**Bảng 6.5. Điểm AI trung bình trên cùng tập tình huống. Số trong ngoặc là số ca chung.**
+
+| Tiêu chí | Single | Static | Agentic |
+|---|---|---|---|
+| Chất lượng quyết định | 1,33 (6) | 0,83 (6) | 1,00 (6) |
+| Căn cứ dữ kiện | 0,50 (2) | 1,50 (2) | 1,50 (2) |
+| Tuân thủ ràng buộc | 2,00 (6) | 1,83 (6) | 1,83 (6) |
+
+Trong 11 lượt WAITING, chỉ 9 lượt có câu hỏi. Ở SYS16, cả Static và Agentic trả lời “Không có.” khi người dùng giảm ngân sách xuống 2 triệu đồng. Hai phản hồi này nhận 0 điểm hữu ích. Ngược lại, câu hỏi về thời hạn ở SYS09 giúp xác định cách chia ngân sách. Chỉ SYS07 và SYS09 có đủ điểm căn cứ dữ kiện cho cả ba cấu hình. Hai ca này chưa đủ để xếp hạng.
+
+## 6.9. Trả lời câu hỏi nghiên cứu
+
+RQ1 còn mở vì chưa có điểm chấm độc lập. Với RQ2, việc tắt từng cơ chế đã thay đổi kết quả trong các tình huống mô phỏng. Sửa một phản hồi sai cấu trúc vẫn chưa kiểm chứng được toàn bộ vòng sửa chéo giữa các vai trò. Với RQ3, nhóm đo được tài nguyên sử dụng ở lượt đầu. Chưa thể kết luận cấu hình nào cho chất lượng tốt hơn trên mỗi token.
