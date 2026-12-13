@@ -78,6 +78,12 @@ class StrategyDecisionV1(Contract):
         return self
 
 
+def revision_owners(state):
+    if Box.STRATEGY in state.results:
+        return {Box.STRATEGY}
+    return set(state.results) & {Box.CONTENT, Box.IMAGE}
+
+
 class RiskDecisionV1(Contract):
     verdict: Literal['ACCEPTABLE', 'ACCEPTABLE_WITH_CONDITIONS', 'REVISION_REQUIRED',
                      'INSUFFICIENT_INFORMATION', 'NOT_RECOMMENDED']
@@ -202,9 +208,7 @@ def adapt_decision(decision, payload, *, state=None, group=None):
         if payload.get('proposal_id') != review_identity(state):
             raise ValueError('Stale review invocation binding')
         if d.revision:
-            owners = ({Box.STRATEGY} if Box.STRATEGY in state.results else
-                      set(state.results) & {Box.CONTENT, Box.IMAGE})
-            if d.revision.target not in owners:
+            if d.revision.target not in revision_owners(state):
                 raise ValueError('Revision target does not own the bound proposal')
         # Do not let a reviewer invent user-stated prices or upgrade an estimate.
         user_costs = {(c.item, c.amount_vnd, c.basis) for r in state.results.values() for c in r.costs}

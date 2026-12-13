@@ -7,6 +7,30 @@ from pydantic import ValidationError
 from .policy import clean, redact
 from .models import Analysis, AgentResult, AGENTS, Box, Need, ResearchPlan
 
+BUDGET_ORDER = ('For a budgeted strategy, cost and risk review must follow strategy. '
+                'Strategy cannot depend directly or indirectly on cost or risk. '
+                'Keep necessary research dependencies. Never use clarification or direct_response as dependencies.')
+
+
+def conflicts_with_budget_review(analysis, payload):
+    budget = (payload.get('user_context') or {}).get('budget_vnd')
+    if budget is None and analysis.budget_vnd is None:
+        return False
+    rows = {r.box: r for r in analysis.boxes}
+    if rows[Box.STRATEGY].necessity != Need.REQUIRED:
+        return False
+    pending = list(rows[Box.STRATEGY].dependencies)
+    seen = set()
+    while pending:
+        box = pending.pop()
+        if box in (Box.COST, Box.RISK):
+            return True
+        if box not in seen:
+            seen.add(box)
+            pending.extend(rows[box].dependencies)
+    return False
+
+
 # Trusted contract text only: never interpolate model output or validator messages.
 ANALYSIS_BOX_REPAIR = (
     'Return exactly eight entries in boxes, one for each identity exactly once: '
@@ -332,6 +356,12 @@ def validation_diagnostic(exc, wire_schema):
                 'explicitly as null when unused. Missing schema paths: '
                 +json.dumps(diagnostic['missing_field_paths'],ensure_ascii=False)+'.')
         message=error.get('msg','')
+        if (wire_schema.get('title') == 'Analysis' and node.get('title') == 'Requirement'
+                and message == 'Value error, Invalid dependency'):
+            diagnostic.update(constraint='specialist_dependency', repair_instruction=(
+                'Check dependencies in every box. Only list necessary upstream specialist boxes. '
+                'Never include clarification, direct_response or the box itself in dependencies. '
+                'Use [] when no upstream work is required. Keep clarification as its own box.'))
         if node.get('title')=='AgentResult' and message in {
                 'Value error, Support feedback needs a reason and requested work or reassessment',
                 'Value error, Support fields require NEED_SUPPORT',
@@ -339,11 +369,13 @@ def validation_diagnostic(exc, wire_schema):
             diagnostic.update(constraint='support_consistency',repair_instruction=SUPPORT_REPAIR)
             if message=='Value error, Support fields require NEED_SUPPORT':
                 diagnostic['repair_instruction']=SUPPORT_FIELDS_REPAIR
-        if node.get('title')=='StrategyReport' and message in {
+        if node.get('title') in ('StrategyReport', 'StrategyDecisionV1') and message in {
                 'Value error, Sufficient strategy needs a selection without unresolved gaps',
                 'Value error, Support request contradicts sufficiency',
                 'Value error, Select an available, non-infeasible option'}:
             diagnostic.update(constraint='strategy_sufficiency',repair_instruction=STRATEGY_SUFFICIENCY_REPAIR)
+            if node.get('title') == 'StrategyDecisionV1':
+                diagnostic['repair_instruction'] = ROLE_REPAIR_CHECKS['strategy']
         if (wire_schema.get('title') == 'Analysis' and not error['loc']
                 and code == 'value_error'
                 and error.get('msg') == 'Value error, Expected exactly eight unique boxes'):
@@ -440,8 +472,10 @@ ROLE_REPAIR_CHECKS = {
                  'use actual placeholder spans, not paraphrases or unsupported business assertions. '
                  'Do not invent facts or omit material factual claims. Only assigned image tasks permit image_prompt. '
                  'Give an actual nonempty termination_reason.'),
-    'strategy': ('Keep the actual selection, sufficiency, and intent consistent. '
-                 'Never invent a selection, evidence, or support; preserve unresolved gaps and financial constraints.'),
+    'strategy': ('SUFFICIENT requires decision.selected_option_id matching an existing non-INFEASIBLE option, '
+                 'empty plan.unknowns, empty assessment.issues and null research_support. '
+                 'Preserve gaps. Use CONDITIONAL for a usable draft with unresolved issues or BLOCKING '
+                 'with an incomplete intent when gaps prevent a decision. Never invent a selection or evidence.'),
     'risk_cost': ('Keep verdict, revision ownership, issue IDs, cost provenance, and incomplete action consistent. '
                   'Never approve unresolved financial or safety issues.')
 }
@@ -553,6 +587,17 @@ class LiveProvider:
         if adapted is None and self.name == 'groq' and self.schema_enforcement:
             adapted = groq_coordinator_schema(schema,payload)
         wire_schema = adapted if adapted is not None else strict_schema(schema)
+        if role == 'risk_cost' and self._decision_binding and self._decision_binding[0] is not None:
+            from .decisions import revision_owners
+            owners = sorted(b.value for b in revision_owners(self._decision_binding[0]))
+            if owners:
+                wire_schema['$defs']['RevisionRequest']['properties']['target'] = {
+                    'type': 'string', 'enum': owners}
+                instructions += '\nFor REVISION_REQUIRED, revision.target must be one of: ' + ', '.join(owners)
+            else:
+                instructions += '\nNo proposal owner exists. Do not request revision.'
+        if schema is Analysis and (payload.get('user_context') or {}).get('budget_vnd') is not None:
+            instructions += '\n' + BUDGET_ORDER
         # Explicit per-schema modes only; failures never change the selected mode.
         schema_mode = (self.schema_modes.get(schema.__name__,
             self.research_plan_schema_mode if schema is ResearchPlan else 'strict')
@@ -600,6 +645,9 @@ class LiveProvider:
                     failure_category = 'empty_response'
                     raise ValueError('Missing model content')
                 result = schema.model_validate_json(content, context={'llm':True})
+                if schema is Analysis and conflicts_with_budget_review(result, payload):
+                    failure_category = 'semantic_validation'
+                    raise ValueError('Budget review dependency cycle')
                 if role:
                     record['raw_decision'] = result.model_dump(mode='json')
                     binding = self._decision_binding or (None, None)
@@ -616,7 +664,11 @@ class LiveProvider:
                 return result
             except (ValidationError, ValueError, KeyError, IndexError, TypeError) as exc:
                 record['outcome'] = 'invalid_output'
-                if role and failure_category in ('adapter_validation','contextual_validation'):
+                if schema is Analysis and type(exc) is ValueError and str(exc) == 'Budget review dependency cycle':
+                    record['validation'] = {'outcome':'invalid', 'category':failure_category, 'errors':[
+                        {'code':'value_error', 'path':['boxes'], 'category':failure_category,
+                         'constraint':'budget_review_order', 'repair_instruction':BUDGET_ORDER}]}
+                elif role and failure_category in ('adapter_validation','contextual_validation'):
                     record['validation'] = role_guard_diagnostic(exc, failure_category)
                     if failure_category == 'contextual_validation':
                         record['contextual_validation'] = {'outcome':'invalid','category':failure_category,'role':role}
@@ -633,7 +685,16 @@ class LiveProvider:
                     error['repair_instruction'] for error in record['validation']['errors']
                     if error.get('repair_instruction')))
                 if role:
-                    contract_feedback = role_repair_feedback(record['validation']) + ' ' + ROLE_REPAIR_CHECKS[role]
+                    feedback = role_repair_feedback(record['validation'])
+                    checks = ROLE_REPAIR_CHECKS[role]
+                    contract_feedback = feedback if checks in feedback else feedback + ' ' + checks
+                    if role == 'creative':
+                        # A repair is a fresh response, not a patch to the rejected object.
+                        contract_feedback += ' Required keys for the full replacement: ' + '; '.join(
+                            name + ': ' + ', '.join(model.model_fields)
+                            for name, model in [('root', schema)] + [
+                                (key, schema.model_fields[key].annotation)
+                                for key in ('action', 'plan', 'draft', 'assessment')])
                 # Do not echo untrusted output, validation values, or provider error bodies.
                 messages.append({'role':'user','content':
                     'The previous response failed JSON, schema, or semantic validation. '

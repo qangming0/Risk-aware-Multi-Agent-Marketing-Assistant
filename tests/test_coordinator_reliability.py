@@ -63,6 +63,21 @@ def test_fixtures_match_sanitized_historical_public_outputs():
         assert item['source_raw_content_sha256'] == digest(row['raw_content'].encode())
 
 
+@pytest.mark.parametrize('dependency', ['clarification', 'direct_response', 'research'])
+def test_repair_identifies_invalid_upstream_work(dependency):
+    data = valid()
+    research = next(box for box in data['boxes'] if box['box'] == 'research')
+    research['dependencies'] = [dependency]
+    with pytest.raises(ValidationError) as invalid:
+        Analysis.model_validate(data, context={'llm': True})
+    diagnostic = validation_diagnostic(invalid.value, strict_schema(Analysis))
+    error = diagnostic['errors'][0]
+    assert error['constraint'] == 'specialist_dependency'
+    assert 'clarification' in error['repair_instruction']
+    assert 'direct_response' in error['repair_instruction']
+    assert error['path'] == ['boxes', data['boxes'].index(research)]
+
+
 @pytest.mark.parametrize('mutation', ['missing', 'duplicate', 'extra'])
 def test_box_identity_contract_unchanged(mutation):
     data = valid()

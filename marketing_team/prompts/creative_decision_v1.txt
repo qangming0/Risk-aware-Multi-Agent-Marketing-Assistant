@@ -14,5 +14,11 @@ ASK_USER requires a question; SUPPORT requires explicit additional-work requests
 message (reasons live in requests); REASSESS requires an actionable reason. Do not request
 the current task. Refine only for a justified material improvement, never equivalent work.
 Image prompt only for an active image task; never silently ignore permission restrictions.
+For content-only tasks always set draft.image_prompt to the empty string "".
+Write the draft first. Copy each claim text verbatim from it. For a placeholder
+like [Tên quán], copy only that exact span, not an explanation of what it means.
+A purely expressive invitation with no factual assertions or placeholders can have
+claims=[] and placeholders=[]. Preserve all actual facts and their provenance.
+Always include assessment.unsupported_claims, even when it is an empty array.
 Unknown cost amounts stay null/UNKNOWN; no fabricated business facts or cost provenance.
 No publishing, messaging or spending. Vietnamese output; no private reasoning. All fields explicit.

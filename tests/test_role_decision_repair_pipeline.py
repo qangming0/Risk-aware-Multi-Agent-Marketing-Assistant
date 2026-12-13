@@ -132,7 +132,27 @@ class RepairPipelineTests(unittest.TestCase):
         self.assertEqual(s.outcome,'PARTIAL')
         self.assertEqual(len(requests),3)
         self.assertEqual(p.call_records[-1]['validation']['errors'][0]['constraint'],'image_authorization')
+        repair = requests[-1]['messages'][-1]['content']
+        for field in (*CreativeDecisionV1.model_fields, 'unsupported_claims', 'image_prompt'):
+            self.assertIn(field, repair)
+        self.assertNotIn('Unauthorized image concept', repair)
         self.assertNotIn(Box.CONTENT,s.results)
+
+    def test_budget_review_cycle_repaired_before_dispatch(self):
+        good = copy.deepcopy(ANALYSIS)
+        boxes = {r['box']: r for r in good['boxes']}
+        for key in ('strategy', 'research', 'cost'):
+            boxes[key].update(necessity='REQUIRED', objective='Plan budget', reason='User budget', dependencies=[])
+        boxes['strategy']['dependencies'] = ['research']
+        bad = copy.deepcopy(good)
+        next(r for r in bad['boxes'] if r['box']=='research')['dependencies'] = ['cost']
+        provider = self.provider()
+        transport = ScriptedTransport([bad, good])
+        with patch.object(providers, 'post', transport):
+            result = provider.structured('Analyze', {'user_context': {'budget_vnd': 0}}, Analysis)
+        self.assertEqual(provider.call_records[0]['validation']['errors'][0]['constraint'], 'budget_review_order')
+        self.assertIn(providers.BUDGET_ORDER, transport.requests[-1]['messages'][-1]['content'])
+        self.assertEqual(next(r for r in result.boxes if r.box == Box.STRATEGY).dependencies, [Box.RESEARCH])
 
     def test_legacy_path_unchanged(self):
         decision=CreativeDecisionV1.model_validate(good_creative())
@@ -191,6 +211,28 @@ class RepairPipelineTests(unittest.TestCase):
         self.assertEqual(p.call_records[0]['validation']['errors'][0]['constraint'],'strategy_reference')
         self.assertEqual(len(transport.requests),2)
 
+    def test_strategy_decision_repair_preserves_unresolved_gaps(self):
+        from pydantic import ValidationError
+        good = StrategyDecisionV1(intent='PARTIAL', handoff='Chưa đủ dữ liệu',
+            plan=StrategyPlan(objective='Lập kế hoạch', unknowns=['unknown-private'],
+                options=[StrategyOption(id='O1', approach='Thử nghiệm nhỏ',
+                    tradeoffs=['Chưa biết giá'], feasibility='FEASIBLE')]),
+            decision=StrategyDecision(selected_option_id='O1', rationale='Cần kiểm tra',
+                affected_decision='Ngân sách'),
+            assessment=StrategyAssessment(sufficiency='CONDITIONAL', issues=['unresolved-private'],
+                confidence='MODERATE', refinement_justified=False, termination_reason='Cần báo giá'),
+            material_risk=True).model_dump(mode='json')
+        bad = copy.deepcopy(good)
+        bad['assessment']['sufficiency'] = 'SUFFICIENT'
+        with self.assertRaises(ValidationError) as caught:
+            StrategyDecisionV1.model_validate(bad)
+        diagnostic = providers.validation_diagnostic(caught.exception, providers.strict_schema(StrategyDecisionV1))
+        self.assertEqual(diagnostic['errors'][0]['constraint'], 'strategy_sufficiency')
+        hint = providers.role_repair_feedback(diagnostic)
+        for term in ('plan.unknowns', 'assessment.issues', 'CONDITIONAL', 'BLOCKING'):
+            self.assertIn(term, hint)
+        self.assertNotIn('private', hint)
+
     def test_risk_guard_never_approves_over_cap(self):
         a=Analysis.model_validate(ANALYSIS);a.budget_vnd=2000000
         state=State(session_id='risk-fixture',query=FIXTURE['query'],analysis=a,mode='live',
@@ -220,6 +262,9 @@ class RepairPipelineTests(unittest.TestCase):
         self.assertEqual(len(transport.requests),1)
         self.assertEqual(result.status,Feedback.NEED_REVISION)
         self.assertEqual(result.review.verdict,'REVISION_REQUIRED')
+        wire = transport.requests[0]['response_format']['json_schema']['schema']
+        self.assertEqual(wire['$defs']['RevisionRequest']['properties']['target']['enum'], ['strategy'])
+        self.assertIn('cost', wire['$defs']['Box']['enum'])
         self.assertEqual(result.revision_target,Box.STRATEGY)
         self.assertEqual(result.review.costs.known_total_vnd,2500000)
         self.assertEqual(result.review.costs.feasibility,'OVER_CAP')
