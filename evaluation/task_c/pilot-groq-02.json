@@ -1,0 +1,314 @@
+{
+  "scope": "Development pilot only, excluded from matched comparison",
+  "git_head": "ba356afb91c8000c3ca2cfe1f0dea772f3e87ed5",
+  "identity_sha256": "8323a7ac7a5ef547c3a96d866e41057ac8d7457dd9456d2efdbf20fd2856a088",
+  "dataset_sha256": "d6d2ef32f327e5305625a27fb879fb20d9158a84ac488b8336a39ac26d4c9229",
+  "budget": {
+    "max_requests": 12,
+    "max_logical_calls": 10,
+    "max_repairs": 3,
+    "max_completion_tokens": 4000,
+    "max_input_tokens_per_request": 26000,
+    "max_total_tokens": 180000,
+    "requests_per_minute": 1,
+    "tokens_per_minute": null,
+    "requests_per_day": 30,
+    "min_interval_seconds": 61.0,
+    "max_search_requests": 0,
+    "max_image_requests": 0,
+    "max_case_seconds": 660.0,
+    "max_experiment_seconds": 1200.0,
+    "max_consecutive_failures": 2,
+    "max_transport_retries": 0,
+    "max_backoff_seconds": 70.0
+  },
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "requests": 9,
+  "requests_with_usage": 9,
+  "observed_tokens": 33910,
+  "semantic_quality": null,
+  "attempts": [
+    {
+      "case": "SYS02",
+      "configuration": "agentic",
+      "attempt": 1,
+      "status": "completed",
+      "outcome": "COMPLETE",
+      "events": [
+        [
+          "EXECUTION_POLICY",
+          "system"
+        ],
+        [
+          "ANALYZE",
+          "coordinator"
+        ],
+        [
+          "ANALYSIS_READY",
+          "coordinator"
+        ],
+        [
+          "DELEGATE",
+          "creative"
+        ],
+        [
+          "SPECIALIST_REPORT",
+          "creative"
+        ],
+        [
+          "SPECIALIST_STOP",
+          "creative"
+        ],
+        [
+          "AGENT_RESULT",
+          "creative"
+        ],
+        [
+          "FINALIZE",
+          "coordinator"
+        ],
+        [
+          "TURN_STOP",
+          "system"
+        ]
+      ],
+      "artifact_sha256": "edfc2b055318a6a6df80494d1813ef489b10e161c25287d35ef636c7c6e7f576",
+      "requests": [
+        {
+          "agent": "coordinator",
+          "repair": 0,
+          "status": "valid",
+          "category": null,
+          "total_tokens": 4061,
+          "latency_ms": 3774.619,
+          "timestamp_utc": "2026-12-13T08:47:14.183016+00:00"
+        },
+        {
+          "agent": "creative",
+          "repair": 0,
+          "status": "valid",
+          "category": null,
+          "total_tokens": 3187,
+          "latency_ms": 3095.896,
+          "timestamp_utc": "2026-12-13T08:48:15.185615+00:00"
+        },
+        {
+          "agent": "coordinator",
+          "repair": 0,
+          "status": "invalid_output",
+          "category": "semantic_validation",
+          "total_tokens": 1902,
+          "latency_ms": 2203.742,
+          "timestamp_utc": "2026-12-13T08:49:16.188700+00:00"
+        },
+        {
+          "agent": "coordinator",
+          "repair": 1,
+          "status": "valid",
+          "category": null,
+          "total_tokens": 1873,
+          "latency_ms": 1727.805,
+          "timestamp_utc": "2026-12-13T08:50:17.192187+00:00"
+        }
+      ]
+    },
+    {
+      "case": "SYS09",
+      "configuration": "agentic",
+      "attempt": 1,
+      "status": "incomplete",
+      "outcome": "PARTIAL",
+      "events": [
+        [
+          "EXECUTION_POLICY",
+          "system"
+        ],
+        [
+          "ANALYZE",
+          "coordinator"
+        ],
+        [
+          "ANALYSIS_FAILED",
+          "system"
+        ],
+        [
+          "TURN_STOP",
+          "system"
+        ]
+      ],
+      "artifact_sha256": "3f8fadee4f1f15c1d207fa7a86a2772b3c248b027f0d2939bb8db79b4623f7e4",
+      "requests": [
+        {
+          "agent": "coordinator",
+          "repair": 0,
+          "status": "invalid_output",
+          "category": "semantic_validation",
+          "total_tokens": 5102,
+          "latency_ms": 5835.959,
+          "timestamp_utc": "2026-12-13T08:51:18.195296+00:00"
+        },
+        {
+          "agent": "coordinator",
+          "repair": 1,
+          "status": "invalid_output",
+          "category": "semantic_validation",
+          "total_tokens": 4885,
+          "latency_ms": 5632.931,
+          "timestamp_utc": "2026-12-13T08:52:19.198184+00:00"
+        }
+      ]
+    },
+    {
+      "case": "SYS09",
+      "configuration": "agentic",
+      "attempt": 2,
+      "status": "completed",
+      "outcome": "PARTIAL",
+      "events": [
+        [
+          "EXECUTION_POLICY",
+          "system"
+        ],
+        [
+          "ANALYZE",
+          "coordinator"
+        ],
+        [
+          "ANALYSIS_READY",
+          "coordinator"
+        ],
+        [
+          "DELEGATE",
+          "research"
+        ],
+        [
+          "RESEARCH_BUDGET",
+          "research"
+        ],
+        [
+          "RESEARCH_PLAN",
+          "research"
+        ],
+        [
+          "RESEARCH_SEARCH_DECISION",
+          "research"
+        ],
+        [
+          "RESEARCH_QUERY",
+          "research"
+        ],
+        [
+          "TOOL_CALL",
+          "research"
+        ],
+        [
+          "TOOL_RESULT",
+          "research"
+        ],
+        [
+          "RESEARCH_RESULTS",
+          "research"
+        ],
+        [
+          "RESEARCH_QUERY",
+          "research"
+        ],
+        [
+          "TOOL_CALL",
+          "research"
+        ],
+        [
+          "TOOL_RESULT",
+          "research"
+        ],
+        [
+          "RESEARCH_RESULTS",
+          "research"
+        ],
+        [
+          "RESEARCH_QUERY",
+          "research"
+        ],
+        [
+          "TOOL_CALL",
+          "research"
+        ],
+        [
+          "TOOL_RESULT",
+          "research"
+        ],
+        [
+          "RESEARCH_RESULTS",
+          "research"
+        ],
+        [
+          "RESEARCH_EVIDENCE",
+          "research"
+        ],
+        [
+          "RESEARCH_BUDGET",
+          "research"
+        ],
+        [
+          "RESEARCH_STOP",
+          "research"
+        ],
+        [
+          "RESEARCH_LIMITATIONS",
+          "research"
+        ],
+        [
+          "RESEARCH_HANDOFF",
+          "research"
+        ],
+        [
+          "AGENT_RESULT",
+          "research"
+        ],
+        [
+          "DEPENDENCY_BLOCKED",
+          "system"
+        ],
+        [
+          "FINALIZE",
+          "coordinator"
+        ],
+        [
+          "TURN_STOP",
+          "system"
+        ]
+      ],
+      "artifact_sha256": "f658eac0f966476e55d79e256ec461206da04090117fea74cec57b822f45a551",
+      "requests": [
+        {
+          "agent": "coordinator",
+          "repair": 0,
+          "status": "valid",
+          "category": null,
+          "total_tokens": 5062,
+          "latency_ms": 5708.117,
+          "timestamp_utc": "2026-12-13T08:53:20.202155+00:00"
+        },
+        {
+          "agent": "research",
+          "repair": 0,
+          "status": "valid",
+          "category": null,
+          "total_tokens": 3441,
+          "latency_ms": 3755.451,
+          "timestamp_utc": "2026-12-13T08:54:21.207977+00:00"
+        },
+        {
+          "agent": "research",
+          "repair": 0,
+          "status": "valid",
+          "category": null,
+          "total_tokens": 4397,
+          "latency_ms": 2959.86,
+          "timestamp_utc": "2026-12-13T08:55:22.213178+00:00"
+        }
+      ]
+    }
+  ]
+}

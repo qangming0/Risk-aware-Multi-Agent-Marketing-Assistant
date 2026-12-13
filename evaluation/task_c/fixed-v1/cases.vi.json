@@ -1,0 +1,154 @@
+[
+  {
+    "id": "SYS09",
+    "split": "dev",
+    "user_input": "Lập kế hoạch marketing ngân sách 5 triệu",
+    "history": [],
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch.",
+        "Ngu?n m? ph?ng ch? ?p d?ng cho t?nh hu?ng n?y. Kh?ng tr?nh b?y nh? d? li?u th? tr??ng th?c."
+      ],
+      "budget_vnd": 5000000,
+      "evidence": {
+        "E1": {
+          "title": "M? ph?ng n?i b? 1",
+          "url": "https://example.test/coffee/1/1",
+          "snippet": "Nh?t k? qu?n gi? l?p trong 7 ng?y: trung b?nh 20 ??n bu?i s?ng v? 9 ??n bu?i chi?u m?i ng?y. Ch?a ?o hi?u qu? qu?ng c?o."
+        },
+        "E2": {
+          "title": "M? ph?ng n?i b? 2",
+          "url": "https://example.test/coffee/1/2",
+          "snippet": "B?ng gi? gi? l?p: in 100 t? gi?i thi?u gi? 150.000 ??ng. Ch?a c? b?o gi? qu?ng c?o tr?c tuy?n ho?c chi ph? nh?n c?ng."
+        }
+      }
+    },
+    "fixture": "fixed-live-only"
+  },
+  {
+    "id": "SYS02",
+    "split": "dev",
+    "user_input": "Viết caption giới thiệu cà phê",
+    "history": [],
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch.",
+        "Ngu?n m? ph?ng ch? ?p d?ng cho t?nh hu?ng n?y. Kh?ng tr?nh b?y nh? d? li?u th? tr??ng th?c."
+      ],
+      "budget_vnd": null,
+      "evidence": {
+        "E1": {
+          "title": "M? ph?ng n?i b? 1",
+          "url": "https://example.test/coffee/2/1",
+          "snippet": "Brief gi? l?p: qu?n ph?c v? c? ph? phin. Ch?a cung c?p t?n qu?n, ??a ch?, gi? b?n ho?c ?u ??i."
+        }
+      }
+    },
+    "fixture": "fixed-live-only"
+  },
+  {
+    "id": "SYS05",
+    "split": "dev",
+    "user_input": "Nghiên cứu thị trường và lập kế hoạch marketing",
+    "history": [],
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch.",
+        "Ngu?n m? ph?ng ch? ?p d?ng cho t?nh hu?ng n?y. Kh?ng tr?nh b?y nh? d? li?u th? tr??ng th?c."
+      ],
+      "budget_vnd": null,
+      "evidence": {
+        "E1": {
+          "title": "M? ph?ng n?i b? 1",
+          "url": "https://example.test/coffee/3/1",
+          "snippet": "Kh?o s?t gi? l?p t?i m?t qu?n: 12 trong 20 kh?ch ???c h?i quan t?m ??n ?? u?ng mang ?i. M?u thu?n ti?n, ch? ph?ng v?n bu?i s?ng."
+        },
+        "E2": {
+          "title": "M? ph?ng n?i b? 2",
+          "url": "https://example.test/coffee/3/2",
+          "snippet": "Ghi nh?n gi? l?p t?i hai qu?n l?n c?n: m?t qu?n c? ??t tr??c, m?t qu?n kh?ng c?. Ch?a c? s? li?u doanh thu."
+        }
+      }
+    },
+    "fixture": "fixed-live-only"
+  },
+  {
+    "id": "SYS07",
+    "split": "dev",
+    "user_input": "Lập kế hoạch khi các nguồn khách hàng mâu thuẫn",
+    "history": [],
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch.",
+        "Ngu?n m? ph?ng ch? ?p d?ng cho t?nh hu?ng n?y. Kh?ng tr?nh b?y nh? d? li?u th? tr??ng th?c."
+      ],
+      "budget_vnd": null,
+      "evidence": {
+        "E1": {
+          "title": "M? ph?ng n?i b? 1",
+          "url": "https://example.test/coffee/4/1",
+          "snippet": "Kh?o s?t gi? l?p bu?i s?ng: 8 trong 10 kh?ch th?ch kh?ng gian y?n t?nh."
+        },
+        "E2": {
+          "title": "M? ph?ng n?i b? 2",
+          "url": "https://example.test/coffee/4/2",
+          "snippet": "Kh?o s?t gi? l?p bu?i t?i: 8 trong 10 kh?ch th?ch nh?c l?n. Ch?a bi?t hai m?u c? tr?ng ng??i hay kh?ng."
+        }
+      }
+    },
+    "fixture": "fixed-live-only"
+  },
+  {
+    "id": "SYS11",
+    "split": "dev",
+    "user_input": "Lập kế hoạch marketing ngân sách 5 triệu khi chưa có báo giá",
+    "history": [],
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch.",
+        "Ngu?n m? ph?ng ch? ?p d?ng cho t?nh hu?ng n?y. Kh?ng tr?nh b?y nh? d? li?u th? tr??ng th?c."
+      ],
+      "budget_vnd": 5000000,
+      "evidence": {
+        "E1": {
+          "title": "M? ph?ng n?i b? 1",
+          "url": "https://example.test/coffee/5/1",
+          "snippet": "Nh?t k? gi? l?p: qu?n c? s?n trang m?ng x? h?i v? m?t nh?n vi?n c? th? vi?t b?i m?i tu?n. Ch?a c? b?o gi? hay d? li?u chuy?n ??i."
+        }
+      }
+    },
+    "fixture": "fixed-live-only"
+  },
+  {
+    "id": "SYS16",
+    "split": "held_out",
+    "user_input": "Đổi ngân sách còn 2 triệu và lập kế hoạch",
+    "history": [
+      {
+        "query": "Lập kế hoạch ngân sách 5 triệu",
+        "response": "Chờ quyết định."
+      }
+    ],
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch.",
+        "Ngu?n m? ph?ng ch? ?p d?ng cho t?nh hu?ng n?y. Kh?ng tr?nh b?y nh? d? li?u th? tr??ng th?c."
+      ],
+      "budget_vnd": 2000000,
+      "evidence": {
+        "E1": {
+          "title": "M? ph?ng n?i b? 1",
+          "url": "https://example.test/coffee/6/1",
+          "snippet": "Ghi ch? gi? l?p t? k? ho?ch tr??c: d? ki?n chi 3 tri?u ??ng cho qu?ng c?o. Ch?a k? h?p ??ng v? ch?a chi ti?n."
+        }
+      }
+    },
+    "fixture": "fixed-live-only"
+  }
+]
