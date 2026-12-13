@@ -84,7 +84,7 @@ def plan(cases,settings,budget,dataset):
     input_estimates={c.id:wire_bytes(c)+
                      len(json.dumps(c.runtime_input(),ensure_ascii=False).encode())+8192 for c in cases}
     historical_path=ROOT/'evaluation/results/groq-smoke-current-02/results.json'
-    historical=json.loads(historical_path.read_text()) if historical_path.exists() else {}
+    historical=json.loads(historical_path.read_text()) if settings.provider!='gemini' and historical_path.exists() else {}
     history={'source':str(historical_path.relative_to(ROOT)),'cases':1,'reported_tokens':historical.get('metrics',{}).get('reported_tokens'),
              'note':'Archived single Coordinator smoke; not a current usage prediction or external authenticity verification.'} if historical else None
     minimum=sum(2 if getattr(c,'agent',None)=='research' else 1 for c in cases)*settings.repetitions
@@ -99,7 +99,7 @@ def plan(cases,settings,budget,dataset):
       'risk_cost_prompt':risk_cost_prompt_identity(settings),
       'creative_prompt':creative_prompt_identity(settings),
       'resolved_schema_modes':settings.resolved_schema_modes,
-      'schema_modes':(settings.resolved_schema_modes if settings.groq_compatibility=='shared-best-effort' else
+      'schema_modes':(settings.resolved_schema_modes if settings.provider=='gemini' or settings.groq_compatibility=='shared-best-effort' else
                       {'ResearchPlan':settings.research_plan_schema_mode,'other_schemas':'strict'}),
       'budget_sha256':digest(budget.model_dump(mode='json')) if budget else None,
       'exact_configured_maximums':budget.model_dump(mode='json') if budget else None,

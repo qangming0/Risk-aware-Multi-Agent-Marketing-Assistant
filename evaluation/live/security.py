@@ -24,7 +24,7 @@ def sanitize(value,field=None):
         return {k:('[OMITTED_PRIVATE_FIELD]' if k.lower() in PRIVATE else sanitize(v,k)) for k,v in value.items()}
     if isinstance(value,list):return [sanitize(v,field) for v in value]
     if not isinstance(value,str):return value
-    for name in ('OPENAI_API_KEY','GROQ_API_KEY','TAVILY_API_KEY'):
+    for name in ('OPENAI_API_KEY','GROQ_API_KEY','GEMINI_API_KEY','GOOGLE_API_KEY','TAVILY_API_KEY'):
         secret=os.getenv(name,'')
         if len(secret)>=8:value=value.replace(secret,'[REDACTED]')
     # Content regexes must not corrupt schema-owned hashes, IDs or generated filesystem paths.
@@ -99,7 +99,8 @@ def source_identity(dataset,settings,budget,cases):
     paths=[*sorted((ROOT/'marketing_team').glob('*.py')),*sorted((ROOT/'marketing_team/prompts').glob('*.txt')),
            *sorted((ROOT/'evaluation/live').glob('*.py')),*sorted((ROOT/'evaluation/system').glob('*.py')),
            ROOT/'evaluation/manifest.json',*sorted((ROOT/'evaluation/prompts').glob('*.txt'))]
-    return {'wire_mode':('json-schema-groq-shared-best-effort' if settings.groq_compatibility=='shared-best-effort' else
+    return {'wire_mode':('json-object-local-validation' if settings.provider=='gemini' else
+                        'json-schema-groq-shared-best-effort' if settings.groq_compatibility=='shared-best-effort' else
                         'json-schema-research-plan-best-effort' if settings.research_plan_schema_mode=='best-effort' else 'strict-json-schema'),
             'resolved_schema_modes':settings.resolved_schema_modes,
             **interface_identity(settings),
@@ -121,9 +122,9 @@ def authorize(settings,budget,*,opt_in,approval_sha,authorization_id):
     if not settings.model.strip() or settings.model=='offline-script':raise ValueError('Live model must be explicit')
     if sanitize(settings.model)!=settings.model or sanitize(settings.quota_scope)!=settings.quota_scope:
         raise ValueError('Provider/model/account identifiers must not contain private values')
-    key_name='GROQ_API_KEY' if settings.provider=='groq' else 'OPENAI_API_KEY'
+    key_name=settings.provider.upper()+'_API_KEY'
     if not os.getenv(key_name,'').strip():raise ValueError('Missing provider credentials')
     if settings.allow_external_search and not os.getenv('TAVILY_API_KEY','').strip():raise ValueError('Missing search credentials')
-    if settings.allow_external_images and settings.provider=='groq':raise ValueError('Selected adapter does not support image generation')
+    if settings.allow_external_images and settings.provider!='openai':raise ValueError('Selected adapter does not support image generation')
     if settings.allow_external_images and budget.max_image_requests and budget.max_total_tokens is not None:
         raise ValueError('Image token accounting is unavailable; cannot promise a shared hard total token cap')

@@ -53,7 +53,7 @@ class LiveCase(Closed):
 
 class RunSettings(Closed):
     suite: Literal['coordinator','research','strategy','risk_cost','creative','specialists','system']
-    provider: Literal['mock','groq','openai'] = 'mock'
+    provider: Literal['mock','groq','openai','gemini'] = 'mock'
     model: str = 'offline-script'
     interface_version: Literal['legacy','role-decision-v1'] = 'legacy'
     research_plan_schema_mode: Literal['strict','best-effort'] = 'strict'
@@ -83,6 +83,8 @@ class RunSettings(Closed):
         if self.interface_version == 'role-decision-v1':
             modes.update({name:'best-effort' if shared else 'strict' for name in
                           ('StrategyDecisionV1','RiskDecisionV1','CreativeDecisionV1')})
+        if self.provider == 'gemini':
+            return dict.fromkeys(modes, 'json-object-local-validation')
         return modes
 
     @model_validator(mode='after')

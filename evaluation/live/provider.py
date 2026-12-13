@@ -103,7 +103,7 @@ class ExperimentProvider(LiveProvider):
             self.controller.finish(request_id,record)
 
     def image(self,prompt,folder):
-        if not self.settings.allow_external_images or self.name=='groq':
+        if not self.settings.allow_external_images or self.name!='openai':
             raise ProviderError('External image execution is disabled/unsupported',category='unsupported_capability')
         request_id=self.controller.reserve(kind='image',model_override=self.image_model);start=time.perf_counter()
         record={'outcome':'provider_error','response_received':False}

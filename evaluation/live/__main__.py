@@ -13,7 +13,7 @@ from .review import analyze
 def main(argv=None):
     p=argparse.ArgumentParser(description='Gated live preparation. Mock default; dry-run never constructs a live provider.')
     p.add_argument('--suite',choices=['coordinator','research','strategy','risk_cost','creative','specialists','system'],default='coordinator')
-    p.add_argument('--provider',choices=['mock','groq','openai'],default='mock')
+    p.add_argument('--provider',choices=['mock','groq','openai','gemini'],default='mock')
     p.add_argument('--model')
     p.add_argument('--interface-version',choices=['legacy','role-decision-v1'],default='legacy')
     p.add_argument('--research-plan-schema-mode',choices=['strict','best-effort'],default='strict')
