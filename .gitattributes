@@ -5,3 +5,5 @@
 *.jsonl text eol=lf
 *.log text eol=lf
 *.csv -text
+scripts/task_c_form.html text eol=lf
+evaluation/task_c/gemini-v1/review/cham-diem.html text eol=lf
