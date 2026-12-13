@@ -1,0 +1,147 @@
+{
+  "mode": "DRY_RUN",
+  "external_requests": 0,
+  "case_ids": [
+    "SYS01",
+    "SYS02",
+    "SYS03",
+    "SYS04",
+    "SYS05",
+    "SYS06",
+    "SYS07",
+    "SYS08",
+    "SYS09",
+    "SYS10",
+    "SYS11",
+    "SYS13",
+    "SYS15",
+    "SYS16"
+  ],
+  "selected_cases": 14,
+  "interface_version": "role-decision-v1",
+  "adapter_version": "role-decision-v1.1",
+  "adapter_sha256": "e11e6df882f50a38f7cb5354e61c371f0b8fad092df33a6a8f6d131e8b6bed0d",
+  "wire_schema_sha256": {
+    "strategy": "4b84535fb508ed0aa7ef6b67a1d7e8434d43e93f943b32eab20d2324a7ceda91",
+    "risk_cost": "950433932541fcbb77c1e4dbe15b57f6271517b1b72351ee09c64c809f452064",
+    "creative": "63e0058f1ac915f55538b69c2b653cecb51a5bac588d5477866474bd3fccc8d9"
+  },
+  "configurations": [
+    "single",
+    "static",
+    "agentic"
+  ],
+  "repetitions": 1,
+  "execution_units": 42,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "research_plan_schema_mode": "best-effort",
+  "groq_compatibility": "shared-best-effort",
+  "strategy_prompt": {
+    "id": "strategy-decision-v1",
+    "prompt_assets": {
+      "decision": "67d90479c0030a6b8483dd2c2c6a7c590543f56fb398388b37f54b3656a60be7"
+    }
+  },
+  "risk_cost_prompt": {
+    "id": "risk_cost-decision-v1",
+    "prompt_assets": {
+      "decision": "049e6f157eb1905c072ae958fb113264c2f2f0b9ae1fded2acbef90a164de58f"
+    }
+  },
+  "creative_prompt": {
+    "id": "creative-decision-v1",
+    "prompt_assets": {
+      "decision": "992b2e38925ce8b1136894105b28ab5f524b4d148d1e160469daac15c4ebb9f6"
+    }
+  },
+  "resolved_schema_modes": {
+    "Analysis": "strict",
+    "ResearchPlan": "best-effort",
+    "ResearchReport": "strict",
+    "AgentResult": "best-effort",
+    "other_schemas": "strict",
+    "StrategyDecisionV1": "best-effort",
+    "RiskDecisionV1": "best-effort",
+    "CreativeDecisionV1": "best-effort"
+  },
+  "schema_modes": {
+    "Analysis": "strict",
+    "ResearchPlan": "best-effort",
+    "ResearchReport": "strict",
+    "AgentResult": "best-effort",
+    "other_schemas": "strict",
+    "StrategyDecisionV1": "best-effort",
+    "RiskDecisionV1": "best-effort",
+    "CreativeDecisionV1": "best-effort"
+  },
+  "budget_sha256": "3ca4acc5c2cd1a896ae0811cdbea0bc6c7619dda2287a3954b26e97aa4bcebfa",
+  "exact_configured_maximums": {
+    "max_requests": 504,
+    "max_logical_calls": 336,
+    "max_repairs": 168,
+    "max_completion_tokens": 4000,
+    "max_input_tokens_per_request": 16000,
+    "max_total_tokens": 8000000,
+    "requests_per_minute": 1,
+    "tokens_per_minute": 20000,
+    "requests_per_day": null,
+    "min_interval_seconds": 65.0,
+    "max_search_requests": 0,
+    "max_image_requests": 0,
+    "max_case_seconds": 1200.0,
+    "max_experiment_seconds": 86400.0,
+    "max_consecutive_failures": 2,
+    "max_transport_retries": 0,
+    "max_backoff_seconds": 70.0
+  },
+  "conservative_maximum_physical_attempts": 504,
+  "estimated_logical_call_range": [
+    42,
+    420
+  ],
+  "estimated_agent_activations": "1 isolated/single; task-dependent for static/agentic (unknown before inference)",
+  "token_reservation_per_completion": 20000,
+  "estimated_first_input_byte_allowance": {
+    "SYS01": 11863,
+    "SYS02": 11854,
+    "SYS03": 11853,
+    "SYS04": 11882,
+    "SYS05": 11878,
+    "SYS06": 11887,
+    "SYS07": 12099,
+    "SYS08": 11871,
+    "SYS09": 11869,
+    "SYS10": 11853,
+    "SYS11": 11893,
+    "SYS13": 11863,
+    "SYS15": 11857,
+    "SYS16": 11966
+  },
+  "conservative_reservations_at_request_cap": 10080000,
+  "configured_total_token_budget": 8000000,
+  "per_case_resource_caps": {
+    "physical": 12,
+    "logical": 8
+  },
+  "pacing_floor_if_request_cap_fully_used_seconds": 32695.0,
+  "estimated_execution_duration_seconds": null,
+  "historical_observations": {
+    "source": "evaluation\\results\\groq-smoke-current-02\\results.json",
+    "cases": 1,
+    "reported_tokens": {
+      "prompt_tokens": 2429,
+      "completion_tokens": 1066,
+      "total_tokens": 3495
+    },
+    "note": "Archived single Coordinator smoke; not a current usage prediction or external authenticity verification."
+  },
+  "api_cost_estimate": null,
+  "unknowns": [
+    "Actual activations, input/output tokens, latency and semantic quality are unknown.",
+    "Input bound is a conservative byte-based reservation, not provider tokenizer enforcement.",
+    "Local RPM/RPD/TPM observations cannot see other applications/account-wide quota."
+  ],
+  "warnings": [],
+  "dataset_sha256": "d6d2ef32f327e5305625a27fb879fb20d9158a84ac488b8336a39ac26d4c9229"
+}
