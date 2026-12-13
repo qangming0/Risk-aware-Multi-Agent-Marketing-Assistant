@@ -1,0 +1,4 @@
+-r requirements-dev.txt
+-r requirements-ui.txt
+-r requirements-report.txt
+streamlit==1.67.0

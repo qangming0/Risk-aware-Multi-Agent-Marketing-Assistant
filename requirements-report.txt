@@ -1,0 +1,5 @@
+# Optional report build; compatible with the application's Streamlit Pillow bound.
+reportlab==4.4.3
+Pillow==11.3.0
+Markdown==3.11.4
+PyMuPDF==2.2
