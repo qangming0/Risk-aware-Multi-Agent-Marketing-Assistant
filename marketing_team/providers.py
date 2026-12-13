@@ -493,17 +493,20 @@ class LiveProvider:
                 or not math.isfinite(min_request_interval_seconds) or min_request_interval_seconds < 0):
             raise ValueError('Request interval must be finite and nonnegative')
         self.name = (provider or os.getenv('LLM_PROVIDER', 'openai')).strip().lower()
-        if self.name not in ('openai', 'groq'):
-            raise ValueError('Live provider must be openai or groq')
-        groq = self.name == 'groq'
-        self.base_url = 'https://api.groq.com/openai/v1' if groq else 'https://api.openai.com/v1'
-        self.key=os.getenv('GROQ_API_KEY' if groq else 'OPENAI_API_KEY','')
-        self.model=os.getenv('GROQ_MODEL' if groq else 'OPENAI_MODEL',
-                             'openai/gpt-oss-120b' if groq else 'gpt-4o-mini')
+        endpoints = {
+            'openai': ('https://api.openai.com/v1', 'gpt-4o-mini'),
+            'groq': ('https://api.groq.com/openai/v1', 'openai/gpt-oss-120b'),
+            'gemini': ('https://generativelanguage.googleapis.com/v1beta/openai', 'gemini-3.1-flash-lite'),
+        }
+        if self.name not in endpoints:
+            raise ValueError('Live provider must be openai, groq or gemini')
+        self.base_url, default_model = endpoints[self.name]
+        self.key = os.getenv(self.name.upper() + '_API_KEY', '')
+        self.model = os.getenv(self.name.upper() + '_MODEL', default_model)
         self.image_model=os.getenv('OPENAI_IMAGE_MODEL','gpt-image-1')
         self.search_key=os.getenv('TAVILY_API_KEY','')
         # Set false for an explicitly selected legacy model without schema support.
-        self.schema_enforcement=groq or os.getenv('OPENAI_SCHEMA_ENFORCEMENT','true').lower() != 'false'
+        self.schema_enforcement = self.name != 'openai' or os.getenv('OPENAI_SCHEMA_ENFORCEMENT','true').lower() != 'false'
         self.research_plan_schema_mode='strict'
         self.schema_modes={}
         self.interface_version='legacy'
@@ -606,8 +609,12 @@ class LiveProvider:
                             'strict':schema_mode == 'strict',
                             'schema':wire_schema}} if self.schema_enforcement
                            else {'type':'json_object'})
+        if self.name == 'gemini':
+            # Nested role schemas contain constraints outside Gemini's JSON Schema subset.
+            # Send the full contract as instructions and validate the response locally.
+            response_format = {'type':'json_object'}
         schema_instruction = (' Return only a JSON object matching the response_format schema, including every field.'
-            if adapted is not None or role else
+            if (adapted is not None or role) and self.name != 'gemini' else
             ' Return only a JSON object matching this schema, including all fields: ' + json.dumps(wire_schema,ensure_ascii=False))
         messages = [{'role':'system','content':instructions + schema_instruction},
                     {'role':'user','content':json.dumps(clean(payload),ensure_ascii=False)}]
@@ -615,8 +622,12 @@ class LiveProvider:
             # Transport/auth failures and refusals are not repaired or retried here.
             request = {'model':self.model,'response_format':response_format,'messages':messages}
             if self.max_completion_tokens is not None:
-                request['max_completion_tokens'] = self.max_completion_tokens
+                request['max_tokens' if self.name == 'gemini' else 'max_completion_tokens'] = self.max_completion_tokens
             data, record = self._completion(request, attempt, schema.__name__)
+            if self.name == 'gemini':
+                record['schema_mode'] = 'json-object-local-validation'
+                record['schema_sha256'] = hashlib.sha256(json.dumps(
+                    wire_schema, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             if role:
                 record.update(interface_version=INTERFACE_VERSION, adapter_version=ADAPTER_VERSION,
                     canonical_schema=canonical_schema.__name__,
@@ -711,8 +722,8 @@ class LiveProvider:
         data=post('https://api.tavily.com/search',self.search_key,{'query':redact(query),'max_results':max_results,'search_depth':'basic'})
         return [{'title':redact(str(x.get('title',''))),'url':str(x.get('url','')),'snippet':redact(str(x.get('content','')))[:1800], 'published_at':x.get('published_date') or None} for x in data.get('results',[]) if str(x.get('url','')).startswith(('https://','http://'))]
     def image(self,prompt,folder):
-        if self.name == 'groq':
-            raise ProviderError('Groq image generation is unavailable', category='unsupported_capability')
+        if self.name != 'openai':
+            raise ProviderError(self.name.title() + ' image generation is unavailable', category='unsupported_capability')
         data=post('https://api.openai.com/v1/images/generations',self.key,{'model':self.image_model,'prompt':redact(prompt),'size':'1024x1024','n':1})
         path=Path(folder)/(uuid.uuid4().hex+'.png'); path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(base64.b64decode(data['data'][0]['b64_json']))
@@ -754,4 +765,6 @@ def create_provider(name=None, **kwargs):
         return OpenAIProvider(**kwargs)
     if selected == 'groq':
         return GroqProvider(**kwargs)
-    raise ValueError('Unknown LLM_PROVIDER; choose mock, openai or groq')
+    if selected == 'gemini':
+        return LiveProvider(provider='gemini', **kwargs)
+    raise ValueError('Unknown LLM_PROVIDER; choose mock, openai, groq or gemini')
