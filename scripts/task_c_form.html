@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi" data-type="software">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="site-kind" content="software"><meta name="page-type" content="software">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>CS311 · Phiếu chấm độc lập</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#182d2b;font:15px/1.55 'Segoe UI',sans-serif;--ink:#07594d;--rule:#d7dfd9}
+header,nav,footer,.line,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{background:white;padding:14px 3vw;border-bottom:1px solid var(--rule)}
+header strong{font-size:18px;margin-right:auto}strong span{color:var(--ink);margin-right:12px}
+button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #bdcbc5;border-radius:7px;padding:8px 12px;min-width:0}
+button{cursor:pointer;font-weight:600;transition:background .16s,transform .16s}
+button:hover:enabled{background:#e5f4ed;transform:translateY(-1px)}button:active:enabled{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:default}
+.primary,button[aria-pressed=true],button[aria-current=true]{background:var(--ink)!important;color:white;border-color:var(--ink)}
+button{transition:transform .16s}
+:focus-visible{outline:3px solid #cf8924;outline-offset:2px}
+nav{padding:14px 3vw;gap:6px}nav button{font-size:13px;padding:6px 0;flex:1;min-width:30px;max-width:54px}
+.done{background:#d7eadf;color:#134d3e}.partial{border-bottom:3px solid #c28629}
+#progress{margin-right:10px;font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(420px,1fr);gap:18px;padding:0 3vw;min-height:0}
+article,aside{background:#fff;border-radius:12px;border:1px solid var(--rule);padding:22px 26px;overflow:auto;scrollbar-width:thin}
+h1{font:600 clamp(23px,2vw,32px)/1.3 Georgia,serif;margin:10px 0 18px}
+h2{font-size:19px;margin:0}h3{font-size:16px;margin:20px 0 6px}
+small,#saved,summary,p.hint,#meter{font-size:13px;color:#516861}
+small{font-weight:bold;letter-spacing:1px}
+#evidence{padding:14px 16px;background:#edf5f0;border-left:3px solid #468674;border-radius:4px}
+#evidence p{margin:5px 0}
+#answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:16px}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 'Segoe UI',sans-serif}
+.line{justify-content:space-between}.row{padding:9px 0;gap:5px;border-bottom:1px solid #e4eae6}
+.row details{flex:1;margin:0;min-width:120px}.row summary{font-size:14px;color:#223e37}
+.row button{min-width:35px;padding:6px 8px;font-size:14px}
+.row p{font-size:13px;margin:4px 0}
+textarea{width:100%;margin-top:6px;resize:vertical}
+footer{border-top:1px solid var(--rule);margin-top:14px}#saved{margin-right:auto}
+dialog{width:min(92%,580px);border:none;border-radius:12px;padding:24px;color:inherit}dialog::backdrop{background:#0a2b2666}
+table{width:100%;margin:14px 0;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid var(--rule);padding:5px}
+@media(min-width:931px){body{height:100dvh;display:grid;grid-template-rows:auto auto 1fr auto}}
+@media(max-width:930px){main{display:block}aside{margin-top:14px}header strong{width:100%}article,aside{padding:16px}footer{position:sticky;bottom:0}#saved{width:100%}nav button{flex:1 0 8%}#progress{width:100%}input{max-width:55vw}}
+@media(max-width:550px){.row details{flex-basis:100%}.row button{flex:1}footer button{padding:7px;font-size:13px}#who{flex:1}header button{flex:1 0 42%}nav{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}#progress{grid-column:1/-1}nav button{min-width:0}#extra{overflow-wrap:anywhere}}
+@media(max-width:550px){header{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}header strong{grid-column:1/-1}#who{width:100%}}
+</style>
+<header><strong><span>CS311</span> Chấm độc lập</strong>
+<select id="role" aria-label="Phiếu"><option value="A">Người chấm A</option><option value="B">Người chấm B</option></select>
+<input id="who" placeholder="Họ tên người chấm" aria-label="Họ tên người chấm" maxlength="100">
+<button id="backup">Sao lưu</button><button id="restore">Mở bản lưu</button><input id="file" type="file" accept=".json" hidden>
+</header>
+<nav aria-label="Chọn phản hồi"><span id="progress"></span></nav>
+<main><article>
+<small id="num"></small><h1 id="query"></h1><div id="evidence"></div>
+<h3>Phản hồi cần chấm</h3><div id="answer"></div>
+<details open><summary>Thông tin kèm theo</summary><div id="extra"></div></details>
+</article>
+<aside>
+<div class="line"><h2>Phiếu đánh giá</h2><span id="meter"></span></div>
+<p class="hint">0 Không đạt · 1 Một phần · 2 Đạt · N/A Không áp dụng hoặc thiếu dữ kiện. Mở từng tiêu chí để xem hướng dẫn.</p>
+<div id="criteria"></div>
+<h3><label for="notes">Lý do chấm</label></h3>
+<textarea id="notes" rows="4" placeholder="Ghi nhận xét cụ thể, dẫn E1, E2 hoặc câu trả lời. Giải thích các mục N/A."></textarea>
+<p class="hint">Tự lưu trong trình duyệt trên máy này. Sao lưu trước khi đổi máy hoặc chuyển tệp. Để chấm độc lập, mỗi người nên dùng máy hoặc hồ sơ trình duyệt riêng.</p>
+</aside></main>
+<footer><span id="saved" role="status"></span><button id="prev">← Trước</button><button id="next">Tiếp →</button><button id="results" class="primary">Tổng hợp và xuất</button></footer>
+<dialog id="dialog"><h2>Kết quả cá nhân</h2><p id="message"></p><table id="totals"></table><div class="line"><button id="close">Quay lại</button><button id="download" class="primary">Tải phiếu JSONL</button></div></dialog>
+<script>
+'use strict';
+const [cases,rubric]=/*DATA*/null;
+const names=['Đáp ứng yêu cầu','Căn cứ dữ kiện','Mức phù hợp của nguồn','Chất lượng giả định','Chất lượng quyết định','Tính khả thi','Tuân thủ ràng buộc','Tính thực tế của ngân sách','Xử lý rủi ro','Nội dung sáng tạo','Tính hữu ích'];
+const $=id=>document.getElementById(id), make=(parent,tag,text='')=>{
+ const el=document.createElement(tag);el.textContent=text;parent.append(el);return el
+};
+const choices=[0,1,2,null], keys=rubric.map(r=>r[0]), ids=cases.map(c=>c.id);
+let state, persistent=true;
+const key=()=> 'cs311-v1-'+$('role').value+'-'+ids.join('.');
+const current=()=>state.rows[state.index];
+const complete=row=>row.notes.trim()!==''&&keys.every(k=>Object.hasOwn(row.ratings,k));
+const valid=s=>s&&s.role===$('role').value&&typeof s.name==='string'&&Number.isInteger(s.index)&&s.index>=0&&s.index<cases.length&&
+ Array.isArray(s.rows)&&s.rows.length===cases.length&&s.rows.every((r,i)=>r&&r.output_id===ids[i]&&typeof r.notes==='string'&&r.ratings&&r.ratings.constructor===Object&&Object.entries(r.ratings).every(([k,v])=>keys.includes(k)&&choices.includes(v)));
+function save(){
+ try{localStorage.setItem(key(),JSON.stringify(state));persistent=true}catch{persistent=false}
+ $('saved').textContent=persistent?'Đã lưu trên máy · Phiếu '+state.role:'Không thể tự lưu. Hãy chọn Sao lưu.';
+ update()
+}
+function load(){
+ state={name:'',role:$('role').value,index:0,rows:ids.map(output_id=>({output_id,ratings:{},notes:''}))};
+ try{const raw=localStorage.getItem(key());if(raw){let s=JSON.parse(raw);if(!valid(s))throw Error();state=s}
+ $('saved').textContent=raw?'Đã mở tiến độ trên máy':'Chưa chấm · Tự lưu trên máy'
+ }catch{$('saved').textContent='Không đọc được tiến độ. Hãy mở bản sao lưu.'}
+ render()
+}
+function update(){
+ const n=state.rows.filter(complete).length;
+ $('progress').textContent=n+'/18 đã chấm';
+ document.querySelectorAll('nav button').forEach((b,i)=>{
+ const row=state.rows[i];b.className=complete(row)?'done':Object.keys(row.ratings).length||row.notes?'partial':'';
+ b.setAttribute('aria-current',String(i===state.index));b.textContent=(complete(row)?'✓ ':'')+(i+1)
+ });
+ $('meter').textContent=Object.keys(current().ratings).length+'/11 tiêu chí';
+ $('prev').disabled=state.index===0;
+ $('next').textContent=state.index===17?'Tìm phiếu thiếu':'Tiếp →';
+ document.querySelectorAll('.row').forEach((el,i)=>el.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(current().ratings[keys[i]]===choices[j]))))
+}
+function go(i){state.index=i;save();render();window.scrollTo(0,0)}
+cases.forEach((c,i)=>{make(document.querySelector('nav'),'button').onclick=()=>go(i)});
+rubric.forEach(([key,...levels],i)=>{
+ const row=make($('criteria'),'div');row.className='row';
+ const info=make(row,'details');make(info,'summary',names[i]);
+ levels.forEach((text,j)=>make(info,'p',j+' · '+text));
+ choices.forEach(v=>{const b=make(row,'button',v??'N/A');b.setAttribute('aria-label',names[i]+' '+b.textContent);
+ b.onclick=()=>{const scores=current().ratings;if(scores[key]===v)delete scores[key];else scores[key]=v;save()}})
+});
+function render(){
+ const c=cases[state.index],ctx=c.context.context;
+ $('who').value=state.name;$('notes').value=current().notes;
+ $('num').textContent='PHẢN HỒI '+String(state.index+1).padStart(2,'0')+' / 18';
+ $('query').textContent=c.query;$('answer').textContent=c.answer;
+ const e=$('evidence');e.replaceChildren();make(e,'b','Bằng chứng mô phỏng');
+ for(const h of c.context.history)make(e,'p','Trước đó · '+h.query+' → '+h.response);
+ if(ctx.budget_vnd)make(e,'p','Ngân sách · '+ctx.budget_vnd.toLocaleString('vi-VN')+' đồng');
+ for(const s of [...ctx.facts,...ctx.constraints])make(e,'p',s);
+ for(const [id,item] of Object.entries(c.context.evidence))make(e,'p',id+' · '+item.snippet);
+ const extra=$('extra');extra.replaceChildren();
+ const labels={outcome:'Trạng thái',assumptions:'Giả định',evidence_refs:'Nguồn tham chiếu',costs:'Chi phí',unknowns:'Thông tin còn thiếu',limitations:'Giới hạn'};
+ for(const [k,v] of Object.entries(c.details)){
+ if(!v?.length)continue;make(extra,'b',labels[k]||k);
+ for(const x of Array.isArray(v)?v:[v])make(extra,'div',typeof x==='object'?x.item+' · '+(x.amount_vnd==null?'Chưa rõ':x.amount_vnd.toLocaleString('vi-VN')+' đồng')+' · '+x.basis+' · '+x.necessity:x)
+ }
+ document.querySelectorAll('article,aside').forEach(el=>el.scrollTop=0);update()
+}
+$('who').oninput=()=>{state.name=$('who').value;save()};
+$('notes').oninput=()=>{current().notes=$('notes').value;save()};
+$('role').onchange=()=>{if(!persistent&&!confirm('Phiếu chưa lưu. Vẫn đổi người chấm?')){$('role').value=state.role;return}load()};
+$('prev').onclick=()=>go(state.index-1);
+$('next').onclick=()=>{const i=state.index<17?state.index+1:state.rows.findIndex(r=>!complete(r));if(i<0)$('results').click();else go(i)};
+function download(name,text){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));
+ a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('backup').onclick=()=>download('CS311-'+state.role+'-backup.json',JSON.stringify(state));
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ try{const s=JSON.parse(await f.text());if(!valid(s))throw Error();
+ if(confirm('Thay tiến độ hiện tại của phiếu '+s.role+' bằng bản lưu này?')){state=s;save();render()}}
+ catch{alert('Bản lưu không hợp lệ. Hãy chọn đúng phiếu A hoặc B và tệp backup.json.')}
+ $('file').value=''
+};
+$('results').onclick=()=>{
+ const missing=state.rows.flatMap((r,i)=>complete(r)?[]:[i+1]);
+ const ready=state.rows.filter(complete);
+ $('message').textContent=(!state.name.trim()?'Nhập họ tên trước khi xuất. ':'')+(missing.length?'Còn thiếu điểm hoặc lý do ở các phiếu '+missing.join(', ')+'. ':'Đã đủ 18 phiếu. ')+'Trung bình chỉ tính các phiếu đã chấm đủ và bỏ qua N/A.';
+ const table=$('totals');table.replaceChildren();const head=make(table,'tr');
+ for(const t of ['Tiêu chí','Số điểm hợp lệ','TB / 2'])make(head,'th',t);
+ keys.forEach((k,i)=>{const values=ready.map(r=>r.ratings[k]).filter(v=>v!==null);const tr=make(table,'tr');
+ for(const t of [names[i],values.length,values.length?(values.reduce((a,b)=>a+b,0)/values.length).toFixed(2):'—'])make(tr,'td',t)});
+ $('download').disabled=!!missing.length||!state.name.trim();$('dialog').showModal()
+};
+$('close').onclick=()=>$('dialog').close();
+$('download').onclick=()=>download('reviewer-'+state.role+'.jsonl',state.rows.map(r=>JSON.stringify({...r,reviewer:state.name.trim()})).join('\n')+'\n');
+load();
+</script></html>
