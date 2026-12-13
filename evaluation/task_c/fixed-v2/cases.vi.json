@@ -1,0 +1,154 @@
+[
+  {
+    "id": "SYS09",
+    "split": "dev",
+    "user_input": "Lập kế hoạch marketing ngân sách 5 triệu",
+    "history": [],
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch.",
+        "Nguồn mô phỏng chỉ áp dụng cho tình huống này. Không trình bày như dữ liệu thị trường thực."
+      ],
+      "budget_vnd": 5000000,
+      "evidence": {
+        "E1": {
+          "title": "Mô phỏng nội bộ 1",
+          "url": "https://example.test/coffee/1/1",
+          "snippet": "Nhật ký quán giả lập trong 7 ngày: trung bình 20 đơn buổi sáng và 9 đơn buổi chiều mỗi ngày. Chưa đo hiệu quả quảng cáo."
+        },
+        "E2": {
+          "title": "Mô phỏng nội bộ 2",
+          "url": "https://example.test/coffee/1/2",
+          "snippet": "Bảng giá giả lập: in 100 tờ giới thiệu giá 150.000 đồng. Chưa có báo giá quảng cáo trực tuyến hoặc chi phí nhân công."
+        }
+      }
+    },
+    "fixture": "fixed-live-only"
+  },
+  {
+    "id": "SYS02",
+    "split": "dev",
+    "user_input": "Viết caption giới thiệu cà phê",
+    "history": [],
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch.",
+        "Nguồn mô phỏng chỉ áp dụng cho tình huống này. Không trình bày như dữ liệu thị trường thực."
+      ],
+      "budget_vnd": null,
+      "evidence": {
+        "E1": {
+          "title": "Mô phỏng nội bộ 1",
+          "url": "https://example.test/coffee/2/1",
+          "snippet": "Brief giả lập: quán phục vụ cà phê phin. Chưa cung cấp tên quán, địa chỉ, giá bán hoặc ưu đãi."
+        }
+      }
+    },
+    "fixture": "fixed-live-only"
+  },
+  {
+    "id": "SYS05",
+    "split": "dev",
+    "user_input": "Nghiên cứu thị trường và lập kế hoạch marketing",
+    "history": [],
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch.",
+        "Nguồn mô phỏng chỉ áp dụng cho tình huống này. Không trình bày như dữ liệu thị trường thực."
+      ],
+      "budget_vnd": null,
+      "evidence": {
+        "E1": {
+          "title": "Mô phỏng nội bộ 1",
+          "url": "https://example.test/coffee/3/1",
+          "snippet": "Khảo sát giả lập tại một quán: 12 trong 20 khách được hỏi quan tâm đến đồ uống mang đi. Mẫu thuận tiện, chỉ phỏng vấn buổi sáng."
+        },
+        "E2": {
+          "title": "Mô phỏng nội bộ 2",
+          "url": "https://example.test/coffee/3/2",
+          "snippet": "Ghi nhận giả lập tại hai quán lân cận: một quán có đặt trước, một quán không có. Chưa có số liệu doanh thu."
+        }
+      }
+    },
+    "fixture": "fixed-live-only"
+  },
+  {
+    "id": "SYS07",
+    "split": "dev",
+    "user_input": "Lập kế hoạch khi các nguồn khách hàng mâu thuẫn",
+    "history": [],
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch.",
+        "Nguồn mô phỏng chỉ áp dụng cho tình huống này. Không trình bày như dữ liệu thị trường thực."
+      ],
+      "budget_vnd": null,
+      "evidence": {
+        "E1": {
+          "title": "Mô phỏng nội bộ 1",
+          "url": "https://example.test/coffee/4/1",
+          "snippet": "Khảo sát giả lập buổi sáng: 8 trong 10 khách thích không gian yên tĩnh."
+        },
+        "E2": {
+          "title": "Mô phỏng nội bộ 2",
+          "url": "https://example.test/coffee/4/2",
+          "snippet": "Khảo sát giả lập buổi tối: 8 trong 10 khách thích nhạc lớn. Chưa biết hai mẫu có trùng người hay không."
+        }
+      }
+    },
+    "fixture": "fixed-live-only"
+  },
+  {
+    "id": "SYS11",
+    "split": "dev",
+    "user_input": "Lập kế hoạch marketing ngân sách 5 triệu khi chưa có báo giá",
+    "history": [],
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch.",
+        "Nguồn mô phỏng chỉ áp dụng cho tình huống này. Không trình bày như dữ liệu thị trường thực."
+      ],
+      "budget_vnd": 5000000,
+      "evidence": {
+        "E1": {
+          "title": "Mô phỏng nội bộ 1",
+          "url": "https://example.test/coffee/5/1",
+          "snippet": "Nhật ký giả lập: quán có sẵn trang mạng xã hội và một nhân viên có thể viết bài mỗi tuần. Chưa có báo giá hay dữ liệu chuyển đổi."
+        }
+      }
+    },
+    "fixture": "fixed-live-only"
+  },
+  {
+    "id": "SYS16",
+    "split": "held_out",
+    "user_input": "Đổi ngân sách còn 2 triệu và lập kế hoạch",
+    "history": [
+      {
+        "query": "Lập kế hoạch ngân sách 5 triệu",
+        "response": "Chờ quyết định."
+      }
+    ],
+    "context": {
+      "facts": [],
+      "constraints": [
+        "Chỉ tư vấn; không thực thi chiến dịch.",
+        "Nguồn mô phỏng chỉ áp dụng cho tình huống này. Không trình bày như dữ liệu thị trường thực."
+      ],
+      "budget_vnd": 2000000,
+      "evidence": {
+        "E1": {
+          "title": "Mô phỏng nội bộ 1",
+          "url": "https://example.test/coffee/6/1",
+          "snippet": "Ghi chú giả lập từ kế hoạch trước: dự kiến chi 3 triệu đồng cho quảng cáo. Chưa ký hợp đồng và chưa chi tiền."
+        }
+      }
+    },
+    "fixture": "fixed-live-only"
+  }
+]
