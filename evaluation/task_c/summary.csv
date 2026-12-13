@@ -1,0 +1,10 @@
+run,provider,cases,fixture_passed,COMPLETE,PARTIAL,WAITING,BLOCKED,logical_calls,delegations,support,revisions,median_mock_ms,real_api_calls,semantic_quality
+ablation-cross_agent_feedback,offline-system-script,16,16,8,6,1,1,46,19,1,0,10.767,0,
+ablation-dynamic_support,offline-system-script,16,16,9,5,1,1,46,21,0,2,11.878,0,
+ablation-research_refinement,offline-system-script,16,16,9,5,1,1,48,23,1,2,9.865,0,
+matched-agentic,offline-system-script,16,16,10,4,1,1,50,23,1,2,14.185,0,
+matched-single,offline-system-script,16,16,8,6,1,1,19,0,0,0,0.879,0,
+matched-static,offline-system-script,16,16,6,8,1,1,40,17,0,0,24.613,0,
+natural-agentic,offline-system-script,16,16,10,4,1,1,50,23,1,2,11.617,0,
+natural-single,offline-system-script,16,16,8,6,1,1,19,0,0,0,0.501,0,
+natural-static,offline-system-script,16,16,6,8,1,1,40,17,0,0,8.942,0,

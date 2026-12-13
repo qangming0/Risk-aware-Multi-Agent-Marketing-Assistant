@@ -1,0 +1,38 @@
+{
+  "suite_exit_code": 1,
+  "summary": [
+    "4 failed, 708 passed in 68.57s (0:01:08)"
+  ],
+  "guards": [
+    {
+      "offline_guard": true,
+      "external_network_attempts": 0,
+      "protected_assets_verified": true,
+      "exit_code": 1,
+      "runtime_directory": "<TEMP>/cs311-offline"
+    }
+  ],
+  "task_c_tests": "3 passed in separate guarded run",
+  "matrix_jobs": 9,
+  "matrix_case_runs": 144,
+  "live_api_calls": 0,
+  "human_ratings": 0,
+  "remaining_failures": [
+    {
+      "test": "test_frozen_dataset_and_prompt_manifest",
+      "category": "Windows CRLF raw-byte hash"
+    },
+    {
+      "test": "test_all_original_test_modules_and_frozen_history_are_byte_identical",
+      "category": "Windows CRLF raw-byte hash"
+    },
+    {
+      "test": "test_budget_run_retains_revision_trace_and_artifact_downloads",
+      "category": "UI image element count"
+    },
+    {
+      "test": "test_follow_up_preserves_history_and_new_session_clears_it",
+      "category": "UI history length"
+    }
+  ]
+}
