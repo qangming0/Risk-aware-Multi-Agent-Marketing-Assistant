@@ -1,5 +1,11 @@
 # Master task tracker — 19 original tasks
 
+## Option B offline implementation — Milestone 1
+
+User-approved architecture: Lightweight Supervisor-based Multi-Agent System with Bounded Collaboration. No live API authorized in this refactoring. Historical negative evidence, frozen prompts/datasets and original Analysis path retained.
+
+Milestone1: compact CoordinatorDecisionV2 (goal/scope/mode/tasks/budget/constraints/facts/assumptions/missing_information/question), role-compatible inputs and pure canonical Analysis adapter implemented. No dependencies/inactive boxes/finalization tasks in wire schema. Runtime adapter binds context, preserves zero budget, rejects contradictions and compiles selected Strategy→independent Risk & Cost. Multiple review targets are explicitly deferred under MVP, not marked approved.12 targeted tests pass under offline guard,0network,protected assets verified. SYS09historical raw public Analysis remains a budget-order semantic failure; synthetic compact equivalent produces a valid canonical plan. This is offline software evidence,not live intelligence. Provider/Engine/collaboration integration is the next milestone; production default not switched yet. No API/probe/full-regression/matrix run.
+
 ## Current verified progress — Phase 6C continuation stopped, 15/12/2026 (Asia/Ho_Chi_Minh)
 
 **PHASE_6C_BLOCKED_COORDINATOR_SEMANTIC_AND_PROVIDER_SCHEMA.** Continuation đã chạy một lần và dừng đúng technical gate tại SYS09. Diagnostic trước đó PASS; B01–B05 live acceptance vẫn chưa hoàn tất. Exact approved pilot executed once from `50ccd7c494d9ac34255e5ed3edeed8df27c89ff0`:4 Groq HTTP/3 logical/1 bounded structured repair;0 transport retries/search/images. Coordinator and Creative valid; Risk initial and repair rejected by existing semantic invariants. Runner exit1, unit INCOMPLETE, answer PARTIAL,11 events, stop `consecutive_failures`. No favorable rerun or Phase6C/official experiment execution.
