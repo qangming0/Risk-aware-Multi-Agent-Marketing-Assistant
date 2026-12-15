@@ -1,0 +1,438 @@
+{
+  "phase_id": "B01-PHASE02",
+  "execution_id": "20261215T105429+0700",
+  "timestamp": "2026-12-15T11:22:43.962153+07:00",
+  "record_stage": "PRECOMMIT; exact-candidate G21 and final publication results are necessarily external postcommit records",
+  "starting_sha": "359cf124c293fdb42769d7a4f86a04cf8883dc44",
+  "branch": "feature/final-integration",
+  "implementation_status": "COMPLETE_OFFLINE_SCOPE",
+  "offline_precommit_status": "PASS",
+  "phase_final_status": "See external phase-result.json after exact candidate verification",
+  "b01_live_status": "LIVE_VERIFICATION_PENDING",
+  "b01_original_acceptance": "PENDING_LIVE_EVIDENCE",
+  "phase1_publication": {
+    "status": "VERIFIED_REMOTE",
+    "timestamp": "2026-12-15T10:55:08.141222+07:00",
+    "local_checkpoint_sha": "359cf124c293fdb42769d7a4f86a04cf8883dc44",
+    "verified_remote_sha": "359cf124c293fdb42769d7a4f86a04cf8883dc44",
+    "branch_url": "https://github.com/qangming0/Risk-aware-Multi-Agent-Marketing-Assistant/tree/feature/final-integration",
+    "commit_url": "https://github.com/qangming0/Risk-aware-Multi-Agent-Marketing-Assistant/commit/359cf124c293fdb42769d7a4f86a04cf8883dc44",
+    "outgoing_paths": [
+      "docs/final-integration/DECISION_LOG.md",
+      "docs/final-integration/KNOWN_ISSUES.md",
+      "docs/final-integration/MASTER_TASK_TRACKER.md",
+      "docs/final-integration/PHASE_01_BASELINE.md",
+      "docs/final-integration/PHASE_01_MANIFEST.json",
+      "docs/final-integration/README.md",
+      "docs/final-integration/VERIFICATION_PROTOCOL.md"
+    ],
+    "phase1_evidence_verified_entries": 196,
+    "other_remote_refs_unchanged": true,
+    "publication_log": "00-phase1-publication.log",
+    "original_phase1_evidence_modified": false
+  },
+  "environment": {
+    "python": "3.14.7 | packaged by Anaconda, Inc. | (main, Aug 14 2026, 10:21:40) [GCC 14.3.0]",
+    "executable": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "pydantic": "2.14.4",
+      "pytest": "9.2.0",
+      "streamlit": "1.67.0",
+      "Pillow": "12.3.0",
+      "pip": "26.2.1"
+    },
+    "pip_check": "PASS",
+    "dependencies_modified": false,
+    "fresh_installation": "NOT_TESTED; reused existing environment",
+    "requirements_hashes": {
+      "requirements-task-c.txt": "ec4012b3ae9caa46ac010909e94a27d0cd41df4d9f4ca51dcdf2d0a507e7cc7c",
+      "requirements-report.txt": "a03895478f8fe8fe07977b8a6587275b16e52fe3dc98a05700de722614d2258f",
+      "requirements-ui.txt": "026b45e3b8d3c5c7fb9820db54e1189c6e1437e28949443626eeed07012f5464",
+      "requirements-dev.txt": "8636f9ab1a075be9f3039e2a6471837259c4f36b625bcaf7a3d9a1edd2419c6d",
+      "requirements.txt": "d93a65d3961f404d70c0ef1882e28e813d48f2350235c904fab0a2e7d467270c"
+    }
+  },
+  "regression": {
+    "tests": 760,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 760,
+    "time_seconds": 49.221,
+    "baseline": 721,
+    "added": 39,
+    "removed": 0,
+    "deselected": 0,
+    "external_network_attempts": 0,
+    "protected_assets_verified": true,
+    "initial_attempt": {
+      "tests": 757,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 756,
+      "time_seconds": 48.419
+    },
+    "initial_failure_cause": "Overly narrow syntactic question guard rejected existing declarative user-input-needed routing fixture. Added general declarative request syntax and focused control; existing assertions/data unchanged.",
+    "retry_justification": "Coordinator syntax compatibility correction, then independent source review uncertainty-provenance correction; original failed and successful runs retained, no test/rubric weakening."
+  },
+  "development": {
+    "before": 6,
+    "after": 6,
+    "cases": 28,
+    "prompt_used": false
+  },
+  "held_out": {
+    "rubric_passed": 1,
+    "cases": 12,
+    "valid": 12,
+    "tuned_after_results": false
+  },
+  "matrix": {
+    "jobs": 22,
+    "passed": 22,
+    "system_expectations": 144,
+    "system_passed": 144
+  },
+  "workflows": {
+    "cases": 19,
+    "matched": 19,
+    "reroutes": 1,
+    "revisions": 4,
+    "label": "SCRIPTED/MOCK; no live inference"
+  },
+  "gate_results_precommit": [
+    {
+      "id": "G01",
+      "name": "Phase 1 checkpoint/evidence verified",
+      "status": "PASS",
+      "expected_acceptance": "Phase 1 checkpoint/evidence verified",
+      "observed": "196 entries/hash/size and all 16 historical gates verified.",
+      "evidence": [
+        "phase1-evidence-verification.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G02",
+      "name": "Phase 1 published/remote verified",
+      "status": "PASS",
+      "expected_acceptance": "Phase 1 published/remote verified",
+      "observed": "Normal push; exact checkpoint remote SHA verified; other refs unchanged.",
+      "evidence": [
+        "phase1-publication.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G03",
+      "name": "Original workspace preserved",
+      "status": "PASS",
+      "expected_acceptance": "Original workspace preserved",
+      "observed": "Original tracked/untracked contents, HEAD/status and local SYS09 unit hash preserved.",
+      "evidence": [
+        "source-hash-delta.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G04",
+      "name": "Coordinator architecture audited",
+      "status": "PASS",
+      "expected_acceptance": "Coordinator architecture audited",
+      "observed": "Baseline lifecycle and LLM/Python/policy/resource boundaries traced before edits; formal write-up curates inspected source.",
+      "evidence": [
+        "coordinator-architecture.md"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G05",
+      "name": "Historical failures investigated",
+      "status": "PASS",
+      "expected_acceptance": "Historical failures investigated",
+      "observed": "Exact SYS09 public outputs and derivative SYS16 investigated; evidence limits explicit.",
+      "evidence": [
+        "failure-catalog.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G06",
+      "name": "Before-change evidence",
+      "status": "PASS",
+      "expected_acceptance": "Before-change evidence",
+      "observed": "177 existing tests pass, dev 6/28, 18 expected new-test failures/14 passes before source changes.",
+      "evidence": [
+        "before-change-results.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G07",
+      "name": "SYS09 verifiable contract scope",
+      "status": "PASS",
+      "expected_acceptance": "SYS09 verifiable contract scope",
+      "observed": "Exact failed outputs remain rejected; inherited hints preserved; opt-in/promoted budget graph gaps covered offline. Original live success not claimed.",
+      "evidence": [
+        "root-cause-analysis.md"
+      ],
+      "remaining_limitations": "Live model acceptance remains pending; see report."
+    },
+    {
+      "id": "G08",
+      "name": "SYS16 verifiable contract scope",
+      "status": "PASS",
+      "expected_acceptance": "SYS16 verifiable contract scope",
+      "observed": "Latest typed budget incl. zero/facts and invalid WAITING tested synthetically; original Gemini raw output unavailable.",
+      "evidence": [
+        "targeted-compatibility.xml"
+      ],
+      "remaining_limitations": "Live model acceptance remains pending; see report."
+    },
+    {
+      "id": "G09",
+      "name": "Clarification/guided assumptions",
+      "status": "PASS",
+      "expected_acceptance": "Clarification/guided assumptions",
+      "observed": "Proceed/conditional/critical question, supplied facts and invalid placeholders covered; syntactic guards are not semantic judges.",
+      "evidence": [
+        "test-coverage-matrix.md"
+      ],
+      "remaining_limitations": "Live model acceptance remains pending; see report."
+    },
+    {
+      "id": "G10",
+      "name": "Bounded repair/termination",
+      "status": "PASS",
+      "expected_acceptance": "Bounded repair/termination",
+      "observed": "One repair, malformed/missing/semantic failures, resource caps and meaningful safe PARTIAL covered.",
+      "evidence": [
+        "07-regression-tests.log"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G11",
+      "name": "Meaningful regression coverage",
+      "status": "PASS",
+      "expected_acceptance": "Meaningful regression coverage",
+      "observed": "39 new collected cases/24 test functions; existing tests/assertions unchanged.",
+      "evidence": [
+        "new-test-inventory.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G12",
+      "name": "Development comparison",
+      "status": "PASS",
+      "expected_acceptance": "Development comparison",
+      "observed": "6/28→6/28 raw Mock; identical analyses/scores; guided-v2 separately identified, prompt_used=false.",
+      "evidence": [
+        "development-before-after.json"
+      ],
+      "remaining_limitations": "Live model acceptance remains pending; see report."
+    },
+    {
+      "id": "G13",
+      "name": "Held-out preserved/final verification",
+      "status": "PASS",
+      "expected_acceptance": "Held-out preserved/final verification",
+      "observed": "12/12 valid, 1/12 rubric; same historical aggregate. Implementation frozen before run; no tuning afterward.",
+      "evidence": [
+        "held-out-results.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G14",
+      "name": "Integrated Mock workflows",
+      "status": "PASS",
+      "expected_acceptance": "Integrated Mock workflows",
+      "observed": "19/19 outcomes; 1 reroute/4 revisions; five-role SCRIPTED trace; not live quality.",
+      "evidence": [
+        "workflow-verification.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G15",
+      "name": "Full offline regression",
+      "status": "PASS",
+      "expected_acceptance": "Full offline regression",
+      "observed": "760 collected/passed, 0 fail/errors/skips/deselections; +39, no removals.",
+      "evidence": [
+        "full-regression-summary.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G16",
+      "name": "Complete offline matrix",
+      "status": "PASS",
+      "expected_acceptance": "Complete offline matrix",
+      "observed": "22/22 jobs and 144/144 system expectations; all nine mechanism/resource totals unchanged.",
+      "evidence": [
+        "matrix-summary.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G17",
+      "name": "Protected/historical assets",
+      "status": "PASS",
+      "expected_acceptance": "Protected/historical assets",
+      "observed": "67 frozen files, prior prompt/dataset/scoring/evidence/report hashes and Phase 1 evidence preserved.",
+      "evidence": [
+        "protected-assets-verification.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G18",
+      "name": "Security/dependency/scope",
+      "status": "PASS",
+      "expected_acceptance": "Security/dependency/scope",
+      "observed": "Local credential scan PASS, pip check PASS, only authorized paths; no new dependencies.",
+      "evidence": [
+        "security-audit.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G19",
+      "name": "Zero external calls/attempts",
+      "status": "PASS",
+      "expected_acceptance": "Zero external calls/attempts",
+      "observed": "No LLM/tool API; guarded offline runs including failures show zero external attempts. Git fetch/push explicitly authorized.",
+      "evidence": [
+        "network-accounting.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G20",
+      "name": "Docs/journal/manifest",
+      "status": "PASS",
+      "expected_acceptance": "Docs/journal/manifest",
+      "observed": "Reports, original-task tracker updates, journal and sealed evidence manifest; final seal verifies all entries.",
+      "evidence": [
+        "evidence-manifest.json"
+      ],
+      "remaining_limitations": null
+    },
+    {
+      "id": "G21",
+      "name": "Exact candidate clean checkout",
+      "status": "BLOCKED",
+      "expected_acceptance": "Exact candidate clean checkout",
+      "observed": "Required after local checkpoint; authoritative final status recorded externally after exact-commit verification.",
+      "evidence": [
+        "clean-checkout-summary.json"
+      ],
+      "remaining_limitations": "Pending exact-commit post-checkpoint verification at this precommit snapshot."
+    }
+  ],
+  "changes": [
+    {
+      "path": "marketing_team/coordinator.py",
+      "status": "NEW",
+      "reason": "Pure Coordinator current-context checks, safe allowlisted repair hints and versioned prompt selector."
+    },
+    {
+      "path": "marketing_team/prompts/coordinator_guided_v2.txt",
+      "status": "NEW",
+      "reason": "Guided-assumption successor supplement; frozen ANALYZE unchanged."
+    },
+    {
+      "path": "marketing_team/models.py",
+      "status": "MODIFIED",
+      "reason": "Coordinator actionable-question semantic invariant/helper; JSON fields unchanged."
+    },
+    {
+      "path": "marketing_team/providers.py",
+      "status": "MODIFIED",
+      "reason": "Coordinator context checks inside one repair and effective graph closure for budget order; specialists unchanged."
+    },
+    {
+      "path": "marketing_team/engine.py",
+      "status": "MODIFIED",
+      "reason": "Activate versioned instructions; execution opt-in context; guard boundaries, post-promotion reviews and WAITING postcondition."
+    },
+    {
+      "path": "evaluation/coordinator.py",
+      "status": "MODIFIED",
+      "reason": "Separate --prompt guided-v2 option; current/baseline/scoring/Mock unchanged."
+    },
+    {
+      "path": "tests/test_coordinator_guided_reliability.py",
+      "status": "NEW",
+      "reason": "39 general synthetic/labelled historical cases; no benchmark IDs in production routing."
+    },
+    {
+      "path": "tests/fixtures/coordinator/historical-budget-dependency.json",
+      "status": "NEW",
+      "reason": "Public-only derivative of two exact local failed outputs with source hash; no private envelopes."
+    },
+    {
+      "path": "docs/final-integration/PHASE_02_COORDINATOR.md",
+      "status": "NEW",
+      "reason": "Phase 2 technical report and evidence boundaries."
+    },
+    {
+      "path": "docs/final-integration/PHASE_02_MANIFEST.json",
+      "status": "NEW",
+      "reason": "Curated precommit verification identities and external postcommit references."
+    },
+    {
+      "path": "docs/final-integration/README.md",
+      "status": "MODIFIED",
+      "reason": "Append Phase 2 navigation/status references, preserve Phase 1 text."
+    },
+    {
+      "path": "docs/final-integration/MASTER_TASK_TRACKER.md",
+      "status": "MODIFIED",
+      "reason": "Append implementation/offline/live/B01 acceptance separation; preserve original 19 tasks."
+    },
+    {
+      "path": "docs/final-integration/DECISION_LOG.md",
+      "status": "MODIFIED",
+      "reason": "Append root-cause/design/compatibility/publication decisions."
+    },
+    {
+      "path": "docs/final-integration/KNOWN_ISSUES.md",
+      "status": "MODIFIED",
+      "reason": "Append verified contract improvements and remaining semantic/live/original-evidence limits."
+    }
+  ],
+  "external_api_calls": 0,
+  "offline_external_attempts": 0,
+  "live_plan": "NOT_EXECUTED; budget proposal only",
+  "source_hash_reference": "source-hash-delta.json",
+  "frozen_hash_reference": "protected-assets-verification.json",
+  "evidence": {
+    "root": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-02/20261215T105429+0700",
+    "journal": "execution-journal.jsonl",
+    "manifest": "evidence-manifest.json",
+    "final_result": "phase-result.json",
+    "exact_candidate_checkout": "clean-checkout-summary.json",
+    "verified_remote_commit": "git-publication-verification.json"
+  },
+  "commands_executed": {
+    "baseline_targeted": "python scripts/offline_validate.py pytest tests/test_coordinator_reliability.py tests/test_role_decision_repair_pipeline.py tests/test_coordinator_evaluation.py tests/test_core_reliability.py -q",
+    "regression": "python scripts/offline_validate.py pytest -q --junitxml=<new-evidence-path>",
+    "matrix": "python scripts/run_offline_matrix.py --output <new-directory>",
+    "dev": "python scripts/offline_validate.py module evaluation.coordinator --provider mock --split dev --prompt current --output <new-directory>",
+    "held_out": "python scripts/offline_validate.py module evaluation.coordinator --provider mock --split held_out --prompt current --output <new-directory>",
+    "complete_actual_commands": "execution-journal.jsonl"
+  },
+  "limitations": [
+    "No live model/prompt quality verified.",
+    "Syntactic questions/exact fact-name matching do not solve semantic relevance, aliases or arbitrary free-text context.",
+    "Original Gemini raw artifacts absent; SYS16 reproduction synthetic.",
+    "Fresh install/report rebuild/human evaluation deferred.",
+    "Initial full regression compatibility failure preserved and corrected without altering existing tests."
+  ]
+}

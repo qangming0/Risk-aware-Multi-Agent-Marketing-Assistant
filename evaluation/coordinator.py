@@ -25,6 +25,9 @@ BASELINE_PROMPT = Path(__file__).with_name('prompts') / 'coordinator_v040.txt'
 
 
 def prompt_text(name):
+    if name == 'guided-v2':
+        from marketing_team.coordinator import coordinator_instructions
+        return coordinator_instructions('guided-v2').strip()
     return BASELINE_PROMPT.read_text(encoding='utf-8').strip() if name == 'baseline' else ANALYZE.strip()
 
 
@@ -205,7 +208,7 @@ def main(argv=None):
                         help='live uses LLM_PROVIDER (OpenAI by default); explicit names override the environment')
     parser.add_argument('--dataset', type=Path, default=DEFAULT_DATASET)
     parser.add_argument('--split', choices=['dev','held_out','all'], default='dev')
-    parser.add_argument('--prompt', choices=['baseline','current'], default='current')
+    parser.add_argument('--prompt', choices=['baseline','current','guided-v2'], default='current')
     parser.add_argument('--limit', type=positive)
     parser.add_argument('--max-live-cases', type=positive, default=3)
     parser.add_argument('--max-api-calls', type=positive, default=6)

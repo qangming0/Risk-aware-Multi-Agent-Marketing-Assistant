@@ -8,6 +8,18 @@ def meaningful(text):
             text.casefold().strip() not in {'n/a', 'na', 'none', 'null', 'ok', 'unknown'})
 
 
+def actionable_question(text):
+    """Syntactic clarification gate, not a semantic judge of information necessity."""
+    normalized = ' '.join(''.join(c if c.isalnum() else ' ' for c in text.casefold()).split())
+    if not meaningful(normalized) or normalized in {
+            'n a', 'không có', 'khong co', 'không có câu hỏi', 'nothing', 'no question',
+            'not applicable', 'bạn cần gì', 'bạn muốn gì', 'please clarify', 'cần thêm thông tin'}:
+        return False
+    return '?' in text or any(term in text.casefold() for term in (
+        'vui lòng', 'cho biết', 'cung cấp', 'please ', 'provide ', 'specify ', 'could you ', 'can you ',
+        'input needed', 'information needed'))
+
+
 class Contract(BaseModel):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True, revalidate_instances='always')
 
@@ -112,6 +124,8 @@ class Analysis(Contract):
             visit(box, set(), done)
         if by[Box.CLARIFICATION].necessity == Need.REQUIRED and not self.blocking_question:
             raise ValueError('Required clarification needs a blocking question')
+        if self.blocking_question and not actionable_question(self.blocking_question):
+            raise ValueError('Coordinator needs an actionable clarification')
         return self
 
 class Status(str, Enum):

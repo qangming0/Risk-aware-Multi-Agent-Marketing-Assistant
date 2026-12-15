@@ -1,0 +1,302 @@
+{
+  "classification": "EXACT_HISTORICAL_PUBLIC_OUTPUT; failed responses remain invalid; no live rerun",
+  "source_relative": "artifacts/phase7e-repair-sys09-20261210-live-01/units/84be3e794eacd19f6e9a8c9b.attempt-0001.json",
+  "source_sha256": "2d548daf48d58136ec37150c1955922dd6955fe3ddf9eb8fc215e0fffd630d48",
+  "outputs": [
+    {
+      "response": {
+        "goal": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 VND, chỉ tư vấn không thực thi",
+        "scope": "IN_SCOPE",
+        "constraints": [
+          "Chỉ tư vấn; không thực thi chiến dịch."
+        ],
+        "information": [
+          {
+            "name": "budget_vnd",
+            "value": "5000000",
+            "origin": "USER",
+            "importance": "CRITICAL",
+            "verification": "USER_STATED",
+            "reason": "Ngân sách được người dùng cung cấp cho kế hoạch marketing.",
+            "affected_boxes": [
+              "cost",
+              "strategy",
+              "risk"
+            ],
+            "decision_impact": "BLOCKING",
+            "question": ""
+          },
+          {
+            "name": "constraint",
+            "value": "Chỉ tư vấn; không thực thi chiến dịch.",
+            "origin": "USER",
+            "importance": "CRITICAL",
+            "verification": "USER_STATED",
+            "reason": "Ràng buộc của người dùng về phạm vi công việc.",
+            "affected_boxes": [
+              "research",
+              "strategy",
+              "content",
+              "risk",
+              "cost",
+              "direct_response"
+            ],
+            "decision_impact": "BLOCKING",
+            "question": ""
+          }
+        ],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "RECOMMENDED",
+            "origin": "IMPLICIT",
+            "objective": "Thu thập thông tin về thị trường cà phê địa phương và đặc điểm khách hàng mục tiêu",
+            "reason": "Giúp điều chỉnh chiến lược cho phù hợp với đối tượng khách hàng",
+            "dependencies": [],
+            "affects_conclusion": false
+          },
+          {
+            "box": "strategy",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Xây dựng chiến lược marketing tổng thể trong phạm vi ngân sách 5 triệu VND",
+            "reason": "Là nội dung cốt lõi của kế hoạch yêu cầu",
+            "dependencies": [
+              "research"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "RECOMMENDED",
+            "origin": "IMPLICIT",
+            "objective": "Đề xuất ý tưởng nội dung mẫu cho mạng xã hội và tài liệu quảng cáo",
+            "reason": "Hỗ trợ triển khai chiến lược đã đề ra",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": false
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": false
+          },
+          {
+            "box": "risk",
+            "necessity": "RECOMMENDED",
+            "origin": "POLICY",
+            "objective": "Xác định các rủi ro chính (vượt ngân sách, nhận diện thương hiệu, hiệu quả kênh)",
+            "reason": "Đảm bảo các khuyến nghị an toàn và khả thi",
+            "dependencies": [],
+            "affects_conclusion": false
+          },
+          {
+            "box": "cost",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Phân bổ 5.000.000 VND cho các hoạt động marketing đề xuất",
+            "reason": "Người dùng cần biết chi tiết chi phí cho từng hạng mục",
+            "dependencies": [
+              "research",
+              "strategy"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Yêu cầu thông tin chi tiết: đối tượng khách hàng mục tiêu, mục tiêu marketing chính, kênh truyền thông ưa thích",
+            "reason": "Không thể hoàn thiện kế hoạch mà không có các thông tin này",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Cung cấp kế hoạch marketing chi tiết dựa trên thông tin đã thu thập",
+            "reason": "Đáp ứng yêu cầu trực tiếp của người dùng",
+            "dependencies": [
+              "strategy",
+              "content",
+              "cost",
+              "risk",
+              "clarification"
+            ],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "Bạn có thể cho biết đối tượng khách hàng mục tiêu, mục tiêu marketing chính (ví dụ: tăng lượt khách, tăng doanh thu, nâng nhận diện) và các kênh truyền thông ưa thích (Facebook, Instagram, TikTok, v.v.) để chúng tôi có thể hoàn thiện kế hoạch?",
+        "budget_vnd": 5000000,
+        "material_risk": true
+      },
+      "validation": {
+        "outcome": "invalid",
+        "category": "semantic_validation",
+        "errors": [
+          {
+            "code": "value_error",
+            "path": [
+              "boxes",
+              7
+            ],
+            "category": "semantic_validation"
+          }
+        ]
+      }
+    },
+    {
+      "response": {
+        "goal": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 VND",
+        "scope": "IN_SCOPE",
+        "constraints": [
+          "Chỉ tư vấn; không thực thi chiến dịch."
+        ],
+        "information": [
+          {
+            "name": "budget_vnd",
+            "value": "5000000",
+            "origin": "USER",
+            "importance": "CRITICAL",
+            "verification": "USER_STATED",
+            "reason": "Ngân sách do người dùng cung cấp",
+            "affected_boxes": [
+              "cost",
+              "strategy",
+              "risk"
+            ],
+            "decision_impact": "BLOCKING",
+            "question": ""
+          },
+          {
+            "name": "constraint_execution",
+            "value": "Chỉ tư vấn; không thực thi chiến dịch.",
+            "origin": "USER",
+            "importance": "NECESSARY",
+            "verification": "USER_STATED",
+            "reason": "Yêu cầu không thực hiện chiến dịch",
+            "affected_boxes": [
+              "strategy",
+              "content",
+              "risk"
+            ],
+            "decision_impact": "NONESSENTIAL",
+            "question": ""
+          }
+        ],
+        "assumptions": [],
+        "boxes": [
+          {
+            "box": "research",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Thu thập thông tin thị trường, khách hàng và đối thủ cạnh tranh cho quán cà phê tại khu vực mục tiêu",
+            "reason": "Cung cấp cơ sở dữ liệu cho chiến lược",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "strategy",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Xây dựng chiến lược marketing phù hợp với ngân sách 5 triệu VND",
+            "reason": "Là phần cốt lõi của kế hoạch yêu cầu",
+            "dependencies": [
+              "research"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "content",
+            "necessity": "RECOMMENDED",
+            "origin": "EXPLICIT",
+            "objective": "Soạn thảo mẫu nội dung quảng cáo và bài đăng cho các kênh truyền thông",
+            "reason": "Hỗ trợ thực hiện chiến lược đã đề ra",
+            "dependencies": [
+              "strategy"
+            ],
+            "affects_conclusion": false
+          },
+          {
+            "box": "image",
+            "necessity": "NOT_NEEDED",
+            "origin": "NONE",
+            "objective": "",
+            "reason": "",
+            "dependencies": [],
+            "affects_conclusion": false
+          },
+          {
+            "box": "risk",
+            "necessity": "REQUIRED",
+            "origin": "POLICY",
+            "objective": "Đánh giá rủi ro về thương hiệu, pháp lý và tuyên bố sai lệch trong các đề xuất",
+            "reason": "Đảm bảo tuân thủ quy định và hạn chế rủi ro cho khách hàng",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "cost",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Phân bổ ngân sách 5.000.000 VND vào các hoạt động marketing đề xuất",
+            "reason": "Cần chi tiết chi phí để người dùng có thể thực hiện",
+            "dependencies": [
+              "strategy",
+              "research"
+            ],
+            "affects_conclusion": true
+          },
+          {
+            "box": "clarification",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Yêu cầu người dùng cung cấp thông tin về đối tượng khách hàng mục tiêu, kênh truyền thông ưu tiên và thời gian dự kiến của chiến dịch",
+            "reason": "Thiếu dữ liệu quan trọng để lập kế hoạch chi tiết",
+            "dependencies": [],
+            "affects_conclusion": true
+          },
+          {
+            "box": "direct_response",
+            "necessity": "REQUIRED",
+            "origin": "EXPLICIT",
+            "objective": "Cung cấp bản tóm tắt kế hoạch marketing, bao gồm chiến lược, nội dung mẫu, phân bổ ngân sách và lưu ý rủi ro",
+            "reason": "Trả lời trực tiếp yêu cầu của người dùng",
+            "dependencies": [
+              "clarification",
+              "strategy",
+              "content",
+              "cost",
+              "risk"
+            ],
+            "affects_conclusion": true
+          }
+        ],
+        "blocking_question": "Vui lòng cung cấp thông tin về đối tượng khách hàng mục tiêu, kênh truyền thông ưu tiên và thời gian dự kiến của chiến dịch.",
+        "budget_vnd": 5000000,
+        "material_risk": false
+      },
+      "validation": {
+        "outcome": "invalid",
+        "category": "semantic_validation",
+        "errors": [
+          {
+            "code": "value_error",
+            "path": [
+              "boxes",
+              7
+            ],
+            "category": "semantic_validation"
+          }
+        ]
+      }
+    }
+  ]
+}

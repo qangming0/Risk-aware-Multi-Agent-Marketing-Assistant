@@ -7,16 +7,18 @@ from pydantic import BaseModel
 from .models import *
 from .policy import clean, redact, allowed, assess_request, LIMITS
 from .agents import ANALYZE, ROLES, mock_analysis, mock_result
-from .providers import MockProvider, CallBudgetExceeded
+from .providers import MockProvider, CallBudgetExceeded, conflicts_with_budget_review
+from .coordinator import coordinator_instructions, validate_coordinator_context
 from .runtime import ExecutionPolicy, ExecutionContext, ExecutionControls
 from .resources import ResourceLedger
 
 
 class Engine:
-    def __init__(self, provider=None, artifact_dir='artifacts', include_recommended=False, limits=None, policy=None, controls=None):
+    def __init__(self, provider=None, artifact_dir='artifacts', include_recommended=False, limits=None, policy=None, controls=None, coordinator_prompt='guided-v2'):
         self.provider = provider or MockProvider()
         self.artifact_dir = Path(artifact_dir)
         self.include_recommended = include_recommended
+        self.coordinator_instructions = coordinator_instructions(coordinator_prompt)
         self._logical_calls = 0
         self.policy = ExecutionPolicy.model_validate(policy or {})
         if set(limits or {}) - set(LIMITS):
@@ -102,11 +104,6 @@ class Engine:
             self.promote(a, Box.CLARIFICATION, a.blocking_question, objective=a.blocking_question)
         if a.material_risk:
             self.promote(a, Box.RISK, 'Đánh giá rủi ro của mục tiêu: ' + a.goal)
-        strategy_active = by[Box.STRATEGY].necessity == Need.REQUIRED or (
-            self.include_recommended and by[Box.STRATEGY].necessity == Need.RECOMMENDED)
-        if a.budget_vnd is not None and strategy_active:
-            for box in (Box.COST, Box.RISK):
-                self.promote(a, box, 'Đánh giá phương án ngân sách: ' + a.goal, [Box.STRATEGY])
         changed = True
         while changed:
             changed = False
@@ -116,6 +113,12 @@ class Engine:
                         if by[dep].necessity != Need.REQUIRED:
                             self.promote(a, dep, 'Cung cấp đầu vào cho: ' + row.objective)
                             changed = True
+        # Dependency promotion may activate Strategy even when it was not initially selected.
+        strategy_active = by[Box.STRATEGY].necessity == Need.REQUIRED or (
+            self.include_recommended and by[Box.STRATEGY].necessity == Need.RECOMMENDED)
+        if a.budget_vnd is not None and strategy_active:
+            for box in (Box.COST, Box.RISK):
+                self.promote(a, box, 'Đánh giá phương án ngân sách: ' + a.goal, [Box.STRATEGY])
         if any(r.necessity == Need.REQUIRED or self.include_recommended and r.necessity == Need.RECOMMENDED
                for r in a.boxes if r.box not in (Box.DIRECT, Box.CLARIFICATION)):
             by[Box.DIRECT].necessity = Need.NOT_NEEDED
@@ -212,6 +215,10 @@ class Engine:
         finally:
             s = self._active_state
             if s is not None:
+                if s.outcome == 'WAITING' and not actionable_question(s.response):
+                    s.outcome = 'PARTIAL'
+                    s.response = 'Chưa có câu hỏi làm rõ hợp lệ. Kết quả còn thiếu thông tin và chưa được duyệt.'
+                    self.event(s, 'INVALID_CLARIFICATION', 'coordinator')
                 if time.monotonic() - self.ledger.started >= self.controls.deadline_seconds:
                     self.ledger.termination = 'deadline'
                     if s.outcome == 'COMPLETE':
@@ -245,13 +252,17 @@ class Engine:
             self.event(s, 'ANALYZE', 'coordinator')
             payload = {'query': permitted, 'history': s.history,
                        'previous_analysis': previous.analysis.model_dump(mode='json') if previous and previous.analysis else None}
+            payload['execution_options'] = {'include_recommended': self.include_recommended}
             if context.facts or context.constraints or context.budget_vnd is not None:
                 payload['user_context'] = clean(context.model_dump(exclude={'evidence'}))
             if s.mode == 'mock':
                 self.ledger.logical_call(payload)
                 s.analysis = self.validated(Analysis, mock_analysis(permitted, history))
             else:
-                s.analysis = self.structured(ANALYZE, payload, Analysis)
+                s.analysis = self.structured(self.coordinator_instructions, payload, Analysis)
+            validate_coordinator_context(s.analysis, payload)
+            if conflicts_with_budget_review(s.analysis, payload):
+                raise ValueError('Budget review dependency cycle')
             if s.analysis.scope == 'OUT_OF_SCOPE':
                 s.outcome, s.response = 'BLOCKED', 'Yêu cầu nằm ngoài phạm vi tư vấn marketing quán cà phê.'
                 self.event(s, 'POLICY_BLOCK')
@@ -377,7 +388,7 @@ class Engine:
         if result.reassessment_required:
             if s.mode == 'mock' or not self.count(s, 'reassess'):
                 raise ValueError('Semantic reassessment unavailable or exhausted')
-            reassessed = self.structured(ANALYZE + ' Reassess this specific feedback without changing the user goal or budget.',
+            reassessed = self.structured(self.coordinator_instructions + ' Reassess this specific feedback without changing the user goal or budget.',
                                         {'query': assess_request(s.query)[0], 'analysis': candidate.model_dump(mode='json'),
                                          'requester': agent, 'affected_tasks': [b.value for b in group],
                                          'feedback': result.model_dump(mode='json')}, Analysis)

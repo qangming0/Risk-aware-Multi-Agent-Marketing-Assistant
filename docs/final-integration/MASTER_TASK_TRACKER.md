@@ -40,3 +40,18 @@ Original acceptance criteria supplied by user during this execution; condensed f
 | A03 Final review | NOT_EXECUTED_THIS_PHASE | Read near-final PDF and issue review findings |
 
 Overall project remains incomplete. Full live collaboration, public search, independent human evaluation and submission-ready report remain unresolved.
+
+## Phase 2 verification update — 20261215T105429+0700
+
+Original acceptance criteria and historical progress above remain unchanged.
+
+| Checkpoint | Newly observed state | Remaining original acceptance |
+|---|---|---|
+| Phase 1 publication | VERIFIED_REMOTE at `359cf124c293fdb42769d7a4f86a04cf8883dc44` | Published only integration branch; main/member refs unchanged |
+| B01 implementation | COMPLETE within documented offline contract scope | LLM semantic intent/question necessity and raw text context still require real evidence |
+| B01 offline verification | 760 tests, 22/22 matrix jobs, 144/144 system expectations, 19/19 scripted workflows | Exact-candidate G21 and publication status recorded after commit in external phase-result.json |
+| B01 live verification | LIVE_VERIFICATION_PENDING | Authorized raw Analysis/repair/delegation evidence; original SYS09/SYS16 scope not claimed resolved live |
+| B01 final original deliverable | NOT COMPLETE | Regression success does not replace required live evidence |
+| B02 / Phase 3 | NOT_EXECUTED | Begin only from accepted published candidate after G21 passes |
+
+Protected originals, independent human ratings, external tools, final UI acceptance, fresh install and final report remain assigned to their original later tasks.

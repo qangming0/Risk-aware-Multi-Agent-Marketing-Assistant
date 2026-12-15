@@ -32,3 +32,9 @@ None of these issues was fixed during Phase 1. Historical evidence remains uncha
 - Security audit là local pattern scan và contextual review, không phải bằng chứng loại trừ mọi dạng secret/PII. Không đọc ignored credential files hoặc in secret values.
 
 - Full original task allocation được user bổ sung trong phiên; acceptance criteria được lưu trong original-task-acceptance.json. Báo cáo audit chưa track được giữ tại workspace gốc, không commit/copy vào source baseline.
+
+## Phase 2 — scope of newly verified improvements
+
+Offline contract guards now reject known meaningless clarification, repeat requests for explicitly supplied named blocking facts, and conflicting current typed budget/facts; optional/promoted budget graph checks and post-promotion independent review are covered. 760 tests/22 jobs/19 scripted workflows pass before candidate checkout. These facts do not retroactively resolve historical live failures.
+
+Still unresolved: semantic excessive clarification, arbitrary latest free-text budget/constraint interpretation, stale free-text assumption relevance, aliases, question specificity beyond syntax, live guided-v2 effectiveness, complete live five-role collaboration and public search. SYS16 original raw Gemini Analysis is missing; exact cause of its displayed “Không có.” cannot be proved from derivatives. B01 LIVE_VERIFICATION_PENDING. Independent human evaluation, original experiment packaging and submission-ready PDF remain later tasks. Fresh dependency installation and optional report-build package gaps unchanged. Final candidate clean-checkout/publication verdict is external postcommit evidence.

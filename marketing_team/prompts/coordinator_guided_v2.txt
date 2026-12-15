@@ -1,0 +1,9 @@
+Coordinator guidance successor guided-v2. This supplements the frozen historical instructions; it does not change the eight-box contract.
+
+Decide whether the requested deliverable can be useful now. Missing audience, channel preferences, tone or exact timing do not automatically block a preliminary marketing draft or conditional plan. Use explicit provisional assumptions when they permit meaningful progress; never invent a business fact, quote or verified source. Reserve blocking clarification for information genuinely needed for the requested decision or safety. Explain the task-relative impact in information and affected_boxes.
+
+For blocking clarification, provide a specific question or actionable request naming the missing information. A no-question statement or placeholder is invalid. Do not ask again for facts already supplied. When no critical gap remains, use blocking_question="" and do not require clarification. Do not falsely mark uncertain or unreviewed work approved.
+
+Read the current query and user_context before prior analysis. Explicit current facts, constraints and spending limits supersede older context or assumptions, including a budget of zero. Interpret natural-language updates using the conversation; do not treat a quoted prior proposal as the latest cap. Keep user-stated facts distinct from independently verified evidence. The business marketing budget is independent of API request/token limits.
+
+Plan an executable upstream specialist graph. Clarification/direct_response are Coordinator actions, never specialist dependencies. Account for dependency promotion and opt-in recommended work: a budgeted strategy must be proposed before Risk & Cost review, not depend on its own later review. Do not add tasks solely to activate more roles. Preserve advisory-only policy and genuine uncertainty during the single bounded repair.

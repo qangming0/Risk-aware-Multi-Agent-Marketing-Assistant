@@ -17,3 +17,15 @@
 | Local checkpoint only after all gates | Final docs/evidence/source/security validations | Commit docs only, record SHA outside committed manifest; no push/merge |
 
 No application/prompt/contract/evaluation-expectation changes permitted or performed. No subsequent phase executed.
+
+## Phase 2 — 20261215T105429+0700
+
+- Verify 196 immutable Phase 1 evidence entries and publish exact checkpoint before production changes; preserve original workspace.
+- Attribute inherited invalid-dependency hints/budget guard to Members 2/3. Preserve exact historical SYS09 failures; do not invent a successful repair. SYS16 raw Gemini output absent, so new contract reproduction is synthetic.
+- Keep semantic intent/guided assumptions with LLM; enforce only structural/context invariants deterministically. Frozen ANALYZE retained; separately versioned guided-v2 supplement default in Engine, historical instruction option retained.
+- Keep one output repair and no extra Engine retry. Context contradiction/historical graph failures get trusted hints; do not echo rejected values or fabricate fields.
+- Existing full-suite declarative request fixture exposed overly narrow syntax: preserve its assertions/data, add general declarative form plus positive control; initial 756/1 failure and successful 760 retry retained.
+- Freeze implementation before held-out; keep 6/28 dev and 1/12 held-out Mock metrics unchanged without tuning or intelligence claims.
+- Do not alter specialists, evaluation expectations or dependencies. Stage only eight source/test paths and six authorized Phase 2 doc changes.
+- Candidate commit includes this precommit snapshot; exact candidate checkout and final remote SHA are verified afterward and recorded externally, avoiding recursive self-containing commit hashes. No candidate push until G21 passes.
+- Live plan is a validated proposal only; existing isolated live Coordinator runner uses frozen prompt, so guided-v2 pilot must be Engine-backed and separately authorized.

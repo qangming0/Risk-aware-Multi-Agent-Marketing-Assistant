@@ -6,6 +6,7 @@ from pathlib import Path
 from pydantic import ValidationError
 from .policy import clean, redact
 from .models import Analysis, AgentResult, AGENTS, Box, Need, ResearchPlan
+from .coordinator import CONTEXT_REPAIR, validate_coordinator_context
 
 BUDGET_ORDER = ('For a budgeted strategy, cost and risk review must follow strategy. '
                 'Strategy cannot depend directly or indirectly on cost or risk. '
@@ -17,7 +18,15 @@ def conflicts_with_budget_review(analysis, payload):
     if budget is None and analysis.budget_vnd is None:
         return False
     rows = {r.box: r for r in analysis.boxes}
-    if rows[Box.STRATEGY].necessity != Need.REQUIRED:
+    active = {r.box for r in analysis.boxes if r.necessity == Need.REQUIRED or
+              (payload.get('execution_options') or {}).get('include_recommended') and r.necessity == Need.RECOMMENDED}
+    pending = list(active)
+    while pending:
+        for dependency in rows[pending.pop()].dependencies:
+            if dependency not in active:
+                active.add(dependency)
+                pending.append(dependency)
+    if Box.STRATEGY not in active:
         return False
     pending = list(rows[Box.STRATEGY].dependencies)
     seen = set()
@@ -380,6 +389,15 @@ def validation_diagnostic(exc, wire_schema):
                 and code == 'value_error'
                 and error.get('msg') == 'Value error, Expected exactly eight unique boxes'):
             diagnostic.update(constraint='eight_unique_boxes', repair_instruction=ANALYSIS_BOX_REPAIR)
+        if wire_schema.get('title') == 'Analysis' and code == 'value_error':
+            message = error.get('msg', '').removeprefix('Value error, ')
+            if message in CONTEXT_REPAIR:
+                constraint, instruction = CONTEXT_REPAIR[message]
+                diagnostic.update(constraint=constraint, repair_instruction=instruction)
+            elif message == 'Cyclic dependency':
+                diagnostic.update(constraint='acyclic_dependencies', repair_instruction=(
+                    'Return an acyclic graph of necessary upstream specialist work. '
+                    'Do not remove genuinely required work merely to pass validation.'))
         errors.append(diagnostic)
     category = ('json_parsing' if 'json_parsing' in categories else 'schema_validation'
                 if 'schema_validation' in categories else 'semantic_validation')
@@ -656,6 +674,9 @@ class LiveProvider:
                     failure_category = 'empty_response'
                     raise ValueError('Missing model content')
                 result = schema.model_validate_json(content, context={'llm':True})
+                if schema is Analysis:
+                    failure_category = 'semantic_validation'
+                    validate_coordinator_context(result, payload)
                 if schema is Analysis and conflicts_with_budget_review(result, payload):
                     failure_category = 'semantic_validation'
                     raise ValueError('Budget review dependency cycle')
@@ -679,6 +700,11 @@ class LiveProvider:
                     record['validation'] = {'outcome':'invalid', 'category':failure_category, 'errors':[
                         {'code':'value_error', 'path':['boxes'], 'category':failure_category,
                          'constraint':'budget_review_order', 'repair_instruction':BUDGET_ORDER}]}
+                elif schema is Analysis and type(exc) is ValueError and str(exc) in CONTEXT_REPAIR:
+                    constraint, instruction = CONTEXT_REPAIR[str(exc)]
+                    record['validation'] = {'outcome':'invalid', 'category':'semantic_validation', 'errors':[
+                        {'code':'value_error', 'path':[], 'category':'semantic_validation',
+                         'constraint':constraint, 'repair_instruction':instruction}]}
                 elif role and failure_category in ('adapter_validation','contextual_validation'):
                     record['validation'] = role_guard_diagnostic(exc, failure_category)
                     if failure_category == 'contextual_validation':
