@@ -32,3 +32,7 @@ Documentation checkpoint SHA và final manifest verification nằm trong `phase-
 ## Phase5A — External tools (20261215T142616+0700)
 
 [Technical report](PHASE_05A_EXTERNAL_TOOLS.md) / [precommit manifest](PHASE_05A_MANIFEST.json). Final candidate/remote/gates and exact approval plan are in external evidence `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-05/phase-05a/20261215T142616+0700`.
+
+## Phase5B — approved Tavily-only pilot
+
+[Phase5B live tool report](PHASE_05B_TAVILY_LIVE.md) / [precommit manifest](PHASE_05B_MANIFEST.json). Final publication/evidence: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-05/phase-05b/20261215T142616+0700-tavily-01`. Phase6A may now prepare offline; Groq requires distinct approval.

@@ -50,3 +50,7 @@ No live intelligence/provider compatibility/search/image or human semantic ratin
 ## Phase5A — External tools (20261215T142616+0700)
 
 Tavily/Groq credentials absent in checked project configuration; no current provider/model/account access confirmed. Source metadata/URL syntax is not truth/freshness/semantic entailment; frozen Research does not propagate adapter update metadata. Semantic prompt injection and Phase4 grounding limitations remain. App direct execution uses per-turn limits, not persistent experiment authorization; use approved controlled runner for pilot.
+
+## Phase5B — approved Tavily-only pilot
+
+All4 Tavily sources lacked publication/update metadata; commercial/self-reported evidence not causal/credible by default. Groq key not recovered (only known synthetic tests); no model/account access or live collaboration verified.

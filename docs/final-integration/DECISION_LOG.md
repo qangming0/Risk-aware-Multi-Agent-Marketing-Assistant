@@ -41,3 +41,7 @@ Keep frozen assets/old assertions and prior evidence immutable. Reuse original g
 ## Phase5A — External tools (20261215T142616+0700)
 
 Reuse shared Tavily adapter and existing persistent quota ledger; deny search redirects and terminal retries, bound returned rows, sanitize known source-key echoes. Small search-only runner enforces exact approval/source/plan/budget/ledger identity; no LLM/images/retries. Preserve all failed probes and old test bytes. Never execute Phase5B from engineering readiness alone; master prompt §22 mandatory approval stop.
+
+## Phase5B — approved Tavily-only pilot
+
+Consume only1 of2 approved search requests because usable source structure observed; retain unknown dates and bounded sanitized responses. Reuse original persistent ledger; no extra source fetch/LLM/image/retry. Preserve credentials only in user local configuration, map to process memory; no .env/database upload.

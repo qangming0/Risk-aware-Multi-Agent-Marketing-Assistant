@@ -178,3 +178,7 @@ Original 19 task criteria above remain unchanged. B03 implementation and demonst
 ## Phase5A — External tools (20261215T142616+0700)
 
 B05 external-tool implementation/offline verification: 925 tests,22/22 matrix,19/19 comparable scripted workflows. Final accepted SHA is postcommit external evidence. B05 remains LIVE_VERIFICATION_PENDING; Phase5B awaits exact user approval. B01–B04 live status unchanged. Phase6/7/9 not executed. Original19 task criteria retained.
+
+## Phase5B — approved Tavily-only pilot
+
+B05 connectivity/source retrieval demonstrated live:1 authorized HTTP200/4 source excerpts,0 LLM/images/retries. Publication dates unknown, credibility/semantics not verified; real-model Research/downstream integration still pending Phase6. B01–B04 live acceptance unchanged. Phase5B documentation own accepted/remote SHA and final evidence: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-05/phase-05b/20261215T142616+0700-tavily-01/final-publication-report.md`. This update supersedes older pre-pilot status within this limited scope.
