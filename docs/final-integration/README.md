@@ -1,0 +1,18 @@
+# Final integration verification
+
+B07.1 — Integration Baseline & Reproducibility Assurance. Execution `20261215T103246+0700`.
+
+Kết quả Phase 1: **COMPLETE**, sau khi đối chiếu đủ G01–G16 trong evidence seal. Đây không phải hoàn tất đồ án.
+
+- [Observed baseline report](PHASE_01_BASELINE.md)
+- [Machine-readable manifest](PHASE_01_MANIFEST.json)
+- [All 19 original tasks](MASTER_TASK_TRACKER.md)
+- [Decisions](DECISION_LOG.md)
+- [Known limitations](KNOWN_ISSUES.md)
+- [Mandatory later-phase protocol](VERIFICATION_PROTOCOL.md)
+
+Source baseline: `3df9c0dd9d7f93a695e950c2afd8935c8aea12f9` từ `origin/feature/member-3-experiments-report`.
+Integration branch: `feature/final-integration`; workspace gốc vẫn ở `feature/coordinator-agent`.
+
+Detailed generated evidence nằm ngoài tracked source: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-01/20261215T103246+0700`. Không commit logs lớn, raw provider artifacts hoặc credentials.
+Documentation checkpoint SHA và final manifest verification nằm trong `phase-result.json` tại đó; SHA source khác SHA checkpoint tài liệu.

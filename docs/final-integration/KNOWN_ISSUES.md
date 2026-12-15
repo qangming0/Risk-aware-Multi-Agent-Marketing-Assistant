@@ -1,0 +1,34 @@
+# Known issues and deferred work
+
+None of these issues was fixed during Phase 1. Historical evidence remains unchanged.
+
+| Issue | Evidence/state | Follow-up |
+|---|---|---|
+| SYS09 Coordinator semantic validation/delegation | Historical boxes[7] semantic-invalid after repair; PARTIAL before specialist delegation | B01 |
+| SYS16 WAITING behavior | Gemini Static/Agentic WAITING without useful question; original draft discusses “Không có.” | B01/C04 |
+| Excessive clarification | First-turn WAITING and insufficient useful output; Mock diagnostic rubric imperfect | B01/C04 |
+| Structured output/repair failures | Specialist/provider schema, validation, context and repair failure records remain | B02 |
+| Creative grounding limitations | Representative regex/claim matching; undeclared image facts, paraphrase/entailment/source quality not established | B03 |
+| Full five-agent live workflow | Not independently demonstrated; caption-only success cannot establish all roles/support/revision | B04 |
+| External public search | Local/simulated sources do not verify Tavily network retrieval | B05 |
+| Original experiment evidence | Tracked summaries/metrics/locks do not contain full original manifests/journals/source snapshots | C02 |
+| Independent human evaluation | Reviewer A and B each have 18 rows, 0 filled score cells; AI ratings separate | C03/B09 |
+| UI current acceptance | Historical Mock screenshots/browser QA exist; Phase 1 UI tests only | B06 |
+| Report submission readiness | 33-page historical PDF draft, final content/format/reference/human data/A03 pending | C05–C07/A03 |
+| Fresh environment and optional pins | No fresh install. Core/dev/UI suitable; report pins differ or packages missing | B07.2/C07 |
+
+- Fresh dependency installation chưa được thử. Dùng lại môi trường hiện có; `pip check` chỉ chứng minh installed-package consistency. Optional `requirements-report.txt` yêu cầu Pillow 11.3.0 nhưng môi trường có 12.3.0; ReportLab, Markdown, PyMuPDF chưa cài. B07.2 phải kiểm môi trường mới; không nâng/hạ dependency trong Phase 1.
+
+- Không kiểm live LLM, public search, image generation hay toàn workflow năm vai trò. Mock/scripted fixtures không chứng minh semantic intelligence hoặc chất lượng marketing.
+
+- Original experiment journals/source snapshots từ máy chạy Groq/Gemini chưa nằm đầy đủ trong tracked repository. Aggregate metrics/curated public derivatives còn nguyên; C02 cần lấy originals, không tái tạo giả. Historical metrics ghi git_head ba356af, không đủ xác định toàn dirty source đã chạy.
+
+- Human Evaluation chưa có điểm độc lập: hai templates, 18 rows/file và 0/198 ô điểm mỗi file. AI ratings không được coi là human ratings.
+
+- PDF 33 trang là review draft; chỉ kiểm readable structure/hash/source metadata. Chưa thực hiện A03 hoặc final visual review, không sửa/xuất lại PDF.
+
+- Raw Coordinator Mock rubric pass rate dev 6/28 (21.43%), held_out 1/12 (8.33%). Ba matrix jobs exit 0 theo runner hiện có; không có all-rubric-pass gate trong runner. Các số này được giữ nguyên, không gọi là quality success.
+
+- Security audit là local pattern scan và contextual review, không phải bằng chứng loại trừ mọi dạng secret/PII. Không đọc ignored credential files hoặc in secret values.
+
+- Full original task allocation được user bổ sung trong phiên; acceptance criteria được lưu trong original-task-acceptance.json. Báo cáo audit chưa track được giữ tại workspace gốc, không commit/copy vào source baseline.

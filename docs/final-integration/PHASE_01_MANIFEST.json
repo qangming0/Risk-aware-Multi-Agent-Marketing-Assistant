@@ -1,0 +1,882 @@
+{
+  "phase_id": "B07.1",
+  "execution_id": "20261215T103246+0700",
+  "timestamp": "2026-12-15T10:43:56.659590+07:00",
+  "selected_baseline_sha": "3df9c0dd9d7f93a695e950c2afd8935c8aea12f9",
+  "source_branch": "origin/feature/member-3-experiments-report",
+  "integration_branch": "feature/final-integration",
+  "original_workspace": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline",
+  "integration_worktree": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311-integration-20261215T103246+0700",
+  "documentation_checkpoint_sha": "Recorded after commit in external phase-result.json; self-containing commit hash cannot be embedded in this committed file.",
+  "environment": {
+    "python": "3.14.7 | packaged by Anaconda, Inc. | (main, Aug 14 2026, 10:21:40) [GCC 14.3.0]",
+    "executable": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+    "prefix": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv",
+    "base_prefix": "/home/minhnq/miniconda3",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "pydantic": "2.14.4",
+      "pytest": "9.2.0",
+      "streamlit": "1.67.0",
+      "Pillow": "12.3.0",
+      "pip": "26.2.1"
+    },
+    "pip_check": "PASS",
+    "requirements": [
+      {
+        "path": "requirements.txt",
+        "content": "pydantic>=2.7,<3\nPillow>=10,<13\n"
+      },
+      {
+        "path": "requirements-dev.txt",
+        "content": "-r requirements.txt\npytest>=8,<10\n"
+      },
+      {
+        "path": "requirements-ui.txt",
+        "content": "-r requirements.txt\nstreamlit>=1.49,<2\n"
+      },
+      {
+        "path": "requirements-report.txt",
+        "content": "# Optional report build; compatible with the application's Streamlit Pillow bound.\nreportlab==4.4.3\nPillow==11.3.0\nMarkdown==3.11.4\nPyMuPDF==2.2\n"
+      },
+      {
+        "path": "requirements-task-c.txt",
+        "content": "-r requirements-dev.txt\n-r requirements-ui.txt\n-r requirements-report.txt\nstreamlit==1.67.0\n"
+      }
+    ],
+    "fresh_dependency_installation": "NOT_TESTED; no package installation/network authorized beyond Git; reuse existing environment",
+    "environment_modified": false,
+    "optional_report_packages": {
+      "reportlab": null,
+      "Markdown": null,
+      "PyMuPDF": null
+    },
+    "optional_report_requirements_satisfied": false,
+    "optional_report_note": "Not needed for offline application regression; pinned Pillow 11.3.0 differs from installed 12.3.0 and report build packages absent. No rebuild requested/performed. Defer fresh installation to B07.2/C07."
+  },
+  "commands_executed": [
+    {
+      "step_id": "P01-S01",
+      "command": "git rev-parse --show-toplevel",
+      "exit_code": 0,
+      "log": [
+        "01-preflight.log"
+      ]
+    },
+    {
+      "step_id": "P01-S01",
+      "command": "git status --short --untracked-files=all",
+      "exit_code": 0,
+      "log": [
+        "01-preflight.log"
+      ]
+    },
+    {
+      "step_id": "P01-S01",
+      "command": "git diff --stat",
+      "exit_code": 0,
+      "log": [
+        "01-preflight.log"
+      ]
+    },
+    {
+      "step_id": "P01-S01",
+      "command": "git diff --cached --stat",
+      "exit_code": 0,
+      "log": [
+        "01-preflight.log"
+      ]
+    },
+    {
+      "step_id": "P01-S01",
+      "command": "git remote -v",
+      "exit_code": 0,
+      "log": [
+        "01-preflight.log"
+      ]
+    },
+    {
+      "step_id": "P01-S01",
+      "command": "git --version",
+      "exit_code": 0,
+      "log": [
+        "01-preflight.log"
+      ]
+    },
+    {
+      "step_id": "P01-S01",
+      "command": "git worktree list --porcelain",
+      "exit_code": 0,
+      "log": [
+        "01-preflight.log"
+      ]
+    },
+    {
+      "step_id": "P01-S01",
+      "command": "git branch -vv",
+      "exit_code": 0,
+      "log": [
+        "01-preflight.log"
+      ]
+    },
+    {
+      "step_id": "P01-S01",
+      "command": "git status --short --ignored",
+      "exit_code": 0,
+      "log": [
+        "01-preflight.log"
+      ]
+    },
+    {
+      "step_id": "P01-S01",
+      "command": "uname -a",
+      "exit_code": 0,
+      "log": [
+        "01-preflight.log"
+      ]
+    },
+    {
+      "step_id": "P01-S01",
+      "command": "python --version",
+      "exit_code": 0,
+      "log": [
+        "01-preflight.log"
+      ]
+    },
+    {
+      "step_id": "P01-S02",
+      "command": "git fetch origin main feature/coordinator-agent feature/member-2-ai-integration feature/member-3-experiments-report",
+      "exit_code": 0,
+      "log": [
+        "02-branch-verification.log"
+      ]
+    },
+    {
+      "step_id": "P01-S02",
+      "command": "git merge-base --is-ancestor origin/main origin/feature/coordinator-agent",
+      "exit_code": 0,
+      "log": [
+        "02-branch-verification.log"
+      ]
+    },
+    {
+      "step_id": "P01-S02",
+      "command": "git merge-base --is-ancestor origin/main origin/feature/member-2-ai-integration",
+      "exit_code": 0,
+      "log": [
+        "02-branch-verification.log"
+      ]
+    },
+    {
+      "step_id": "P01-S02",
+      "command": "git merge-base --is-ancestor origin/main origin/feature/member-3-experiments-report",
+      "exit_code": 0,
+      "log": [
+        "02-branch-verification.log"
+      ]
+    },
+    {
+      "step_id": "P01-S02",
+      "command": "git merge-base --is-ancestor origin/feature/coordinator-agent origin/feature/member-2-ai-integration",
+      "exit_code": 0,
+      "log": [
+        "02-branch-verification.log"
+      ]
+    },
+    {
+      "step_id": "P01-S02",
+      "command": "git merge-base --is-ancestor origin/feature/coordinator-agent origin/feature/member-3-experiments-report",
+      "exit_code": 0,
+      "log": [
+        "02-branch-verification.log"
+      ]
+    },
+    {
+      "step_id": "P01-S02",
+      "command": "git merge-base --is-ancestor origin/feature/member-2-ai-integration origin/feature/member-3-experiments-report",
+      "exit_code": 0,
+      "log": [
+        "02-branch-verification.log"
+      ]
+    },
+    {
+      "step_id": "P01-S02",
+      "command": "git log --all --graph --decorate --oneline -100",
+      "exit_code": 0,
+      "log": [
+        "02-branch-verification.log"
+      ]
+    },
+    {
+      "step_id": "P01-S02",
+      "command": "git log \"--format=%H %an %s\" origin/main..origin/feature/coordinator-agent",
+      "exit_code": 0,
+      "log": [
+        "02-branch-verification.log"
+      ]
+    },
+    {
+      "step_id": "P01-S02",
+      "command": "git log \"--format=%H %an %s\" origin/main..origin/feature/member-2-ai-integration",
+      "exit_code": 0,
+      "log": [
+        "02-branch-verification.log"
+      ]
+    },
+    {
+      "step_id": "P01-S02",
+      "command": "git log \"--format=%H %an %s\" origin/main..origin/feature/member-3-experiments-report",
+      "exit_code": 0,
+      "log": [
+        "02-branch-verification.log"
+      ]
+    },
+    {
+      "step_id": "P01-S03",
+      "command": "git worktree add -b feature/final-integration /home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311-integration-20261215T103246+0700 3df9c0dd9d7f93a695e950c2afd8935c8aea12f9",
+      "exit_code": 0,
+      "log": [
+        "03-baseline-selection.log"
+      ]
+    },
+    {
+      "step_id": "P01-S04",
+      "command": "rg --files docs evaluation scripts tests",
+      "exit_code": 0,
+      "log": [
+        "04-contribution-audit.log"
+      ]
+    },
+    {
+      "step_id": "P01-S04",
+      "command": "git log \"--format=%h %an %s\" origin/feature/member-2-ai-integration..HEAD",
+      "exit_code": 0,
+      "log": [
+        "04-contribution-audit.log"
+      ]
+    },
+    {
+      "step_id": "P01-S04",
+      "command": "rg -n hash|manifest|integrity|pytest|freeze scripts docs/development/v0.5.0-baseline-integrity.json",
+      "exit_code": 0,
+      "log": [
+        "04-contribution-audit.log"
+      ]
+    },
+    {
+      "step_id": "P01-S04",
+      "command": "rg -n A01|A02|B09|C07|SYS09|SYS16 docs README.md",
+      "exit_code": 0,
+      "log": [
+        "04-contribution-audit.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "rg -n A0[123]|B0[1-9]|C0[1-7] docs/TEAM_HANDOVER.md docs/report/README.md docs/PROJECT_STATUS_REPORT.md",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "rg --files -g *manifest* -g *validation* -g *lock* -g *.pdf docs evaluation/task_c",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "cat evaluation/task_c/fixed-v2/lock.json evaluation/task_c/gemini-v1/lock.json",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "cat docs/report/FINAL_REVIEW_CHECKLIST.md",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S07",
+      "command": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python -c \"import sys,importlib.metadata as m; print(sys.version); print({p:m.version(p) for p in [\\\"pydantic\\\",\\\"pytest\\\",\\\"streamlit\\\",\\\"Pillow\\\",\\\"pip\\\"]})\"",
+      "exit_code": 0,
+      "log": [
+        "07-environment.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "git show --stat HEAD",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "git ls-files *pdf* *PDF* *validation* *manifest*",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "cat docs/handover/evidence/manifest.json",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "cat evaluation/task_c/gemini-v1/README.md",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "sed -n 1,180p scripts/task_c_fixed.py",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "sed -n 1,160p scripts/task_c_experiments.py",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S04-S05-S12",
+      "command": "python /tmp/cs311-phase01-driver/inspect_baseline.py",
+      "exit_code": 0,
+      "log": [
+        "04-contribution-audit.log"
+      ]
+    },
+    {
+      "step_id": "P01-S07",
+      "command": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python -m pip check",
+      "exit_code": 0,
+      "log": [
+        "07-environment.log"
+      ]
+    },
+    {
+      "step_id": "P01-S07",
+      "command": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python -m pip freeze",
+      "exit_code": 0,
+      "log": [
+        "07-environment.log"
+      ]
+    },
+    {
+      "step_id": "P01-S07",
+      "command": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python -c \"import sys,platform,json,importlib.metadata as m; print(json.dumps({\\\"python\\\":sys.version,\\\"executable\\\":sys.executable,\\\"prefix\\\":sys.prefix,\\\"base_prefix\\\":sys.base_prefix,\\\"os\\\":platform.platform(),\\\"packages\\\":{p:m.version(p) for p in [\\\"pydantic\\\",\\\"pytest\\\",\\\"streamlit\\\",\\\"Pillow\\\",\\\"pip\\\"]}},indent=2))\"",
+      "exit_code": 0,
+      "log": [
+        "07-environment.log"
+      ]
+    },
+    {
+      "step_id": "P01-S08-S09",
+      "command": "git show HEAD:scripts/offline_validate.py",
+      "exit_code": 0,
+      "log": [
+        "offline-command-inspection.log"
+      ]
+    },
+    {
+      "step_id": "P01-S08-S09",
+      "command": "git show HEAD:scripts/run_offline_matrix.py",
+      "exit_code": 0,
+      "log": [
+        "offline-command-inspection.log"
+      ]
+    },
+    {
+      "step_id": "P01-S12",
+      "command": "rg -n A01|A02|B01|B02|B03|B04|B05|B06|B07|B08|B09|C01|C02|C03|C04|C05|C06|C07 docs README.md -g *.md",
+      "exit_code": 0,
+      "log": [
+        "12-report-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S12",
+      "command": "cat output/pdf/build-validation.json evaluation/task_c/deliverables.json",
+      "exit_code": 0,
+      "log": [
+        "12-report-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S12",
+      "command": "git diff --stat origin/feature/coordinator-agent origin/feature/member-2-ai-integration",
+      "exit_code": 0,
+      "log": [
+        "12-report-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S12",
+      "command": "git diff --stat origin/feature/member-2-ai-integration HEAD",
+      "exit_code": 0,
+      "log": [
+        "12-report-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S06",
+      "command": "python /tmp/cs311-phase01-driver/security_scan.py",
+      "exit_code": 0,
+      "log": [
+        "06-security-audit.log"
+      ]
+    },
+    {
+      "step_id": "P01-S08",
+      "command": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python scripts/offline_validate.py pytest -q --junitxml=/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-01/20261215T103246+0700/pytest-results.xml",
+      "exit_code": 0,
+      "log": [
+        "08-regression.log"
+      ]
+    },
+    {
+      "step_id": "P01-S11",
+      "command": "git clone --no-hardlinks --no-checkout /home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline /home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311-clean-20261215T103246+0700",
+      "exit_code": 0,
+      "log": [
+        "11-clean-checkout.log"
+      ]
+    },
+    {
+      "step_id": "P01-S11",
+      "command": "git checkout --detach 3df9c0dd9d7f93a695e950c2afd8935c8aea12f9",
+      "exit_code": 0,
+      "log": [
+        "11-clean-checkout.log"
+      ]
+    },
+    {
+      "step_id": "P01-S10",
+      "command": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python scripts/offline_validate.py module phase_smoke --output /home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-01/20261215T103246+0700/mock-workflows",
+      "exit_code": 0,
+      "log": [
+        "10-mock-smoke.log"
+      ]
+    },
+    {
+      "step_id": "P01-S09",
+      "command": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python scripts/run_offline_matrix.py --output /home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-01/20261215T103246+0700/matrix",
+      "exit_code": 0,
+      "log": [
+        "09-offline-matrix.log"
+      ]
+    },
+    {
+      "step_id": "P01-S14",
+      "command": "rg -n A01|A02|A03|B01|B02|B03|B04|B05|B06|B07|B08|B09|C01|C02|C03|C04|C05|C06|C07 docs/development/2026-12-15-review-both-members.md",
+      "exit_code": 0,
+      "log": [
+        "14-task-source-search.log"
+      ]
+    },
+    {
+      "step_id": "P01-S11",
+      "command": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python scripts/offline_validate.py pytest -q --junitxml=/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-01/20261215T103246+0700/clean-pytest-results.xml",
+      "exit_code": 0,
+      "log": [
+        "clean-checkout-regression.log"
+      ]
+    },
+    {
+      "step_id": "P01-S11",
+      "command": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python scripts/offline_validate.py module cli \"Viết caption cho quán cà phê\" --json",
+      "exit_code": 0,
+      "log": [
+        "clean-checkout-smoke.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "sed -n 1,150p evaluation/live/security.py",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "cat evaluation/task_c/fixed-v2/verification.json",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "head -c 3000 docs/handover/FILE_INVENTORY.json",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "sed -n 1,45p docs/PROJECT_STATUS_REPORT.md",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "sed -n 20,82p docs/development/2026-12-15-review-both-members.md",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S07",
+      "command": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python -c \"import importlib.metadata as m,json; p=[\\\"reportlab\\\",\\\"Markdown\\\",\\\"PyMuPDF\\\"]; print(json.dumps({n:(m.version(n) if list(m.distributions(name=n)) else None) for n in p}))\"",
+      "exit_code": 0,
+      "log": [
+        "07-environment.log"
+      ]
+    },
+    {
+      "step_id": "P01-S05",
+      "command": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python scripts/offline_validate.py module phase_integrity",
+      "exit_code": 0,
+      "log": [
+        "05-evidence-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S12",
+      "command": "pdfinfo /home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311-integration-20261215T103246+0700/output/pdf/CS311_Report_Review.pdf",
+      "exit_code": 0,
+      "log": [
+        "12-report-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S08",
+      "command": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python scripts/offline_validate.py pytest --collect-only -q",
+      "exit_code": 0,
+      "log": [
+        "08-collection.log"
+      ]
+    },
+    {
+      "step_id": "P01-S04-S05-S12",
+      "command": "python /tmp/cs311-phase01-driver/inspect_baseline.py",
+      "exit_code": 0,
+      "log": [
+        "04-contribution-audit.log"
+      ]
+    },
+    {
+      "step_id": "P01-S13",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "log": [
+        "13-final-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S13",
+      "command": "git diff --stat 3df9c0dd9d7f93a695e950c2afd8935c8aea12f9",
+      "exit_code": 0,
+      "log": [
+        "13-final-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S13",
+      "command": "git status --short --untracked-files=all",
+      "exit_code": 0,
+      "log": [
+        "13-final-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S13",
+      "command": "python /tmp/cs311-phase01-driver/final_checks.py",
+      "exit_code": 0,
+      "log": [
+        "13-final-integrity.log"
+      ]
+    },
+    {
+      "step_id": "P01-S14",
+      "command": "python /tmp/cs311-phase01-driver/write_docs.py",
+      "exit_code": 0,
+      "log": [
+        "14-documentation.log"
+      ]
+    }
+  ],
+  "commands_scope": "Material orchestration commands executed through documentation creation. Per-path auxiliary Git reads and subsequent precommit/checkpoint/seal commands are fully retained in external execution-journal.jsonl; omitted here to keep tracked summary small.",
+  "gate_results": [
+    {
+      "id": "G01",
+      "name": "Repository identity verified",
+      "status": "PASS",
+      "evidence": [
+        "workspace-inventory.json",
+        "branch-state.json"
+      ],
+      "explanation": "Git root, sanitized origin identity and current refs verified."
+    },
+    {
+      "id": "G02",
+      "name": "Original workspace preserved",
+      "status": "PASS",
+      "evidence": [
+        "original-workspace-before.json",
+        "before-after-integrity.json"
+      ],
+      "explanation": "Original branch/HEAD/status and all tracked/untracked hashes unchanged; unpublished audit retained."
+    },
+    {
+      "id": "G03",
+      "name": "Remote ancestry verified",
+      "status": "PASS",
+      "evidence": [
+        "branch-state.json",
+        "commit-graph.txt"
+      ],
+      "explanation": "All three tips are ancestors of selected Member 3 commit; no divergence or unpublished local commits."
+    },
+    {
+      "id": "G04",
+      "name": "Integrated baseline established",
+      "status": "PASS",
+      "evidence": [
+        "baseline-identity.json"
+      ],
+      "explanation": "New isolated worktree initially exactly matches selected remote SHA."
+    },
+    {
+      "id": "G05",
+      "name": "Contributions preserved",
+      "status": "PASS",
+      "evidence": [
+        "contribution-matrix.md",
+        "contribution-details.json"
+      ],
+      "explanation": "Incremental commit attribution; no contribution paths missing; later upstream edits explicitly inventoried."
+    },
+    {
+      "id": "G06",
+      "name": "Protected assets verified",
+      "status": "PASS",
+      "evidence": [
+        "protected-assets-verification.json",
+        "experiment-lock-verification.json",
+        "deliverables-verification.json"
+      ],
+      "explanation": "67 frozen files, 31 curated evidence files, offline manifest, original prompt identity, 12 locks and 37 deliverables verified; originals availability tracked separately."
+    },
+    {
+      "id": "G07",
+      "name": "Sensitive-data audit",
+      "status": "PASS",
+      "evidence": [
+        "security-audit.json",
+        "06-security-audit.log"
+      ],
+      "explanation": "2,577 tracked files / 2,977 reachable Git blobs scanned; synthetic security fixture findings classified; no unresolved credential exposure detected."
+    },
+    {
+      "id": "G08",
+      "name": "Environment documented",
+      "status": "PASS",
+      "evidence": [
+        "environment.json",
+        "dependency-snapshot.txt",
+        "07-environment.log",
+        "reproducibility-environment.md"
+      ],
+      "explanation": "Existing core/dev/UI environment satisfies ranges; pip check passes. Optional report dependencies unavailable/pin differs; fresh installation not claimed."
+    },
+    {
+      "id": "G09",
+      "name": "Full regression passes",
+      "status": "PASS",
+      "evidence": [
+        "08-regression.log",
+        "pytest-results.xml",
+        "08-collection.log",
+        "regression-summary.json"
+      ],
+      "explanation": "721 collected, 721 passed, 0 failed/errors/skips/deselected; collection independently confirmed."
+    },
+    {
+      "id": "G10",
+      "name": "Supported offline matrix passes",
+      "status": "PASS",
+      "evidence": [
+        "09-offline-matrix.log",
+        "matrix-summary.json",
+        "matrix/validation.json"
+      ],
+      "explanation": "22/22 supported jobs exit 0; 144/144 system fixture expectations; Coordinator raw Mock diagnostics retained separately."
+    },
+    {
+      "id": "G11",
+      "name": "Representative Mock workflows",
+      "status": "PASS",
+      "evidence": [
+        "10-mock-smoke.log",
+        "mock-smoke-summary.json"
+      ],
+      "explanation": "16/16 scripted outcome expectations; support/revision/refinement, budget, clarification, partial/blocked traces retained."
+    },
+    {
+      "id": "G12",
+      "name": "Clean checkout verified",
+      "status": "PASS",
+      "evidence": [
+        "11-clean-checkout.log",
+        "clean-checkout-regression.log",
+        "clean-checkout-summary.json",
+        "clean-checkout-smoke.log"
+      ],
+      "explanation": "Independent local Git clone at exact SHA; all tracked hashes match; 721 passed and Mock COMPLETE; same environment reused."
+    },
+    {
+      "id": "G13",
+      "name": "Historical report integrity",
+      "status": "PASS",
+      "evidence": [
+        "12-report-integrity.log",
+        "report-inventory.json",
+        "deliverables-verification.json"
+      ],
+      "explanation": "Eight report source hashes and review PDF match; pdfinfo confirms 33 readable-structure pages. Historical draft; no final visual review or rebuild."
+    },
+    {
+      "id": "G14",
+      "name": "No unauthorized modifications",
+      "status": "PASS",
+      "evidence": [
+        "before-after-integrity.json",
+        "final-git-diff.txt"
+      ],
+      "explanation": "Every baseline file retains original raw bytes. Only seven authorized Phase 1 documentation files added."
+    },
+    {
+      "id": "G15",
+      "name": "Zero external API/offline network requests",
+      "status": "PASS",
+      "evidence": [
+        "network-accounting.json",
+        "matrix/validation.json",
+        "08-regression.log",
+        "clean-checkout-regression.log"
+      ],
+      "explanation": "Credential-free guarded offline execution; every observed guard reports zero external attempts; Git synchronization/local clone separately counted."
+    },
+    {
+      "id": "G16",
+      "name": "Documentation and evidence complete",
+      "status": "PASS",
+      "evidence": [
+        "phase-result.json",
+        "evidence-manifest.json",
+        "execution-journal.jsonl",
+        "evidence-index.md",
+        "original-task-acceptance.json"
+      ],
+      "explanation": "Seven docs, all 19 original deliverables, observed findings, indexed hashed evidence and journal. Final sealing/verification required before checkpoint."
+    }
+  ],
+  "actual_test_counts": {
+    "tests": 721,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time": 47.148,
+    "passed": 721,
+    "deselected": 0,
+    "collected": 721,
+    "exit_code": 0,
+    "external_network_attempts": 0,
+    "protected_assets_verified": true,
+    "warnings": [],
+    "historical_integrated_reference": 721,
+    "historical_handover_reference": 704
+  },
+  "actual_offline_jobs": {
+    "executed": 22,
+    "exit_zero": 22,
+    "system_fixture_runs": 144,
+    "system_fixture_expectations_passed": 144
+  },
+  "mock_smoke": {
+    "cases": 16,
+    "expected_outcomes_matched": 16,
+    "support_reroutes": 1,
+    "revisions": 2
+  },
+  "clean_checkout": {
+    "method": "Independent local git clone --no-hardlinks --no-checkout, detached selected commit; proper standalone .git directory. No untracked files copied.",
+    "head": "3df9c0dd9d7f93a695e950c2afd8935c8aea12f9",
+    "status": "",
+    "tracked_files": 2577,
+    "source_hash_match": true,
+    "regression": {
+      "tests": "721",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "47.440"
+    },
+    "smoke": "CLI Mock caption COMPLETE",
+    "environment_reused": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311_baseline/.venv/bin/python",
+    "fresh_installation": "NOT_TESTED",
+    "imports": "Passed through test collection, all 721 tests, and guarded CLI",
+    "protected_assets_verified": true,
+    "external_network_attempts": 0
+  },
+  "network_attempts": 0,
+  "source_hash_reference": "source-inventory.json",
+  "historical_evidence_hash_reference": "protected-assets-verification.json",
+  "evidence_hash_reference": "evidence-manifest.json",
+  "known_blockers": [],
+  "deferred_limitations": [
+    "Fresh dependency installation chưa được thử. Dùng lại môi trường hiện có; `pip check` chỉ chứng minh installed-package consistency. Optional `requirements-report.txt` yêu cầu Pillow 11.3.0 nhưng môi trường có 12.3.0; ReportLab, Markdown, PyMuPDF chưa cài. B07.2 phải kiểm môi trường mới; không nâng/hạ dependency trong Phase 1.",
+    "Không kiểm live LLM, public search, image generation hay toàn workflow năm vai trò. Mock/scripted fixtures không chứng minh semantic intelligence hoặc chất lượng marketing.",
+    "Original experiment journals/source snapshots từ máy chạy Groq/Gemini chưa nằm đầy đủ trong tracked repository. Aggregate metrics/curated public derivatives còn nguyên; C02 cần lấy originals, không tái tạo giả. Historical metrics ghi git_head ba356af, không đủ xác định toàn dirty source đã chạy.",
+    "Human Evaluation chưa có điểm độc lập: hai templates, 18 rows/file và 0/198 ô điểm mỗi file. AI ratings không được coi là human ratings.",
+    "PDF 33 trang là review draft; chỉ kiểm readable structure/hash/source metadata. Chưa thực hiện A03 hoặc final visual review, không sửa/xuất lại PDF.",
+    "Raw Coordinator Mock rubric pass rate dev 6/28 (21.43%), held_out 1/12 (8.33%). Ba matrix jobs exit 0 theo runner hiện có; không có all-rubric-pass gate trong runner. Các số này được giữ nguyên, không gọi là quality success.",
+    "Security audit là local pattern scan và contextual review, không phải bằng chứng loại trừ mọi dạng secret/PII. Không đọc ignored credential files hoặc in secret values.",
+    "Full original task allocation được user bổ sung trong phiên; acceptance criteria được lưu trong original-task-acceptance.json. Báo cáo audit chưa track được giữ tại workspace gốc, không commit/copy vào source baseline."
+  ],
+  "evidence_locations": {
+    "root": "/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-01/20261215T103246+0700",
+    "journal": "execution-journal.jsonl",
+    "index": "evidence-index.md",
+    "final_result": "phase-result.json"
+  },
+  "final_status": "COMPLETE",
+  "completion_condition": "Final evidence seal, staged diff review, sensitive-data rescan and source integrity checks must PASS; final authoritative result in phase-result.json."
+}
