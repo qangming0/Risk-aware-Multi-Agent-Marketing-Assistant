@@ -1,12 +1,43 @@
 # Master task tracker — 19 original tasks
 
-## Current verified progress — Phase 6C live transport stop, 15/12/2026 (Asia/Ho_Chi_Minh)
+## Current verified progress — single inference diagnostic passed, 15/12/2026 (Asia/Ho_Chi_Minh)
 
-**PHASE_6C_BLOCKED_TRANSPORT_NETWORK. Approved sequence executed once and stopped on its first technical failure. Phase 6B remains PARTIAL; compatibility only partially demonstrated.** Exact approved pilot executed once from `50ccd7c494d9ac34255e5ed3edeed8df27c89ff0`:4 Groq HTTP/3 logical/1 bounded structured repair;0 transport retries/search/images. Coordinator and Creative valid; Risk initial and repair rejected by existing semantic invariants. Runner exit1, unit INCOMPLETE, answer PARTIAL,11 events, stop `consecutive_failures`. No favorable rerun or Phase6C/official experiment execution.
+**INFERENCE_DIAGNOSTIC_PASS; PHASE_6C_CONTINUATION_AWAITING_EXPLICIT_AUTHORIZATION.** Earlier6Csequence stopped on technical failure;new separately approved single inference succeeds. Phase6B/P06Ccapability acceptance remains partial. Exact approved pilot executed once from `50ccd7c494d9ac34255e5ed3edeed8df27c89ff0`:4 Groq HTTP/3 logical/1 bounded structured repair;0 transport retries/search/images. Coordinator and Creative valid; Risk initial and repair rejected by existing semantic invariants. Runner exit1, unit INCOMPLETE, answer PARTIAL,11 events, stop `consecutive_failures`. No favorable rerun or Phase6C/official experiment execution.
 
 Current account prerequisites are user-confirmed: existing `.env` key belongs to Default Project, model allowed, inherited1000RPM/250000TPM/500000RPD/noTPD, monthly limitUSD15/current spendUSD0.07/headroomUSD14.93 before pilot. Credentials PRESENT only; no API probe. Original persistent ledger/local-default preserved. These confirmations supersede historical unknown/absent statuses below.
 
-### Latest Phase 6C live sequence — actual outcome and stop
+### Latest single-request inference diagnostic — PASS
+
+User kiểm tra Ubuntu trực tiếp: DNS phân giải được IPv4/IPv6; HTTPS root trả curl404 và original project venv urllib403. Đây là bằng chứng reachability không có credentials/inference/tokens; không chạy lại probes. Nguyên nhân network failure trước đó vẫn UNKNOWN.
+
+NET01 chạy đúng một lần từ `d9d7ce744ccad5725c2da7dfb4f0e576d6159480`, plan `baeeffc18146fad8cd51d552f0aa72901aeee28b3316f38f95b7ddd53a4a6262`, authorization `cs311-p06c-net-20261215-01`. Unit COMPLETED, outcome VALID_ANALYSIS, CLI0, không stop reason. Strict Analysis/context validation hợp lệ; response model `openai/gpt-oss-120b`, latency3,447.953ms. Coordinator chọn Strategy REQUIRED, Risk RECOMMENDED, Research/image/clarification NOT_NEEDED. Đây là ý định routing, chưa phải specialist execution hoặc collaboration.
+
+Diagnostic dùng Coordinator legacy interface/ANALYZE hiện có, không chạy Engine guided-v2 từ đầu đến cuối. Analysis có constraints=[] dù query nêu advisory/no-search/no-image; không tuyên bố đã xác minh đầy đủ constraint retention hoặc giải quyết B01 lịch sử. Không có independent semantic rating. Không sửa runtime, DNS, TLS, prompt hoặc validator.
+
+| Accounting | Giá trị |
+|---|---:|
+| HTTP / logical / repair / transport retry | 1 / 1 / 0 / 0 |
+| Input / output / total reported tokens | 2,661 / 1,190 / 3,851 |
+| Gross reservation / conservative charge tokens | 40,960 / 3,851 |
+| Diagnostic token estimate | USD0.00172303 |
+| Cumulative known usage | 13,282 input +7,437 output =20,719 tokens; USD0.00966333 |
+| Prior failed SYS09 unknown-usage hold, retained | 40,960 tokens; USD0.01662976 |
+| Cumulative known estimate + unknown hold | USD0.02629309 |
+| Remaining live-verification allocation | USD1.97370691 |
+| Remaining overall planning ceiling after these stages only | USD14.97370691 |
+
+Cumulative gross reservations245,760; conservative charge tokens61,679. Provider headroom estimate USD14.90370691 từ pre6BUSD14.93, không phải Billing mới. Phí và prior Tavily charge chưa đối soát. ContingencyUSD3/officialUSD9/demoUSD1 chưa dùng trong các lượt này. Không reset ledger hoặc thu hồi reservation của request thiếu usage.
+
+B01 có thêm isolated Analysis hợp lệ, chưa chứng minh SYS09/SYS16 budget semantics. B02 Risk instruction fix chưa chạy live; B03 Creative uncertainty fix chưa được kiểm tra bằng final answer live; B04 five-role/support/revision/re-review còn pending; B05 chưa có cached real Tavily consumption hoặc fresh search. Chưa nghiệm thu thêm nhiệm vụ live hoàn chỉnh. Inference hoạt động ở lần gọi này; không suy ra network ổn định hoặc biết nguyên nhân lỗi trước. Official experiments chưa bắt đầu và vẫn cần protocol freeze/phê duyệt riêng.
+
+Proposal tiếp tục dùng evidence mới để bỏ mọi transport probe/NET01 repeat. Request SYS09 thất bại đã dùng1HTTP/1logical/40,960reservation và giữ USD0.01662976 trong envelope gốc40HTTP/32logical/8repair/2,555,904reservation/USD0.96796672. Vì vậy phần còn lại tối đa39HTTP/31logical/8repair/2,514,944reservation/USD0.95133696: SYS09 còn5HTTP/4logical/1repair; SYS16 giữ6/5/1; integrated20/16/4; follow-up có điều kiện8/6/2. Không mượn tài nguyên giữa profiles. SYS09 có thể PARTIAL nếu revision/re-review cần nhiều hơn4logical calls; không ép kết quả hoặc tăng cap. SYS09 trước chưa có Analysis nên tiếp tục phần chưa làm sau transport recovery, không rerun một semantic outcome để tìm kết quả đẹp. NET01 là authorization riêng, không trừ hai lần vào envelope6C.
+
+Known estimate + unknown hold + remaining6Ccap =USD0.97763005, còn USD1.02236995 trong allocationUSD2 trước phí. Proposal mới khóa source/plan/budget/authorization tại `execution-p02/net01-execution/continuation-proposal/APPROVAL_PROPOSAL.md`; chưa được chạy hoặc tự tiếp tục. Giữ PARTIAL/WAITING và technical/resource stop đúng thực tế.
+
+Không chạy lại audit, regression hoặc network probes; tests thực hiện lượt này0. Reuse Manual QA và offline evidence đã đạt. Evidence root: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-06/phase-06c/risk-instructions-20261215T195236+0700/`. `next-live-net01/` giữ experiment/unit/raw public Analysis/usage/summary; `execution-p02/net01-execution/` giữ identity/canonical log/accounting/publication/continuation proposal. Publication SHA và remote verification ghi ngoài source sau tracker-only commit.
+
+### Historical Phase 6C live sequence — transport stop preserved
+
 
 Approved source `f6e4611ae5ce0b7f85d34ef26bfe21cbf8c9466a`, plan `a9eb8d6236001116f754f9a75ffa381909128aeee88ff888b352f383ba0bb36a`. Minimal identity/material/source/budget/unused-authorization verification passed; no repeated audit/tests/API probe. Credentials/Default Project/Billing/limits confirmations reused. Canonical SYS09 command executed once under `cs311-p06c-20261215-p02-01`.
 
@@ -34,7 +65,7 @@ Evidence: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/fi
 | A01 — Source handover | Instruction fix published at `f6e4611ae5ce0b7f85d34ef26bfe21cbf8c9466a`; live6Cexecution provenance preserved;tracker publication identity external. | Final source handover/acceptance remains pending. |
 | A02 — Architecture | Existing chapter/diagrams preserved. | Reconcile final source and report. |
 | A03 — Final review | No final PDF acceptance. | Near-final PDF review, feedback and corrected PDF. |
-| B01 — Coordinator | Prior SYS02Analysis valid;6CSYS09transport failed before Analysis;SYS16not started. | Semantic appropriateness of extra material-risk review; SYS09/SYS16 and clarification necessity live evidence. |
+| B01 — Coordinator | Prior SYS02Analysis and isolatedNET01Analysis valid;SYS09transport failed before Analysis,SYS16not started. NET01doesnotverifyguided-v2budget/contextsemantics. | Semantic appropriateness of extra material-risk review; SYS09/SYS16 and clarification necessity live evidence. |
 | B02 — Specialist contracts | CreativeDecisionV1 valid/context-bound; Risk initial+repair fail closed; instruction/repair coverage fix103tests+4subtests offline, no new live evidence. | Risk/Strategy/Research compatibility; robust meaningful workflow. No full compatibility claim. |
 | B03 — Grounding | Creative uses placeholders and unknowns; PARTIAL explicitly withholds review approval. Confirmed finalization uncertainty loss fixed offline in text and structured answer. | Live verification of fix, broader evidence/semantic grounding and honest synthesis; finite guards remain limited. |
 | B04 — Live collaboration | Prior6B3roles;6Cno model output/specialist/delegation/collaboration due transport stop. | Appropriate five-role workflow, meaningful support/revision/re-review and bounded refinement when needed; retain actual gaps. |
@@ -56,7 +87,7 @@ Evidence: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/fi
 | 01 | COMPLETE within accepted baseline scope. |
 | 02–04 | COMPLETE_OFFLINE; original B01–B03 live acceptance remains partial/pending. |
 | 05A / 05B | COMPLETE_OFFLINE / actual Tavily retrieval observed; LLM evidence use pending. |
-| 06A / 06B / 06C | COMPLETE_OFFLINE / PARTIAL_EXECUTED_ONCE / EXECUTED_ONCE_BLOCKED_TRANSPORT_NETWORK;3later units not started. |
+| 06A / 06B / 06C | COMPLETE_OFFLINE / PARTIAL_EXECUTED_ONCE / sequenceSTOPPED;separateNET01PASS;remainingcontinuationAWAITING_EXPLICIT_AUTHORIZATION. |
 | 07 | PARTIAL_MANUAL_QA; timeline/artifact/trace-download acceptance pending. |
 | 08 | PARTIAL_MANUAL_QA; final runtime full regression/matrix and integration gate pending. |
 | 09 | NOT_STARTED_ON_FINAL_SOURCE; protocol freeze and separate approval required. |
