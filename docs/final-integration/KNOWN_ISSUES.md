@@ -46,3 +46,7 @@ No live intelligence/provider compatibility/search/image or human semantic ratin
 ## Phase 4 — Grounding & Hallucination Mitigation (20261215T121216+0700)
 
 No live intelligence/provider compatibility/search/image or human semantic ratings verified. Unknown original Gemini journals/source snapshots remain C02. Grounding checks cover documented structural/literal/pattern cases only; paraphrase/entailment, subtle unmarked semantic claims, arbitrary free-text updates and factual truth remain unverified. Fresh install/report rebuild remain B07.2/C07.
+
+## Phase5A — External tools (20261215T142616+0700)
+
+Tavily/Groq credentials absent in checked project configuration; no current provider/model/account access confirmed. Source metadata/URL syntax is not truth/freshness/semantic entailment; frozen Research does not propagate adapter update metadata. Semantic prompt injection and Phase4 grounding limitations remain. App direct execution uses per-turn limits, not persistent experiment authorization; use approved controlled runner for pilot.

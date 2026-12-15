@@ -28,3 +28,7 @@ Documentation checkpoint SHA và final manifest verification nằm trong `phase-
 ## Phase 4 — Grounding & Hallucination Mitigation (20261215T121216+0700)
 
 [Grounding & Hallucination Mitigation](PHASE_04_GROUNDING.md) / [manifest](PHASE_04_MANIFEST.json). Precommit verified 856 tests, 22/22 matrix jobs and 19/19 scripted outcomes. Final accepted commit/remote/gates: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-04/20261215T121216+0700/phase-result.json`. B03: LIVE_VERIFICATION_PENDING. Prior reports preserved.
+
+## Phase5A — External tools (20261215T142616+0700)
+
+[Technical report](PHASE_05A_EXTERNAL_TOOLS.md) / [precommit manifest](PHASE_05A_MANIFEST.json). Final candidate/remote/gates and exact approval plan are in external evidence `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-05/phase-05a/20261215T142616+0700`.

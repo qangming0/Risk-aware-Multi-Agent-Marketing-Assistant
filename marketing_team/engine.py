@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from .models import *
 from .policy import clean, redact, allowed, assess_request, LIMITS
 from .agents import ANALYZE, ROLES, mock_analysis, mock_result
-from .providers import MockProvider, CallBudgetExceeded, conflicts_with_budget_review
+from .providers import MockProvider, ProviderError, CallBudgetExceeded, conflicts_with_budget_review
 from .coordinator import coordinator_instructions, validate_coordinator_context
 from .runtime import ExecutionPolicy, ExecutionContext, ExecutionControls
 from .resources import ResourceLedger
@@ -81,9 +81,11 @@ class Engine:
                     if any(c.amount_vnd is None for c in arg):
                         raise ValueError('Unknown cost prevents a complete total')
                     out = sum(c.amount_vnd for c in arg)
-            except Exception:
+            except Exception as exc:
                 self.event(s, 'TOOL_FAILED', agent, tool)
-                if tool in ('search', 'image') and (max_attempts is None or attempts < max_attempts) and self.count(s, 'retry'):
+                terminal = isinstance(exc, ProviderError) and (isinstance(exc, CallBudgetExceeded) or
+                    exc.category in ('authentication', 'quota', 'unsupported_capability', 'privacy', 'response', 'request'))
+                if not terminal and tool in ('search', 'image') and (max_attempts is None or attempts < max_attempts) and self.count(s, 'retry'):
                     self.event(s, 'TOOL_RETRY', agent, tool)
                     continue
                 raise

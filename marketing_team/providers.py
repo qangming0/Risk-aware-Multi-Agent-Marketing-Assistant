@@ -238,9 +238,15 @@ def safe_schema_error_details(code, message):
 
 class TransportResponse(dict):
     """Response JSON with out-of-band, sanitized HTTP telemetry."""
-    def __init__(self, data, headers):
+    def __init__(self, data, headers, http_status=None):
         super().__init__(data)
+        self.http_status = http_status
         self.rate_limit_headers = safe_rate_limit_headers(headers)
+
+
+class _NoSearchRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
 
 def post(url, key, payload):
@@ -252,9 +258,13 @@ def post(url, key, payload):
     # urllib must never forward a credential to a redirect target.
     req.add_unredirected_header('Authorization', 'Bearer ' + key)
     try:
-        with urllib.request.urlopen(req, timeout=45) as r:
+        # Search reservations count physical attempts: redirects must not create
+        # an unreserved second HTTP request. Other historical adapters unchanged.
+        transport = (urllib.request.build_opener(_NoSearchRedirect()).open
+                     if url == 'https://api.tavily.com/search' else urllib.request.urlopen)
+        with transport(req, timeout=45) as r:
             data = json.load(r)
-            return TransportResponse(data, getattr(r, 'headers', None)) if isinstance(data, dict) else data
+            return TransportResponse(data, getattr(r, 'headers', None), getattr(r, 'status', None)) if isinstance(data, dict) else data
     except urllib.error.HTTPError as exc:
         # Inspect a bounded body only for classification; never retain it or server messages.
         body = b''
@@ -800,8 +810,8 @@ class LiveProvider:
         return self.search_limited(query, 4)
 
     def search_limited(self, query, max_results):
-        data=post('https://api.tavily.com/search',self.search_key,{'query':redact(query),'max_results':max_results,'search_depth':'basic'})
-        return [{'title':redact(str(x.get('title',''))),'url':str(x.get('url','')),'snippet':redact(str(x.get('content','')))[:1800], 'published_at':x.get('published_date') or None} for x in data.get('results',[]) if str(x.get('url','')).startswith(('https://','http://'))]
+        from .external_tools import TavilySearch
+        return TavilySearch(self.search_key).search_limited(query, max_results)
     def image(self,prompt,folder):
         if self.name != 'openai':
             raise ProviderError(self.name.title() + ' image generation is unavailable', category='unsupported_capability')

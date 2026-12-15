@@ -37,3 +37,7 @@ Keep frozen assets/old assertions and prior evidence immutable. Reuse original g
 ## Phase 4 — Grounding & Hallucination Mitigation (20261215T121216+0700)
 
 Keep frozen assets/old assertions and prior evidence immutable. Reuse original guards/canonical adapters/ledger. Trace confirmed defects to failing reproductions and minimal fixes; retain all failed/corrected attempts and read-only review findings. Final exact-candidate/remote SHA recorded outside self-containing commit. Avoid treating lexical match as truth, overbroad regex stripping or disabling synthesis; maintain proposal/assumption/unknown distinctions.
+
+## Phase5A — External tools (20261215T142616+0700)
+
+Reuse shared Tavily adapter and existing persistent quota ledger; deny search redirects and terminal retries, bound returned rows, sanitize known source-key echoes. Small search-only runner enforces exact approval/source/plan/budget/ledger identity; no LLM/images/retries. Preserve all failed probes and old test bytes. Never execute Phase5B from engineering readiness alone; master prompt §22 mandatory approval stop.

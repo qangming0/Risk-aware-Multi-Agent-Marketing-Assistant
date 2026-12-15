@@ -63,3 +63,7 @@ Original 19 task criteria above remain unchanged. B02 implementation and demonst
 ## Phase 4 — Grounding & Hallucination Mitigation (20261215T121216+0700)
 
 Original 19 task criteria above remain unchanged. B03 implementation and demonstrated offline contract scope verified: 856 tests, full matrix and scripted workflows. Exact-candidate acceptance/publication is postcommit external evidence. B03 original live deliverable remains LIVE_VERIFICATION_PENDING; do not mark B01/B02/B03 live acceptance complete. B03 original regression deliverable may be accepted only within documented cases; no general hallucination-elimination claim. Phase 5 not executed.
+
+## Phase5A — External tools (20261215T142616+0700)
+
+B05 external-tool implementation/offline verification: 925 tests,22/22 matrix,19/19 comparable scripted workflows. Final accepted SHA is postcommit external evidence. B05 remains LIVE_VERIFICATION_PENDING; Phase5B awaits exact user approval. B01–B04 live status unchanged. Phase6/7/9 not executed. Original19 task criteria retained.

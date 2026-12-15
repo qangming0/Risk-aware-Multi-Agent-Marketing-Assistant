@@ -28,7 +28,7 @@ def sanitize(value,field=None):
         secret=os.getenv(name,'')
         if len(secret)>=8:value=value.replace(secret,'[REDACTED]')
     # Content regexes must not corrupt schema-owned hashes, IDs or generated filesystem paths.
-    if field in ('digest','identity_sha256','wire_sha256','schema_sha256','dataset_sha256','budget_sha256','prompt_sha256','adapter_sha256','unit','experiment_id','output_id') and re.fullmatch(r'[a-f0-9]{20,64}',value):
+    if field in ('digest','plan_sha256','source_commit','git_head','ledger_sha256_before','identity_sha256','wire_sha256','schema_sha256','dataset_sha256','budget_sha256','prompt_sha256','adapter_sha256','unit','experiment_id','output_id') and re.fullmatch(r'[a-f0-9]{20,64}',value):
         return value
     if field in ('artifact','ledger_path','dataset_path') and not value.startswith(('http:','https:')):
         for pattern in PATTERNS[:2]:value=pattern.sub('[REDACTED]',value)
