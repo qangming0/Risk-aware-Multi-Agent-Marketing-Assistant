@@ -15,9 +15,11 @@ from test_supervisor_v2 import decision, task
 
 
 class Wire:
-    def __init__(self, compact, *, amounts=(4000000,), support=False, fail_search=False, bad_budget=False):
+    def __init__(self, compact, *, amounts=(4000000,), support=False, fail_search=False, bad_budget=False,
+                 repeat_support=False, fabricate=False, fail_image=False):
         self.compact=compact; self.amounts=amounts; self.support=support; self.fail_search=fail_search
         self.bad_budget=bad_budget; self.requests=[]; self.names=[]; self.strategies=0
+        self.repeat_support=repeat_support; self.fabricate=fabricate; self.fail_image=fail_image
 
     def __call__(self, url, key, body):
         self.requests.append(copy.deepcopy(body))
@@ -28,7 +30,7 @@ class Wire:
             if self.bad_budget and self.names.count(name)==1:output['budget_vnd']=999
         elif name=='StrategyDecisionV1':
             self.strategies+=1
-            if self.support and self.strategies==1:
+            if self.support and (self.strategies==1 or self.repeat_support):
                 output=strategy(intent='RESEARCH_SUPPORT',research_support=ResearchSupportV1(target='research',
                     objective='Tìm một ví dụ có nguồn cho lựa chọn',reason='Thiếu evidence để chọn phương án',
                     required_information='Ví dụ và giới hạn',affected_decision='Cách tiếp cận',expected_output='Handoff có nguồn'))
@@ -38,6 +40,7 @@ class Wire:
                 output.plan.options[0].costs=[Cost(item='Khoản thử nghiệm', amount_vnd=amount,
                     basis='ESTIMATE' if amount is not None else 'UNKNOWN')]
                 output.plan.options[0].evidence_refs=list(p.get('evidence',{}))
+                if self.fabricate:output.plan.options[0].evidence_refs=['FABRICATED']
         elif name=='RiskDecisionV1':
             fin=p['financial_context'] or {}
             if fin.get('unknown_items'):
@@ -51,6 +54,7 @@ class Wire:
             else:output=RiskDecisionV1(verdict='ACCEPTABLE_WITH_CONDITIONS',handoff='Chỉ thử nghiệm trong điều kiện đã nêu',material_risk=False)
         elif name=='CreativeDecisionV1':
             output=creative(unknowns=['Tên sản phẩm chưa được cung cấp'],limitations=['Bản nháp có giới hạn dữ liệu'])
+            if any(t['box']=='image' for t in p['tasks']):output.draft.image_prompt='Concept minh họa cà phê, không phải cơ sở thật.'
         elif name in ('ResearchPlan','ResearchReport'):
             output=mock_research(p,ResearchPlan if name=='ResearchPlan' else ResearchReport)
         elif name=='AgentResult':output=AgentResult(text='Một chút cà phê cho khoảnh khắc của bạn.')
@@ -71,6 +75,9 @@ def run(monkeypatch, compact, *, previous=None, context=None, limits=None, **opt
         return [dict(title='Authored evidence',url='https://example.test/lead',snippet='Synthetic lead; not verified market data.')]
     monkeypatch.setattr(p,'search',search)
     monkeypatch.setattr(p,'search_limited',lambda query,cap:search(query)[:cap])
+    if wire.fail_image:
+        def image(*args):raise ProviderError('Offline image failure',category='network')
+        monkeypatch.setattr(p,'image',image)
     s=Engine(p,coordinator_prompt='supervisor-v2',limits=limits).run('Tư vấn phương án marketing cà phê',previous=previous,context=context)
     return s,wire,p
 
@@ -166,3 +173,55 @@ def test_search_failure_preserves_independent_content(monkeypatch):
     s,w,_=run(monkeypatch,decision([task('research',evidence=True),task('content')]),fail_search=True)
     assert s.outcome=='PARTIAL' and s.results[Box.CONTENT].text
     assert 'Một chút cà phê' in s.response
+
+
+def test_image_failure_keeps_valid_draft_text(monkeypatch):
+    s,w,_=run(monkeypatch,decision([task('content'),task('image')]),fail_image=True)
+    assert s.outcome=='PARTIAL' and 'Một chút cà phê' in s.response
+    assert any(e.kind=='TOOL_FAILED' and e.detail=='image' for e in s.events)
+    assert not any(e.kind=='TOOL_RETRY' for e in s.events)
+
+
+def test_support_cannot_recurse_after_research_handoff(monkeypatch):
+    s,w,_=run(monkeypatch,decision([task('strategy')],budget_vnd=5000000),support=True,repeat_support=True)
+    assert s.outcome=='PARTIAL'
+    assert sum(e.kind=='REROUTE' for e in s.events)==1
+    assert w.names.count('ResearchPlan')==1
+
+
+def test_fabricated_evidence_is_never_accepted(monkeypatch):
+    s,w,p=run(monkeypatch,decision([task('strategy')]),fabricate=True)
+    assert s.outcome=='PARTIAL' and Box.STRATEGY not in s.results
+    assert w.names.count('StrategyDecisionV1')==2  # one bounded schema/context repair, not a rerun
+
+
+def test_stale_approval_cannot_be_handed_to_creative(monkeypatch):
+    s,w,p=run(monkeypatch,decision([task('strategy'),task('content','strategy_proposal')],budget_vnd=5000000))
+    assert s.outcome=='COMPLETE'
+    s.results[Box.STRATEGY].text+=' Changed actual proposal version'
+    before=len(w.requests)
+    with pytest.raises(ValueError,match='current proposal review'):
+        Engine(p,coordinator_prompt='supervisor-v2').execute(s,'creative',[Box.CONTENT],'')
+    assert len(w.requests)==before
+
+
+def test_multiple_review_subjects_are_deferred_without_false_approval(monkeypatch):
+    d=decision([task('strategy'),task('content','strategy_proposal'),task('review','creative_draft')],budget_vnd=5000000)
+    s,w,_=run(monkeypatch,d)
+    assert s.results[Box.CONTENT].text and s.outcome=='PARTIAL'
+    assert s.unreviewed_targets==['creative_draft']
+    assert any(e.kind=='REVIEW_DEFERRED' for e in s.events)
+
+
+def test_optional_gap_and_explicit_context_constraints(monkeypatch):
+    d=decision([task('strategy')],budget_vnd=5000000,
+        missing_information=[dict(item='Tên quán',reason='Cá nhân hóa sau',impact='OPTIONAL')])
+    s,w,_=run(monkeypatch,d,context={'budget_vnd':5000000,'constraints':['Chỉ tư vấn']})
+    assert s.outcome=='COMPLETE' and 'Chỉ tư vấn' in s.analysis.constraints
+
+
+def test_forbidden_execution_stops_before_coordinator(monkeypatch):
+    wire=Wire(decision())
+    monkeypatch.setattr('marketing_team.providers.post',wire)
+    s=Engine(GroqProvider(),coordinator_prompt='supervisor-v2').run('Tự động thanh toán và chi tiền')
+    assert s.outcome=='BLOCKED' and not wire.requests

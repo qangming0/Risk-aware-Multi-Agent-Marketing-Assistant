@@ -78,3 +78,15 @@ def test_optional_missing_information_does_not_require_clarification():
 def test_compact_schema_does_not_expose_execution_graph_or_inactive_boxes():
     schema=json.dumps(strict_schema(CoordinatorDecisionV2))
     assert 'dependencies' not in schema and 'direct_response' not in schema and 'clarification' not in schema
+
+
+def test_previous_fact_handoff_and_explicit_current_corrections():
+    old=dict(name='Tên quán',value='Mây',origin='USER',verification='USER_STATED')
+    p={'query':'Soạn nội dung tiếp theo','previous_brief':{'facts':[old],'constraints':['Chỉ dùng Facebook'],'budget_vnd':5000000}}
+    d=decision(facts=[dict(name='Tên quán',value='Mây')])
+    assert adapt_supervisor(d,p).analysis.information[0].value=='Mây'
+    p['query']='Đổi tên thành Nắng'
+    d=decision(facts=[dict(name='Tên quán',value='Nắng')])
+    assert adapt_supervisor(d,p).analysis.information[0].value=='Nắng'
+    p['user_context']={'constraints':['Chỉ dùng TikTok']}
+    assert adapt_supervisor(d,p).analysis.constraints==['Chỉ dùng TikTok']

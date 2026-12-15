@@ -588,6 +588,15 @@ class Engine:
 
     def execute(self, s, agent, group, feedback):
         self._current_group = group
+        if s.supervisor_mode and agent == 'creative' and s.review_target == 'strategy_proposal' and any(
+                s.supervisor_inputs.get(b.value) == 'strategy_proposal' for b in group):
+            from .review import proposal_identity
+            proposal = s.results.get(Box.STRATEGY)
+            reviewer = s.results.get(Box.RISK) or s.results.get(Box.COST)
+            if (not proposal or not reviewer or not reviewer.review or reviewer.status != Feedback.COMPLETED or
+                    reviewer.review.proposal_id != proposal_identity(proposal) or
+                    reviewer.review.verdict not in ('ACCEPTABLE','ACCEPTABLE_WITH_CONDITIONS')):
+                raise ValueError('Creative requires the current proposal review')
         self.ledger.check_deadline()
         if agent == 'risk_cost' and not self.count(s, 'review'):
             raise CallBudgetExceeded('Review round limit')

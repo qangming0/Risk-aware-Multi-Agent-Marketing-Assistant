@@ -87,13 +87,15 @@ def validate_supervisor_context(decision, payload):
     if cap is not None and decision.budget_vnd is not None and cap != decision.budget_vnd:
         raise ValueError('Supervisor budget contradicts current context')
     supplied = {f['name'].casefold().strip(): f for f in context.get('facts', []) if f.get('value')}
+    previous_facts = {f['name'].casefold().strip(): f for f in (payload.get('previous_brief') or {}).get('facts', []) if f.get('value')}
     history = ' '.join(h.get('query', '') for h in payload.get('history', []))
     text = (payload.get('query', '') + ' ' + history).casefold()
     for fact in decision.facts:
         source = supplied.get(fact.name.casefold().strip())
         if source and source['value'] != fact.value:
             raise ValueError('Supervisor fact contradicts current context')
-        if not source and fact.value.casefold() not in text:
+        prior = previous_facts.get(fact.name.casefold().strip())
+        if not source and not (prior and prior['value']==fact.value) and fact.value.casefold() not in text:
             raise ValueError('Supervisor fact lacks user provenance')
     if any(i.impact == 'BLOCKING' and i.item.casefold().strip() in supplied for i in decision.missing_information):
         raise ValueError('Supervisor clarification repeats supplied information')
@@ -182,7 +184,10 @@ def adapt_supervisor(decision, payload):
             importance='NECESSARY' if missing.impact != 'OPTIONAL' else 'OPTIONAL',
             decision_impact={'BLOCKING':'BLOCKING', 'CONDITIONAL':'CONDITIONAL', 'OPTIONAL':'NONESSENTIAL'}[missing.impact],
             question=decision.question if missing.impact == 'BLOCKING' else ''))
-    constraints = list(dict.fromkeys([*previous.get('constraints', []), *context.get('constraints', []), *decision.constraints]))
+    # An explicit current context is a trusted replacement snapshot; otherwise
+    # retain earlier constraints instead of silently discarding them.
+    base_constraints = context.get('constraints') or previous.get('constraints', [])
+    constraints = list(dict.fromkeys([*base_constraints, *decision.constraints]))
     analysis = Analysis(goal=decision.goal, scope=decision.scope, budget_vnd=cap, constraints=constraints,
         information=information, assumptions=decision.assumptions, boxes=list(rows.values()),
         blocking_question=decision.question, material_risk=False)

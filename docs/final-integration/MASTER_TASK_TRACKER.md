@@ -1,5 +1,9 @@
 # Master task tracker — 19 original tasks
 
+## Option B offline implementation — Milestone 3
+
+31 targeted supervisor/adapter/lifecycle tests passed,zero external network,protected assets verified. Added explicit current-context constraint replacement,previous user-fact handoff/correction and pre-invocation stale proposal/review rejection for Creative. Negative fixtures verify second revision remains PARTIAL,one support round cannot recurse,fabricated evidence is rejected,user-proposal unknown costs remain unknown,optional gaps do not block preliminary work,image/search failure retains valid text,forbidden execution stops before inference and deferred review targets remain unapproved. No new specialist schemas or weakened invariants; independent review binds actual proposal hash and actual prior correction. Full regression/matrix remains deferred until CLI/UI/evaluation integration settles. No live API or official experiments executed.
+
 ## Option B offline implementation — Milestone 2
 
 Compact supervisor is integrated into production provider/Engine behind the explicit supervisor-v2 interface. It returns CoordinatorDecisionV2 with one bounded repair; raw sanitized decision, canonical plan and role-policy events are separate. Historical Analysis/guided-v2 paths remain available. New runtime has no finalization dependency promotion, no arbitrary reassessment, at most1Research support round and1revision/re-review; new search retries disabled. Specialists retain their typed decision contracts/contextual guards. User-proposal review has a distinct bound subject and UNKNOWN unparsed costs, never forces Strategy. Strategy follow-up receives the actual previous proposal; previous review approval is not carried into a new turn. Multiple review targets explicitly defer unreviewed objects and force provisional outcome. Mock supervisor uses labelled fixtures and does not deliberately over-allocate to force revision.
