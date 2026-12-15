@@ -13,6 +13,7 @@ class SystemFixtureProvider(MockProvider):
 
     def __init__(self, case):
         self.kind = case.fixture
+        self.case_context = case.context
         self.calls = []
         self.research_provider = ScenarioProvider('irrelevant' if self.kind=='refinement' else
                                                   'handoff' if self.kind=='partial' else 'market', case.user_input)
@@ -22,6 +23,17 @@ class SystemFixtureProvider(MockProvider):
         self.calls.append((instructions, deepcopy(payload), schema.__name__))
         if self.kind == 'provider_failure':
             raise ProviderError('Synthetic offline failure', category='network')
+        from marketing_team.supervisor import CoordinatorDecisionV2, mock_supervisor, MissingInformationV2
+        if schema is CoordinatorDecisionV2:
+            result = mock_supervisor(payload['query'],payload.get('history',[]))
+            if self.kind == 'blocking':
+                result.mode, result.tasks, result.question = 'CLARIFY', [], 'Quán ở khu vực nào?'
+                result.missing_information = [MissingInformationV2(item='Khu vực',reason='Giới hạn đối thủ địa phương',impact='BLOCKING')]
+            if self.kind == 'out_of_scope':
+                result.scope, result.mode, result.tasks = 'OUT_OF_SCOPE', 'BLOCKED', []
+            if self.case_context.budget_vnd is not None:
+                result.budget_vnd = self.case_context.budget_vnd
+            return result
         if schema is SingleDecision:
             a = SystemAnswer(outcome='COMPLETE', text='DEMO: tư vấn có điều kiện; chưa có dữ liệu kinh doanh thực.',
                              assumptions=['Fixture, chưa xác minh hiệu quả.'])

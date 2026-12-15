@@ -6,6 +6,7 @@ def main():
     p=argparse.ArgumentParser(description='CS311 Marketing Team baseline')
     p.add_argument('query',nargs='?',help='Vietnamese marketing question')
     p.add_argument('--live',action='store_true');p.add_argument('--recommended',action='store_true');p.add_argument('--json',action='store_true')
+    p.add_argument('--coordinator-interface',choices=['supervisor-v2','guided-v2','historical'],default='supervisor-v2')
     p.add_argument('--max-llm-calls',type=int,default=32)
     p.add_argument('--max-provider-requests',type=int,default=48)
     p.add_argument('--max-completion-tokens',type=int,default=4000)
@@ -15,6 +16,7 @@ def main():
     args=p.parse_args()
     try:
         engine=Engine(create_provider() if args.live else MockProvider(),include_recommended=args.recommended,
+            coordinator_prompt=args.coordinator_interface,
             limits={'llm':args.max_llm_calls,'search':args.max_search_calls},
             controls={'max_provider_requests':args.max_provider_requests,'max_completion_tokens':args.max_completion_tokens,
                       'min_request_interval_seconds':args.min_request_interval_seconds,'deadline_seconds':args.deadline_seconds})

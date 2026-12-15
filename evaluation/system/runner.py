@@ -122,7 +122,8 @@ def evaluate(case, config, provider=None):
         telemetry=ExecutionTelemetry(logical_llm_invocations=calls,agent_invocations=int(calls>0),
                                      search_attempts=searches,image_attempts=images)
     else:
-        engine=Engine(provider,policy=effective_policy(config),limits=config.limits,controls=config.controls)
+        engine=Engine(provider,policy=effective_policy(config),limits=config.limits,controls=config.controls,
+                      coordinator_prompt=config.coordinator_interface)
         previous=None
         if case.history:
             previous=State(session_id='offline-context',query=case.history[-1]['query'],

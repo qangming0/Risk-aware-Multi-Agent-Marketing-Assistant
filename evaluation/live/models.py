@@ -55,7 +55,7 @@ class RunSettings(Closed):
     suite: Literal['coordinator','research','strategy','risk_cost','creative','specialists','system']
     provider: Literal['mock','groq','openai','gemini'] = 'mock'
     model: str = 'offline-script'
-    interface_version: Literal['legacy','role-decision-v1'] = 'legacy'
+    interface_version: Literal['legacy','role-decision-v1','supervisor-v2'] = 'legacy'
     research_plan_schema_mode: Literal['strict','best-effort'] = 'strict'
     groq_compatibility: Literal['strict','shared-best-effort'] = 'strict'
     strategy_prompt: Literal['baseline','contract-v2'] = 'baseline'
@@ -80,7 +80,9 @@ class RunSettings(Closed):
                 'ResearchPlan':'best-effort' if shared else self.research_plan_schema_mode,
                 'ResearchReport':'strict','AgentResult':'best-effort' if shared else 'strict',
                 'other_schemas':'strict'}
-        if self.interface_version == 'role-decision-v1':
+        if self.interface_version == 'supervisor-v2':
+            modes['CoordinatorDecisionV2']='strict'
+        if self.interface_version in ('role-decision-v1','supervisor-v2'):
             modes.update({name:'best-effort' if shared else 'strict' for name in
                           ('StrategyDecisionV1','RiskDecisionV1','CreativeDecisionV1')})
         if self.provider == 'gemini':
@@ -89,7 +91,9 @@ class RunSettings(Closed):
 
     @model_validator(mode='after')
     def unique_experimental_conditions(self):
-        if self.interface_version == 'role-decision-v1':
+        if self.interface_version == 'supervisor-v2' and self.suite != 'system':
+            raise ValueError('Supervisor interface requires the system lifecycle; use historical isolated suites explicitly')
+        if self.interface_version in ('role-decision-v1','supervisor-v2'):
             if self.provider == 'mock' or self.suite not in ('strategy','risk_cost','creative','specialists','system'):
                 raise ValueError('Role decisions require a production specialist-capable boundary')
             if any(v != 'baseline' for v in (self.strategy_prompt,self.risk_cost_prompt,self.creative_prompt)):

@@ -884,11 +884,14 @@ class GroqProvider(LiveProvider):
 def create_provider(name=None, **kwargs):
     selected = (name or os.getenv('LLM_PROVIDER', 'openai')).strip().lower()
     if selected == 'mock':
-        return MockProvider()
-    if selected == 'openai':
-        return OpenAIProvider(**kwargs)
-    if selected == 'groq':
-        return GroqProvider(**kwargs)
-    if selected == 'gemini':
-        return LiveProvider(provider='gemini', **kwargs)
-    raise ValueError('Unknown LLM_PROVIDER; choose mock, openai, groq or gemini')
+        provider = MockProvider()
+    elif selected == 'openai':
+        provider = OpenAIProvider(**kwargs)
+    elif selected == 'groq':
+        provider = GroqProvider(**kwargs)
+    elif selected == 'gemini':
+        provider = LiveProvider(provider='gemini', **kwargs)
+    else:
+        raise ValueError('Unknown LLM_PROVIDER; choose mock, openai, groq or gemini')
+    provider.interface_version = 'supervisor-v2'
+    return provider

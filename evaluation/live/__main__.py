@@ -15,7 +15,7 @@ def main(argv=None):
     p.add_argument('--suite',choices=['coordinator','research','strategy','risk_cost','creative','specialists','system'],default='coordinator')
     p.add_argument('--provider',choices=['mock','groq','openai','gemini'],default='mock')
     p.add_argument('--model')
-    p.add_argument('--interface-version',choices=['legacy','role-decision-v1'],default='legacy')
+    p.add_argument('--interface-version',choices=['legacy','role-decision-v1','supervisor-v2'],default='legacy')
     p.add_argument('--research-plan-schema-mode',choices=['strict','best-effort'],default='strict')
     p.add_argument('--strategy-prompt',choices=['baseline','contract-v2'],default='baseline')
     p.add_argument('--risk-cost-prompt',choices=['baseline','context-v2'],default='baseline')

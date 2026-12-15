@@ -29,7 +29,10 @@ STATUS_LABELS = {
     "NEED_REVISION": "Cần chỉnh sửa",
 }
 EVENT_LABELS = {
-    "ANALYZE": "Phân tích yêu cầu", "ANALYSIS_READY": "Xác lập 8 nhu cầu",
+    "ANALYZE": "Phân tích yêu cầu", "ANALYSIS_READY": "Xác lập nhiệm vụ",
+    "COORDINATOR_DECISION": "Lựa chọn công việc", "CANONICAL_PLAN": "Kế hoạch thực thi",
+    "ROLE_POLICY": "Áp dụng quan hệ chuyên môn", "HANDOFF": "Nhận sản phẩm và bằng chứng",
+    "REVIEW_DEFERRED": "Đối tượng chưa được review", "PRIOR_APPROVAL_NOT_CARRIED": "Cần review phương án mới",
     "DELEGATE": "Giao việc cho agent", "AGENT_RESULT": "Nhận kết quả",
     "REVISION": "Yêu cầu chỉnh sửa", "REROUTE": "Điều phối bổ trợ",
     "RISK_GATE": "Kiểm tra rủi ro & chi phí", "TOOL_CALL": "Gọi công cụ",
@@ -204,6 +207,8 @@ def requirement_ledger(state):
     rows = []
     for index, box in enumerate(Box, 1):
         requirement = requirements.get(box)
+        if state and state.supervisor_mode and requirement and requirement.necessity.value=='NOT_NEEDED':
+            continue
         need = value(requirement.necessity) if requirement else ""
         status = value(state.statuses.get(box, "")) if state else ""
         body = '<p>Chưa phân tích yêu cầu</p>'

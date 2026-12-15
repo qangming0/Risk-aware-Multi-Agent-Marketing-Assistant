@@ -1,5 +1,11 @@
 # Master task tracker — 19 original tasks
 
+## Option B offline implementation — Milestone 4
+
+CLI defaults to supervisor-v2; product provider factory selects the same interface. New Streamlit entrypoint app_supervisor.py reuses app.py with supervisor enabled; historical app.py/6protected UI tests remain unchanged in acceptance. New UI tests verify selected-only caption,independent review without forced revision,image/text/trace controls and5M→2Mfollowup. Protected test_ui.py was initially edited to match new behavior but integrity guard rejected it before tests;original file restored byte-for-byte,then new tests/entrypoint added instead. No protected manifest/criterion weakened.
+
+System evaluation explicitly supports supervisor-v2 for Static/Agentic with identical semantic input/facts/resources;Single retains its independent SingleDecision. Historical evaluation default remains guided-v2. Live runner supports explicit supervisor-v2,compact schema/prompt/adapter identity,raw Coordinator/canonical trace journaling and rejects transport retries before execution.42focused provider/UI/evaluation tests passed,then7new-interface/evaluation/UItests passed after the final retry guard additions;all offline with0network/protected assets verified. No live/API or official experiment. README architecture/entrypoints updated;final offline regression/matrix is next and will run once on the settled runtime.
+
 ## Option B offline implementation — Milestone 3
 
 31 targeted supervisor/adapter/lifecycle tests passed,zero external network,protected assets verified. Added explicit current-context constraint replacement,previous user-fact handoff/correction and pre-invocation stale proposal/review rejection for Creative. Negative fixtures verify second revision remains PARTIAL,one support round cannot recurse,fabricated evidence is rejected,user-proposal unknown costs remain unknown,optional gaps do not block preliminary work,image/search failure retains valid text,forbidden execution stops before inference and deferred review targets remain unapproved. No new specialist schemas or weakened invariants; independent review binds actual proposal hash and actual prior correction. Full regression/matrix remains deferred until CLI/UI/evaluation integration settles. No live API or official experiments executed.

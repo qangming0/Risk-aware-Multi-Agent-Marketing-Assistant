@@ -1,12 +1,12 @@
 # CS311 — Risk-Aware Multi-Agent Marketing Assistant
 
-v0.4.1 — Coordinator Query Intelligence and Evaluation • Python 3.10+ • Advisory-only • Coffee-shop domain
+Option B — Lightweight Supervisor-based Multi-Agent System with Bounded Collaboration • Python 3.10+ • Advisory-only
 
 Hệ thống hỗ trợ nghiên cứu, phân tích, tư vấn và tạo sản phẩm marketing nháp. Không đăng bài, chạy quảng cáo, thanh toán, gửi tin nhắn hoặc thực thi chiến dịch thực tế. Đây là baseline để phát triển dần, không phải sản phẩm hoàn chỉnh.
 
 v0.4.1 bổ sung 40 ca đánh giá tiếng Việt (28 development, 12 held-out), runner độc lập cho Coordinator, giới hạn API và telemetry, cùng prompt làm rõ mục tiêu, phủ định, mức độ quan trọng và ngữ cảnh. Xem [hướng dẫn đánh giá](evaluation/README.md) và [kết quả thực tế](docs/releases/v0.4.1.md). Kết quả mock không chứng minh độ chính xác LLM; chưa có kết quả live nếu thiếu credentials.
 
-Giữ nguyên reliability của [v0.4.0](docs/releases/v0.4.0.md), 5 agent, 8 Requirement Boxes, 4 mức necessity, Decision Model tuần tự và UI đã đóng băng.
+Giữ năm Agent và canonical Analysis/Requirement trong runtime. Coordinator mới chỉ chọn công việc bằng CoordinatorDecisionV2; không sinh execution graph hoặc tám inactive boxes. Historical Analysis và các artifacts/prompts/datasets cũ được giữ để tái lập. Các mục release lịch sử bên dưới không phải kết quả live của Option B.
 
 ## 1. Chạy nhanh (không API key)
 
@@ -31,10 +31,10 @@ Chạy hội thoại nhiều lượt: `python cli.py`. Xuất trạng thái JSON
 
 ```bash
 python -m pip install -r requirements-ui.txt
-python -m streamlit run app.py
+python -m streamlit run app_supervisor.py
 ```
 
-Hiển thị chat, 8 Requirement Box, trạng thái, nhật ký thực tế của engine sau từng lượt xử lý, hình ảnh nháp và nút tải JSON. Chưa streaming trạng thái trong lúc xử lý. Tùy chọn RECOMMENDED bật/tắt việc thực thi nhu cầu bổ trợ; mặc định bỏ qua, trừ dependency bắt buộc được nâng lên REQUIRED.
+Hiển thị công việc được chọn, Agent participation, actual handoff/review/revision, sản phẩm và trace JSON gồm raw public Coordinator decision/canonical plan. Chưa streaming trong lúc xử lý. Optional work không tự promote vì finalization. `app.py` giữ entrypoint historical UI/Mock và protected UI tests; `app_supervisor.py` tái sử dụng cùng presentation với runtime supervisor mới.
 
 Giao diện workspace dùng Streamlit 1.49+: hội thoại ở vùng chính, đội ngũ và cấu hình phiên ở sidebar, chi tiết lượt xử lý trong ba tab Yêu cầu / Tiến trình / Sản phẩm. Mỗi Requirement Box tách mức độ cần thiết khỏi trạng thái thực thi; mở từng dòng để xem mục tiêu, lý do và dependency. Tab Tiến trình có timeline và nhật ký gốc; tab Sản phẩm có kết quả agent, ảnh nháp và tải ảnh. Chế độ Mock/Live, trạng thái hội thoại và engine giữ nguyên.
 
@@ -89,25 +89,24 @@ HTTP 429 dừng provider trong lượt chạy; không tự retry hoặc ngủ. `
 
 ## 4. Architecture
 
-```text
-User → Coordinator (query analysis)
-         ↓
-      8 Requirement Boxes (4 necessity statuses)
-         ↓
-      Rule-based Decision Model + Guardrails
-         ↓
-      Research / Strategy / Creative / Risk & Cost
-         ↓
-      AgentResult → feedback → re-route / revise
-         ↓
-      Coordinator response + validation + trace
-```
+Coordinator là semantic supervisor: goal/scope, DIRECT/DELEGATE/CLARIFY/BLOCKED, selected tasks, user facts, assumptions và missing information. Mỗi task chỉ có task/objective/input_source/needs_evidence. Facts không có trường tự đánh dấu verified external. Runtime giữ canonical Analysis và scheduler, tự áp dụng quan hệ role hữu hạn; không có general-purpose graph compiler hoặc Agent thứ sáu.
 
-5 Agents: Coordinator, Research, Strategy, Creative, Risk & Cost. Decision Model là code Python, không phải Agent thứ sáu và không có LLM độc lập. Agent nhận task qua objective, constraints, dependencies và thông tin liên quan. Một engine tuần tự trong cùng process thay vì message broker hoặc hệ phân tán.
+| Role | Input / responsibility |
+|---|---|
+| Research | User brief hoặc một actionable evidence-support request; evidence assessment và handoff |
+| Strategy | User brief/proposal; phương án, lựa chọn và proposed cost allocation |
+| Risk & Cost | Independent review của actual Strategy proposal, user proposal hoặc Creative draft; không phân bổ ngân sách trước Strategy |
+| Creative | User brief hoặc proposal đúng version, với đúng review nếu proposal yêu cầu review |
 
-8 boxes: research, strategy, content, image, risk, cost, clarification, direct_response. 4 trạng thái: REQUIRED, RECOMMENDED, NOT_NEEDED, UNDETERMINED. Necessity tách khỏi execution status. Hệ thống có thể chọn các box khác nhau theo query. REQUIRED bị thiếu kết quả sẽ khiến lượt yêu cầu PARTIAL, không coi là phương án đã duyệt. UNDETERMINED chỉ được nâng lên khi có nhu cầu mới/feedback, không tự động gọi Agent. Content/Image hoặc Risk/Cost cùng dependency có thể được gộp.
+Budgeted/financial Strategy cần independent review sau proposal. Runtime tính chi phí, giữ UNKNOWN, chặn stale approval và over-cap approval. Review user proposal không gọi Strategy; unstructured user costs giữ UNKNOWN nên không tự xác nhận affordability. MVP chỉ giữ một review subject chính; subject chưa review được ghi rõ và final outcome PARTIAL, không tuyên bố đã duyệt tất cả.
 
-Risk gate: Coordinator đánh dấu rủi ro đáng kể; engine kích hoạt Risk/Cost khi có kế hoạch phân bổ ngân sách/structured cost items. Kiểm tra tổng chi bằng Python. Nếu vượt ngân sách, yêu cầu Strategy sửa và đánh giá lại. Không có hành động thực thi chiến dịch.
+Collaboration: delegation với actual upstream products/evidence; tối đa một Research support round; tối đa một revision và re-review. Không arbitrary global reassessment/recursive delegation, không tự thêm Research từ finalization. Specialist self-check dùng report hiện có; không thêm self-refinement loops trong supervisor mode. Một logical call có tối đa một structured repair, không transport retry/fallback. Resource/deadline caps vẫn áp dụng.
+
+CLI và `Engine(create_provider(...))` dùng supervisor. Với provider instance tự tạo, chọn `Engine(provider, coordinator_prompt="supervisor-v2")`. Bare `Engine()`/historical provider constructors giữ đường cũ để reproducibility. CLI `--coordinator-interface guided-v2` hoặc `historical` giữ Coordinator Analysis path; isolated historical evaluation không đổi. Không tái sử dụng authorization live trước refactor vì source/schema/prompt identity đã đổi.
+
+System evaluation chọn `--coordinator-interface supervisor-v2` cho cả Static và Agentic; Single giữ SingleDecision độc lập. Static tắt dynamic support/revision theo protocol, không đổi semantic input/facts/resource caps. Default evaluation vẫn guided-v2 để giữ historical matrix. Live runner chỉ chuẩn bị với `--interface-version supervisor-v2`; không gọi API nếu chưa có exact authorization/budget. Source identity gồm compact schema, prompt và adapter hashes.
+
+Offline HTTP stubs và Mock không chứng minh intelligence, live model compatibility hoặc marketing effectiveness. Option B chưa được gọi Groq/Gemini/OpenAI/Tavily/image API. Named facts/current structured context được kiểm provenance/contradiction; free-text semantic entailment vẫn có giới hạn. Browser visual acceptance, final report và official protocol/experiments/human evaluation là việc riêng.
 
 ## 5. Source tree
 

@@ -61,14 +61,14 @@ def plan(cases,settings,budget,dataset):
     schemas=inventory()
     def wire_bytes(case):
         agent=getattr(case,'agent',None)
-        if settings.interface_version=='role-decision-v1' and agent in ('strategy','risk_cost','creative'):
+        if settings.interface_version in ('role-decision-v1','supervisor-v2') and agent in ('strategy','risk_cost','creative'):
             from marketing_team.decisions import ROLE_SCHEMAS
             from marketing_team.providers import strict_schema
             return len(json.dumps(strict_schema(ROLE_SCHEMAS[agent]),ensure_ascii=False).encode())
         if settings.suite=='system':
             # First generation is SingleDecision or Coordinator Analysis, never
             # the unscoped AgentResult used later for direct/synthesis output.
-            return max((schemas['SingleDecision' if config=='single' else 'Analysis']['wire_utf8_bytes']
+            return max((schemas['SingleDecision' if config=='single' else 'CoordinatorDecisionV2' if settings.interface_version=='supervisor-v2' else 'Analysis']['wire_utf8_bytes']
                         for config in settings.configurations),default=schemas['Analysis']['wire_utf8_bytes'])
         if settings.provider=='groq' and agent in ('strategy','risk_cost','creative'):
             from marketing_team.providers import groq_specialist_schema
@@ -128,6 +128,7 @@ def execute_case(case,configuration,settings,budget,provider):
     case_controls['max_provider_requests']=min(budget.max_requests,settings.per_case_requests or (48 if settings.protocol=='natural' else budget.max_requests))
     case_logical=min(budget.max_logical_calls,settings.per_case_logical_calls or (32 if settings.protocol=='natural' else budget.max_logical_calls))
     config=SystemEvaluationConfig(architecture=configuration,protocol=settings.protocol,provider=settings.provider,
+      coordinator_interface='supervisor-v2' if settings.interface_version=='supervisor-v2' else 'guided-v2',
       policy=ExecutionPolicy(**{k:False for k in settings.ablations}),
       controls=case_controls,limits={'llm':case_logical,'image':budget.max_image_requests,
       'search':budget.max_search_requests if settings.allow_external_search else 5})
@@ -241,11 +242,15 @@ def run(cases,settings,budget,dataset,output,ledger_path,*,opt_in=False,approval
                         {'schema':r.get('schema'),'schema_sha256':r.get('schema_sha256'),
                          'schema_mode':r.get('schema_mode'),'request_stage':r.get('phase')}
                         for r in getattr(provider,'call_records',[])]
-                    if settings.interface_version=='role-decision-v1':
+                    if settings.interface_version in ('role-decision-v1','supervisor-v2'):
                         row['decision_traces'] = [{k:r[k] for k in
                             ('schema','schema_sha256','schema_mode','phase','interface_version',
                              'adapter_version','prompt_sha256','raw_decision','canonical_mapped_output','validation','contextual_validation')
                             if k in r} for r in getattr(provider,'call_records',[]) if r.get('interface_version')]
+                    if settings.interface_version=='supervisor-v2':
+                        row['coordinator_traces']=[{k:r[k] for k in ('schema','schema_mode','schema_sha256','phase',
+                            'coordinator_interface','raw_coordinator_decision','canonical_analysis','prompt_sha256','validation') if k in r}
+                            for r in getattr(provider,'call_records',[]) if r.get('schema')=='CoordinatorDecisionV2']
                     row['raw_public_outputs']=[{'content':r['raw_content'],'validation':r['validation']} for r in observed if r.get('raw_content')]
                     known_usage=[r for r in observed if r['total_tokens'] is not None]
                     row['execution_usage']={'physical_attempts':len(observed),'repair_attempts':sum(r['repair'] for r in observed),

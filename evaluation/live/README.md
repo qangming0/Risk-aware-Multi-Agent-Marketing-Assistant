@@ -131,3 +131,7 @@ differences require matching reviewed completed cases/repetitions. Multiple revi
 averaged per paired unit, duplicate reviews by the same reviewer rejected. No significance claim
 is inferred. A machine-completed evaluation case can validly return WAITING/PARTIAL/NEED_REVISION;
 completion rate is not intelligence or task success. Error-attribution labels stay null until review.
+
+## Supervisor interface (Option B, offline verified only)
+
+Use `--interface-version supervisor-v2` with `--suite system` for compact CoordinatorDecisionV2 plus existing typed specialists. Static/Agentic share this semantic interface; Single stays independent. Zero transport retries are required. Source identity pins supervisor schema/prompt/adapter; old live approvals cannot authorize changed source. Coordinator raw public decisions and canonical analysis are stored separately in `coordinator_traces`, with role-policy/handoff events in system output. `--dry-run` remains request-free. Historical `legacy` / `role-decision-v1` and frozen artifacts remain available; no live Option B verification has occurred.

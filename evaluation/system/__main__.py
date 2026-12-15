@@ -13,6 +13,7 @@ def main():
         return live_main(['--suite','system',*[a for a in sys.argv[1:] if a!='--live-evaluation']])
     p=argparse.ArgumentParser(description='Offline-only system comparison; no live provider option')
     p.add_argument('--configuration',choices=['single','static','agentic'],default='agentic')
+    p.add_argument('--coordinator-interface',choices=['guided-v2','supervisor-v2'],default='guided-v2')
     p.add_argument('--provider',choices=['mock'],default='mock')
     p.add_argument('--split',choices=['dev','held_out','all'],default='dev')
     p.add_argument('--case',action='append',default=[])
@@ -31,6 +32,7 @@ def main():
         except ValueError:p.error('Use --limit KEY=INTEGER')
     if any(v<0 for v in limits.values()):p.error('Limits must be nonnegative')
     config=SystemEvaluationConfig(architecture=a.configuration,protocol=a.protocol,
+             coordinator_interface=a.coordinator_interface,
              limits=limits,policy=ExecutionPolicy(**{k:False for k in a.ablation}),
              controls={'max_provider_requests':a.max_provider_requests,'max_completion_tokens':a.max_completion_tokens,
                        'deadline_seconds':a.deadline_seconds})

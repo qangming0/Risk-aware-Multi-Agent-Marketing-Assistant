@@ -51,7 +51,7 @@ def content_only(response):
 
 
 def strategy_prompt_identity(settings):
-    if settings.interface_version=='role-decision-v1':return decision_prompt_identity('strategy')
+    if settings.interface_version in ('role-decision-v1','supervisor-v2'):return decision_prompt_identity('strategy')
     baseline=ROOT/'marketing_team/prompts/strategy_v1.txt'
     assets={'baseline':sha256_text_file(baseline)}
     if settings.strategy_prompt=='contract-v2':
@@ -61,7 +61,7 @@ def strategy_prompt_identity(settings):
 
 
 def risk_cost_prompt_identity(settings):
-    if settings.interface_version=='role-decision-v1':return decision_prompt_identity('risk_cost')
+    if settings.interface_version in ('role-decision-v1','supervisor-v2'):return decision_prompt_identity('risk_cost')
     assets={'baseline':sha256_text_file(ROOT/'marketing_team/prompts/risk_cost_v1.txt')}
     if settings.risk_cost_prompt=='context-v2':
         assets['candidate']=sha256_text_file(ROOT/'marketing_team/prompts/risk_cost_context_v2.txt')
@@ -70,7 +70,7 @@ def risk_cost_prompt_identity(settings):
 
 
 def creative_prompt_identity(settings):
-    if settings.interface_version=='role-decision-v1':return decision_prompt_identity('creative')
+    if settings.interface_version in ('role-decision-v1','supervisor-v2'):return decision_prompt_identity('creative')
     assets={'baseline':sha256_text_file(ROOT/'marketing_team/prompts/creative_v1.txt')}
     if settings.creative_prompt=='contract-v3':
         assets['contract-v2']=sha256_text_file(ROOT/'marketing_team/prompts/creative_contract_v2.txt')
@@ -90,9 +90,15 @@ def interface_identity(settings):
     if settings.interface_version=='legacy':return {'interface_version':'legacy'}
     from marketing_team.decisions import ROLE_SCHEMAS,ADAPTER_VERSION
     from marketing_team.providers import strict_schema
-    return {'interface_version':settings.interface_version,'adapter_version':ADAPTER_VERSION,
+    identity = {'interface_version':settings.interface_version,'adapter_version':ADAPTER_VERSION,
             'adapter_sha256':sha256_text_file(ROOT/'marketing_team/decisions.py'),
             'wire_schema_sha256':{r:digest(strict_schema(s)) for r,s in ROLE_SCHEMAS.items()}}
+    if settings.interface_version == 'supervisor-v2':
+        from marketing_team.supervisor import CoordinatorDecisionV2
+        identity.update(coordinator_adapter_sha256=sha256_text_file(ROOT/'marketing_team/supervisor.py'),
+            coordinator_prompt_sha256=sha256_text_file(ROOT/'marketing_team/prompts/coordinator_supervisor_v2.txt'),
+            coordinator_wire_sha256=digest(strict_schema(CoordinatorDecisionV2)))
+    return identity
 
 
 def source_identity(dataset,settings,budget,cases):

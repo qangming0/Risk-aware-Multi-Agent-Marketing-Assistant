@@ -28,6 +28,7 @@ class SystemEvaluationConfig(Record):
     architecture: Literal['single', 'static', 'agentic'] = 'agentic'
     protocol: Literal['matched', 'natural'] = 'matched'
     provider: Literal['mock','groq','openai','gemini'] = 'mock'
+    coordinator_interface: Literal['guided-v2','supervisor-v2'] = 'guided-v2'
     policy: ExecutionPolicy = Field(default_factory=ExecutionPolicy)
     limits: dict[str, int] = Field(default_factory=dict)
     controls: ExecutionControls = Field(default_factory=ExecutionControls)

@@ -2,13 +2,14 @@
 import json
 from marketing_team.models import Analysis,ResearchPlan,ResearchReport,AgentResult,StrategyReport,ReviewReport,CreativeReport
 from marketing_team.providers import strict_schema
+from marketing_team.supervisor import CoordinatorDecisionV2
 from evaluation.system.models import SingleDecision,SystemAnswer
 from .security import digest
 
 
 def inventory():
     result={}
-    for model in (Analysis,ResearchPlan,ResearchReport,StrategyReport,ReviewReport,CreativeReport,AgentResult,SingleDecision,SystemAnswer):
+    for model in (Analysis,CoordinatorDecisionV2,ResearchPlan,ResearchReport,StrategyReport,ReviewReport,CreativeReport,AgentResult,SingleDecision,SystemAnswer):
         schema=strict_schema(model);objects=nullable=enums=0;keywords=set();max_depth=0
         def visit(node,depth=0,seen=frozenset()):
             nonlocal objects,nullable,enums,max_depth

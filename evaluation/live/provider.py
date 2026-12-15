@@ -9,6 +9,8 @@ from .security import content_only,ROOT
 
 class ExperimentProvider(LiveProvider):
     def __init__(self,settings,controller,evidence=None):
+        if settings.interface_version=='supervisor-v2' and controller.budget.max_transport_retries:
+            raise ValueError('Supervisor execution does not permit transport retries')
         super().__init__(provider=settings.provider,max_api_calls=controller.budget.max_requests,
                          max_completion_tokens=controller.budget.max_completion_tokens)
         self.model=settings.model;self.settings=settings;self.controller=controller

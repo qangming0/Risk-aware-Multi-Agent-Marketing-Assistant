@@ -158,7 +158,7 @@ if inspector is not None:
 query = query or st.session_state.pop("pending_query", None)
 if query:
     engine = Engine(create_provider() if mode.startswith("Live") else MockProvider(),
-                    include_recommended=recommend)
+                    include_recommended=recommend, coordinator_prompt=globals().get('COORDINATOR_INTERFACE','guided-v2'))
     with conversation:
         with st.spinner("Đội ngũ đang xử lý yêu cầu…"):
             result = engine.run(query, st.session_state.get("state"))
