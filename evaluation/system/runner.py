@@ -136,7 +136,10 @@ def evaluate(case, config, provider=None):
         answer=SystemAnswer(outcome=state.outcome,text=state.response,
                             assumptions=list(dict.fromkeys([*state.analysis.assumptions,*(a for r in results for a in r.assumptions)])) if state.analysis else [],
                             evidence_refs=list(dict.fromkeys(ref for r in results for ref in r.evidence_refs)),
-                            costs=engine.cost_items(state),unknowns=state.financial.unknown_items if state.financial else [])
+                            costs=engine.cost_items(state),
+                            unknowns=list(dict.fromkeys([*(state.financial.unknown_items if state.financial else []),
+                                *(u for r in results if r.creative for u in r.creative.unknowns)])),
+                            limitations=list(dict.fromkeys(l for r in results if r.creative for l in r.creative.limitations)))
         telemetry=ExecutionTelemetry(logical_llm_invocations=state.telemetry.get('logical_llm_invocations',len(getattr(provider,'calls',[]))),
                     agent_invocations=state.counters.get('agent',0),search_attempts=state.counters.get('search',0),
                     image_attempts=state.counters.get('image',0),delegations=sum(e['kind']=='DELEGATE' for e in events),

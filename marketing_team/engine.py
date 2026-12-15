@@ -722,6 +722,11 @@ class Engine:
                 parts.append('Rủi ro: ' + '; '.join(f'{r.level}: {r.issue}. {r.mitigation}' for r in result.risks))
             if result.assumptions:
                 parts.append('Giả định: ' + '; '.join(result.assumptions))
+            if result.creative:
+                if result.creative.unknowns:
+                    parts.append('Thông tin chưa rõ: ' + '; '.join(result.creative.unknowns))
+                if result.creative.limitations:
+                    parts.append('Giới hạn bản nháp: ' + '; '.join(result.creative.limitations))
             if result.feedback:
                 parts.append('Phản hồi: ' + result.feedback)
         if s.financial:

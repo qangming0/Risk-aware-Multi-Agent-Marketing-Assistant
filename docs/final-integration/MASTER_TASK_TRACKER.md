@@ -1,5 +1,71 @@
 # Master task tracker — 19 original tasks
 
+## Current verified progress — Phase 6B, 15/12/2026 (Asia/Ho_Chi_Minh)
+
+**PHASE_6C_AWAITING_EXPLICIT_AUTHORIZATION. Phase 6B PARTIAL; compatibility only partially demonstrated.** Exact approved pilot executed once from `50ccd7c494d9ac34255e5ed3edeed8df27c89ff0`:4 Groq HTTP/3 logical/1 bounded structured repair;0 transport retries/search/images. Coordinator and Creative valid; Risk initial and repair rejected by existing semantic invariants. Runner exit1, unit INCOMPLETE, answer PARTIAL,11 events, stop `consecutive_failures`. No favorable rerun or Phase6C/official experiment execution.
+
+Current account prerequisites are user-confirmed: existing `.env` key belongs to Default Project, model allowed, inherited1000RPM/250000TPM/500000RPD/noTPD, monthly limitUSD15/current spendUSD0.07/headroomUSD14.93 before pilot. Credentials PRESENT only; no API probe. Original persistent ledger/local-default preserved. These confirmations supersede historical unknown/absent statuses below.
+
+| Task | Current evidence | Remaining original acceptance |
+|---|---|---|
+| A01 — Source handover | Accepted integration source published through Phase6A; Phase6B exact execution identity preserved. | Publish verified minimal fix/tracker on integration branch; final handover and remote verification. |
+| A02 — Architecture | Existing chapter/diagrams preserved. | Reconcile final source and report. |
+| A03 — Final review | No final PDF acceptance. | Near-final PDF review, feedback and corrected PDF. |
+| B01 — Coordinator | Offline contracts accepted; SYS02 live Analysis valid, routed Creative+Risk, skipped Research/Strategy, no initial clarification. | Semantic appropriateness of extra material-risk review; SYS09/SYS16 and clarification necessity live evidence. |
+| B02 — Specialist contracts | CreativeDecisionV1 valid/context-bound; Risk initial+repair fail closed. | Risk/Strategy/Research compatibility; robust meaningful workflow. No full compatibility claim. |
+| B03 — Grounding | Creative uses placeholders and unknowns; PARTIAL explicitly withholds review approval. Confirmed finalization uncertainty loss fixed offline in text and structured answer. | Live verification of fix, broader evidence/semantic grounding and honest synthesis; finite guards remain limited. |
+| B04 — Live collaboration | Actual Coordinator→Creative→Risk;3 logical roles, no support/revision/refinement. | Appropriate five-role workflow, meaningful support/revision/re-review and bounded refinement when needed; retain actual gaps. |
+| B05 — External tools | Phase5A925tests/22matrix; Phase5B1 TavilyHTTP200/4 real leads. | LLM Research must use actual evidence; no new search/image evidence in6B. |
+| B06 — UI/demo | Accept user Mock caption/planning/follow-up observations and successful Streamlit startup. | Browser timeline, product artifact display, trace download and final-source UI acceptance. Mock does not prove intelligence. |
+| B07 — Integration | Existing fresh environment Manual QA: requirements-ui/dev install, pip check, Streamlit1.68.0,925/925 in49.16s,zero network,protected assets; reused without rerun. | Runtime fix has125 targeted passes, not final full regression/matrix; final source/docs/security/dependency/checkpoint gates pending. |
+| B08 — Agent design chapter | Existing chapter preserved. | Update using actual contracts, decisions, failures and limitations. |
+| B09 — Secondary ratings | No actual independent scores. | Second actual human reviewer,11 dimensions,≥25% shared units rounded up under revised protocol. |
+| C01 — Protocol | Historical protocols preserved. | Freeze revised matched model/facts/evidence/resource caps/settings before official outcomes. |
+| C02 — Official experiments | No new official experiments. | Recover available originals honestly; separately approve exact protocol/workload; include failures/not-started. SYS16 is exposed development diagnostic, not unseen holdout. |
+| C03 — Human evaluation | No human ratings fabricated. | Two actual independent reviewers, agreement/missingness and paired descriptive analysis. |
+| C04 — Results | Actual6B negative outcome retained with complete request usage. | Final official results and human scores; no superiority claim from pilot. |
+| C05 — Related work | Sources/drafts preserved. | Verify cited claims/references before final report. |
+| C06 — Research chapters | Seven existing chapters preserved. | Update methodology/results/discussion/conclusion with final evidence and limitations. |
+| C07 — Report/PDF | Accept Manual QA Ubuntu PDF build33pages/no empty pages/SHA256 `2ce32218b93a53b64f981f5d3c2c3d41643e8b4ef594476c1360c579aff93a5a`; no rebuild. | Final data/content/citations,visual review,A03 and submission acceptance; build success is not final acceptance. |
+
+| Phase | Current status |
+|---|---|
+| 01 | COMPLETE within accepted baseline scope. |
+| 02–04 | COMPLETE_OFFLINE; original B01–B03 live acceptance remains partial/pending. |
+| 05A / 05B | COMPLETE_OFFLINE / actual Tavily retrieval observed; LLM evidence use pending. |
+| 06A / 06B / 06C | COMPLETE_OFFLINE / PARTIAL_EXECUTED_ONCE / AWAITING_EXPLICIT_AUTHORIZATION. |
+| 07 | PARTIAL_MANUAL_QA; timeline/artifact/trace-download acceptance pending. |
+| 08 | PARTIAL_MANUAL_QA; final runtime full regression/matrix and integration gate pending. |
+| 09 | NOT_STARTED_ON_FINAL_SOURCE; protocol freeze and separate approval required. |
+| 10 | PENDING_ACTUAL_HUMAN_REVIEWERS. |
+| 11 | PENDING_OFFICIAL_RESULTS_AND_HUMAN_SCORES. |
+| 12 | PENDING_FINAL_EVIDENCE_UPDATE_AND_REFERENCE_CHECK. |
+| 13 | BUILD_REPRODUCED_BY_USER; NOT_FINAL_PDF_ACCEPTANCE. |
+| 14 | PENDING; no main merge/release/tag authorized. |
+
+### Current observations, accounting and verification
+
+- Risk initial output: `INSUFFICIENT_INFORMATION` with `ASK_USER.requests[0].box=clarification` rejected (`Invalid support target`; ASK_USER also cannot carry support requests). Repair: `ACCEPTABLE_WITH_CONDITIONS` while `missing_information` nonempty rejected (`Acceptance contradicts unresolved review findings`). Offline model validation reproduced both exact errors. No contract weakening/prompt change to obtain a pass. This is model semantic contract failure, not credential/transport/quota exhaustion.
+- Separate deterministic defect: final text and system answer fields lost Creative `unknowns/limitations`, including during failed-review fallback. Minimal fix in `marketing_team/engine.py` and `evaluation/system/runner.py`;2 new regressions failed before fix and pass after.125 targeted tests pass under offline guard,0 external network,protected assets verified. Initial test setup used `load_cases()` without required path and was corrected before valid reproduction. No full audit,full regression/matrix,dependency installation or PDF rebuild repeated. Final runtime regression/matrix is still required later because source changed.
+- Complete provider usage:10,621 input/6,247 output/16,868 total tokens across4 responses. Gross reservations163,840 of327,680 authorized; conservative charge tokens16,868. Failed initial/repair are included. Token estimateUSD0.00794030 at supplied uncached rates0.33/0.71 per1M; not an invoice. Fees and prior Tavily charge unknown, provider Billing after pilot not observed.
+- Remaining token-planning allocation:USD1.99205970 live verification; overall USD14.99205970 after this pilot only, before unknown prior project charges/fees. Provider headroom estimateUSD14.92205970 from user pre-pilotUSD14.93, unreconciled. OfficialUSD9/demoUSD1/contingencyUSD3 untouched by this run; organization monthly usage is not itemized project accounting.
+- Reused evidence root: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/manual-qa/run-kbuwyv/`.
+- Live outputs: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-06/phase-06b/20261215T153716+0700-sys02-pilot-01/` (experiment,unit,raw public outputs,decision traces,events,usage-final,summary).
+- Execution/analysis/fix evidence: sibling `execution-cs311-p06b-groq-20261215T153716/` (`confirmed-prerequisites.json`,canonical log,`analysis-and-accounting.json`,before/after targeted logs,final publication identities).
+
+### Next proposed live workload — not authorized
+
+Proposal artifacts under execution evidence `phase-6c-proposal/`: SYS09 and SYS16 diagnostics at6HTTP/5logical/1repair each; one appropriate integrated research/strategy/review/caption task20HTTP/16logical/4repairs; at most one actual-history budget2M follow-up8HTTP/6logical/2repairs. Stop the entire sequence on technical failure; preserve legitimate PARTIAL/WAITING and do not invent human replies. No rerun of SYS02. Follow-up only if the integrated output provides a revisable proposal. No agents/support/revision events are forced.
+
+Reuse the four real Phase5B Tavily excerpts, clearly marked cached/unverified dates/credibility, to isolate Research evidence consumption at0 new search/image charges. Fresh retrieval/source-page verification is not claimed. Short diagnostics retain32768 input; integrated/followup65536; all8192 output (observed6B max2969 input/1829 output; do not equate tokenizer usage with UTF8 guard). Global worst case40HTTP/32logical/8repairs,2,228,224 input/327,680 output/2,555,904 reserved tokens, **USD0.96796672** estimated token maximum before fees. With6B estimated token use:USD0.97590702 ofUSD2, leavingUSD1.02409298 for unallocated verification contingency/fees. This proposal is a ceiling, not automatic spending authorization; exact source/plan/material hashes are sealed externally after this commit.
+
+Progress estimate: Phase1–5A/6A offline evidence accepted;6B executed with negative Risk result; no original full live task newly accepted. Fresh install and reproducible PDF-build gaps closed only at Manual QA checkpoint. Remaining work is6C plus phases7–14; no defensible weighted completion percentage. Planning only: maximum6C pacing about40minutes plus inference, bounded overall2hours; remaining integration/experiments/human review/report/slides/demo depend on outcomes and actual reviewer availability, so no promised completion date. Report target remains29December2026. Roadmap/budget unchanged, no official experiments before separate exact approval.
+
+## Historical tracker snapshots — retained verbatim below
+
+All older “current”, absent-key, unconfirmed Billing, pending Phase5A/Phase6 and not-yet-installed statements below describe their original checkpoint; the current tables above supersede them. Original acceptance criteria remain unchanged.
+
+
 > Latest Phase6A precommit verification:925/925 tests,22/22 matrix; Phase5B actual1 Tavily search; Groq0. Older dated snapshots below are historical. Exact accepted/remote20-gate verdict and spending proposal live in `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-06/phase-06a/20261215T153716+0700/final-publication-report.md` after publication. No Phase6B/6C/7/9 execution.
 
 > Phase5A latest engineering update: 925/925 regression,22/22 matrix and19/19 scripted workflows verified; B05 live verification still pending. The 14:29 snapshot below remains historical. A concurrent tracker-only commit is preserved by integration merge; exact final candidate/remote/approval identities are in `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-05/phase-05a/20261215T142616+0700/final-publication-report.md` after clean-checkout verification/publication. Phase5B/Phase6/7/9 not executed.
