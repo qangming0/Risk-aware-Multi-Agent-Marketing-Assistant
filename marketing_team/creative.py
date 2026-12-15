@@ -22,8 +22,13 @@ _UNVERIFIED_BUSINESS_PATTERNS = (
 
 
 def upstream_ids(state):
+    if state.supervisor_mode and not any(state.supervisor_inputs.get(b)=='strategy_proposal' for b in ('content','image')):
+        return None, None
     strategy=state.results.get(Box.STRATEGY)
     review=state.results.get(Box.RISK) or state.results.get(Box.COST)
+    if state.supervisor_mode and (state.review_target != 'strategy_proposal' or not strategy or
+            not review or not review.review or review.review.proposal_id != proposal_identity(strategy)):
+        review = None
     return (proposal_identity(strategy) if strategy else None,
             proposal_identity(review) if review else None)
 

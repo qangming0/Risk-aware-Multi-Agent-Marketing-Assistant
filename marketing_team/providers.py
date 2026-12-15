@@ -375,6 +375,11 @@ def validation_diagnostic(exc, wire_schema):
                 'explicitly as null when unused. Missing schema paths: '
                 +json.dumps(diagnostic['missing_field_paths'],ensure_ascii=False)+'.')
         message=error.get('msg','')
+        if wire_schema.get('title') == 'CoordinatorDecisionV2':
+            from .supervisor import REPAIR
+            hint = REPAIR.get(message.removeprefix('Value error, '))
+            if hint:
+                diagnostic.update(constraint='supervisor_contract', repair_instruction=hint)
         if wire_schema.get('title') == 'RiskDecisionV1' and code == 'value_error':
             if ((node.get('title') == 'SupportRequest' and message == 'Value error, Invalid support target') or
                     (node.get('title') == 'ActionV1' and message == 'Value error, Requests require support intent')):
@@ -451,6 +456,8 @@ ROLE_REPAIR_HINTS = {
 # Exact allowlisted exceptions from existing guards. Unknown exceptions are not
 # given invented explanations. Unknown contextual failures are not retried.
 ROLE_GUARD_REPAIR = {
+    'Evidence-dependent conclusion has no supporting evidence': ('evidence_required',
+        'Use actual supplied supporting evidence or request one actionable Research support round. If unavailable, return PARTIAL/ASK_USER for a genuine blocker, not a complete unsupported conclusion.'),
     'Complete research requires relevant support for external findings': ('research_grounding',
         'Do not mark external findings COMPLETE using only WEAK or CONFLICTING evidence. Preserve uncertainty and qualify the actual incomplete result.'),
     'Strategy cost has no user-stated provenance': ('cost_provenance',
@@ -660,7 +667,8 @@ class LiveProvider:
 
     def structured(self, instructions, payload, schema):
         from .decisions import ROLE_SCHEMAS, INTERFACE_VERSION, ADAPTER_VERSION, specialist_role, adapt_decision
-        role = specialist_role(schema, payload) if self.interface_version == INTERFACE_VERSION else None
+        from .supervisor import CoordinatorDecisionV2, adapt_supervisor, REPAIR as SUPERVISOR_REPAIR
+        role = specialist_role(schema, payload) if self.interface_version in (INTERFACE_VERSION, 'supervisor-v2') else None
         canonical_schema = schema
         legacy_role = specialist_role(schema, payload) if not role and self._decision_binding else None
         if role:
@@ -737,6 +745,12 @@ class LiveProvider:
                     failure_category = 'empty_response'
                     raise ValueError('Missing model content')
                 result = schema.model_validate_json(content, context={'llm':True})
+                if schema is CoordinatorDecisionV2:
+                    record['raw_coordinator_decision'] = clean(json.loads(content))
+                    projection = adapt_supervisor(result, payload)
+                    record.update(coordinator_interface='supervisor-v2',
+                        canonical_analysis=projection.analysis.model_dump(mode='json'),
+                        prompt_sha256=hashlib.sha256(instructions.encode()).hexdigest())
                 if schema is Analysis:
                     failure_category = 'semantic_validation'
                     validate_coordinator_context(result, payload)
@@ -783,6 +797,10 @@ class LiveProvider:
                     record['validation'] = {'outcome':'invalid', 'category':'semantic_validation', 'errors':[
                         {'code':'value_error', 'path':[], 'category':'semantic_validation',
                          'constraint':constraint, 'repair_instruction':instruction}]}
+                elif schema is CoordinatorDecisionV2 and type(exc) is ValueError and str(exc) in SUPERVISOR_REPAIR:
+                    record['validation'] = {'outcome':'invalid', 'category':'semantic_validation', 'errors':[
+                        {'code':'value_error', 'path':[], 'category':'semantic_validation',
+                         'constraint':'supervisor_context', 'repair_instruction':SUPERVISOR_REPAIR[str(exc)]}]}
                 elif (role or legacy_role or schema is ResearchReport) and failure_category in ('adapter_validation','contextual_validation'):
                     record['validation'] = role_guard_diagnostic(exc, failure_category)
                     if failure_category == 'contextual_validation':
@@ -799,6 +817,8 @@ class LiveProvider:
                 contract_feedback = ' '.join(dict.fromkeys(
                     error['repair_instruction'] for error in record['validation']['errors']
                     if error.get('repair_instruction')))
+                if schema is CoordinatorDecisionV2:
+                    contract_feedback = role_repair_feedback(record['validation'])
                 if role:
                     feedback = role_repair_feedback(record['validation'])
                     checks = ROLE_REPAIR_CHECKS[role]

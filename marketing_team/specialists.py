@@ -15,7 +15,7 @@ def instructions(agent):
 def validate_specialist(engine, state, agent, result):
     records = getattr(engine.provider, 'call_records', [])
     trace = (records[-1] if records and records[-1].get('adapter_version') and
-             getattr(engine.provider, 'interface_version', 'legacy') == 'role-decision-v1' else None)
+             getattr(engine.provider, 'interface_version', 'legacy') in ('role-decision-v1','supervisor-v2') else None)
     try:
         result = _validate_specialist(engine, state, agent, result)
     except (ValueError, ProviderError):
@@ -28,6 +28,9 @@ def validate_specialist(engine, state, agent, result):
 
 
 def _validate_specialist(engine, state, agent, result):
+    if state.supervisor_mode and result.status == 'COMPLETED' and any(
+            b.value in state.evidence_required for b in getattr(engine, '_current_group', [])) and not result.evidence_refs:
+        raise ValueError('Evidence-dependent conclusion has no supporting evidence')
     field={'strategy':'strategy','risk_cost':'review','creative':'creative'}[agent]
     if getattr(engine.provider,'require_specialist_reports',False) and getattr(result,field) is None:
         raise ValueError('Production specialist requires its typed report')
@@ -72,6 +75,9 @@ def refine(engine,state,agent,result,payload,instructions_text):
             engine.event(state,'LEGACY_RESULT',agent,'No typed specialist report supplied')
             break
         engine.event(state,'SPECIALIST_REPORT',agent,report.model_dump_json())
+        if state.supervisor_mode:
+            engine.event(state,'SPECIALIST_STOP',agent,'One specialist decision; support/revision handled by bounded runtime')
+            return result
         assessment=getattr(report,'assessment',None)
         justified=bool(assessment and assessment.refinement_justified)
         if not justified or result.status not in (Feedback.COMPLETED,Feedback.PARTIAL):break

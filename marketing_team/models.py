@@ -608,6 +608,15 @@ class State(BaseModel):
     evidence_provenance: dict[str, str] = Field(default_factory=dict)
     telemetry: dict = Field(default_factory=dict)
     termination_reason: str = ''
+    supervisor_mode: bool = False
+    coordinator_decision: dict | None = None
+    canonical_plan: dict | None = None
+    supervisor_inputs: dict[str, str] = Field(default_factory=dict)
+    evidence_required: list[str] = Field(default_factory=list)
+    review_target: str = ''
+    unreviewed_targets: list[str] = Field(default_factory=list)
+    user_proposal: AgentResult | None = None
+    support_previous: dict[Box, AgentResult] = Field(default_factory=dict)
 
 
 class SpecialistContext(Contract):

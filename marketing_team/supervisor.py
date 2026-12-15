@@ -155,6 +155,8 @@ def adapt_supervisor(decision, payload):
     if review_target:
         deps = ([Box.STRATEGY] if review_target == 'strategy_proposal' else
                 [b for b in (Box.CONTENT, Box.IMAGE) if b.value in tasks] if review_target == 'creative_draft' else [])
+        if 'review' in tasks and tasks['review'].needs_evidence and 'research' in tasks:
+            deps.append(Box.RESEARCH)
         for box in (Box.RISK, Box.COST):
             rows[box] = Requirement(box=box, necessity=Need.REQUIRED, origin='POLICY' if mandatory else 'EXPLICIT',
                 objective='Independent review of ' + review_target, reason='Review the bound proposal; do not allocate a new strategy',
@@ -187,3 +189,38 @@ def adapt_supervisor(decision, payload):
     policies.append('No finalization or clarification dependency; only selected work and role-required review')
     return SupervisorPlan(analysis, inputs, [t.task for t in decision.tasks if t.needs_evidence],
                           review_target, deferred, policies)
+
+
+def mock_supervisor(query, history):
+    """Labelled product demo fixture; never evidence of semantic reliability."""
+    from .agents import mock_analysis
+    old = mock_analysis(query, history)
+    selected = {r.box for r in old.boxes if r.necessity == Need.REQUIRED}
+    tasks = [SupervisorTaskV2(task=b.value, objective=next(r.objective for r in old.boxes if r.box==b),
+        input_source='strategy_proposal' if b in (Box.CONTENT,Box.IMAGE) and Box.STRATEGY in selected else 'user_brief',
+        needs_evidence=b==Box.RESEARCH) for b in (Box.RESEARCH,Box.STRATEGY,Box.CONTENT,Box.IMAGE) if b in selected]
+    if not tasks and selected.intersection({Box.RISK,Box.COST}):
+        tasks=[SupervisorTaskV2(task='review',objective=query,input_source='user_proposal',needs_evidence=False)]
+    return CoordinatorDecisionV2(goal=old.goal,scope=old.scope,
+        mode='BLOCKED' if old.scope=='OUT_OF_SCOPE' else 'DELEGATE' if tasks else 'DIRECT',tasks=tasks,
+        budget_vnd=old.budget_vnd,constraints=old.constraints,facts=[],assumptions=['Mock routing fixture; không phải suy luận LLM.'],
+        missing_information=[],question='')
+
+
+REPAIR = {
+    'Supervisor budget contradicts current context': 'Preserve user_context.budget_vnd including zero; do not substitute a different cap.',
+    'Supervisor fact contradicts current context': 'Preserve the current supplied fact value; never replace it with an assumption.',
+    'Supervisor fact lacks user provenance': 'facts contains only actual user/context name/value pairs. Keep hypotheses in assumptions, not facts.',
+    'Supervisor clarification repeats supplied information': 'Do not ask for already supplied facts; clarify only genuinely blocking missing information.',
+    'Supervisor cannot change a previous fact without a current correction': 'Keep previous user facts unless the current user/context explicitly corrects their value.',
+    'Supervisor task includes prohibited execution': 'Return advisory-only work or BLOCKED; do not plan publishing, messaging or spending.',
+    'Task input is incompatible with its role': 'Use compatible role inputs: Research=user_brief; Strategy=user_brief/user_proposal; review=user_proposal/strategy_proposal/creative_draft; Creative=user_brief/strategy_proposal.',
+    'Select each task at most once': 'Select each specialist task once; do not include inactive boxes or graph fields.',
+    'Only DELEGATE selects specialist tasks': 'DELEGATE needs selected tasks; DIRECT, CLARIFY and BLOCKED have tasks=[].',
+    'CLARIFY requires blocking information and an actionable question': 'CLARIFY requires a genuinely blocking item and a specific actionable question; optional gaps do not block preliminary work.',
+    'Blocking information requires CLARIFY; other modes have no question': 'Represent genuine blocking needs with CLARIFY and an actionable question; other modes use question="".',
+    'OUT_OF_SCOPE requires BLOCKED': 'OUT_OF_SCOPE uses BLOCKED with tasks=[].',
+    'A strategy proposal input requires a selected Strategy producer': 'Select Strategy only if its proposal is needed; otherwise choose a compatible actual user_brief/user_proposal input.',
+    'A creative draft input requires a selected Creative producer': 'Review a real supplied user_proposal or select the necessary Creative draft producer.',
+    'User facts must have unique names': 'Return each user fact name once with the current actual user/context value.',
+}

@@ -79,6 +79,11 @@ class StrategyDecisionV1(Contract):
 
 
 def revision_owners(state):
+    if state.supervisor_mode:
+        if state.review_target == 'user_proposal':
+            return set()
+        if state.review_target == 'creative_draft':
+            return set(state.results) & {Box.CONTENT,Box.IMAGE}
     if Box.STRATEGY in state.results:
         return {Box.STRATEGY}
     return set(state.results) & {Box.CONTENT, Box.IMAGE}

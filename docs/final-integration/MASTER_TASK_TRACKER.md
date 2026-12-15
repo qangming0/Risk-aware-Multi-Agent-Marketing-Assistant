@@ -1,5 +1,11 @@
 # Master task tracker — 19 original tasks
 
+## Option B offline implementation — Milestone 2
+
+Compact supervisor is integrated into production provider/Engine behind the explicit supervisor-v2 interface. It returns CoordinatorDecisionV2 with one bounded repair; raw sanitized decision, canonical plan and role-policy events are separate. Historical Analysis/guided-v2 paths remain available. New runtime has no finalization dependency promotion, no arbitrary reassessment, at most1Research support round and1revision/re-review; new search retries disabled. Specialists retain their typed decision contracts/contextual guards. User-proposal review has a distinct bound subject and UNKNOWN unparsed costs, never forces Strategy. Strategy follow-up receives the actual previous proposal; previous review approval is not carried into a new turn. Multiple review targets explicitly defer unreviewed objects and force provisional outcome. Mock supervisor uses labelled fixtures and does not deliberately over-allocate to force revision.
+
+Offline milestone verification:39targeted tests +4subtests passed,zero network,protected assets verified. Authored compact decisions through real Groq wire adapter/Engine cover5roles with actual handoff objects,one evidence support round,over-cap correction/re-review,valid proposal with no forced revision,user-proposal review,zero/current budget,follow-up review identity,clarification/resource/scope guards,uncertainty preservation and search-failure text retention. Initial two new fixture failures were caused by missing stub search capability and corrected by declaring LOCAL_FIXTURE_ONLY,not by changing runtime acceptance. No API called. Production CLI/UI/evaluation switch and final offline candidate gate remain next; no live intelligence claimed.
+
 ## Option B offline implementation — Milestone 1
 
 User-approved architecture: Lightweight Supervisor-based Multi-Agent System with Bounded Collaboration. No live API authorized in this refactoring. Historical negative evidence, frozen prompts/datasets and original Analysis path retained.

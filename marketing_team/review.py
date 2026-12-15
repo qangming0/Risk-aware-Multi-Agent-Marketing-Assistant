@@ -8,6 +8,14 @@ def proposal_identity(result):
 
 
 def review_identity(state):
+    if state.supervisor_mode:
+        if state.review_target == 'user_proposal':
+            return proposal_identity(state.user_proposal) if state.user_proposal else 'MISSING_USER_PROPOSAL'
+        if state.review_target == 'creative_draft':
+            import json
+            candidates={b.value:r.model_dump(mode='json',exclude={'artifact_path'}) for b,r in state.results.items()
+                        if b in (Box.CONTENT,Box.IMAGE)}
+            return hashlib.sha256(json.dumps(candidates,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     proposal=state.results.get(Box.STRATEGY)
     if proposal:return proposal_identity(proposal)
     candidates={b.value:r.model_dump(mode='json',exclude={'artifact_path'}) for b,r in state.results.items()
