@@ -1,20 +1,43 @@
 # Master task tracker — 19 original tasks
 
-## Current verified progress — Phase 6C instruction gate, 15/12/2026 (Asia/Ho_Chi_Minh)
+## Current verified progress — Phase 6C live transport stop, 15/12/2026 (Asia/Ho_Chi_Minh)
 
-**PHASE_6C_AWAITING_EXPLICIT_AUTHORIZATION. Phase 6B PARTIAL; compatibility only partially demonstrated.** Exact approved pilot executed once from `50ccd7c494d9ac34255e5ed3edeed8df27c89ff0`:4 Groq HTTP/3 logical/1 bounded structured repair;0 transport retries/search/images. Coordinator and Creative valid; Risk initial and repair rejected by existing semantic invariants. Runner exit1, unit INCOMPLETE, answer PARTIAL,11 events, stop `consecutive_failures`. No favorable rerun or Phase6C/official experiment execution.
+**PHASE_6C_BLOCKED_TRANSPORT_NETWORK. Approved sequence executed once and stopped on its first technical failure. Phase 6B remains PARTIAL; compatibility only partially demonstrated.** Exact approved pilot executed once from `50ccd7c494d9ac34255e5ed3edeed8df27c89ff0`:4 Groq HTTP/3 logical/1 bounded structured repair;0 transport retries/search/images. Coordinator and Creative valid; Risk initial and repair rejected by existing semantic invariants. Runner exit1, unit INCOMPLETE, answer PARTIAL,11 events, stop `consecutive_failures`. No favorable rerun or Phase6C/official experiment execution.
 
 Current account prerequisites are user-confirmed: existing `.env` key belongs to Default Project, model allowed, inherited1000RPM/250000TPM/500000RPD/noTPD, monthly limitUSD15/current spendUSD0.07/headroomUSD14.93 before pilot. Credentials PRESENT only; no API probe. Original persistent ledger/local-default preserved. These confirmations supersede historical unknown/absent statuses below.
 
+### Latest Phase 6C live sequence — actual outcome and stop
+
+Approved source `f6e4611ae5ce0b7f85d34ef26bfe21cbf8c9466a`, plan `a9eb8d6236001116f754f9a75ffa381909128aeee88ff888b352f383ba0bb36a`. Minimal identity/material/source/budget/unused-authorization verification passed; no repeated audit/tests/API probe. Credentials/Default Project/Billing/limits confirmations reused. Canonical SYS09 command executed once under `cs311-p06c-20261215-p02-01`.
+
+| Case | Actual outcome | Participation / collaboration |
+|---|---|---|
+| SYS09 | INCOMPLETE unit / PARTIAL answer;CLI1;`network`,HTTPstatus unknown,stop`consecutive_failures`. | One attempted Coordinator logical call;no Analysis returned,no specialist or delegation/support/revision/re-review.4events. |
+| SYS16 | NOT_STARTED_STOP_GATE. | No requests or outputs. |
+| P06C-INTEGRATED | NOT_STARTED_STOP_GATE. | No five-role workflow or real cached evidence consumption. |
+| P06C-FOLLOWUP | NOT_STARTED_STOP_GATE. | No derived history or followup created. |
+
+Transport attempt41/experiment`383089b93cee40829eba7cf2cc8dcdda` failed after17,738.825ms with category`network`,no HTTPstatus/response/model/usage/raw output. Transport implementation groups URLError/TimeoutError/OSError;underlying DNS/TLS/connectivity/reset/timeout/provider reachability cannot be distinguished from saved diagnostics. No evidence of auth/quota/schema/context/semantic failure or cap exhaustion. No prompt/validator/runtime fix justified; no network probe/retry/fallback/next case. Stop safeguard worked; it does not prove Agent intelligence or semantic reliability. Answer `contract_valid=true` is the fallback SystemAnswer shape,not a valid LLM Analysis.
+
+Phase6Cusage:1HTTPattempt/1logical/0repair/0transportretry/0search/0image. Actual input/output/total tokens and charge UNKNOWN,not zero. Persistent ledger retains40,960tokens (32,768input+8,192output ceiling) and **USD0.01662976 conservative token charge reservation**.6Bobserved-token estimateUSD0.00794030 +6Cunknown-usage holdUSD0.01662976 =USD0.02457006 accounted conservatively. Live allocation remainingUSD1.97542994;overall planning ceilingUSD14.97542994 after these stages only,before prior unitemized charges/fees. Estimated provider headroomUSD14.90542994 from user pre6BUSD14.93;not a refreshed invoice. OfficialUSD9/demoUSD1/contingencyUSD3 untouched.6Cunused envelopeUSD0.95133696 does not authorize further execution after stop;request reservation is not reclaimed.
+
+B01–B05acceptance unchanged:SYS09/SYS16semantic decisions not verified;Risk instruction fix not exercised live;Creative uncertainty fix has no new live final-answer check;no collaboration/cached real evidence consumption/fresh search. Existing offline evidence and accepted ManualQA remain;no tests,full regression/matrix,installation or PDFbuild rerun this execution. No original live deliverable newly accepted.
+
+Final integration offline work may continue,but final live acceptance and final-runtime full regression/matrix/browser acceptance remain open. Official experiments are not ready for final protocol execution while transport is unresolved and capability verification incomplete;protocol freeze and separate exact approval still required. No official experiment or human rating created. Report target29December2026 unchanged;no defensible increase in project completion percentage from failed transport.
+
+Next smallest action:restore/confirm transport availability and reconcile unknown-charge attempt without modifying semantic contracts. If a new API check is needed,prepare/approve a distinct single-request Coordinator transport diagnostic (max1HTTP/1logical/0repair/40,960reservation/USD0.01662976 beforefees);not an automatic SYS09rerun. A new exact approval is required for any further live workload;old unused case IDs are preserved but sequence is stopped. No live execution is proposed as an unconditional continuation.
+
+Evidence: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-06/phase-06c/risk-instructions-20261215T195236+0700/`: `live-sys09/` preserves experiment,unit,4events,schema diagnostics,usage-final and summary;`execution-p02/` preserves identity verification,canonical log,sequence state,analysis/accounting and final publication/remote identities. Source changes in this execution:tracker only;prior runtime/instruction checkpoint unchanged.
+
 | Task | Current evidence | Remaining original acceptance |
 |---|---|---|
-| A01 — Source handover | Phase6B milestone published at `f9d3fc11d728b1c3faef98024c4585e93d22677b`; instruction-fix publication identity recorded externally after commit. | Final source handover/acceptance remains pending. |
+| A01 — Source handover | Instruction fix published at `f6e4611ae5ce0b7f85d34ef26bfe21cbf8c9466a`; live6Cexecution provenance preserved;tracker publication identity external. | Final source handover/acceptance remains pending. |
 | A02 — Architecture | Existing chapter/diagrams preserved. | Reconcile final source and report. |
 | A03 — Final review | No final PDF acceptance. | Near-final PDF review, feedback and corrected PDF. |
-| B01 — Coordinator | Offline contracts accepted; SYS02 live Analysis valid, routed Creative+Risk, skipped Research/Strategy, no initial clarification. | Semantic appropriateness of extra material-risk review; SYS09/SYS16 and clarification necessity live evidence. |
+| B01 — Coordinator | Prior SYS02Analysis valid;6CSYS09transport failed before Analysis;SYS16not started. | Semantic appropriateness of extra material-risk review; SYS09/SYS16 and clarification necessity live evidence. |
 | B02 — Specialist contracts | CreativeDecisionV1 valid/context-bound; Risk initial+repair fail closed; instruction/repair coverage fix103tests+4subtests offline, no new live evidence. | Risk/Strategy/Research compatibility; robust meaningful workflow. No full compatibility claim. |
 | B03 — Grounding | Creative uses placeholders and unknowns; PARTIAL explicitly withholds review approval. Confirmed finalization uncertainty loss fixed offline in text and structured answer. | Live verification of fix, broader evidence/semantic grounding and honest synthesis; finite guards remain limited. |
-| B04 — Live collaboration | Actual Coordinator→Creative→Risk;3 logical roles, no support/revision/refinement. | Appropriate five-role workflow, meaningful support/revision/re-review and bounded refinement when needed; retain actual gaps. |
+| B04 — Live collaboration | Prior6B3roles;6Cno model output/specialist/delegation/collaboration due transport stop. | Appropriate five-role workflow, meaningful support/revision/re-review and bounded refinement when needed; retain actual gaps. |
 | B05 — External tools | Phase5A925tests/22matrix; Phase5B1 TavilyHTTP200/4 real leads. | LLM Research must use actual evidence; no new search/image evidence in6B. |
 | B06 — UI/demo | Accepted user Mock observations/startup plus2offline UI checks:revision/artifact/download controls and escaped timeline. | Browser visual timeline/artifact acceptance and actual trace download/content round-trip remain; Mock does not prove intelligence. |
 | B07 — Integration | Existing fresh environment Manual QA: requirements-ui/dev install, pip check, Streamlit1.68.0,925/925 in49.16s,zero network,protected assets; reused without rerun. | Runtime fix has125 targeted passes, not final full regression/matrix; final source/docs/security/dependency/checkpoint gates pending. |
@@ -33,7 +56,7 @@ Current account prerequisites are user-confirmed: existing `.env` key belongs to
 | 01 | COMPLETE within accepted baseline scope. |
 | 02–04 | COMPLETE_OFFLINE; original B01–B03 live acceptance remains partial/pending. |
 | 05A / 05B | COMPLETE_OFFLINE / actual Tavily retrieval observed; LLM evidence use pending. |
-| 06A / 06B / 06C | COMPLETE_OFFLINE / PARTIAL_EXECUTED_ONCE / BLOCKED_IDENTITY_CHANGED; new exact approval required after instruction fix. |
+| 06A / 06B / 06C | COMPLETE_OFFLINE / PARTIAL_EXECUTED_ONCE / EXECUTED_ONCE_BLOCKED_TRANSPORT_NETWORK;3later units not started. |
 | 07 | PARTIAL_MANUAL_QA; timeline/artifact/trace-download acceptance pending. |
 | 08 | PARTIAL_MANUAL_QA; final runtime full regression/matrix and integration gate pending. |
 | 09 | NOT_STARTED_ON_FINAL_SOURCE; protocol freeze and separate approval required. |
@@ -43,7 +66,7 @@ Current account prerequisites are user-confirmed: existing `.env` key belongs to
 | 13 | BUILD_REPRODUCED_BY_USER; NOT_FINAL_PDF_ACCEPTANCE. |
 | 14 | PENDING; no main merge/release/tag authorized. |
 
-### Phase 6C conditional approval — stopped before API because instruction identity changed
+### Historical Phase 6C instruction-gate snapshot — superseded by live stop above
 
 User authorized the old sealed6Cproposal conditionally on unchanged source/plan/budget, and explicitly required a stop/new exact proposal if a deterministic instruction/repair defect was found. Narrow review found two omissions: the Risk prompt did not explicitly state ASK_USER.requests=[] or that acceptance excludes all unresolved missing_information; the JSON schema does not encode model_validator relations, and exact initial/repair errors yielded no specific repair hint. This is an instruction/repair coverage defect in addition to the model's actual invalid outputs; it is not proof that clearer prompts will make live decisions correct.
 
@@ -69,7 +92,7 @@ Current evidence: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/arti
 - Live outputs: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-06/phase-06b/20261215T153716+0700-sys02-pilot-01/` (experiment,unit,raw public outputs,decision traces,events,usage-final,summary).
 - Execution/analysis/fix evidence: sibling `execution-cs311-p06b-groq-20261215T153716/` (`confirmed-prerequisites.json`,canonical log,`analysis-and-accounting.json`,before/after targeted logs,final publication identities).
 
-### Next proposed live workload — not authorized
+### Historical Phase 6C workload — subsequently approved and stopped as recorded above
 
 Historical6B proposal artifacts under execution evidence `phase-6c-proposal/` are superseded for future execution by the regenerated proposal above (same workload/caps, new source/plan identities): SYS09 and SYS16 diagnostics at6HTTP/5logical/1repair each; one appropriate integrated research/strategy/review/caption task20HTTP/16logical/4repairs; at most one actual-history budget2M follow-up8HTTP/6logical/2repairs. Stop the entire sequence on technical failure; preserve legitimate PARTIAL/WAITING and do not invent human replies. No rerun of SYS02. Follow-up only if the integrated output provides a revisable proposal. No agents/support/revision events are forced.
 
