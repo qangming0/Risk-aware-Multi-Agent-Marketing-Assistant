@@ -428,6 +428,10 @@ ROLE_REPAIR_HINTS = {
 # Exact allowlisted exceptions from existing guards. Unknown exceptions are not
 # given invented explanations. Unknown contextual failures are not retried.
 ROLE_GUARD_REPAIR = {
+    'Complete research requires relevant support for external findings': ('research_grounding',
+        'Do not mark external findings COMPLETE using only WEAK or CONFLICTING evidence. Preserve uncertainty and qualify the actual incomplete result.'),
+    'Strategy cost has no user-stated provenance': ('cost_provenance',
+        'Use USER_STATED only for an amount and item actually supplied in current user information. Keep estimates ESTIMATE and absent quotes UNKNOWN.'),
     'Result references unavailable evidence': ('handoff_references',
         'Use only evidence IDs available in the invocation context, consistently in the typed report and top-level handoff. Do not invent or silently replace sources.'),
     'Creative uses stale/missing upstream decision': ('creative_binding',
@@ -739,6 +743,8 @@ class LiveProvider:
                     plan = ResearchPlan.model_validate(payload['plan'])
                     evidence = {r['id']:ResearchEvidence.model_validate(r) for r in payload.get('evidence', [])}
                     validate_references(result, plan, evidence)
+                    from .grounding import validate_research_grounding
+                    validate_research_grounding(result)
                     record['research_context_validation'] = {'outcome':'valid','version':'research-bound-v2'}
                 record['outcome'] = 'valid'
                 record['validation'] = {'outcome':'valid', 'category':None, 'errors':[]}

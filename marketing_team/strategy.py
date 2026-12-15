@@ -5,8 +5,16 @@ from .models import (AgentResult, Box, Feedback, StrategyReport, SupportRequest)
 def enforce_strategy(result, state):
     report=result.strategy
     if report is None:return result  # Compatibility with old stored/stub AgentResults.
+    from .grounding import normalized, monetary_value
     available=set(state.evidence)
     for option in report.plan.options:
+        for cost in option.costs:
+            if cost.basis == 'USER_STATED':
+                facts = [i for i in state.analysis.information if i.origin == 'USER' and i.verification == 'USER_STATED']
+                # Match the actual item and amount, never the unrelated total budget.
+                if not any(normalized(cost.item) == normalized(i.name) and
+                           cost.amount_vnd == monetary_value(i.value) for i in facts):
+                    raise ValueError('Strategy cost has no user-stated provenance')
         if not set(option.evidence_refs)<=available:
             raise ValueError('Strategy cites unavailable evidence')
         if state.analysis.budget_vnd is not None:

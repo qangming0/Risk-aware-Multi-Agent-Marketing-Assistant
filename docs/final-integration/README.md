@@ -24,3 +24,7 @@ Documentation checkpoint SHA và final manifest verification nằm trong `phase-
 ## Phase 3 — Specialist Contracts & Reliability (20261215T114204+0700)
 
 [Specialist Contracts & Reliability](PHASE_03_SPECIALIST_CONTRACTS.md) / [manifest](PHASE_03_MANIFEST.json). Precommit verified 799 tests, 22/22 matrix jobs and 19/19 scripted outcomes. Final accepted commit/remote/gates: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-03/20261215T114204+0700/phase-result.json`. B02: LIVE_VERIFICATION_PENDING. Prior reports preserved.
+
+## Phase 4 — Grounding & Hallucination Mitigation (20261215T121216+0700)
+
+[Grounding & Hallucination Mitigation](PHASE_04_GROUNDING.md) / [manifest](PHASE_04_MANIFEST.json). Precommit verified 856 tests, 22/22 matrix jobs and 19/19 scripted outcomes. Final accepted commit/remote/gates: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-04/20261215T121216+0700/phase-result.json`. B03: LIVE_VERIFICATION_PENDING. Prior reports preserved.

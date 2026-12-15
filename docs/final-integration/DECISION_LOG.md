@@ -33,3 +33,7 @@ No application/prompt/contract/evaluation-expectation changes permitted or perfo
 ## Phase 3 — Specialist Contracts & Reliability (20261215T114204+0700)
 
 Keep frozen assets/old assertions and prior evidence immutable. Reuse original guards/canonical adapters/ledger. Trace confirmed defects to failing reproductions and minimal fixes; retain all failed/corrected attempts and read-only review findings. Final exact-candidate/remote SHA recorded outside self-containing commit. Historical legacy activation preserved explicitly; no Phase 3 prompt replacement; premature dedup replaced with post-selection provenance warnings.
+
+## Phase 4 — Grounding & Hallucination Mitigation (20261215T121216+0700)
+
+Keep frozen assets/old assertions and prior evidence immutable. Reuse original guards/canonical adapters/ledger. Trace confirmed defects to failing reproductions and minimal fixes; retain all failed/corrected attempts and read-only review findings. Final exact-candidate/remote SHA recorded outside self-containing commit. Avoid treating lexical match as truth, overbroad regex stripping or disabling synthesis; maintain proposal/assumption/unknown distinctions.

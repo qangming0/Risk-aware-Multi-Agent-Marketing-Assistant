@@ -42,3 +42,7 @@ Still unresolved: semantic excessive clarification, arbitrary latest free-text b
 ## Phase 3 — Specialist Contracts & Reliability (20261215T114204+0700)
 
 No live intelligence/provider compatibility/search/image or human semantic ratings verified. Unknown original Gemini journals/source snapshots remain C02. Historical legacy experiments intentionally retain post-provider contextual rejection; current app legacy and role-decision paths differ. Exact-copy annotations do not prove semantic independence. Grounding gaps explicitly assigned to Phase 4. Fresh install/report rebuild remain B07.2/C07.
+
+## Phase 4 — Grounding & Hallucination Mitigation (20261215T121216+0700)
+
+No live intelligence/provider compatibility/search/image or human semantic ratings verified. Unknown original Gemini journals/source snapshots remain C02. Grounding checks cover documented structural/literal/pattern cases only; paraphrase/entailment, subtle unmarked semantic claims, arbitrary free-text updates and factual truth remain unverified. Fresh install/report rebuild remain B07.2/C07.

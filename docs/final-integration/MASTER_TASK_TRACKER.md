@@ -59,3 +59,7 @@ Protected originals, independent human ratings, external tools, final UI accepta
 ## Phase 3 — Specialist Contracts & Reliability (20261215T114204+0700)
 
 Original 19 task criteria above remain unchanged. B02 implementation and demonstrated offline contract scope verified: 799 tests, full matrix and scripted workflows. Exact-candidate acceptance/publication is postcommit external evidence. B02 original live deliverable remains LIVE_VERIFICATION_PENDING; do not mark B01/B02/B03 live acceptance complete. Phase 4 starts only after accepted/published/sealed Phase 3.
+
+## Phase 4 — Grounding & Hallucination Mitigation (20261215T121216+0700)
+
+Original 19 task criteria above remain unchanged. B03 implementation and demonstrated offline contract scope verified: 856 tests, full matrix and scripted workflows. Exact-candidate acceptance/publication is postcommit external evidence. B03 original live deliverable remains LIVE_VERIFICATION_PENDING; do not mark B01/B02/B03 live acceptance complete. B03 original regression deliverable may be accepted only within documented cases; no general hallucination-elimination claim. Phase 5 not executed.

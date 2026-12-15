@@ -492,6 +492,8 @@ class Engine:
         if agent == 'research':
             from .research import run_research
             result = self.validated(AgentResult, run_research(self, s, group, feedback))
+            from .grounding import validate_research_grounding
+            validate_research_grounding(result.research)
             # Count exact-copy groups only after URL/metadata validation and selection.
             # Keep source identities and historical selection/cap behavior reproducible.
             excerpts = {}
@@ -500,7 +502,7 @@ class Engine:
                 key = ' '.join(record.excerpt.casefold().split())
                 if key in excerpts:
                     note = 'Duplicate excerpt of ' + excerpts[key] + '; not independent corroboration'
-                    s.evidence_provenance[record.id] = note
+                    s.evidence_provenance[record.id] = '; '.join(dict.fromkeys(filter(None, [s.evidence_provenance.get(record.id), note])))
                     if note not in result.research.limitations:
                         result.research.limitations.append(note)
                         result.text += '\n' + note
@@ -736,6 +738,8 @@ class Engine:
                 summary = self.structured('You are Coordinator. Synthesize specialist findings in Vietnamese. Preserve limitations; introduce no new facts, numbers, URLs or promises. Advisory only. Return AgentResult JSON.',
                                           {'goal':s.analysis.goal,'findings':parts,'incomplete':incomplete}, AgentResult)
                 if summary.status == Feedback.COMPLETED and summary.text:
+                    from .grounding import validate_synthesis
+                    validate_synthesis(summary, s, s.response)
                     s.response = summary.text + '\n\n--- Chi tiết và căn cứ từ đội ngũ ---\n' + s.response
             except Exception:
                 self.event(s, 'SYNTHESIS_FALLBACK', 'coordinator')
