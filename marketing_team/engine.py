@@ -52,7 +52,9 @@ class Engine:
         self.ledger.logical_call(clean(payload))
         self._logical_calls = self.ledger.logical
         with self.ledger.provider_call(self.provider):
-            if (state is not None and getattr(self.provider, 'interface_version', 'legacy') == 'role-decision-v1'):
+            if (state is not None and callable(getattr(self.provider, 'structured_bound', None)) and
+                    (getattr(self.provider, 'interface_version', 'legacy') == 'role-decision-v1' or
+                     getattr(self.provider, 'bind_legacy_context', True))):
                 return self.validated(schema, self.provider.structured_bound(
                     instructions, clean(payload), schema, state=state, group=group))
             return self.validated(schema, self.provider.structured(instructions, clean(payload), schema))
@@ -489,7 +491,23 @@ class Engine:
         by = {r.box:r for r in s.analysis.boxes}
         if agent == 'research':
             from .research import run_research
-            return self.validated(AgentResult, run_research(self, s, group, feedback))
+            result = self.validated(AgentResult, run_research(self, s, group, feedback))
+            # Count exact-copy groups only after URL/metadata validation and selection.
+            # Keep source identities and historical selection/cap behavior reproducible.
+            excerpts = {}
+            for assessment in result.research.evidence_assessments:
+                record = s.research_evidence[assessment.evidence_id]
+                key = ' '.join(record.excerpt.casefold().split())
+                if key in excerpts:
+                    note = 'Duplicate excerpt of ' + excerpts[key] + '; not independent corroboration'
+                    s.evidence_provenance[record.id] = note
+                    if note not in result.research.limitations:
+                        result.research.limitations.append(note)
+                        result.text += '\n' + note
+                    self.event(s, 'RESEARCH_DUPLICATE_EVIDENCE', agent, note)
+                else:
+                    excerpts[key] = record.id
+            return self.validated(AgentResult, result)
         refs = []
         relevant = {d for b in group for d in by[b].dependencies}
         if agent == 'risk_cost':
@@ -586,6 +604,9 @@ class Engine:
         # Content redaction must not corrupt UUIDs or digit sequences in local filenames.
         artifact_path = result.artifact_path
         result.artifact_path = ''
+        if result.status == Feedback.PARTIAL and result.assessment == 'ACCEPTABLE':
+            # Runtime/tool failure cannot retain unconditional approval of the handoff.
+            result.assessment = 'ACCEPTABLE_WITH_CONDITIONS'
         result = self.validated(AgentResult, result)
         result.artifact_path = artifact_path
         return result

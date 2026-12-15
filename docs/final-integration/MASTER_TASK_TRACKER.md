@@ -55,3 +55,7 @@ Original acceptance criteria and historical progress above remain unchanged.
 | B02 / Phase 3 | NOT_EXECUTED | Begin only from accepted published candidate after G21 passes |
 
 Protected originals, independent human ratings, external tools, final UI acceptance, fresh install and final report remain assigned to their original later tasks.
+
+## Phase 3 — Specialist Contracts & Reliability (20261215T114204+0700)
+
+Original 19 task criteria above remain unchanged. B02 implementation and demonstrated offline contract scope verified: 799 tests, full matrix and scripted workflows. Exact-candidate acceptance/publication is postcommit external evidence. B02 original live deliverable remains LIVE_VERIFICATION_PENDING; do not mark B01/B02/B03 live acceptance complete. Phase 4 starts only after accepted/published/sealed Phase 3.

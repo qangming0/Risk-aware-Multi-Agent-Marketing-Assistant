@@ -29,3 +29,7 @@ No application/prompt/contract/evaluation-expectation changes permitted or perfo
 - Do not alter specialists, evaluation expectations or dependencies. Stage only eight source/test paths and six authorized Phase 2 doc changes.
 - Candidate commit includes this precommit snapshot; exact candidate checkout and final remote SHA are verified afterward and recorded externally, avoiding recursive self-containing commit hashes. No candidate push until G21 passes.
 - Live plan is a validated proposal only; existing isolated live Coordinator runner uses frozen prompt, so guided-v2 pilot must be Engine-backed and separately authorized.
+
+## Phase 3 — Specialist Contracts & Reliability (20261215T114204+0700)
+
+Keep frozen assets/old assertions and prior evidence immutable. Reuse original guards/canonical adapters/ledger. Trace confirmed defects to failing reproductions and minimal fixes; retain all failed/corrected attempts and read-only review findings. Final exact-candidate/remote SHA recorded outside self-containing commit. Historical legacy activation preserved explicitly; no Phase 3 prompt replacement; premature dedup replaced with post-selection provenance warnings.

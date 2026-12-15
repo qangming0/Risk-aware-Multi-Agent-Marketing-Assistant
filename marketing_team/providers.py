@@ -5,7 +5,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from pydantic import ValidationError
 from .policy import clean, redact
-from .models import Analysis, AgentResult, AGENTS, Box, Need, ResearchPlan
+from .models import Analysis, AgentResult, AGENTS, Box, Need, ResearchPlan, ResearchReport, ResearchEvidence
 from .coordinator import CONTEXT_REPAIR, validate_coordinator_context
 
 BUDGET_ORDER = ('For a budgeted strategy, cost and risk review must follow strategy. '
@@ -428,6 +428,40 @@ ROLE_REPAIR_HINTS = {
 # Exact allowlisted exceptions from existing guards. Unknown exceptions are not
 # given invented explanations. Unknown contextual failures are not retried.
 ROLE_GUARD_REPAIR = {
+    'Result references unavailable evidence': ('handoff_references',
+        'Use only evidence IDs available in the invocation context, consistently in the typed report and top-level handoff. Do not invent or silently replace sources.'),
+    'Creative uses stale/missing upstream decision': ('creative_binding',
+        'Use the current supplied strategy_id and review_id exactly, including null when absent. Do not invent upstream decisions.'),
+    'Review targets stale/unavailable proposal': ('review_binding',
+        'Review only the supplied current proposal_id; do not reuse a prior approval or invent an identity.'),
+    'Review verdict and handoff disagree': ('review_handoff',
+        'Keep the typed review verdict and top-level assessment consistent with the actual unresolved findings.'),
+    'Revision request and result disagree': ('revision_handoff',
+        'Keep revision_target, status and the typed revision consistent with the actual current proposal owner.'),
+    'Review total disagrees with deterministic financial total': ('review_arithmetic',
+        'Use the supplied current cost components and deterministic known total. Preserve unknown costs, never substitute zero.'),
+    'Review omits/changes proposal cost components': ('review_costs',
+        'Preserve the actual supplied proposal cost components and their provenance; do not remove, replace or relabel costs.'),
+    'Review feasibility disagrees with deterministic financial assessment': ('review_feasibility',
+        'Preserve the supplied financial feasibility and unknowns; do not assert affordability from an incomplete total.'),
+    'Production specialist requires its typed report': ('typed_handoff',
+        'Return the complete typed report for the assigned role and every schema field. Do not invent missing facts or approval.'),
+    'Selected option and top-level costs disagree': ('strategy_handoff',
+        'Top-level costs must match the actually selected option, including estimates and unknowns; never invent a selection.'),
+    'Strategy handoff references disagree': ('strategy_handoff',
+        'Preserve the selected option evidence references consistently in the handoff; use only available sources.'),
+    'Assess each selected evidence ID exactly once': ('research_assessments',
+        'Assess every selected evidence ID exactly once; do not add sources or omit their limitations.'),
+    'Research finding references unavailable need/evidence': ('research_references',
+        'Use only information-need IDs from the supplied plan and selected evidence IDs; preserve real gaps instead of inventing citations.'),
+    'Irrelevant evidence cannot support external claims': ('research_relevance',
+        'Do not cite evidence you assessed IRRELEVANT for an external finding; qualify genuine insufficiency instead.'),
+    'Refinement references unavailable information need': ('research_refinement',
+        'Refinement queries must name an existing plan information need and a real remaining gap.'),
+    'Complete research must cover information needs': ('research_coverage',
+        'COMPLETE requires coverage of supplied needs. Return an honest incomplete report when coverage is missing.'),
+    'External information needs require cited external findings': ('research_coverage',
+        'External needs require actual selected external evidence, not hypotheses relabelled as verified findings.'),
     'Declared creative claim not present in draft': ('claim_span',
         'Each draft.claims[].text must be an exact substring of draft.text or draft.image_prompt. '
         'Use actual placeholder spans for unknown facts. Do not invent a fact or omit a real factual claim to pass.'),
@@ -529,6 +563,7 @@ class LiveProvider:
         self.schema_modes={}
         self.interface_version='legacy'
         self._decision_binding=None
+        self.bind_legacy_context=True
         self.max_api_calls = max_api_calls
         self.max_completion_tokens = max_completion_tokens
         self.call_records = []
@@ -600,6 +635,7 @@ class LiveProvider:
         from .decisions import ROLE_SCHEMAS, INTERFACE_VERSION, ADAPTER_VERSION, specialist_role, adapt_decision
         role = specialist_role(schema, payload) if self.interface_version == INTERFACE_VERSION else None
         canonical_schema = schema
+        legacy_role = specialist_role(schema, payload) if not role and self._decision_binding else None
         if role:
             schema = ROLE_SCHEMAS[role]
             instructions = (Path(__file__).with_name('prompts') / (role + '_decision_v1.txt')).read_text()
@@ -691,6 +727,19 @@ class LiveProvider:
                         failure_category = 'contextual_validation'
                         validate_bound_specialist(self, binding[0], binding[1], role, result)
                         record['contextual_validation'] = {'outcome':'valid','category':None,'role':role}
+                elif legacy_role:
+                    from .specialists import validate_bound_specialist
+                    binding = self._decision_binding
+                    failure_category = 'contextual_validation'
+                    validate_bound_specialist(self, binding[0], binding[1], legacy_role, result)
+                    record['handoff_validation'] = {'outcome':'valid','role':legacy_role,'version':'legacy-bound-v2'}
+                elif schema is ResearchReport and payload.get('plan') is not None:
+                    from .research import validate_references
+                    failure_category = 'contextual_validation'
+                    plan = ResearchPlan.model_validate(payload['plan'])
+                    evidence = {r['id']:ResearchEvidence.model_validate(r) for r in payload.get('evidence', [])}
+                    validate_references(result, plan, evidence)
+                    record['research_context_validation'] = {'outcome':'valid','version':'research-bound-v2'}
                 record['outcome'] = 'valid'
                 record['validation'] = {'outcome':'valid', 'category':None, 'errors':[]}
                 return result
@@ -705,7 +754,7 @@ class LiveProvider:
                     record['validation'] = {'outcome':'invalid', 'category':'semantic_validation', 'errors':[
                         {'code':'value_error', 'path':[], 'category':'semantic_validation',
                          'constraint':constraint, 'repair_instruction':instruction}]}
-                elif role and failure_category in ('adapter_validation','contextual_validation'):
+                elif (role or legacy_role or schema is ResearchReport) and failure_category in ('adapter_validation','contextual_validation'):
                     record['validation'] = role_guard_diagnostic(exc, failure_category)
                     if failure_category == 'contextual_validation':
                         record['contextual_validation'] = {'outcome':'invalid','category':failure_category,'role':role}

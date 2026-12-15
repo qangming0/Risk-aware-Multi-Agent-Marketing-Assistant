@@ -48,6 +48,10 @@ def enforce_review(engine,result,state):
     if report.verdict!=result.assessment:raise ValueError('Review verdict and handoff disagree')
     if report.revision and (result.status!=Feedback.NEED_REVISION or result.revision_target!=report.revision.target):
         raise ValueError('Revision request and result disagree')
+    if report.revision:
+        from .decisions import revision_owners
+        if report.revision.target not in revision_owners(state):
+            raise ValueError('Revision target does not own the bound proposal')
     prior_ids={issue['id'] for records in state.revision_context.values() for record in records
                for issue in (record.get('review') or {}).get('issues',[])}
     if not set(report.addressed_issue_ids)<=prior_ids:

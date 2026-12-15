@@ -20,3 +20,7 @@ Documentation checkpoint SHA và final manifest verification nằm trong `phase-
 ## Phase 2 — Coordinator reliability
 
 [Technical report](PHASE_02_COORDINATOR.md) and [manifest](PHASE_02_MANIFEST.json) record the candidate/precommit verification. Final exact-candidate clean-checkout, COMPLETE_OFFLINE and remote publication verdict: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-02/20261215T105429+0700/phase-result.json`. Source/tests: 760 passed, 22/22 jobs, 19/19 scripted outcomes; B01 remains **LIVE_VERIFICATION_PENDING**. No Phase 3 executed. Phase 1 report/manifest remain unchanged.
+
+## Phase 3 — Specialist Contracts & Reliability (20261215T114204+0700)
+
+[Specialist Contracts & Reliability](PHASE_03_SPECIALIST_CONTRACTS.md) / [manifest](PHASE_03_MANIFEST.json). Precommit verified 799 tests, 22/22 matrix jobs and 19/19 scripted outcomes. Final accepted commit/remote/gates: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-03/20261215T114204+0700/phase-result.json`. B02: LIVE_VERIFICATION_PENDING. Prior reports preserved.

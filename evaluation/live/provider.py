@@ -13,6 +13,9 @@ class ExperimentProvider(LiveProvider):
                          max_completion_tokens=controller.budget.max_completion_tokens)
         self.model=settings.model;self.settings=settings;self.controller=controller
         self.interface_version=settings.interface_version
+        # Historical legacy experiments retain their original post-provider guards.
+        # Modern app LiveProvider binds legacy context; role-decision-v1 is always bound.
+        self.bind_legacy_context=False
         self.research_plan_schema_mode=settings.research_plan_schema_mode
         self.schema_modes=settings.resolved_schema_modes
         # Experiments pin strict wire mode; a legacy application environment flag cannot

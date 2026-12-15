@@ -41,6 +41,8 @@ def _validate_specialist(engine, state, agent, result):
         from .creative import enforce_creative
         group=getattr(engine, '_current_group', [Box.CONTENT])
         result=enforce_creative(result,state,group)
+    if not set(result.evidence_refs) <= set(state.evidence):
+        raise ValueError('Result references unavailable evidence')
     return engine.validated(AgentResult,result)
 
 
