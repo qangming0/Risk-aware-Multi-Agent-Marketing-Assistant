@@ -375,6 +375,19 @@ def validation_diagnostic(exc, wire_schema):
                 'explicitly as null when unused. Missing schema paths: '
                 +json.dumps(diagnostic['missing_field_paths'],ensure_ascii=False)+'.')
         message=error.get('msg','')
+        if wire_schema.get('title') == 'RiskDecisionV1' and code == 'value_error':
+            if ((node.get('title') == 'SupportRequest' and message == 'Value error, Invalid support target') or
+                    (node.get('title') == 'ActionV1' and message == 'Value error, Requests require support intent')):
+                diagnostic.update(constraint='risk_action_requests', repair_instruction=(
+                    'Only SUPPORT may contain incomplete_action.requests. ASK_USER requires requests=[] '
+                    'and an actionable question in message. clarification/direct_response are not specialist '
+                    'support targets. Preserve genuine missing information and the justified incomplete intent.'))
+            elif node.get('title') == 'RiskDecisionV1' and message == 'Value error, Acceptance contradicts unresolved review findings':
+                diagnostic.update(constraint='risk_acceptance_findings', repair_instruction=(
+                    'ACCEPTABLE and ACCEPTABLE_WITH_CONDITIONS cannot coexist with unresolved '
+                    'missing_information, unsupported_claims, blocking issues or failed constraints. '
+                    'Preserve genuine findings and choose a justified incomplete or revision verdict/action; '
+                    'do not delete missing_information or invent facts to obtain acceptance.'))
         if (wire_schema.get('title') == 'Analysis' and node.get('title') == 'Requirement'
                 and message == 'Value error, Invalid dependency'):
             diagnostic.update(constraint='specialist_dependency', repair_instruction=(

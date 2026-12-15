@@ -9,6 +9,10 @@ INSUFFICIENT_INFORMATION needs incomplete_action: PARTIAL, ASK_USER with a quest
 SUPPORT with explicit requests, or REASSESS with a reason. Other verdicts require
 incomplete_action null; non-revision verdicts require revision null. Acceptance cannot
 contradict unresolved blocking issues, unsupported claims, over-cap or unknown costs.
+Only SUPPORT may have requests; ASK_USER uses requests=[] and a question in message.
+clarification is not a specialist support target.
+ACCEPTABLE/ACCEPTABLE_WITH_CONDITIONS require missing_information=[]. Preserve real
+gaps: choose an honest incomplete verdict/action; never delete gaps or invent facts.
 Use supplied deterministic financial_context; do not generate totals or proposal hashes.
 new_cost_items only contains explicitly identified additional components; absent prices
 are null/UNKNOWN. Never invent user-stated prices, quotes, revenue or verified facts;

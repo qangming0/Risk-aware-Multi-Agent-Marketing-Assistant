@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from pydantic import ValidationError
 
 from marketing_team import providers
 from marketing_team.engine import Engine
@@ -245,6 +246,48 @@ class RepairPipelineTests(unittest.TestCase):
         self.assertEqual(len(transport.requests),2)
         self.assertTrue(all(r['validation']['errors'][0]['constraint']=='financial_acceptance' for r in p.call_records))
         self.assertEqual(state.results[Box.STRATEGY].costs[0].amount_vnd,2500000)
+
+    def test_risk_action_and_missing_information_repairs_preserve_real_gap(self):
+        good = RiskDecisionV1(verdict='INSUFFICIENT_INFORMATION',
+            incomplete_action={'kind':'ASK_USER','message':'Ngày nào có thể chạy thử?', 'requests':[]},
+            handoff='Chưa thể kết luận khi thiếu lịch vận hành.',
+            missing_information=['gap-private-marker'], material_risk=False).model_dump(mode='json')
+        request = dict(box='clarification', objective='Cần lịch chạy thử', reason='Thiếu lịch vận hành',
+                       affected_task='risk', context='private-context-marker')
+        cases = []
+        for box in ('clarification', 'research'):
+            bad = copy.deepcopy(good)
+            bad['incomplete_action']['requests'] = [{**request, 'box':box}]
+            cases.append((bad, 'risk_action_requests'))
+        for verdict in ('ACCEPTABLE', 'ACCEPTABLE_WITH_CONDITIONS'):
+            bad = copy.deepcopy(good)
+            bad.update(verdict=verdict, incomplete_action=None)
+            cases.append((bad, 'risk_acceptance_findings'))
+        for bad, constraint in cases:
+            with self.subTest(constraint=constraint, verdict=bad['verdict']):
+                with self.assertRaises(ValidationError) as caught:
+                    RiskDecisionV1.model_validate(bad)
+                diagnostic = providers.validation_diagnostic(caught.exception, providers.strict_schema(RiskDecisionV1))
+                self.assertEqual(diagnostic['errors'][0]['constraint'], constraint)
+                feedback = providers.role_repair_feedback(diagnostic)
+                self.assertTrue(feedback)
+                for secret in ('gap-private-marker', 'private-context-marker'):
+                    self.assertNotIn(secret, feedback)
+                a = Analysis.model_validate(ANALYSIS)
+                a.budget_vnd = 2000000
+                state = State(session_id='risk-action-fixture', query=FIXTURE['query'], analysis=a, mode='live',
+                    results={Box.STRATEGY:AgentResult(text='Phương án thử nghiệm',
+                        costs=[Cost(item='Quảng bá', amount_vnd=500000, basis='ESTIMATE')])})
+                p = self.provider()
+                transport = ScriptedTransport([bad, good])
+                with patch.object(providers, 'post', transport):
+                    result = Engine(p).execute(state, 'risk_cost', [Box.RISK], '')
+                self.assertEqual(len(transport.requests), 2)
+                self.assertIn(feedback, transport.requests[1]['messages'][-1]['content'])
+                self.assertEqual(result.status, Feedback.NEED_INFORMATION)
+                self.assertEqual(result.review.verdict, 'INSUFFICIENT_INFORMATION')
+                self.assertEqual(result.review.missing_information, good['missing_information'])
+                self.assertEqual(bad['missing_information'], good['missing_information'])
 
 
     def test_risk_valid_revision_preserves_budget_and_context(self):
