@@ -54,3 +54,7 @@ Tavily/Groq credentials absent in checked project configuration; no current prov
 ## Phase5B — approved Tavily-only pilot
 
 All4 Tavily sources lacked publication/update metadata; commercial/self-reported evidence not causal/credible by default. Groq key not recovered (only known synthetic tests); no model/account access or live collaboration verified.
+
+## Phase6A — offline live readiness
+
+Organization throughput1000RPM/250000TPM/500000RPD/TPD no limit is user-confirmed, not spending permission; Project/Billing/model access/Groq key still require confirmation. Stub completeness is not actual decision quality/collaboration. Source-date/credibility/grounding limitations persist.

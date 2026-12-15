@@ -1,5 +1,7 @@
 # Master task tracker — 19 original tasks
 
+> Latest Phase6A precommit verification:925/925 tests,22/22 matrix; Phase5B actual1 Tavily search; Groq0. Older dated snapshots below are historical. Exact accepted/remote20-gate verdict and spending proposal live in `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-06/phase-06a/20261215T153716+0700/final-publication-report.md` after publication. No Phase6B/6C/7/9 execution.
+
 > Phase5A latest engineering update: 925/925 regression,22/22 matrix and19/19 scripted workflows verified; B05 live verification still pending. The 14:29 snapshot below remains historical. A concurrent tracker-only commit is preserved by integration merge; exact final candidate/remote/approval identities are in `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-05/phase-05a/20261215T142616+0700/final-publication-report.md` after clean-checkout verification/publication. Phase5B/Phase6/7/9 not executed.
 
 ## Current verified progress — 15/12/2026 (Asia/Ho_Chi_Minh)
@@ -182,3 +184,7 @@ B05 external-tool implementation/offline verification: 925 tests,22/22 matrix,19
 ## Phase5B — approved Tavily-only pilot
 
 B05 connectivity/source retrieval demonstrated live:1 authorized HTTP200/4 source excerpts,0 LLM/images/retries. Publication dates unknown, credibility/semantics not verified; real-model Research/downstream integration still pending Phase6. B01–B04 live acceptance unchanged. Phase5B documentation own accepted/remote SHA and final evidence: `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-05/phase-05b/20261215T142616+0700-tavily-01/final-publication-report.md`. This update supersedes older pre-pilot status within this limited scope.
+
+## Phase6A — offline live readiness
+
+925 regression/22matrix/144fixtures plus exact real-runner HTTP-stub rehearsals verified. B01–B04 live acceptance pending; B05 direct retrieval observed1 Tavily HTTP/4 snippets, LLM Research/downstream evidence pending. Pilot8HTTP/6logical/2repairs/327680 reservations is a proposal, not spending authorization; exact own source/remote/plan after commit in `/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/phase-06/phase-06a/20261215T153716+0700/final-publication-report.md`. Project Limits/Billing/Groq credential must be confirmed before live. Original19 task acceptance criteria and historical snapshots retained.

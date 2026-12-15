@@ -45,3 +45,7 @@ Reuse shared Tavily adapter and existing persistent quota ledger; deny search re
 ## Phase5B — approved Tavily-only pilot
 
 Consume only1 of2 approved search requests because usable source structure observed; retain unknown dates and bounded sanitized responses. Reuse original persistent ledger; no extra source fetch/LLM/image/retry. Preserve credentials only in user local configuration, map to process memory; no .env/database upload.
+
+## Phase6A — offline live readiness
+
+No production modification justified; retain current Engine guided-v2/role-decision/grounding/tools. Measure actual transmitted JSON and exact-budget rehearsals, keep source/historical expectations intact. Budget for complete typed output/reasoning and bounded refinement, calculate uncached input/output cost ceiling separately from actual usage. User alone approves spending; confirm Project/Billing before any Groq request.
