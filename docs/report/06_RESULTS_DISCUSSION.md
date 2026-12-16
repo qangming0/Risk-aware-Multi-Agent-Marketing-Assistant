@@ -201,3 +201,12 @@ Bản sửa giữ nguyên agents.py/historical behavior, chỉ ràng buộc các
 48 targeted tests đạt. Một canonical matrix sau correction đạt984tests+4subtests,22/22jobs,zero external network,protected assets khớp. Snapshot kiểm là HEAD0ba602f cộng staged tree89cc46a9c208470e4bf97eba34628373a45f7c1f,được định danh bằng patch/fileobjects trong evidence-final/bugfix-closure/verification.json. Runtime không đổi sau gate này. Browser thật tải ba JSON cho5M→2M→0,đều giữ cap và proposal/review mới;visiblezero budget/total là0₫.
 
 DIRECT provisional output nay giữ statusPARTIAL cùng outcomePARTIAL,text và unknowncost,không gọi specialist. Lỗi thực sự vẫn FAILED. Không sửa prompts/validators để chấp nhận output live cũ. Đợt C vẫn gắn runtime9061450;không có experiment mới hoặc human ratings mới.
+
+
+## 6.16. Consolidation cuối và phạm vi kiểm chứng
+
+Runtime consolidation tại d67f90514097a0fd1c25430be13339601ccc1a30 bỏ exception dùng để điều khiển DIRECT provisional,giữ nguyên PARTIAL/text/unknowncost và nhánh FAILED cho lỗi thật. Input budget mơ hồ nay nhận hướng dẫn nêu một cap duy nhất thay vì thông báo kiểm tra API. Không đổi prompt,Agent roles,validators hoặc kết quả live lịch sử.
+
+84 focused tests đạt. Bốn case đại diện được chạy trên Single/Static/Agentic với SupervisorV2,thành12OFFLINE_MOCK runs theo matched protocol;mọi fixture expectation đạt,semantic quality vẫn null. Canonical guided baseline và984regressiontests được giữ riêng;final gate/source identity được ghi trong consolidation report. Không chạy subset before tương đương nên không suy improvement về intelligence hoặc actual APIcost.
+
+README/index hiện hành tách hướng dẫn product khỏi snapshot lịch sử. Matplotlib đã được khai báo trong optional build dependencies;report nhận Arial hoặc DejaVu Sans mà không thay template. Vendor assets/research evidence được giữ;chỉ xóa bytecode cache đã xác minh và unused import symbols. Rawarchive,humanreevaluation và Office rendering vẫn là giới hạn đã công bố.

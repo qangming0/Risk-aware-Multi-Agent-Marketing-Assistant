@@ -2,17 +2,17 @@
 
 Application setup/Mock commands: FINAL_DEMO_GUIDE.md and README.md. No credentials are required for Mock. The pre-bugfix971-test evidence is historical. The authorized runtime correction passed one new canonical gate:984tests+4subtests,22jobs,plus48targeted tests. No new model experiment was run.
 
-Documentation build tools are separate from application dependencies. Observed figure environment: Matplotlib3.11.2,Pillow12.3.0;existing accepted report environment uses requirements-report.txt. No packages were installed during completion. Fresh installation/recreation of optional build environments has not been validated here.
+Documentation tooling is optional and separate from the app. `requirements-deliverables.txt` declares the already-used Matplotlib3.11.2 plus report dependencies;Python>=3.11 is required for that version. No versions were upgraded and no fresh installation was performed in consolidation. Existing environment pip check passed.
 
 ```bash
-python3 scripts/build_final_figures.py
-python3 scripts/build_final_presentation.py
-# Use existing report-enabled interpreter for the two commands below:
+python -m pip install -r requirements-deliverables.txt
+python scripts/build_task_c_report.py
+python scripts/build_final_figures.py --only 11-budget-followup
+python scripts/build_final_presentation.py
 python scripts/render_final_presentation_preview.py
-python scripts/build_task_c_report.py --font-dir PATH_TO_EXISTING_FONTS
 ```
 
-Report builder expects arial.ttf/arialbd.ttf filenames with Vietnamese coverage. Existing manual-QA report-fonts were reused. The build regenerates the historical offline chart as a side effect;finalization preserved its original bytes. Do not overwrite protected/evidence assets when reproducing a report. Newfigures have PNGandSVG sources;PPTXtext/layout iseditable andchartimages are regenerated fromscripts,not nativePowerPointcharts.
+The report builder accepts Arial(arial.ttf/arialbd.ttf) or DejaVu Sans(DejaVuSans.ttf/DejaVuSans-Bold.ttf). Linux defaults to /usr/share/fonts/truetype/dejavu;Windows to C:/Windows/Fonts. --font-dir remains explicit for other installations. Vietnamese coverage is required;the report template is retained. Existing historical offline chart is an evidence asset:build checks preserve its original bytes rather than committing incidental regeneration. Do not rebuild unaffected figures/decks merely to refresh timestamps.
 
 PresentationPDF is explicitly a source-layout preview. Existing LibreOfficeWriter could not importPPTX because Impress was absent;actual Office render pending. OpenPPTX andexport PDF in a supported environment before submission.
 

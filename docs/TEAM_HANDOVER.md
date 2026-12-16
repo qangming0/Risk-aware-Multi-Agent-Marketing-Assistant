@@ -1,5 +1,8 @@
 # Bàn giao mã nguồn cho nhóm CS311
 
+Historical handover snapshot. Current product/setup and evidence hierarchy: [current index](final-integration/README.md). Preserve this dated source record;it is not the consolidated launch guide.
+
+
 Ngày chốt: **11/12/2026 (Asia/Ho_Chi_Minh)**. Repository: [Risk-aware Multi-Agent Marketing Assistant](https://github.com/qangming0/Risk-aware-Multi-Agent-Marketing-Assistant), nhánh `feature/coordinator-agent`; không merge `main`, không tạo release/tag mới.
 
 ## Snapshot và phạm vi bàn giao

@@ -7,8 +7,8 @@ base=json.loads((R/'docs/development/v0.5.0-baseline-integrity.json').read_text(
 chosen=[];excluded=[]
 for n in sorted(names|protected):
  p=R/n
- allowed=n.startswith(('marketing_team/','ui/','evaluation/','tests/','scripts/','docs/report/','docs/final-integration/','output/pdf/','output/presentation/','output/evaluation/')) or n in ('README.md','cli.py','app.py','app_supervisor.py','.gitattributes','.gitignore','docs/development/v0.5.0-baseline-integrity.json') or p.name.startswith('requirements') or n in protected
- private=any(x in n.lower() for x in ('private-mapping','private_reblind','reviewer-a','reviewer-b','backup-quiz')) or p.name.startswith('.env') or '__pycache__' in n or p.suffix in ('.pyc','.sqlite3','.log')
+ allowed=n.startswith(('marketing_team/','ui/','evaluation/','tests/','scripts/','docs/report/','docs/final-integration/','output/pdf/','output/presentation/','output/evaluation/')) or n in ('README.md','cli.py','app.py','app_supervisor.py','.gitattributes','.gitignore','.env.example','docs/development/v0.5.0-baseline-integrity.json') or p.name.startswith('requirements') or n in protected
+ private=any(x in n.lower() for x in ('private-mapping','private_reblind','reviewer-a','reviewer-b','backup-quiz')) or (p.name.startswith('.env') and p.name!='.env.example') or '__pycache__' in n or p.suffix in ('.pyc','.sqlite3','.log')
  if n.startswith('evaluation/results/') and n not in protected:allowed=False
  if allowed and not private and p.is_file() and not n.startswith('output/submission/'):chosen.append(n)
  elif allowed:excluded.append(n)
@@ -21,8 +21,9 @@ for n in chosen:
  if matches and not (n.startswith('tests/') and all(b'fake' in m[0].lower() for m in matches)):raise ValueError('Potential secret signature in '+n+';value withheld')
  purpose='application source' if n.startswith(('marketing_team/','ui/')) or n in ('app.py','app_supervisor.py','cli.py') else 'evaluation/test reproducibility' if n.startswith(('evaluation/','tests/')) else 'documentation and shareable deliverable' if n.startswith(('docs/','output/')) else 'build tooling/dependencies'
  rows.append({'path':n,'purpose':purpose,'size_bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
-closure=json.loads((R/'docs/final-integration/evidence-final/bugfix-closure/verification.json').read_text())
-manifest={'format':'CS311-review-submission-v2','source_base_commit':closure['starting_checkpoint'],'runtime_verification_source':closure['tested_source'],'identity':'Per-file hashes and tested staged tree;publication commit recorded externally to avoid circularity','status':'ENGINEERING_VERIFIED_HUMAN_ACCEPTANCE_PENDING','limitations':['Literal budget guard supports bounded explicit syntax,not general financial parsing','C original raw archives unavailable','Human re-evaluation required','OFFICE_RENDERING_PENDING;PDF is source-layout preview','Unknown university submission rules not certified'],'excluded_sensitive_or_unneeded':excluded,'files':rows}
+closure=json.loads((R/'docs/final-integration/evidence-final/current-source-verification.json').read_text())
+assert closure.get('validation_status')=='PASS','Canonical engineering gate has not passed'
+manifest={'format':'CS311-review-submission-v3','source_base_commit':closure['starting_checkpoint'],'runtime_verification_source':closure['tested_source'],'identity':'Per-file hashes and tested staged tree;publication commit recorded externally to avoid circularity','status':'ENGINEERING_VERIFIED_HUMAN_ACCEPTANCE_PENDING','limitations':['Literal budget guard supports bounded explicit syntax,not general financial parsing','C original raw archives unavailable','Human re-evaluation required','OFFICE_RENDERING_PENDING;PDF is source-layout preview','Unknown university submission rules not certified'],'excluded_sensitive_or_unneeded':excluded,'files':rows}
 data=(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n').encode();(OUT/'MANIFEST.json').write_bytes(data)
 zip_path=OUT/'CS311_Final_Submission.zip'
 with zipfile.ZipFile(zip_path,'w',compression=zipfile.ZIP_DEFLATED) as z:

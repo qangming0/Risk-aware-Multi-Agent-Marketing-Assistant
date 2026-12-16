@@ -97,3 +97,6 @@ Nhấn mạnh: Tài liệu nghiên cứu có thể trình bày trung thực; ch�
 Kết thúc bằng giới hạn và câu hỏi nghiên cứu. Thảo luận deterministic/runtime versus model semantics. Người dùng/ChatGPT quyết định bước tiếp;không tự merge main hoặc gọi model thêm.
 
 Nhấn mạnh: Không có live call, experiment mới, main merge hoặc release/tag trong finalization.
+
+
+Consolidation update for slide12:current runtime d67f905;84 focused tests plus final canonical gate recorded in the consolidation summary. DIRECT provisional now uses straightline control flow;ambiguous budget message asks for one cap without API blame. No new live result or quality ranking. Historical budget defect remains preserved before/after evidence.

@@ -1,0 +1,10 @@
+{
+  "starting_checkpoint": "560bb905110e440767afc7911adbe3c0146b2cbe",
+  "validation_status": "PENDING",
+  "tested_source": {
+    "head": null,
+    "staged_tree": null,
+    "source_objects": {}
+  },
+  "live_calls": 0
+}

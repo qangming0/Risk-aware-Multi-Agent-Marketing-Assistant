@@ -116,12 +116,12 @@
     "title": "Offline verification: đúng phạm vi",
     "bullets": [
       "984 tests + 4 subtests;22/22 jobs;zero network.",
-      "Snapshot kiểm: staged tree89cc46a9; source được lưu.",
-      "48 targeted tests; browser xác minh5M → 2M → 0.",
+      "Consolidated runtime: d67f905; final QA/source được lưu.",
+      "84 focused tests; browser kiểm5M → 2M → 0.",
       "Test PASS không chứng minh semantic intelligence."
     ],
     "figures": [],
-    "note": "Một canonical matrix sau bugfix; protected assets nguyên vẹn."
+    "note": "Consolidation giữ canonical gate; không suy semantic superiority."
   },
   {
     "slide": 13,

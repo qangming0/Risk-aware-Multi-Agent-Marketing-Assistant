@@ -1,5 +1,8 @@
 # Báo cáo task C
 
+Current build command: `python scripts/build_task_c_report.py`;Linux defaults to DejaVu Sans,Windows to Arial;--font-dir accepts either pair. Use output/pdf/build-validation.json for current page count/hash. Current setup/index: [final integration index](../final-integration/README.md). Counts and readiness statements below are dated snapshots,not new source acceptance.
+
+
 ## Release candidate integration — 16/12/2026
 
 Current CLI/Streamlit uses supervisor-v2; launch `python -m streamlit run app_supervisor.py` in Mock mode. Historical `app.py` remains available for reproducibility. Chapters 3–4 now describe compact Coordinator/adapter and bounded collaboration. Unified source `7d4d2b3` passed 971 tests +4 subtests and22/22 offline jobs;8/8 Mock/stub acceptance. Live C results remain tied to9061450. The dated counts/statuses below are historical snapshots. Human re-evaluation, raw archive transfer and A03 final PDF/manual review remain pending. See [candidate handover](../final-integration/RELEASE_CANDIDATE_HANDOVER.md).
