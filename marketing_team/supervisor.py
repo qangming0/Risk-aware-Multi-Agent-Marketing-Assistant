@@ -192,7 +192,9 @@ def adapt_supervisor(decision, payload):
         information=information, assumptions=decision.assumptions, boxes=list(rows.values()),
         blocking_question=decision.question, material_risk=False)
     policies.append('No finalization or clarification dependency; only selected work and role-required review')
-    return SupervisorPlan(analysis, inputs, [t.task for t in decision.tasks if t.needs_evidence],
+    evidence_tasks = [box for t in decision.tasks if t.needs_evidence
+                      for box in (('risk','cost') if t.task=='review' else (t.task,))]
+    return SupervisorPlan(analysis, inputs, evidence_tasks,
                           review_target, deferred, policies)
 
 

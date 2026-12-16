@@ -29,7 +29,7 @@ def validate_specialist(engine, state, agent, result):
 
 def _validate_specialist(engine, state, agent, result):
     if state.supervisor_mode and result.status == 'COMPLETED' and any(
-            b.value in state.evidence_required for b in getattr(engine, '_current_group', [])) and not result.evidence_refs:
+            b.value in state.evidence_required for b in getattr(engine, '_current_group', [])) and not state.evidence:
         raise ValueError('Evidence-dependent conclusion has no supporting evidence')
     field={'strategy':'strategy','risk_cost':'review','creative':'creative'}[agent]
     if getattr(engine.provider,'require_specialist_reports',False) and getattr(result,field) is None:

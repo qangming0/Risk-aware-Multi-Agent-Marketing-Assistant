@@ -639,7 +639,7 @@ class Engine:
                 if s.supervisor_mode:
                     cap = s.analysis.budget_vnd
                     result = AgentResult(text='[Mock] Phương án thử nghiệm có điều kiện; chưa xác minh hiệu quả.',
-                        costs=[Cost(item='Thử nghiệm minh họa', amount_vnd=int(cap*.8) if cap is not None else None,
+                        costs=[Cost(item='Thử nghiệm minh họa', amount_vnd=cap*4//5 if cap is not None else None,
                                     basis='ESTIMATE' if cap is not None else 'UNKNOWN')])
                 result = mock_strategy(result, s, feedback)
             if agent == 'risk_cost':
@@ -820,6 +820,14 @@ class Engine:
                         raise ValueError('No completed direct answer')
                     if result.costs or result.material_risk or any(r.level in ('HIGH', 'MEDIUM') for r in result.risks):
                         s.feedback_records.append(FeedbackRecord(requester='coordinator', affected_boxes=[Box.DIRECT], result=result))
+                        if s.supervisor_mode:
+                            # DIRECT is not a back door into another execution plan.
+                            # Retain the provisional text/costs without promoting tasks.
+                            s.results[Box.DIRECT] = result.model_copy(update={'status':Feedback.PARTIAL}, deep=True)
+                            s.financial = self.financial_assessment(s)
+                            incomplete.append('Câu trả lời trực tiếp cần review độc lập; chưa được duyệt.')
+                            self.event(s, 'ROLE_POLICY', detail='DIRECT retained provisionally; no automatic specialist promotion')
+                            raise ValueError('Direct decision requires separately selected review')
                         for review in [Box.RISK] + ([Box.COST] if result.costs else []):
                             self.require(s, review, 'Cần đánh giá độc lập trước khi đưa ra kết luận trực tiếp')
                             s.statuses[review] = Status.BLOCKED

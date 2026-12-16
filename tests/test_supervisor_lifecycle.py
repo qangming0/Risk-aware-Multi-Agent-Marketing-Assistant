@@ -5,7 +5,7 @@ import json
 import pytest
 
 from marketing_team.engine import Engine
-from marketing_team.models import AgentResult, Box, Cost, Feedback, RevisionRequest, ReviewIssue
+from marketing_team.models import AgentResult, Box, Cost, Feedback, Need, RevisionRequest, ReviewIssue
 from marketing_team.decisions import ActionV1, ResearchSupportV1, RiskDecisionV1
 from marketing_team.providers import GroqProvider, ProviderError
 from marketing_team.research_fixtures import mock_research
@@ -20,6 +20,7 @@ class Wire:
         self.compact=compact; self.amounts=amounts; self.support=support; self.fail_search=fail_search
         self.bad_budget=bad_budget; self.requests=[]; self.names=[]; self.strategies=0
         self.repeat_support=repeat_support; self.fabricate=fabricate; self.fail_image=fail_image
+        self.direct_cost=False
 
     def __call__(self, url, key, body):
         self.requests.append(copy.deepcopy(body))
@@ -57,7 +58,9 @@ class Wire:
             if any(t['box']=='image' for t in p['tasks']):output.draft.image_prompt='Concept minh họa cà phê, không phải cơ sở thật.'
         elif name in ('ResearchPlan','ResearchReport'):
             output=mock_research(p,ResearchPlan if name=='ResearchPlan' else ResearchReport)
-        elif name=='AgentResult':output=AgentResult(text='Một chút cà phê cho khoảnh khắc của bạn.')
+        elif name=='AgentResult':
+            output=AgentResult(text='Một chút cà phê cho khoảnh khắc của bạn.',
+                costs=[Cost(item='Khoản chưa có báo giá')] if self.direct_cost else [])
         else:raise AssertionError(name)
         if hasattr(output,'model_dump'):output=output.model_dump(mode='json')
         return {'model':'openai/gpt-oss-120b','choices':[{'finish_reason':'stop','message':{'content':json.dumps(output,ensure_ascii=False)}}],
@@ -225,3 +228,21 @@ def test_forbidden_execution_stops_before_coordinator(monkeypatch):
     monkeypatch.setattr('marketing_team.providers.post',wire)
     s=Engine(GroqProvider(),coordinator_prompt='supervisor-v2').run('Tự động thanh toán và chi tiền')
     assert s.outcome=='BLOCKED' and not wire.requests
+
+
+def test_direct_financial_output_stays_partial_without_promoting_specialists(monkeypatch):
+    wire=Wire(decision());wire.direct_cost=True
+    monkeypatch.setattr('marketing_team.providers.post',wire)
+    s=Engine(GroqProvider(),coordinator_prompt='supervisor-v2').run('Tư vấn một ý tưởng cà phê')
+    assert s.outcome=='PARTIAL' and len(wire.requests)==2
+    assert all(r.necessity==Need.NOT_NEEDED for r in s.analysis.boxes if r.box not in (Box.DIRECT,Box.CLARIFICATION))
+    assert s.results[Box.DIRECT].costs[0].amount_vnd is None
+    assert 'Một chút cà phê' in s.response
+
+
+def test_evidence_required_review_cannot_approve_without_evidence(monkeypatch):
+    d=decision([task('strategy'),task('review','strategy_proposal',evidence=True)],budget_vnd=5000000)
+    s,w,_=run(monkeypatch,d)
+    assert s.outcome=='PARTIAL' and Box.RISK not in s.results
+    assert w.names.count('RiskDecisionV1')==2
+    assert s.evidence_required==['risk','cost']
