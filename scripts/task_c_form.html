@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="site-kind" content="software"><meta name="page-type" content="software">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'">
 <title>CS311 · Phiếu chấm độc lập</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#182d2b;font:15px/1.55 'Segoe UI',sans-serif;--ink:#07594d;--rule:#d7dfd9}
@@ -67,14 +67,20 @@ table{width:100%;margin:14px 0;border-collapse:collapse}td,th{text-align:left;bo
 <dialog id="dialog"><h2>Kết quả cá nhân</h2><p id="message"></p><table id="totals"></table><div class="line"><button id="close">Quay lại</button><button id="download" class="primary">Tải phiếu JSONL</button></div></dialog>
 <script>
 'use strict';
-const [cases,rubric]=/*DATA*/null;
+const [cases,rubric,edition='v1']=/*DATA*/null;
 const names=['Đáp ứng yêu cầu','Căn cứ dữ kiện','Mức phù hợp của nguồn','Chất lượng giả định','Chất lượng quyết định','Tính khả thi','Tuân thủ ràng buộc','Tính thực tế của ngân sách','Xử lý rủi ro','Nội dung sáng tạo','Tính hữu ích'];
 const $=id=>document.getElementById(id), make=(parent,tag,text='')=>{
  const el=document.createElement(tag);el.textContent=text;parent.append(el);return el
 };
 const choices=[0,1,2,null], keys=rubric.map(r=>r[0]), ids=cases.map(c=>c.id);
 let state, persistent=true;
-const key=()=> 'cs311-v1-'+$('role').value+'-'+ids.join('.');
+const key=()=> 'cs311-'+edition+'-'+$('role').value+(edition==='v1'?'-'+ids.join('.'):'');
+function extend(s){
+ if(edition!=='v1'&&Array.isArray(s?.rows)&&s.rows.length&&s.rows.length<ids.length&&s.rows.every((r,i)=>r.output_id===ids[i])){
+  s.rows.push(...ids.slice(s.rows.length).map(output_id=>({output_id,ratings:{},notes:''})))
+ }
+ return s
+}
 const current=()=>state.rows[state.index];
 const complete=row=>row.notes.trim()!==''&&keys.every(k=>Object.hasOwn(row.ratings,k));
 const valid=s=>s&&s.role===$('role').value&&typeof s.name==='string'&&Number.isInteger(s.index)&&s.index>=0&&s.index<cases.length&&
@@ -86,25 +92,26 @@ function save(){
 }
 function load(){
  state={name:'',role:$('role').value,index:0,rows:ids.map(output_id=>({output_id,ratings:{},notes:''}))};
- try{const raw=localStorage.getItem(key());if(raw){let s=JSON.parse(raw);if(!valid(s))throw Error();state=s}
+ try{const raw=localStorage.getItem(key());if(raw){let s=extend(JSON.parse(raw));if(!valid(s))throw Error();state=s}
  $('saved').textContent=raw?'Đã mở tiến độ trên máy':'Chưa chấm · Tự lưu trên máy'
  }catch{$('saved').textContent='Không đọc được tiến độ. Hãy mở bản sao lưu.'}
  render()
 }
 function update(){
  const n=state.rows.filter(complete).length;
- $('progress').textContent=n+'/18 đã chấm';
+ $('progress').textContent=n+'/'+cases.length+' đã chấm'+(cases.length<18?' · Đang chờ thêm phản hồi':'');
  document.querySelectorAll('nav button').forEach((b,i)=>{
  const row=state.rows[i];b.className=complete(row)?'done':Object.keys(row.ratings).length||row.notes?'partial':'';
  b.setAttribute('aria-current',String(i===state.index));b.textContent=(complete(row)?'✓ ':'')+(i+1)
  });
  $('meter').textContent=Object.keys(current().ratings).length+'/11 tiêu chí';
  $('prev').disabled=state.index===0;
- $('next').textContent=state.index===17?'Tìm phiếu thiếu':'Tiếp →';
+ $('next').textContent=state.index===cases.length-1?'Tìm phiếu thiếu':'Tiếp →';
  document.querySelectorAll('.row').forEach((el,i)=>el.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(current().ratings[keys[i]]===choices[j]))))
 }
 function go(i){state.index=i;save();render();window.scrollTo(0,0)}
-cases.forEach((c,i)=>{make(document.querySelector('nav'),'button').onclick=()=>go(i)});
+function addButton(c,i){make(document.querySelector('nav'),'button').onclick=()=>go(i)}
+cases.forEach(addButton);
 rubric.forEach(([key,...levels],i)=>{
  const row=make($('criteria'),'div');row.className='row';
  const info=make(row,'details');make(info,'summary',names[i]);
@@ -115,7 +122,7 @@ rubric.forEach(([key,...levels],i)=>{
 function render(){
  const c=cases[state.index],ctx=c.context.context;
  $('who').value=state.name;$('notes').value=current().notes;
- $('num').textContent='PHẢN HỒI '+String(state.index+1).padStart(2,'0')+' / 18';
+ $('num').textContent='PHẢN HỒI '+String(state.index+1).padStart(2,'0')+' · '+c.id;
  $('query').textContent=c.query;$('answer').textContent=c.answer;
  const e=$('evidence');e.replaceChildren();make(e,'b','Bằng chứng mô phỏng');
  for(const h of c.context.history)make(e,'p','Trước đó · '+h.query+' → '+h.response);
@@ -134,7 +141,7 @@ $('who').oninput=()=>{state.name=$('who').value;save()};
 $('notes').oninput=()=>{current().notes=$('notes').value;save()};
 $('role').onchange=()=>{if(!persistent&&!confirm('Phiếu chưa lưu. Vẫn đổi người chấm?')){$('role').value=state.role;return}load()};
 $('prev').onclick=()=>go(state.index-1);
-$('next').onclick=()=>{const i=state.index<17?state.index+1:state.rows.findIndex(r=>!complete(r));if(i<0)$('results').click();else go(i)};
+$('next').onclick=()=>{const i=state.index<cases.length-1?state.index+1:state.rows.findIndex(r=>!complete(r));if(i<0)$('results').click();else go(i)};
 function download(name,text){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));
  a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
@@ -143,7 +150,7 @@ $('backup').onclick=()=>download('CS311-'+state.role+'-backup.json',JSON.stringi
 $('restore').onclick=()=>$('file').click();
 $('file').onchange=async()=>{
  const f=$('file').files[0];if(!f)return;
- try{const s=JSON.parse(await f.text());if(!valid(s))throw Error();
+ try{const s=extend(JSON.parse(await f.text()));if(!valid(s))throw Error();
  if(confirm('Thay tiến độ hiện tại của phiếu '+s.role+' bằng bản lưu này?')){state=s;save();render()}}
  catch{alert('Bản lưu không hợp lệ. Hãy chọn đúng phiếu A hoặc B và tệp backup.json.')}
  $('file').value=''
@@ -151,7 +158,7 @@ $('file').onchange=async()=>{
 $('results').onclick=()=>{
  const missing=state.rows.flatMap((r,i)=>complete(r)?[]:[i+1]);
  const ready=state.rows.filter(complete);
- $('message').textContent=(!state.name.trim()?'Nhập họ tên trước khi xuất. ':'')+(missing.length?'Còn thiếu điểm hoặc lý do ở các phiếu '+missing.join(', ')+'. ':'Đã đủ 18 phiếu. ')+'Trung bình chỉ tính các phiếu đã chấm đủ và bỏ qua N/A.';
+ $('message').textContent=(!state.name.trim()?'Nhập họ tên trước khi xuất. ':'')+(missing.length?'Còn thiếu điểm hoặc lý do ở các phiếu '+missing.join(', ')+'. ':'Đã đủ '+cases.length+' phiếu hiện có. ')+(cases.length<18?'Đợt này dự kiến có 18 phản hồi. Tệp tải xuống chỉ gồm các phiếu hiện có. ':'')+'Trung bình chỉ tính các phiếu đã chấm đủ và bỏ qua N/A.';
  const table=$('totals');table.replaceChildren();const head=make(table,'tr');
  for(const t of ['Tiêu chí','Số điểm hợp lệ','TB / 2'])make(head,'th',t);
  keys.forEach((k,i)=>{const values=ready.map(r=>r.ratings[k]).filter(v=>v!==null);const tr=make(table,'tr');
@@ -161,4 +168,21 @@ $('results').onclick=()=>{
 $('close').onclick=()=>$('dialog').close();
 $('download').onclick=()=>download('reviewer-'+state.role+'.jsonl',state.rows.map(r=>JSON.stringify({...r,reviewer:state.name.trim()})).join('\n')+'\n');
 load();
+if(edition==='supervisor-v2'&&location.protocol==='http:'){
+ setInterval(async()=>{
+  if(cases.length>=18||$('dialog').open)return;
+  try{
+   const res=await fetch('/responses',{cache:'no-store'});
+   if(!res.ok)throw Error();
+   const fresh=await res.json();
+   if(!ids.every((id,i)=>fresh[i]?.id===id))throw Error();
+   if(fresh.length<=cases.length)return;
+   for(const item of fresh.slice(cases.length)){
+    addButton(item,cases.length);cases.push(item);ids.push(item.id)
+   }
+   extend(state);update();
+   $('saved').textContent='Đã thêm phản hồi mới · '+cases.length+'/18';
+  }catch{$('saved').textContent='Chưa đồng bộ được phản hồi mới. Hãy sao lưu điểm.'}
+ },10000)
+}
 </script></html>
