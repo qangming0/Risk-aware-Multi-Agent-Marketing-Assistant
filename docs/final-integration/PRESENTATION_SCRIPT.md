@@ -52,13 +52,13 @@ Nhấn mạnh: Tối đa1Research support round +1revision/re-review; đây là 
 
 ## Slide 09 — Financial review và đổi ngân sách
 
-Financial review dùng tổng do Python tính; unknown không chuyển zero. Browser5M→2M có identity mới. Nhưng0đồng sau lịch sử thất bại, nên không nói preservation đã đúng mọi đầu vào.
+Financial review dùng tổng do Python tính; unknown không chuyển zero. Browser5M→2M có identity mới. Zero-budget đã được sửa theo literal assignment và kiểm qua browser;không nói guard parse được mọi cách diễn đạt.
 
 Nhấn mạnh: Unknown không là zero; review phải khớp proposal hiện tại. Zero-budget Mock có lỗi đã ghi nhận.
 
 ## Slide 10 — Demo thật qua browser, chế độ Mock
 
-Mở app_supervisor.py ở Mock, thực hiện caption, plan5M và follow-up2M. Tải trace/PNG rồi mở thật. Nêu lỗi0đồng và sự khác biệt giữa automated browser acceptance với human approval.
+Mở app_supervisor.py ở Mock, thực hiện caption, plan5M và follow-up2M. Tải trace/PNG rồi mở thật. Nêu before/after zero-budget và sự khác biệt giữa automated browser acceptance với human approval.
 
 Nhấn mạnh: Chrome headless real round-trip; chưa có human acceptance; không sửa runtime trong finalization.
 
@@ -70,7 +70,7 @@ Nhấn mạnh: 6scenarios ×3configurations · Gemini3.1Flash-Lite · localevide
 
 ## Slide 12 — Offline verification: đúng phạm vi
 
-971tests và22jobs kiểm implementation, zero external network. Không rerun matrix trong completion vì runtime/tests không đổi. Browser gap cho thấy phải kiểm nhiều input path, không dùng số test làm quality score.
+984tests+4subtests và22jobs kiểm implementation, zero external network. Bugfix đã thay runtime nên chạy một matrix mới;natural-language regression và browser cùng kiểm đường input từng bỏ sót. Không dùng số test làm quality score.
 
 Nhấn mạnh: Không chạy lại benchmark/matrix trong completion; bảo toàn protected assets.
 
@@ -88,7 +88,7 @@ Nhấn mạnh: 23invalid responses;16repairs. Nhãn validation không tự xác 
 
 ## Slide 15 — Kết luận bảo thủ và việc còn mở
 
-Đóng góp chủ yếu là kiến trúc nhẹ, bounded mechanisms và evidence-preserving tooling. Human391/393max không đủ ranking. Cần raw archive,calibration và quyết định vềMockdefect trướcacceptance.
+Đóng góp chủ yếu là kiến trúc nhẹ, bounded mechanisms và evidence-preserving tooling. Human391/393max không đủ ranking. Mockbudgetdefectđãđóng;rawarchive,calibration vàOffice/humanreviewvẫncần trướcacceptance.
 
 Nhấn mạnh: Tài liệu nghiên cứu có thể trình bày trung thực; chưa đủ điều kiện merge main vô điều kiện.
 

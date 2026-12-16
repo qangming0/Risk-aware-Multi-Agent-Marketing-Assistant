@@ -18,13 +18,13 @@ Các trả lời dưới đây bám evidence hiện có. Không thay human accep
 
 8. **Xử lý hallucination thế nào?** Dùng typed contracts, evidence IDs, provenance/context guards, claim screening và unknowns. Những kiểm tra hữu hạn này không chứng minh toàn bộ prose đúng hoặc nguồn thực sự entail mọi claim.
 
-9. **Khi budget đổi thì sao?** Browser Mock quan sát được 5M → 2M với allocation và review identity mới. Tuy nhiên, “0 đồng” sau lịch sử lại trả 5M: lỗi này chưa sửa, nên không tuyên bố preservation đúng mọi đầu vào.
+9. **Khi budget đổi thì sao?** Browser Mock quan sát được 5M → 2M với allocation và review identity mới. Bản trước sửa lấy5M từ history khi query0đồng không được regex nhận. Supervisor literal guard đã sửa;natural-language test và browser xác nhận5M→2M→0. Chỉ các literal rõ ràng được hỗ trợ,không tuyên bố parser tiếng Việt tổng quát.
 
 10. **Vì sao live thất bại?** Metrics ghi 23 invalid responses: 16 semantic, 3 contextual, 2 schema và 2 adapter validation. Raw archive chưa có cục bộ để xác định nguyên nhân sâu từng field.
 
 11. **Single có đáng tin hơn trong experiment này?** Single có 6/6 execution-completed, Static 3/6, Agentic 2/6. Nhưng Single vẫn trả sáu PARTIAL, không có answer COMPLETE. Không suy chất lượng hoặc quan hệ nhân quả chung từ sáu ca.
 
-12. **971 tests chứng minh AI intelligence không?** Không. Chúng kiểm contract, scheduling, guards và fixtures. Browser còn phát hiện gap khác đường vào đã test; số test không là semantic quality score.
+12. **984 tests chứng minh AI intelligence không?** Không. Chúng kiểm contract, scheduling, guards và fixtures. Browser đã phát hiện gap input tự nhiên;bugfix thêm regression cho đường đó. Số test vẫn không là semantic quality score.
 
 13. **Human evaluation có đáng tin?** Có 391/393 điểm hợp lệ ở mức tối đa và ba error-only outputs được chấm tối đa. Agreement cao không đảm bảo validity; cần calibration và chấm lại trước khi xếp hạng.
 
@@ -54,6 +54,6 @@ Các trả lời dưới đây bám evidence hiện có. Không thay human accep
 
 26. **Có rerun để lấy kết quả đẹp không?** Completion không gọi API hoặc chạy experiment mới. C records giữ một attempt cho mỗi case/configuration; failed, PARTIAL và WAITING được bảo toàn.
 
-27. **Final candidate đã được con người chấp nhận chưa?** Chưa. Browser automation và assistant PDF review không thay human approval. Archive, re-evaluation, lỗi zero-budget và Office rendering còn giới hạn cụ thể.
+27. **Final candidate đã được con người chấp nhận chưa?** Chưa. Browser automation và assistant PDF review không thay human approval. Zero-budget đã sửa;archive,re-evaluation và Office rendering vẫn là giới hạn cụ thể.
 
-28. **Có thể nộp hoặc merge main chưa?** Tài liệu có thể trình bày nghiên cứu theo kết luận bảo thủ. Cần người dùng quyết định về defect và nghiệm thu; chưa được tự merge main hoặc tuyên bố tuân thủ quy định nộp chưa được cung cấp.
+28. **Có thể nộp hoặc merge main chưa?** Tài liệu có thể trình bày nghiên cứu theo kết luận bảo thủ. Engineering bugfix đã qua gate;vẫn cần người dùng nghiệm thu; chưa được tự merge main hoặc tuyên bố tuân thủ quy định nộp chưa được cung cấp.

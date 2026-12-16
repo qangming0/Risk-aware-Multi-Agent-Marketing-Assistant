@@ -1,5 +1,8 @@
 # Final Agent technical review
 
+**Bugfix closure supersession:** the Mock zero-budget failure below is preserved historical evidence at0ba602f. It is now corrected and verified by48targeted tests,984tests+4subtests/22jobs and realbrowser5M→2M→0 withnewreviewIDs. DIRECTprovisionalstatusisnowPARTIAL,notFAILED;truefailuresremainFAILED. No critical engineering blocker remains in the verified scope. Rawarchives,humanre-evaluation and OFFICE_RENDERING_PENDING remain;humanacceptance/mainmerge not executed. See BUGFIX_RELEASE_CLOSURE.md for exact tested identity and remaining limits.
+
+
 Source: accepted production b0c7ddb (runtime/test objects identical to7d4d2b3). Uses inspected source,existing test/acceptance artifacts,and committed C request summaries. No runtime/prompt changes.
 
 Coordinator selects semantic tasks through CoordinatorDecisionV2; Python owns compatible graph relationships,scheduling,arithmetic,review,caps. Strategy owns proposal/allocation; Risk & Cost critiques the actual proposal. Research supplies evidence/handoff objects; Creative retains placeholders/unknowns and checks upstream identities. One actionable Research support round and one revision/re-review are allowed; no arbitrary reassessment/transport retry/fallback. Current budget/context is checked,old approval not carried into a new turn.

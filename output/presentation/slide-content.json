@@ -88,19 +88,19 @@
     "figures": [
       "11-budget-followup.png"
     ],
-    "note": "Unknown không là zero; review phải khớp proposal hiện tại. Zero-budget Mock có lỗi đã ghi nhận."
+    "note": "Unknown không là zero; review phải khớp proposal hiện tại. Zero-budget Mock đã sửa và browser xác minh; historical failure được giữ."
   },
   {
     "slide": 10,
     "title": "Demo thật qua browser, chế độ Mock",
     "bullets": [
       "Caption → Creative; plan 5M → Strategy + Risk & Cost.",
-      "5M → 2M: budget và review identity mới được giữ.",
+      "5M → 2M → 0: budget và review identity mới được giữ.",
       "Trace JSON và PNG tải qua browser, mở đọc được.",
-      "Lỗi: yêu cầu0 đồng sau history lại trả 5M/COMPLETE."
+      "Trước sửa:0 đồng → 5M sai; sau sửa:0 đồng → 0 đúng."
     ],
     "figures": [],
-    "note": "Chrome headless real round-trip; chưa có human acceptance; không sửa runtime trong finalization."
+    "note": "Chrome headless real round-trip; chưa có human acceptance; bugfix hẹp, không đổi kiến trúc."
   },
   {
     "slide": 11,
@@ -115,13 +115,13 @@
     "slide": 12,
     "title": "Offline verification: đúng phạm vi",
     "bullets": [
-      "971 tests + 4 subtests;22/22 jobs;zero network.",
-      "Source kiểm: 7d4d2b3; runtime/tests giữ nguyên.",
-      "8/8 Mock/stub trước đây; browser mới phát hiện gap0 đồng.",
+      "984 tests + 4 subtests;22/22 jobs;zero network.",
+      "Snapshot kiểm: staged tree89cc46a9; source được lưu.",
+      "48 targeted tests; browser xác minh5M → 2M → 0.",
       "Test PASS không chứng minh semantic intelligence."
     ],
     "figures": [],
-    "note": "Không chạy lại benchmark/matrix trong completion; bảo toàn protected assets."
+    "note": "Một canonical matrix sau bugfix; protected assets nguyên vẹn."
   },
   {
     "slide": 13,
@@ -149,7 +149,7 @@
       "Đóng góp: compact supervisor, bounded collaboration, traceable guards.",
       "Chưa chứng minh Agentic hoặc human preference superiority.",
       "391/393 scores tối đa: cần calibrated human re-evaluation.",
-      "Raw archive, lỗi0 đồng và final human acceptance còn mở."
+      "Raw archive, Office render và final human acceptance còn mở."
     ],
     "figures": [],
     "note": "Tài liệu nghiên cứu có thể trình bày trung thực; chưa đủ điều kiện merge main vô điều kiện."

@@ -1,15 +1,32 @@
 {
-  "format": "CS311-review-submission-v1",
-  "source_base_commit": "b0c7ddba700e01c5504ebe5274ff13cd121435e6",
-  "runtime_verification_source": "7d4d2b32350801a505007f6dc2ce6b25b175e7eb",
-  "identity": "Per-file content hashes; publication commit recorded externally to avoid circularity",
-  "status": "REVIEW_PACKAGE_NOT_FINAL_HUMAN_ACCEPTANCE",
+  "format": "CS311-review-submission-v2",
+  "source_base_commit": "0ba602fc2125c039084dcb3cb723a4858e7e1507",
+  "runtime_verification_source": {
+    "head": "0ba602fc2125c039084dcb3cb723a4858e7e1507",
+    "staged_tree": "89cc46a9c208470e4bf97eba34628373a45f7c1f",
+    "patch_sha256": "5136d91f121674f0af73090437cdce82dde82dbffe76d23980a344597df4136f",
+    "source_objects": {
+      "marketing_team/engine.py": "113163d4dfcee6974453730b2964fea187bc8233",
+      "marketing_team/supervisor.py": "08efbfb483b74fe3d7051e1caffe95d502a249aa",
+      "tests/test_supervisor_lifecycle.py": "3547087995bff8e9ddbc6fac584a2592cda35640",
+      "tests/test_supervisor_ui.py": "d73e6dbd0da49783a3b7676a27a4440fe72ff120",
+      "tests/test_supervisor_budget_text.py": "cbe50fb1274443244878affc121c896dfc66d9e1"
+    },
+    "runtime_trees": {
+      "marketing_team": "d5d62392851cec29d9d798a01790c7ac6f93aff0",
+      "evaluation": "1ddf758b30033fb0a470db5ffeabf9118fe9f754",
+      "tests": "da4709f2947b88f918c45a09533ecc1c81b8a7c2",
+      "ui": "c59c7d12288621be6b1fb9f3645d0f692ae73932"
+    }
+  },
+  "identity": "Per-file hashes and tested staged tree;publication commit recorded externally to avoid circularity",
+  "status": "ENGINEERING_VERIFIED_HUMAN_ACCEPTANCE_PENDING",
   "limitations": [
-    "Mock zero-budget afterhistory returns5M/COMPLETE;not fixed",
+    "Literal budget guard supports bounded explicit syntax,not general financial parsing",
     "C original raw archives unavailable",
     "Human re-evaluation required",
-    "PPTXactualOfficerenderunverified;PDFissource-layoutpreview",
-    "Unknown university submissionrulesnot certified"
+    "OFFICE_RENDERING_PENDING;PDF is source-layout preview",
+    "Unknown university submission rules not certified"
   ],
   "excluded_sensitive_or_unneeded": [
     "evaluation/task_c/ablation-cross_agent_feedback.log",
@@ -41,8 +58,8 @@
     {
       "path": "README.md",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 18978,
-      "sha256": "6a278d5275c4454abd93eedcbb0ec20eb4ea9d2b00e384f4f1a9633eaf946305"
+      "size_bytes": 18949,
+      "sha256": "f75455f313911a611268e42140d0ff1916b69fab8896831c1741867aadd0e6a9"
     },
     {
       "path": "app.py",
@@ -69,6 +86,12 @@
       "sha256": "1f8f063e32b148c5be5a727a3dc969e97db2613e35a1edb47907d1e5c5d2c17d"
     },
     {
+      "path": "docs/final-integration/BUGFIX_RELEASE_CLOSURE.md",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 5157,
+      "sha256": "78bd943bfc1f0821aea709576ee3188c6a981abbbe61fd638ecbc78208854d10"
+    },
+    {
       "path": "docs/final-integration/BUILD_REPRODUCIBILITY.md",
       "purpose": "documentation and shareable deliverable",
       "size_bytes": 2253,
@@ -83,26 +106,26 @@
     {
       "path": "docs/final-integration/DEFENSE_QA.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 7226,
-      "sha256": "9934a97d285f488961633fdfa1e939f074282c72f352b36bb1933684bf69a13a"
+      "size_bytes": 7418,
+      "sha256": "0ce9c9949e3ba855d8a506d36faa823494666a70c9e8c0c4c8d3ef8ec4f338f3"
     },
     {
       "path": "docs/final-integration/FINAL_ACCEPTANCE_PROPOSAL.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 4117,
-      "sha256": "e59265502731606b62b4b7759b6acde1fb11bfca6a7f0bbf2a0209fd77794908"
+      "size_bytes": 4674,
+      "sha256": "83e5108e22caf645e4bddcb7e606aaa8c21223ef3d1970370337d9d7c82c1ad8"
     },
     {
       "path": "docs/final-integration/FINAL_AGENT_TECHNICAL_REVIEW.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 4830,
-      "sha256": "56f6f3943b6aef76e2a93dd6cef8c13305e5a6fc6a27e6417b88b8a6c393cc86"
+      "size_bytes": 5387,
+      "sha256": "4588e496fd66dcebafef24bfdee213017e24a6be7088ecd8c9c653467a41442f"
     },
     {
       "path": "docs/final-integration/FINAL_DEMO_GUIDE.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 4454,
-      "sha256": "4d7a314a737dca6775d343cbb38ed71d17d5a69a6c64dc9676d43de0f2c862b6"
+      "size_bytes": 4876,
+      "sha256": "3188a607d148609c9e50208c9a26e72c9f37f9ca7947eb9f2e66f750094ad7cb"
     },
     {
       "path": "docs/final-integration/FINAL_EXPERIMENT_EVIDENCE_REVIEW.md",
@@ -125,8 +148,8 @@
     {
       "path": "docs/final-integration/MASTER_TASK_TRACKER.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 74072,
-      "sha256": "8bfc984d3e2b37d33b93913da1cf1cdc8a3bfb6cede17f259cd500092cb394b8"
+      "size_bytes": 76094,
+      "sha256": "0caee82a2ddcc82ed32ad05cae3c043ac9e0c198647fc8ab445e04331448b587"
     },
     {
       "path": "docs/final-integration/PHASE_01_BASELINE.md",
@@ -221,8 +244,8 @@
     {
       "path": "docs/final-integration/PRESENTATION_SCRIPT.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 6154,
-      "sha256": "b77c15142788b68f348bbadd30020ebbc2746d1f539622feeda56fb9bbb4da32"
+      "size_bytes": 6241,
+      "sha256": "e75a91a1c527cfb9115c4c6512fb8e3b7360bc8c873eb88992ceb1f84f656321"
     },
     {
       "path": "docs/final-integration/README.md",
@@ -233,14 +256,14 @@
     {
       "path": "docs/final-integration/RELEASE_CANDIDATE_ACCEPTANCE.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 4520,
-      "sha256": "5a2e5bd2b81c9cc97ba05ae6882f05b7fe057b8242e270e70e4aa4c68c92bcf0"
+      "size_bytes": 5077,
+      "sha256": "004e4edaed21ff919bfdda9a4dd0b8de8771a4a1da52c7773eabcc8198a41c8c"
     },
     {
       "path": "docs/final-integration/RELEASE_CANDIDATE_HANDOVER.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 10986,
-      "sha256": "393a0d4f9578d3d8cdb635abfe556a6071845eba5152a9d364a981c00ffc696a"
+      "size_bytes": 11543,
+      "sha256": "183f4dde0a24ec11ccc55b3ccdd46bddab4a14f68fd024c57f01effe0d2e37a1"
     },
     {
       "path": "docs/final-integration/TEAM_CONTRIBUTION_SUMMARY.md",
@@ -309,6 +332,66 @@
       "sha256": "90b03dcb87bf3064682263194606d834120f0326f24da662fc7d530b664f60ee"
     },
     {
+      "path": "docs/final-integration/evidence-final/bugfix-closure/01-plan-5M-execution.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 26518,
+      "sha256": "1f81af6a2427f4ce5b9dffe5251ae2edf76a75e443f1f5b3db926fead413da34"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/bugfix-closure/01-plan-5M.png",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 174970,
+      "sha256": "12f1e9eec63f9a6f0c8bfe923a69ddf53d6909f74d1551dbff3710c69c691612"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/bugfix-closure/02-followup-2M-execution.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 30420,
+      "sha256": "00c3701cc208eb5a9b3c00bce4a7b61bec198f8f743ae4a928ba8d9b09bad434"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/bugfix-closure/02-followup-2M.png",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 172798,
+      "sha256": "6491492fcca822357ea214705516a3bf88ffee4fe6cee2a8f25ce1dadbdd1e22"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/bugfix-closure/03-zero-execution.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 26137,
+      "sha256": "bbfcd4e0beda4db5c25182d8968e072dbd88f123b0f7d6e1e32b05b19f68c89a"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/bugfix-closure/03-zero.png",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 170426,
+      "sha256": "0b2d262f8b2e19a2011b40e153b6b3441491b9588055c5b9d329b958f76b9447"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/bugfix-closure/browser-summary.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 2551,
+      "sha256": "6e87cdf24023604edb778613a25b27f6a872636dfd8a947dd3c092b8a0bd2d60"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/bugfix-closure/deliverable-verification.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 693,
+      "sha256": "a7761b281db5d59066b3721c1d54324547afc93b7352ccf8e9e051653d259dac"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/bugfix-closure/root-cause.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 990,
+      "sha256": "9a23a3495db13cee8a88e7c7a2b2e5a54fcd62988b5379fefa510bcf7af50250"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/bugfix-closure/verification.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 2174,
+      "sha256": "50fa316e43d8978decd6635bc77265946864350abd8d37e1afcd245ba0e465da"
+    },
+    {
       "path": "docs/final-integration/evidence-final/experiment-summary.json",
       "purpose": "documentation and shareable deliverable",
       "size_bytes": 1882,
@@ -371,8 +454,8 @@
     {
       "path": "docs/report/04_AGENT_DESIGN_AND_COLLABORATION.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 18307,
-      "sha256": "7058b99c15d95d12e451e4142d4b1159e1546680ea75e11f1c8d75c9965c9767"
+      "size_bytes": 18479,
+      "sha256": "f2125b3b4e5f326bda70470b0b1dc9af54bc39014ab2d1fb2b40048336ef7fbf"
     },
     {
       "path": "docs/report/05_METHODOLOGY.md",
@@ -383,14 +466,14 @@
     {
       "path": "docs/report/06_RESULTS_DISCUSSION.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 19720,
-      "sha256": "291988625b756660de30c1f9022523673c2b7bdde683c6124873a0ab90c00ec5"
+      "size_bytes": 21530,
+      "sha256": "2ce00b2715824b40547e1826f68faed5e3bd1c537badfb2275eff895724494c9"
     },
     {
       "path": "docs/report/07_CONCLUSION.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 5280,
-      "sha256": "ddb7e6ce7275cd1baa949ce3dad761e8e19572243aed459a9652d528c8705616"
+      "size_bytes": 5372,
+      "sha256": "e7fce2b7139ced5cfa2eb684a566cc090d64b40dd16f6d5d32aed410d2a15f38"
     },
     {
       "path": "docs/report/C05_SOURCE_CHECK.md",
@@ -647,20 +730,20 @@
     {
       "path": "docs/report/figures/final/11-budget-followup.png",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 96142,
-      "sha256": "0e1e9bc9cca2b40191f91d97b155308f2f85d5734968be3510d51c928146a552"
+      "size_bytes": 92408,
+      "sha256": "af4578d4b23a8f894514ed414cbb2b6f403206f8723613e9868cc571a8b9e49b"
     },
     {
       "path": "docs/report/figures/final/11-budget-followup.svg",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 5377,
-      "sha256": "1bf4b277db7917fc7557f8cba3b5de95bda33d14e7c6f5016ab7d6b2a01a78d1"
+      "size_bytes": 5368,
+      "sha256": "b42ad57e679d06d53dd5b67176b112d358bdb0c8c75b6092812e5fb5f5b9d684"
     },
     {
       "path": "docs/report/figures/final/figure-manifest.json",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 689,
-      "sha256": "60e7c2225a02989172c38496e195737c048fd51d9193367e9baa90664d894bf1"
+      "size_bytes": 848,
+      "sha256": "a0c10aae94eda997d5efc12d8e91ff8c1917d770123e8007125b406819f88743"
     },
     {
       "path": "docs/report/figures/generate_figures.py",
@@ -1841,8 +1924,8 @@
     {
       "path": "marketing_team/engine.py",
       "purpose": "application source",
-      "size_bytes": 58682,
-      "sha256": "5bb0cc829bd6216bf6a06b851e4a3725f478e7bd073f92ad12afe4faddf1c9c3"
+      "size_bytes": 59437,
+      "sha256": "84440c71bc196fe5671c62fd864473d5c6a31a47f0e9e4165267724917605cc0"
     },
     {
       "path": "marketing_team/external_tools.py",
@@ -2003,8 +2086,8 @@
     {
       "path": "marketing_team/supervisor.py",
       "purpose": "application source",
-      "size_bytes": 14036,
-      "sha256": "8fedd0e62f7ce4f93da5ea6f1fb87033754885841bfeafa41d49184e88ae6965"
+      "size_bytes": 16194,
+      "sha256": "c84f0090b1c2e7bf9ec05fa67c1fdcb3ef172711e0cc8782dd209f7962d3cc58"
     },
     {
       "path": "output/evaluation/CS311_Response_Only_Reevaluation.html",
@@ -2021,38 +2104,38 @@
     {
       "path": "output/pdf/CS311_Report_Review.pdf",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 2387584,
-      "sha256": "73da96e62b9a4398a4a961554b24e3659bcd0907141f02c6c5bfe685c3552490"
+      "size_bytes": 2386422,
+      "sha256": "9c92f5ebd457b255b651ea9267e270c8b54dca07e5c05f043ceb058d704f563b"
     },
     {
       "path": "output/pdf/build-validation.json",
       "purpose": "documentation and shareable deliverable",
       "size_bytes": 923,
-      "sha256": "af58206b0640b0d5c2d564e81164361db5c25f6f84281b0c2e028dcee20ac7db"
+      "sha256": "312399ffec18bc27bb2ab6e0b11a47259b91330845ee76ddec04e36d2bb9cc58"
     },
     {
       "path": "output/presentation/CS311_Final_Presentation.pdf",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 789919,
-      "sha256": "9d93eeffbcc61a178ebbfb69b9da11cff90485f5affaebfdb8b9918816af88e6"
+      "size_bytes": 787111,
+      "sha256": "16cbacf1f274f4046063fce551a20db4371fa29c4c7bea31153a565c75271709"
     },
     {
       "path": "output/presentation/CS311_Final_Presentation.pptx",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 698430,
-      "sha256": "6f5662ab58ac35002a1eca7777972b1175d22545b1f53518eb2edd0cc560478f"
+      "size_bytes": 695863,
+      "sha256": "87184d5a1d49848c6910be6f32c007984ea318095ea6b02b8c2457ae61c64bc3"
     },
     {
       "path": "output/presentation/EXPORT_STATUS.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 903,
-      "sha256": "df90b0e21bb427d1068389ac34181bc4043ff03cc518abbafb0ad1ccfb7f9c05"
+      "size_bytes": 1123,
+      "sha256": "17cef4c7f9313b5e44ca3dbcbea857ea2f004cf89119ca4e94753e48e0c94f39"
     },
     {
       "path": "output/presentation/slide-content.json",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 5820,
-      "sha256": "ec97f17f5883f8e7fa5f242a7d6504d92011701d54178ed0e965c225b93eb498"
+      "size_bytes": 5846,
+      "sha256": "db29589bfa067aba38b5d4545a793d6d8fccd31cfd232d76600c6370ce23d8e5"
     },
     {
       "path": "requirements-dev.txt",
@@ -2087,14 +2170,14 @@
     {
       "path": "scripts/build_final_figures.py",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 6534,
-      "sha256": "38626a383238a9e0825176e5dd30c8a965d599d561341a627cdb824996f2ec74"
+      "size_bytes": 6760,
+      "sha256": "56a778637b55bf5c8ba59a960084285e123afe34a980cbb774f34cd8ea303311"
     },
     {
       "path": "scripts/build_final_presentation.py",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 11898,
-      "sha256": "cec83d3949376153dc31089c01d9b2461a24f11ca6ccbf88471138caf19933dc"
+      "size_bytes": 11924,
+      "sha256": "64a5f828caa25d351429c20d73559ecde5842f4e62d7eba621ff78fbf6a2758c"
     },
     {
       "path": "scripts/build_task_c_form.py",
@@ -2123,8 +2206,8 @@
     {
       "path": "scripts/package_final_submission.py",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 4524,
-      "sha256": "d25e033f874f64c34ebca8c77decfbfb2e04b460780ed1497ff2016e7572e16f"
+      "size_bytes": 4839,
+      "sha256": "1699ca590f9fee8bf4e4775c68460ea4c1311694de5fe03277acfd568ea2c777"
     },
     {
       "path": "scripts/render_final_presentation_preview.py",
@@ -2481,6 +2564,12 @@
       "sha256": "201c38a280d8d6c9a5b4a283ce78f4281d76d35961d7a14f9736718f5ef78ee3"
     },
     {
+      "path": "tests/test_supervisor_budget_text.py",
+      "purpose": "evaluation/test reproducibility",
+      "size_bytes": 5382,
+      "sha256": "6c675419555f23ad0391bff193193dc0d559e092f8fb8382f662c177426a87ff"
+    },
+    {
       "path": "tests/test_supervisor_evaluation.py",
       "purpose": "evaluation/test reproducibility",
       "size_bytes": 4474,
@@ -2489,14 +2578,14 @@
     {
       "path": "tests/test_supervisor_lifecycle.py",
       "purpose": "evaluation/test reproducibility",
-      "size_bytes": 14901,
-      "sha256": "0c8cc5b73dd9f18255f7e575f4166b988750687d0245cb9e5c85f21d61445120"
+      "size_bytes": 15038,
+      "sha256": "fea148e9fc527e4da6dca3ddd5d990fbeb4c9df070f8a864d6f8d6bff931042e"
     },
     {
       "path": "tests/test_supervisor_ui.py",
       "purpose": "evaluation/test reproducibility",
-      "size_bytes": 1724,
-      "sha256": "1cd5ba490ca8f33b1cc7c2eede0d4fe076f0cf358bf5b2c7f7edf135a33f2d5b"
+      "size_bytes": 2644,
+      "sha256": "75c974c28efff46bd399e6868aef2ee4540e19544bfc7d96540f2ee6183e6cf5"
     },
     {
       "path": "tests/test_supervisor_v2.py",

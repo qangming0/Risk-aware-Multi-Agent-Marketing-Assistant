@@ -1,0 +1,26 @@
+{
+  "UI_call": "Engine.run(query,previous);no normalized context supplied",
+  "current_query": "Lập kế hoạch marketing ngân sách 0 đồng",
+  "raw_compact_budget": 5000000,
+  "canonical_budget": 5000000,
+  "strategy_costs": [
+    {
+      "item": "Thử nghiệm minh họa",
+      "amount_vnd": 4000000,
+      "basis": "ESTIMATE",
+      "necessity": "OPTIONAL"
+    }
+  ],
+  "review_proposal_id": "25e0adef31ee497345169f86a1d819b0722ef5ce93d6fa2270db825fd56cd831",
+  "financial": {
+    "cap_vnd": 5000000,
+    "known_total_vnd": 4000000,
+    "user_stated_total_vnd": 0,
+    "estimated_total_vnd": 4000000,
+    "unknown_items": [],
+    "feasibility": "WITHIN_CAP"
+  },
+  "outcome": "COMPLETE",
+  "first_wrong_point": "agents.mock_analysis:currentquery+history,regexonlytriệu/tr;firsthistorical5triệuwins",
+  "production_scope": "Normalizedcontextzeroalreadyprotected;currentnatural-languagebudgetnotboundwhencontextabsent. Modelnoncompliancecouldthereforepass;notobservedlive."
+}

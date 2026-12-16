@@ -185,8 +185,19 @@ Tổng HTTP latency gồm sửa là 242,681 giây, khác wall-clock. Semantic la
 
 ## 6.14. Browser acceptance Mock và lỗi ngân sách 0
 
-Ngày 16/12/2026, Chrome headless chạy supervisor Streamlit thật ở Mock mode. Sáu trace JSON và một PNG được tải qua browser, mở đọc thành công. Caption chọn Creative; plan5M chọn Strategy/Risk & Cost/Creative; follow-up2M có proposal/review identity mới; unsupported execution trả BLOCKED. Không có live API hay AppTest được dùng thay round-trip này.
+Ở checkpoint trước sửa 0ba602f ngày 16/12/2026, Chrome headless chạy supervisor Streamlit thật ở Mock mode. Sáu trace JSON và một PNG được tải qua browser, mở đọc thành công. Caption chọn Creative; plan5M chọn Strategy/Risk & Cost/Creative; follow-up2M có proposal/review identity mới; unsupported execution trả BLOCKED. Không có live API hay AppTest được dùng thay round-trip này.
 
 Yêu cầu tiếp theo “Lập kế hoạch marketing ngân sách 0 đồng” sau chuỗi5M→2M trả budget_vnd=5000000 và COMPLETE. Đây là FAIL budget preservation ở Mock UI path, không phải bằng chứng model live mắc cùng lỗi. Không sửa runtime trong giai đoạn hoàn tất. Candidate vì vậy chưa đủ điều kiện nghiệm thu toàn bộ hoặc merge main vô điều kiện. Test explicit ExecutionContext zero và stub vẫn kiểm đường vào khác, không bác bỏ quan sát browser.
 
 DIRECT typed unknown-cost giữ PARTIAL/FAILED là hạn chế trình bày đã biết. Browser Mock chưa tái hiện đúng fixture này hoặc clarification hợp lệ; không tuyên bố coverage chưa quan sát.
+
+
+## 6.15. Bugfix cuối và verification trên input tự nhiên
+
+Nguồn sai đầu tiên là mock_analysis ghép query hiện tại với lịch sử nhưng regex chỉ nhận triệu/tr, nên bỏ qua “0 đồng” và chọn 5 triệu cũ. mock_supervisor truyền cap sai sang canonical Analysis; Strategy đề xuất4M và reviewer đánh giá theo cap5M sai. Existing tests truyền normalized budget_vnd đã bỏ qua đường extraction này.
+
+Bản sửa giữ nguyên agents.py/historical behavior, chỉ ràng buộc các literal ngân sách rõ ràng trong Supervisor, trước khi thực thi. Current explicit cap ưu tiên hơn history,0 khác None;thiếu cap mới giữ cap hiện tại,amounts mơ hồ không được chọn ngầm. Guard tương tự bảo vệ production structured boundary cho cú pháp được hỗ trợ,không tuyên bố mọi cách diễn đạt tiếng Việt đều được parse hoặc đã xác minh live.
+
+48 targeted tests đạt. Một canonical matrix sau correction đạt984tests+4subtests,22/22jobs,zero external network,protected assets khớp. Snapshot kiểm là HEAD0ba602f cộng staged tree89cc46a9c208470e4bf97eba34628373a45f7c1f,được định danh bằng patch/fileobjects trong evidence-final/bugfix-closure/verification.json. Runtime không đổi sau gate này. Browser thật tải ba JSON cho5M→2M→0,đều giữ cap và proposal/review mới;visiblezero budget/total là0₫.
+
+DIRECT provisional output nay giữ statusPARTIAL cùng outcomePARTIAL,text và unknowncost,không gọi specialist. Lỗi thực sự vẫn FAILED. Không sửa prompts/validators để chấp nhận output live cũ. Đợt C vẫn gắn runtime9061450;không có experiment mới hoặc human ratings mới.

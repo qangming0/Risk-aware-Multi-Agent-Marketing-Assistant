@@ -1,0 +1,705 @@
+{
+  "session_id": "efb05398fd8548b9b0602ba7caf7e7ad",
+  "query": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+  "analysis": {
+    "goal": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+    "scope": "IN_SCOPE",
+    "constraints": [],
+    "information": [],
+    "assumptions": [
+      "Mock routing fixture; không phải suy luận LLM."
+    ],
+    "boxes": [
+      {
+        "box": "research",
+        "necessity": "NOT_NEEDED",
+        "origin": "NONE",
+        "objective": "",
+        "reason": "",
+        "dependencies": [],
+        "affects_conclusion": false
+      },
+      {
+        "box": "strategy",
+        "necessity": "REQUIRED",
+        "origin": "EXPLICIT",
+        "objective": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+        "reason": "Selected by semantic supervisor",
+        "dependencies": [],
+        "affects_conclusion": true
+      },
+      {
+        "box": "content",
+        "necessity": "NOT_NEEDED",
+        "origin": "NONE",
+        "objective": "",
+        "reason": "",
+        "dependencies": [],
+        "affects_conclusion": false
+      },
+      {
+        "box": "image",
+        "necessity": "REQUIRED",
+        "origin": "EXPLICIT",
+        "objective": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+        "reason": "Selected by semantic supervisor",
+        "dependencies": [
+          "strategy",
+          "risk",
+          "cost"
+        ],
+        "affects_conclusion": true
+      },
+      {
+        "box": "risk",
+        "necessity": "REQUIRED",
+        "origin": "POLICY",
+        "objective": "Independent review of strategy_proposal",
+        "reason": "Mandatory independent review of actual proposal",
+        "dependencies": [
+          "strategy"
+        ],
+        "affects_conclusion": true
+      },
+      {
+        "box": "cost",
+        "necessity": "REQUIRED",
+        "origin": "POLICY",
+        "objective": "Independent review of strategy_proposal",
+        "reason": "Mandatory independent review of actual proposal",
+        "dependencies": [
+          "strategy"
+        ],
+        "affects_conclusion": true
+      },
+      {
+        "box": "clarification",
+        "necessity": "NOT_NEEDED",
+        "origin": "NONE",
+        "objective": "",
+        "reason": "",
+        "dependencies": [],
+        "affects_conclusion": false
+      },
+      {
+        "box": "direct_response",
+        "necessity": "NOT_NEEDED",
+        "origin": "NONE",
+        "objective": "",
+        "reason": "",
+        "dependencies": [],
+        "affects_conclusion": false
+      }
+    ],
+    "blocking_question": "",
+    "budget_vnd": 5000000,
+    "material_risk": false
+  },
+  "statuses": {
+    "research": "SKIPPED",
+    "strategy": "COMPLETED",
+    "content": "SKIPPED",
+    "image": "COMPLETED",
+    "risk": "COMPLETED",
+    "cost": "COMPLETED",
+    "clarification": "SKIPPED",
+    "direct_response": "SKIPPED"
+  },
+  "results": {
+    "strategy": {
+      "status": "COMPLETED",
+      "text": "[Mock] Phương án thử nghiệm có điều kiện; chưa xác minh hiệu quả.",
+      "assumptions": [],
+      "risks": [],
+      "costs": [
+        {
+          "item": "Thử nghiệm minh họa",
+          "amount_vnd": 4000000,
+          "basis": "ESTIMATE",
+          "necessity": "OPTIONAL"
+        }
+      ],
+      "evidence_refs": [],
+      "requested_boxes": [],
+      "revision_target": null,
+      "feedback": "",
+      "material_risk": false,
+      "assessment": null,
+      "image_prompt": "",
+      "artifact_path": "",
+      "support_requests": [],
+      "reassessment_required": false,
+      "research": null,
+      "strategy": {
+        "plan": {
+          "objective": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+          "options": [
+            {
+              "id": "O1",
+              "approach": "[Mock] Phương án thử nghiệm có điều kiện; chưa xác minh hiệu quả.",
+              "tradeoffs": [
+                "Giới hạn quy mô để có thể điều chỉnh (fixture)"
+              ],
+              "requirements": [],
+              "costs": [
+                {
+                  "item": "Thử nghiệm minh họa",
+                  "amount_vnd": 4000000,
+                  "basis": "ESTIMATE",
+                  "necessity": "OPTIONAL"
+                }
+              ],
+              "evidence_refs": [],
+              "feasibility": "CONDITIONAL",
+              "limitations": []
+            }
+          ],
+          "constraints": [],
+          "unknowns": []
+        },
+        "decision": {
+          "selected_option_id": "O1",
+          "rationale": "Lựa chọn fixture để kiểm tra review, không tối ưu marketing",
+          "affected_decision": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster"
+        },
+        "assessment": {
+          "sufficiency": "CONDITIONAL",
+          "confidence": "LOW",
+          "issues": [
+            "Cần review/kiểm chứng độc lập"
+          ],
+          "refinement_justified": false,
+          "refinement_reason": "",
+          "termination_reason": "Draft ready for review"
+        },
+        "support": [],
+        "assumptions": [],
+        "limitations": [
+          "MOCK: không đo chất lượng lựa chọn"
+        ],
+        "revision_reason": ""
+      },
+      "review": null,
+      "creative": null
+    },
+    "risk": {
+      "status": "COMPLETED",
+      "text": "Chỉ nên cân nhắc thử nghiệm giới hạn. Chưa thể kết luận lợi nhuận khi thiếu giá vốn hoặc lượng khách tăng thêm.",
+      "assumptions": [],
+      "risks": [
+        {
+          "level": "UNKNOWN",
+          "issue": "Chưa đủ dữ liệu để kết luận lợi nhuận",
+          "mitigation": "Xác minh giá vốn, giá bán và chi phí tăng thêm trước khi quyết định."
+        }
+      ],
+      "costs": [],
+      "evidence_refs": [],
+      "requested_boxes": [],
+      "revision_target": null,
+      "feedback": "",
+      "material_risk": false,
+      "assessment": "ACCEPTABLE_WITH_CONDITIONS",
+      "image_prompt": "",
+      "artifact_path": "",
+      "support_requests": [],
+      "reassessment_required": false,
+      "research": null,
+      "strategy": null,
+      "review": {
+        "proposal_id": "96af8fdcbb3c740969262d06297a820cc7ea39dbebda4f9770a675b39d000ecb",
+        "issues": [],
+        "costs": {
+          "currency": "VND",
+          "items": [
+            {
+              "item": "Thử nghiệm minh họa",
+              "amount_vnd": 4000000,
+              "basis": "ESTIMATE",
+              "necessity": "OPTIONAL"
+            }
+          ],
+          "known_total_vnd": 4000000,
+          "unknown_items": [],
+          "conflicts": [],
+          "feasibility": "WITHIN_CAP"
+        },
+        "constraints": [],
+        "verdict": "ACCEPTABLE_WITH_CONDITIONS",
+        "revision": null,
+        "missing_information": [],
+        "unsupported_claims": [],
+        "limitations": [
+          "MOCK reviewer fixture; cùng model role không chứng minh nhận thức độc lập"
+        ],
+        "addressed_issue_ids": []
+      },
+      "creative": null
+    },
+    "cost": {
+      "status": "COMPLETED",
+      "text": "Chỉ nên cân nhắc thử nghiệm giới hạn. Chưa thể kết luận lợi nhuận khi thiếu giá vốn hoặc lượng khách tăng thêm.",
+      "assumptions": [],
+      "risks": [
+        {
+          "level": "UNKNOWN",
+          "issue": "Chưa đủ dữ liệu để kết luận lợi nhuận",
+          "mitigation": "Xác minh giá vốn, giá bán và chi phí tăng thêm trước khi quyết định."
+        }
+      ],
+      "costs": [],
+      "evidence_refs": [],
+      "requested_boxes": [],
+      "revision_target": null,
+      "feedback": "",
+      "material_risk": false,
+      "assessment": "ACCEPTABLE_WITH_CONDITIONS",
+      "image_prompt": "",
+      "artifact_path": "",
+      "support_requests": [],
+      "reassessment_required": false,
+      "research": null,
+      "strategy": null,
+      "review": {
+        "proposal_id": "96af8fdcbb3c740969262d06297a820cc7ea39dbebda4f9770a675b39d000ecb",
+        "issues": [],
+        "costs": {
+          "currency": "VND",
+          "items": [
+            {
+              "item": "Thử nghiệm minh họa",
+              "amount_vnd": 4000000,
+              "basis": "ESTIMATE",
+              "necessity": "OPTIONAL"
+            }
+          ],
+          "known_total_vnd": 4000000,
+          "unknown_items": [],
+          "conflicts": [],
+          "feasibility": "WITHIN_CAP"
+        },
+        "constraints": [],
+        "verdict": "ACCEPTABLE_WITH_CONDITIONS",
+        "revision": null,
+        "missing_information": [],
+        "unsupported_claims": [],
+        "limitations": [
+          "MOCK reviewer fixture; cùng model role không chứng minh nhận thức độc lập"
+        ],
+        "addressed_issue_ids": []
+      },
+      "creative": null
+    },
+    "image": {
+      "status": "COMPLETED",
+      "text": "Concept hình ảnh cà phê, bản nháp.",
+      "assumptions": [],
+      "risks": [],
+      "costs": [],
+      "evidence_refs": [],
+      "requested_boxes": [],
+      "revision_target": null,
+      "feedback": "",
+      "material_risk": false,
+      "assessment": null,
+      "image_prompt": "Coffee cup on warm neutral cafe table, no text",
+      "artifact_path": "artifacts/efb05398fd8548b9b0602ba7caf7e7ad/32ab47f1537442259e88427b05dc7734.png",
+      "support_requests": [],
+      "reassessment_required": false,
+      "research": null,
+      "strategy": null,
+      "review": null,
+      "creative": {
+        "plan": {
+          "objective": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+          "audience": "Chưa cung cấp đối tượng cụ thể",
+          "communication_objective": "Tạo bản nháp theo yêu cầu",
+          "tone": "Thân thiện, không cam kết hiệu quả",
+          "format": "Caption hoặc concept theo task",
+          "constraints": [],
+          "strategy_id": "96af8fdcbb3c740969262d06297a820cc7ea39dbebda4f9770a675b39d000ecb",
+          "review_id": "17b13f24e55751be37d4b5c7c424db34301fcd29bf49a8fe7b7a85a28d92955d",
+          "prohibited_claims": [
+            "Không bịa giá, ưu đãi, địa chỉ, giờ mở cửa, đánh giá khách hàng hoặc tăng trưởng"
+          ]
+        },
+        "draft": {
+          "text": "Concept hình ảnh cà phê, bản nháp.",
+          "image_prompt": "Coffee cup on warm neutral cafe table, no text",
+          "claims": [],
+          "placeholders": []
+        },
+        "assessment": {
+          "aligned": true,
+          "issues": [],
+          "unsupported_claims": [],
+          "refinement_justified": false,
+          "refinement_reason": "",
+          "termination_reason": "Draft fixture returned"
+        },
+        "assumptions": [],
+        "unknowns": [
+          "Thông tin kinh doanh chưa cung cấp"
+        ],
+        "limitations": [
+          "MOCK: không đo chất lượng sáng tạo"
+        ],
+        "revision_reason": ""
+      }
+    }
+  },
+  "evidence": {},
+  "research_evidence": {},
+  "research_plans": [],
+  "events": [
+    {
+      "step": 1,
+      "kind": "EXECUTION_POLICY",
+      "agent": "system",
+      "detail": "{\"research_refinement\":true,\"cross_agent_feedback\":true,\"dynamic_support\":true}"
+    },
+    {
+      "step": 2,
+      "kind": "ANALYZE",
+      "agent": "coordinator",
+      "detail": ""
+    },
+    {
+      "step": 3,
+      "kind": "ROLE_POLICY",
+      "agent": "system",
+      "detail": "Bind explicit current budget: 5000000 VND"
+    },
+    {
+      "step": 4,
+      "kind": "COORDINATOR_DECISION",
+      "agent": "coordinator",
+      "detail": "{\"goal\":\"Lập kế hoạch marketing ngân sách 5 triệu và tạo poster\",\"scope\":\"IN_SCOPE\",\"mode\":\"DELEGATE\",\"tasks\":[{\"task\":\"strategy\",\"objective\":\"Lập kế hoạch marketing ngân sách 5 triệu và tạo poster\",\"input_source\":\"user_brief\",\"needs_evidence\":false},{\"task\":\"image\",\"objective\":\"Lập kế hoạch marketing ngân sách 5 triệu và tạo poster\",\"input_source\":\"strategy_proposal\",\"needs_evidence\":false}],\"budget_vnd\":5000000,\"constraints\":[],\"facts\":[],\"assumptions\":[\"Mock routing fixture; không phải suy luận LLM.\"],\"missing_information\":[],\"question\":\"\"}"
+    },
+    {
+      "step": 5,
+      "kind": "CANONICAL_PLAN",
+      "agent": "system",
+      "detail": "{\"goal\":\"Lập kế hoạch marketing ngân sách 5 triệu và tạo poster\",\"scope\":\"IN_SCOPE\",\"constraints\":[],\"information\":[],\"assumptions\":[\"Mock routing fixture; không phải suy luận LLM.\"],\"boxes\":[{\"box\":\"research\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"strategy\",\"necessity\":\"REQUIRED\",\"origin\":\"EXPLICIT\",\"objective\":\"Lập kế hoạch marketing ngân sách 5 triệu và tạo poster\",\"reason\":\"Selected by semantic supervisor\",\"dependencies\":[],\"affects_conclusion\":true},{\"box\":\"content\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"image\",\"necessity\":\"REQUIRED\",\"origin\":\"EXPLICIT\",\"objective\":\"Lập kế hoạch marketing ngân sách 5 triệu và tạo poster\",\"reason\":\"Selected by semantic supervisor\",\"dependencies\":[\"strategy\",\"risk\",\"cost\"],\"affects_conclusion\":true},{\"box\":\"risk\",\"necessity\":\"REQUIRED\",\"origin\":\"POLICY\",\"objective\":\"Independent review of strategy_proposal\",\"reason\":\"Review the bound proposal; do not allocate a new strategy\",\"dependencies\":[\"strategy\"],\"affects_conclusion\":true},{\"box\":\"cost\",\"necessity\":\"REQUIRED\",\"origin\":\"POLICY\",\"objective\":\"Independent review of strategy_proposal\",\"reason\":\"Review the bound proposal; do not allocate a new strategy\",\"dependencies\":[\"strategy\"],\"affects_conclusion\":true},{\"box\":\"clarification\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"direct_response\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false}],\"blocking_question\":\"\",\"budget_vnd\":5000000,\"material_risk\":false}"
+    },
+    {
+      "step": 6,
+      "kind": "ROLE_POLICY",
+      "agent": "system",
+      "detail": "Budgeted Strategy requires independent review of its actual proposal"
+    },
+    {
+      "step": 7,
+      "kind": "ROLE_POLICY",
+      "agent": "system",
+      "detail": "No finalization or clarification dependency; only selected work and role-required review"
+    },
+    {
+      "step": 8,
+      "kind": "ANALYSIS_READY",
+      "agent": "coordinator",
+      "detail": "Eight requirement boxes validated"
+    },
+    {
+      "step": 9,
+      "kind": "DELEGATE",
+      "agent": "strategy",
+      "detail": "strategy"
+    },
+    {
+      "step": 10,
+      "kind": "SPECIALIST_REPORT",
+      "agent": "strategy",
+      "detail": "{\"plan\":{\"objective\":\"Lập kế hoạch marketing ngân sách 5 triệu và tạo poster\",\"options\":[{\"id\":\"O1\",\"approach\":\"[Mock] Phương án thử nghiệm có điều kiện; chưa xác minh hiệu quả.\",\"tradeoffs\":[\"Giới hạn quy mô để có thể điều chỉnh (fixture)\"],\"requirements\":[],\"costs\":[{\"item\":\"Thử nghiệm minh họa\",\"amount_vnd\":4000000,\"basis\":\"ESTIMATE\",\"necessity\":\"OPTIONAL\"}],\"evidence_refs\":[],\"feasibility\":\"CONDITIONAL\",\"limitations\":[]}],\"constraints\":[],\"unknowns\":[]},\"decision\":{\"selected_option_id\":\"O1\",\"rationale\":\"Lựa chọn fixture để kiểm tra review, không tối ưu marketing\",\"affected_decision\":\"Lập kế hoạch marketing ngân sách 5 triệu và tạo poster\"},\"assessment\":{\"sufficiency\":\"CONDITIONAL\",\"confidence\":\"LOW\",\"issues\":[\"Cần review/kiểm chứng độc lập\"],\"refinement_justified\":false,\"refinement_reason\":\"\",\"termination_reason\":\"Draft ready for review\"},\"support\":[],\"assumptions\":[],\"limitations\":[\"MOCK: không đo chất lượng lựa chọn\"],\"revision_reason\":\"\"}"
+    },
+    {
+      "step": 11,
+      "kind": "SPECIALIST_STOP",
+      "agent": "strategy",
+      "detail": "One specialist decision; support/revision handled by bounded runtime"
+    },
+    {
+      "step": 12,
+      "kind": "AGENT_RESULT",
+      "agent": "strategy",
+      "detail": "COMPLETED"
+    },
+    {
+      "step": 13,
+      "kind": "RISK_GATE",
+      "agent": "system",
+      "detail": "Review actual strategy_proposal"
+    },
+    {
+      "step": 14,
+      "kind": "DELEGATE",
+      "agent": "risk_cost",
+      "detail": "risk,cost"
+    },
+    {
+      "step": 15,
+      "kind": "SPECIALIST_REPORT",
+      "agent": "risk_cost",
+      "detail": "{\"proposal_id\":\"96af8fdcbb3c740969262d06297a820cc7ea39dbebda4f9770a675b39d000ecb\",\"issues\":[],\"costs\":{\"currency\":\"VND\",\"items\":[{\"item\":\"Thử nghiệm minh họa\",\"amount_vnd\":4000000,\"basis\":\"ESTIMATE\",\"necessity\":\"OPTIONAL\"}],\"known_total_vnd\":4000000,\"unknown_items\":[],\"conflicts\":[],\"feasibility\":\"WITHIN_CAP\"},\"constraints\":[],\"verdict\":\"ACCEPTABLE_WITH_CONDITIONS\",\"revision\":null,\"missing_information\":[],\"unsupported_claims\":[],\"limitations\":[\"MOCK reviewer fixture; cùng model role không chứng minh nhận thức độc lập\"],\"addressed_issue_ids\":[]}"
+    },
+    {
+      "step": 16,
+      "kind": "SPECIALIST_STOP",
+      "agent": "risk_cost",
+      "detail": "One specialist decision; support/revision handled by bounded runtime"
+    },
+    {
+      "step": 17,
+      "kind": "TOOL_CALL",
+      "agent": "risk_cost",
+      "detail": "sum_budget"
+    },
+    {
+      "step": 18,
+      "kind": "TOOL_RESULT",
+      "agent": "risk_cost",
+      "detail": "sum_budget"
+    },
+    {
+      "step": 19,
+      "kind": "AGENT_RESULT",
+      "agent": "risk_cost",
+      "detail": "COMPLETED"
+    },
+    {
+      "step": 20,
+      "kind": "DELEGATE",
+      "agent": "creative",
+      "detail": "image"
+    },
+    {
+      "step": 21,
+      "kind": "SPECIALIST_REPORT",
+      "agent": "creative",
+      "detail": "{\"plan\":{\"objective\":\"Lập kế hoạch marketing ngân sách 5 triệu và tạo poster\",\"audience\":\"Chưa cung cấp đối tượng cụ thể\",\"communication_objective\":\"Tạo bản nháp theo yêu cầu\",\"tone\":\"Thân thiện, không cam kết hiệu quả\",\"format\":\"Caption hoặc concept theo task\",\"constraints\":[],\"strategy_id\":\"96af8fdcbb3c740969262d06297a820cc7ea39dbebda4f9770a675b39d000ecb\",\"review_id\":\"17b13f24e55751be37d4b5c7c424db34301fcd29bf49a8fe7b7a85a28d92955d\",\"prohibited_claims\":[\"Không bịa giá, ưu đãi, địa chỉ, giờ mở cửa, đánh giá khách hàng hoặc tăng trưởng\"]},\"draft\":{\"text\":\"Concept hình ảnh cà phê, bản nháp.\",\"image_prompt\":\"Coffee cup on warm neutral cafe table, no text\",\"claims\":[],\"placeholders\":[]},\"assessment\":{\"aligned\":true,\"issues\":[],\"unsupported_claims\":[],\"refinement_justified\":false,\"refinement_reason\":\"\",\"termination_reason\":\"Draft fixture returned\"},\"assumptions\":[],\"unknowns\":[\"Thông tin kinh doanh chưa cung cấp\"],\"limitations\":[\"MOCK: không đo chất lượng sáng tạo\"],\"revision_reason\":\"\"}"
+    },
+    {
+      "step": 22,
+      "kind": "SPECIALIST_STOP",
+      "agent": "creative",
+      "detail": "One specialist decision; support/revision handled by bounded runtime"
+    },
+    {
+      "step": 23,
+      "kind": "TOOL_CALL",
+      "agent": "creative",
+      "detail": "image"
+    },
+    {
+      "step": 24,
+      "kind": "TOOL_RESULT",
+      "agent": "creative",
+      "detail": "image"
+    },
+    {
+      "step": 25,
+      "kind": "AGENT_RESULT",
+      "agent": "creative",
+      "detail": "COMPLETED"
+    },
+    {
+      "step": 26,
+      "kind": "FINALIZE",
+      "agent": "coordinator",
+      "detail": "COMPLETE"
+    },
+    {
+      "step": 27,
+      "kind": "TURN_STOP",
+      "agent": "system",
+      "detail": "COMPLETE"
+    }
+  ],
+  "history": [],
+  "counters": {
+    "decision": 3,
+    "agent": 3,
+    "review": 1,
+    "image": 1
+  },
+  "response": "[Mock] Phương án thử nghiệm có điều kiện; chưa xác minh hiệu quả.\n\nChi phí đề xuất: Thử nghiệm minh họa: 4000000 VND (ESTIMATE)\n\nChỉ nên cân nhắc thử nghiệm giới hạn. Chưa thể kết luận lợi nhuận khi thiếu giá vốn hoặc lượng khách tăng thêm.\n\nKết luận đánh giá: ACCEPTABLE_WITH_CONDITIONS\n\nRủi ro: UNKNOWN: Chưa đủ dữ liệu để kết luận lợi nhuận. Xác minh giá vốn, giá bán và chi phí tăng thêm trước khi quyết định.\n\nConcept hình ảnh cà phê, bản nháp.\n\nThông tin chưa rõ: Thông tin kinh doanh chưa cung cấp\n\nGiới hạn bản nháp: MOCK: không đo chất lượng sáng tạo\n\nTổng các khoản đã có số tiền (gồm ước tính): 4000000 VND. Không phải chi tiêu thực tế.\n\nGiả định/giới hạn: Mock routing fixture; không phải suy luận LLM.",
+  "outcome": "COMPLETE",
+  "mode": "mock",
+  "conditional_reasons": [],
+  "financial": {
+    "cap_vnd": 5000000,
+    "known_total_vnd": 4000000,
+    "user_stated_total_vnd": 0,
+    "estimated_total_vnd": 4000000,
+    "unknown_items": [],
+    "feasibility": "WITHIN_CAP"
+  },
+  "feedback_records": [],
+  "support_context": {},
+  "revision_context": {},
+  "evidence_provenance": {},
+  "telemetry": {
+    "logical_llm_invocations": 4,
+    "provider_attempts": null,
+    "repair_attempts": null,
+    "provider_records": [],
+    "reported_tokens": null,
+    "usage_complete": false,
+    "api_cost": null,
+    "campaign_costs_separate": true,
+    "search_attempts": 0,
+    "image_attempts": 1,
+    "agent_invocations": 3,
+    "research_iterations": 0,
+    "strategy_refinement_rounds": 0,
+    "review_rounds": 1,
+    "creative_refinement_rounds": 0,
+    "support_reroutes": 0,
+    "revision_rounds": 0,
+    "failure_events": 0,
+    "duration_ms": 42.316,
+    "termination_reason": "COMPLETE",
+    "controls": {
+      "max_provider_requests": 48,
+      "max_completion_tokens": 4000,
+      "min_request_interval_seconds": 0.0,
+      "deadline_seconds": 180.0,
+      "max_context_chars": 48000,
+      "carry_evidence_records": 6,
+      "carry_evidence_chars": 6000
+    }
+  },
+  "termination_reason": "COMPLETE",
+  "supervisor_mode": true,
+  "coordinator_decision": {
+    "goal": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+    "scope": "IN_SCOPE",
+    "mode": "DELEGATE",
+    "tasks": [
+      {
+        "task": "strategy",
+        "objective": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+        "input_source": "user_brief",
+        "needs_evidence": false
+      },
+      {
+        "task": "image",
+        "objective": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+        "input_source": "strategy_proposal",
+        "needs_evidence": false
+      }
+    ],
+    "budget_vnd": 5000000,
+    "constraints": [],
+    "facts": [],
+    "assumptions": [
+      "Mock routing fixture; không phải suy luận LLM."
+    ],
+    "missing_information": [],
+    "question": ""
+  },
+  "canonical_plan": {
+    "goal": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+    "scope": "IN_SCOPE",
+    "constraints": [],
+    "information": [],
+    "assumptions": [
+      "Mock routing fixture; không phải suy luận LLM."
+    ],
+    "boxes": [
+      {
+        "box": "research",
+        "necessity": "NOT_NEEDED",
+        "origin": "NONE",
+        "objective": "",
+        "reason": "",
+        "dependencies": [],
+        "affects_conclusion": false
+      },
+      {
+        "box": "strategy",
+        "necessity": "REQUIRED",
+        "origin": "EXPLICIT",
+        "objective": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+        "reason": "Selected by semantic supervisor",
+        "dependencies": [],
+        "affects_conclusion": true
+      },
+      {
+        "box": "content",
+        "necessity": "NOT_NEEDED",
+        "origin": "NONE",
+        "objective": "",
+        "reason": "",
+        "dependencies": [],
+        "affects_conclusion": false
+      },
+      {
+        "box": "image",
+        "necessity": "REQUIRED",
+        "origin": "EXPLICIT",
+        "objective": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+        "reason": "Selected by semantic supervisor",
+        "dependencies": [
+          "strategy",
+          "risk",
+          "cost"
+        ],
+        "affects_conclusion": true
+      },
+      {
+        "box": "risk",
+        "necessity": "REQUIRED",
+        "origin": "POLICY",
+        "objective": "Independent review of strategy_proposal",
+        "reason": "Review the bound proposal; do not allocate a new strategy",
+        "dependencies": [
+          "strategy"
+        ],
+        "affects_conclusion": true
+      },
+      {
+        "box": "cost",
+        "necessity": "REQUIRED",
+        "origin": "POLICY",
+        "objective": "Independent review of strategy_proposal",
+        "reason": "Review the bound proposal; do not allocate a new strategy",
+        "dependencies": [
+          "strategy"
+        ],
+        "affects_conclusion": true
+      },
+      {
+        "box": "clarification",
+        "necessity": "NOT_NEEDED",
+        "origin": "NONE",
+        "objective": "",
+        "reason": "",
+        "dependencies": [],
+        "affects_conclusion": false
+      },
+      {
+        "box": "direct_response",
+        "necessity": "NOT_NEEDED",
+        "origin": "NONE",
+        "objective": "",
+        "reason": "",
+        "dependencies": [],
+        "affects_conclusion": false
+      }
+    ],
+    "blocking_question": "",
+    "budget_vnd": 5000000,
+    "material_risk": false
+  },
+  "supervisor_inputs": {
+    "strategy": "user_brief",
+    "image": "strategy_proposal",
+    "review": "strategy_proposal"
+  },
+  "evidence_required": [],
+  "review_target": "strategy_proposal",
+  "unreviewed_targets": [],
+  "user_proposal": null,
+  "support_previous": {}
+}

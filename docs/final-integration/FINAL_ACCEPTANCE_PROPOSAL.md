@@ -1,5 +1,8 @@
 # Final human acceptance proposal
 
+**Bugfix closure supersession:** the Mock zero-budget failure below is preserved historical evidence at0ba602f. It is now corrected and verified by48targeted tests,984tests+4subtests/22jobs and realbrowser5M→2M→0 withnewreviewIDs. DIRECTprovisionalstatusisnowPARTIAL,notFAILED;truefailuresremainFAILED. No critical engineering blocker remains in the verified scope. Rawarchives,humanre-evaluation and OFFICE_RENDERING_PENDING remain;humanacceptance/mainmerge not executed. See BUGFIX_RELEASE_CLOSURE.md for exact tested identity and remaining limits.
+
+
 ## Decision proposed
 
 Accept the completed documentation/evidence-analysis package for conservative academic review and presentation preparation. Do **not** declare unconditional product acceptance or merge main yet. No human approval is presumed.

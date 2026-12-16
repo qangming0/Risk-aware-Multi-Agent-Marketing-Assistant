@@ -35,3 +35,20 @@ def test_caption_ui_uses_only_selected_creative():
     state=app.session_state['state']
     assert state.supervisor_mode and state.outcome=='COMPLETE'
     assert [e.agent for e in state.events if e.kind=='DELEGATE']==['creative']
+
+
+def test_supervisor_ui_natural_budget_zero_after_history():
+    app=AppTest.from_file(str(ROOT/'app_supervisor.py')).run()
+    previous_id=None
+    for query,cap in [('Lập kế hoạch marketing ngân sách 5 triệu và tạo poster',5000000),
+                      ('Đổi ngân sách còn 2 triệu và lập kế hoạch',2000000),
+                      ('Lập kế hoạch marketing ngân sách 0 đồng',0)]:
+        app.chat_input[0].set_value(query).run()
+        assert not app.exception
+        state=app.session_state['state']
+        assert state.analysis.budget_vnd==cap and state.outcome=='COMPLETE'
+        assert state.results[Box.STRATEGY].costs[0].amount_vnd==cap*4//5
+        identity=state.results[Box.RISK].review.proposal_id
+        assert identity!=previous_id
+        previous_id=identity
+        assert any(b.proto.label=='Tải execution trace JSON' for b in app.get('download_button'))

@@ -166,4 +166,4 @@ Hình 4.2 mô tả đường đi được kiểm bằng stub, không khẳng đ�
 
 ![Hình 4.3 — Đổi ngân sách và review identity](figures/final/11-budget-followup.png)
 
-Browser Mock thực tế giữ đúng 5M → 2M và tạo review identity mới. Riêng yêu cầu ngân sách 0 đồng sau lịch sử trên trả về 5M; đây là lỗi observable trong Mock/context path, khác với test ExecutionContext budget=0. Không sửa source hoặc che kết quả khi hoàn tất báo cáo.
+Browser trước bugfix tại 0ba602f giữ 5M → 2M nhưng yêu cầu 0 đồng sau lịch sử trả về 5M/COMPLETE. Regression qua câu tiếng Việt xác nhận lỗi lấy budget từ historical Mock classifier. Bản sửa Supervisor ràng buộc literal budget hiện tại, giữ zero và từ chối amounts mơ hồ; browser sau sửa xác nhận 5M → 2M → 0, allocations4M → 1.6M → 0 và ba review identities khác nhau. Historical trace thất bại được bảo toàn.

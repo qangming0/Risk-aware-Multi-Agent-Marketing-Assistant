@@ -239,6 +239,8 @@ def test_direct_financial_output_stays_partial_without_promoting_specialists(mon
     assert s.results[Box.DIRECT].costs[0].amount_vnd is None
     assert 'Một chút cà phê' in s.response
 
+    assert s.statuses[Box.DIRECT]=='PARTIAL'
+    assert 'Không thể tạo câu trả lời trực tiếp hợp lệ' not in s.response
 
 def test_evidence_required_review_cannot_approve_without_evidence(monkeypatch):
     d=decision([task('strategy'),task('review','strategy_proposal',evidence=True)],budget_vnd=5000000)

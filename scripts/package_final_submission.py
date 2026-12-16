@@ -21,7 +21,8 @@ for n in chosen:
  if matches and not (n.startswith('tests/') and all(b'fake' in m[0].lower() for m in matches)):raise ValueError('Potential secret signature in '+n+';value withheld')
  purpose='application source' if n.startswith(('marketing_team/','ui/')) or n in ('app.py','app_supervisor.py','cli.py') else 'evaluation/test reproducibility' if n.startswith(('evaluation/','tests/')) else 'documentation and shareable deliverable' if n.startswith(('docs/','output/')) else 'build tooling/dependencies'
  rows.append({'path':n,'purpose':purpose,'size_bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
-manifest={'format':'CS311-review-submission-v1','source_base_commit':'b0c7ddba700e01c5504ebe5274ff13cd121435e6','runtime_verification_source':'7d4d2b32350801a505007f6dc2ce6b25b175e7eb','identity':'Per-file content hashes; publication commit recorded externally to avoid circularity','status':'REVIEW_PACKAGE_NOT_FINAL_HUMAN_ACCEPTANCE','limitations':['Mock zero-budget afterhistory returns5M/COMPLETE;not fixed','C original raw archives unavailable','Human re-evaluation required','PPTXactualOfficerenderunverified;PDFissource-layoutpreview','Unknown university submissionrulesnot certified'],'excluded_sensitive_or_unneeded':excluded,'files':rows}
+closure=json.loads((R/'docs/final-integration/evidence-final/bugfix-closure/verification.json').read_text())
+manifest={'format':'CS311-review-submission-v2','source_base_commit':closure['starting_checkpoint'],'runtime_verification_source':closure['tested_source'],'identity':'Per-file hashes and tested staged tree;publication commit recorded externally to avoid circularity','status':'ENGINEERING_VERIFIED_HUMAN_ACCEPTANCE_PENDING','limitations':['Literal budget guard supports bounded explicit syntax,not general financial parsing','C original raw archives unavailable','Human re-evaluation required','OFFICE_RENDERING_PENDING;PDF is source-layout preview','Unknown university submission rules not certified'],'excluded_sensitive_or_unneeded':excluded,'files':rows}
 data=(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n').encode();(OUT/'MANIFEST.json').write_bytes(data)
 zip_path=OUT/'CS311_Final_Submission.zip'
 with zipfile.ZipFile(zip_path,'w',compression=zipfile.ZIP_DEFLATED) as z:
@@ -33,5 +34,7 @@ with zipfile.ZipFile(zip_path) as z:
  assert len(z.namelist())==len(rows)+1
  for row in rows:assert hashlib.sha256(z.read('CS311/'+row['path'])).hexdigest()==row['sha256']
  assert not any(x.startswith('/') or '..' in Path(x).parts or x.endswith('.zip') for x in z.namelist())
-result={'archive':str(zip_path.relative_to(R)),'sha256':hashlib.sha256(zip_path.read_bytes()).hexdigest(),'size_bytes':zip_path.stat().st_size,'file_count':len(rows),'internal_manifest':'CS311/MANIFEST.json','all_file_hashes_verified':True,'excluded_private':excluded,'runtime_unchanged':not bool(subprocess.check_output(['git','diff','b0c7ddb','--','marketing_team','ui','evaluation','tests','cli.py','app.py','app_supervisor.py'],cwd=R))}
+matches=all(subprocess.check_output(['git','hash-object',str(R/name)],text=True).strip()==digest for name,digest in closure['tested_source']['source_objects'].items())
+assert matches,'Runtime/test delta after canonical gate'
+result={'archive':str(zip_path.relative_to(R)),'sha256':hashlib.sha256(zip_path.read_bytes()).hexdigest(),'size_bytes':zip_path.stat().st_size,'file_count':len(rows),'internal_manifest':'CS311/MANIFEST.json','all_file_hashes_verified':True,'excluded_private':excluded,'runtime_matches_tested_snapshot':matches,'runtime_changed_from_previous_release':True,'tested_source':closure['tested_source']['staged_tree']}
 (OUT/'ARCHIVE_VERIFICATION.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

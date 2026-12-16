@@ -1,5 +1,7 @@
 """Compact semantic supervision; role relationships belong to the runtime."""
 from dataclasses import dataclass
+from decimal import Decimal
+import re
 from typing import Literal
 
 from pydantic import Field, model_validator
@@ -80,10 +82,47 @@ class CoordinatorDecisionV2(Contract):
         return self
 
 
+def explicit_budget(query):
+    """Read only literal budget assignments, never quotes/prices or task routing.
+
+    Supported: ngân sách [còn/là/mới/tối đa] NUMBER triệu/tr/đồng/VND.
+    Multiple assignments or an immediate range/alternative require clarification.
+    Historical queries are deliberately excluded.
+    """
+    money = r'(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(triệu|tr\b|đồng|vnd\b|vnđ\b|đ\b|₫)'
+    assignment = r'ngân\s+sách\s*(?:(?:còn|là|mới|tối đa)\s*)?[:=]?\s*' + money
+    matches = list(re.finditer(assignment, query, re.IGNORECASE))
+    if not matches:
+        if re.search(r'ngân\s+sách', query, re.IGNORECASE) and re.search(money, query, re.IGNORECASE):
+            raise ValueError('Current budget is not one unambiguous literal assignment')
+        return None
+    if len(matches) != 1:
+        raise ValueError('Current budget has multiple assignments; clarify the spending cap')
+    match = matches[0]
+    if re.match(r'\s*[,;(]?\s*(?:hoặc|hay|đến|tới|và|nhưng|[-–/])\s*(?:ngân\s+sách\s*)?' + money,
+                query[match.end():], re.IGNORECASE):
+        raise ValueError('Current budget has alternatives; clarify the spending cap')
+    value, unit = match.groups()
+    if unit.casefold() in ('triệu', 'tr'):
+        amount = Decimal(value.replace(',', '.')) * 1000000
+    else:
+        if not re.fullmatch(r'\d+|\d{1,3}(?:[.,]\d{3})+', value):
+            raise ValueError('Current VND budget must be a whole amount')
+        amount = Decimal(value.replace('.', '').replace(',', ''))
+    if amount != int(amount):
+        raise ValueError('Current VND budget must be a whole amount')
+    return int(amount)
+
+
 def validate_supervisor_context(decision, payload):
     """Check demonstrable contradictions, never choose tasks from keywords."""
     context = payload.get('user_context') or {}
     cap = context.get('budget_vnd')
+    literal = explicit_budget(payload.get('query', ''))
+    if literal is not None:
+        if cap is not None and cap != literal:
+            raise ValueError('Supervisor budget contradicts current context')
+        cap = literal
     if cap is not None and decision.budget_vnd is not None and cap != decision.budget_vnd:
         raise ValueError('Supervisor budget contradicts current context')
     supplied = {f['name'].casefold().strip(): f for f in context.get('facts', []) if f.get('value')}
@@ -122,7 +161,9 @@ def adapt_supervisor(decision, payload):
     cap = decision.budget_vnd
     policies = []
     if cap is None:
-        cap = context.get('budget_vnd')
+        cap = explicit_budget(payload.get('query', ''))
+        if cap is None:
+            cap = context.get('budget_vnd')
         if cap is None:
             cap = previous.get('budget_vnd')
         if cap is not None:
@@ -202,6 +243,8 @@ def mock_supervisor(query, history):
     """Labelled product demo fixture; never evidence of semantic reliability."""
     from .agents import mock_analysis
     old = mock_analysis(query, history)
+    # Historical classifier supplies only demo task selection, never the cap.
+    budget = explicit_budget(query)
     selected = {r.box for r in old.boxes if r.necessity == Need.REQUIRED}
     tasks = [SupervisorTaskV2(task=b.value, objective=next(r.objective for r in old.boxes if r.box==b),
         input_source='strategy_proposal' if b in (Box.CONTENT,Box.IMAGE) and Box.STRATEGY in selected else 'user_brief',
@@ -210,7 +253,7 @@ def mock_supervisor(query, history):
         tasks=[SupervisorTaskV2(task='review',objective=query,input_source='user_proposal',needs_evidence=False)]
     return CoordinatorDecisionV2(goal=old.goal,scope=old.scope,
         mode='BLOCKED' if old.scope=='OUT_OF_SCOPE' else 'DELEGATE' if tasks else 'DIRECT',tasks=tasks,
-        budget_vnd=old.budget_vnd,constraints=old.constraints,facts=[],assumptions=['Mock routing fixture; không phải suy luận LLM.'],
+        budget_vnd=budget,constraints=old.constraints,facts=[],assumptions=['Mock routing fixture; không phải suy luận LLM.'],
         missing_information=[],question='')
 
 

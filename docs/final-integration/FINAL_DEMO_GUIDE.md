@@ -1,6 +1,6 @@
 # Kịch bản demo cuối — Mock, không API
 
-Trình diễn cơ chế phần mềm, không trình diễn live intelligence. Browser Chrome thật đã tải sáu execution JSON và một PNG, mở đọc được. Caption/plan5M/follow-up2M hoạt động; zero-budget sau history thất bại và chưa sửa. Không dùng kết quả971tests để phủ nhận lỗi browser mới.
+Trình diễn cơ chế phần mềm, không trình diễn live intelligence. Browser Chrome thật đã tải sáu execution JSON và một PNG, mở đọc được. Caption/plan5M/follow-up2M hoạt động; zero-budget sau history từng thất bại,đã được sửa và kiểm browser trong bugfix closure. Matrix mới984tests+4subtests/22jobs gồm natural-language regressions;không dùng test count làm intelligence score.
 
 ## Khởi chạy
 
@@ -28,7 +28,8 @@ CLI dự phòng:
 |1|Viết caption giới thiệu cà phê|Coordinator và Creative; “không bắt mọi yêu cầu qua đủ năm vai trò”|
 |2|Lập kế hoạch marketing ngân sách 5 triệu và tạo poster|Strategy tạo khoản4M trong fixture;Risk & Cost review,Creative tạo draft;“allocation do proposer,review độc lập và phép tính do runtime”|
 |3|Đổi ngân sách còn 2 triệu và lập kế hoạch|Budget2M,allocation1.6M;“review identity mới,không carry approval cũ”|
-|4|Hiện chi tiết,Agent Trace|Phân biệt raw compact decision/canonical plan/ROLE_POLICY/HANDOFF/review;event không phải intelligence score|
+|4|Lập kế hoạch marketing ngân sách 0 đồng|Sau correction:budget0,allocation0,reviewidentitymới;chỉ làMockfixture,không chứng nhận kinh doanh|
+|4b|Hiện chi tiết,Agent Trace|Phân biệt raw compact decision/canonical plan/ROLE_POLICY/HANDOFF/review;event không phải intelligence score|
 |5|Tải execution trace JSON;Tải hình ảnh khi có|Mở JSON/PNG sau tải;không chỉ chỉ vào nút|
 |6|Mở evidence Research/stub đã lưu|Dùng master-finalization/M04-acceptance/evidence-handoff.json;actual upstream objects/evidence IDs nhưng LOCAL_FIXTURE_ONLY|
 |7|Giải thích revision/re-review|Dùng test_actual_proposal_revision_and_rereview_once và sơ đồ4.2;không tạo proposal sai để ép sự kiện|
@@ -38,7 +39,9 @@ Research handoff và revision là bằng chứng authored stub hiện có, khôn
 
 ## Lỗi đã xác nhận và giới hạn demo
 
-Sau chuỗi5M→2M, “Lập kế hoạch marketing ngân sách 0 đồng” tải trace budget_vnd5000000/outcomeCOMPLETE. Screenshot/trace tại evidence-final/browser/04-zero*. Không che giấu: trình bày lỗi nếu được hỏi,không mô tả zero-budget user-text path là đã hỗ trợ. Chưa sửa runtime;người dùng/ChatGPT quyết định correction riêng. Explicit ExecutionContext zero test là đường vào khác. Candidate chưa đủ main acceptance vô điều kiện.
+Trước sửa tại0ba602f,sau5M→2M,query0đồngtrả5M/COMPLETE. Historicaltrace tại evidence-final/browser/04-zero* được giữ nguyên. Sau correction, evidence-final/bugfix-closure/03-zero* xác nhận cap0,allocation0 và review identity khác. Guard chỉ đọc literal budget rõ ràng,không chọn ngầm giữa alternatives;ambiguous input giữ PARTIAL thay approve theo cap cũ. Lỗi DIRECT provisional PARTIAL/FAILED cũng đã sửa thành PARTIAL/PARTIAL;true call failure vẫnFAILED.
+
+Không có claim live intelligence mới hoặc full natural-language financial parsing. Human acceptance và Office deck render vẫn pending.
 
 ## Dự phòng và troubleshooting
 

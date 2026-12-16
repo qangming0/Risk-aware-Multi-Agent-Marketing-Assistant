@@ -1,0 +1,31 @@
+{
+  "report": {
+    "pages": 44,
+    "hash": "9c92f5ebd457b255b651ea9267e270c8b54dca07e5c05f043ceb058d704f563b",
+    "source_hashes_match": true,
+    "outside_page_blocks": [],
+    "rendered_affected_pages": [
+      4,
+      5,
+      28,
+      33,
+      41,
+      43
+    ],
+    "unaffected_review": "Reuseaccepted44pageinspection;onlyaffectedsectionsrechecked"
+  },
+  "presentation": {
+    "slides": 16,
+    "changed_slides": [
+      9,
+      10,
+      12,
+      15
+    ],
+    "PPTX_structure": "ZIP/XMLvalid",
+    "actual_Office_render": "OFFICE_RENDERING_PENDING",
+    "renderer_available": false,
+    "preview": "Source-layoutPDF,notPPTXrender"
+  },
+  "unaffected_figures_unchanged": true
+}

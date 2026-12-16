@@ -1,6 +1,6 @@
 # CS311 — Risk-Aware Multi-Agent Marketing Assistant
 
-Final completion package: [demo and known limits](docs/final-integration/FINAL_DEMO_GUIDE.md), [acceptance proposal](docs/final-integration/FINAL_ACCEPTANCE_PROPOSAL.md), report in output/pdf,16-slide editable presentation/source-layout preview in output/presentation. **Known Mock UI defect:** a zero-budget request after5M→2M history returned5M/COMPLETE. Not fixed in finalization;unconditional main acceptance remains pending. Original971-test evidence is reused and does not negate this observed gap.
+Final package: [demo](docs/final-integration/FINAL_DEMO_GUIDE.md), [bugfix closure](docs/final-integration/BUGFIX_RELEASE_CLOSURE.md), report in output/pdf and16-slide deck in output/presentation. Supervisor now binds explicit current budget literals,including0;natural-language5M→2M→0 is verified by tests andrealbrowser downloads. Current gate:984tests+4subtests,22jobs,zeroexternalnetwork. Human acceptance,rawarchive transfer and actual Office rendering remain pending.
 
 
 Option B — Lightweight Supervisor-based Multi-Agent System with Bounded Collaboration • Python 3.10+ • Advisory-only

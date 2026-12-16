@@ -267,6 +267,14 @@ class Engine:
             return s
         try:
             self.event(s, 'ANALYZE', 'coordinator')
+            if self.supervisor_mode:
+                from .supervisor import explicit_budget
+                cap = explicit_budget(permitted)
+                if cap is not None:
+                    if context.budget_vnd is not None and context.budget_vnd != cap:
+                        raise ValueError('Current budget contradicts supplied context')
+                    context = context.model_copy(update={'budget_vnd':cap})
+                    self.event(s, 'ROLE_POLICY', detail='Bind explicit current budget: '+str(cap)+' VND')
             payload = {'query': permitted, 'history': s.history,
                        'previous_analysis': previous.analysis.model_dump(mode='json') if previous and previous.analysis else None}
             payload['execution_options'] = {'include_recommended': self.include_recommended}
@@ -808,6 +816,7 @@ class Engine:
         parts = []
         direct_selected = direct.necessity == Need.REQUIRED or self.include_recommended and direct.necessity == Need.RECOMMENDED
         if not required and not s.results and direct_selected:
+            provisional_direct = False
             try:
                 if s.mode == 'mock':
                     self.ledger.logical_call({'query':s.query, 'task':'direct_response'})
@@ -827,6 +836,7 @@ class Engine:
                             s.financial = self.financial_assessment(s)
                             incomplete.append('Câu trả lời trực tiếp cần review độc lập; chưa được duyệt.')
                             self.event(s, 'ROLE_POLICY', detail='DIRECT retained provisionally; no automatic specialist promotion')
+                            provisional_direct = True
                             raise ValueError('Direct decision requires separately selected review')
                         for review in [Box.RISK] + ([Box.COST] if result.costs else []):
                             self.require(s, review, 'Cần đánh giá độc lập trước khi đưa ra kết luận trực tiếp')
@@ -838,8 +848,11 @@ class Engine:
                 parts.append(text)
                 s.statuses[Box.DIRECT] = Status.COMPLETED
             except Exception:
-                incomplete.append('Không thể tạo câu trả lời trực tiếp hợp lệ.')
-                s.statuses[Box.DIRECT] = Status.FAILED
+                if provisional_direct:
+                    s.statuses[Box.DIRECT] = Status.PARTIAL
+                else:
+                    incomplete.append('Không thể tạo câu trả lời trực tiếp hợp lệ.')
+                    s.statuses[Box.DIRECT] = Status.FAILED
         elif not required and not s.results:
             incomplete.append('unresolved_requirements')
         unique = []

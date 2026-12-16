@@ -17,5 +17,8 @@
   "warnings": [
     "Descriptive only;no inference of significance or superiority",
     "Schema bytes do not measure tokenizer savings"
-  ]
+  ],
+  "updates": {
+    "11-budget-followup": "Corrected natural-language budget guard;browser5M\u21922M\u21920;matrix984+4at89cc46a9;other10figuresunchanged"
+  }
 }

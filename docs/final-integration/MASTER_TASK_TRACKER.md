@@ -1,5 +1,15 @@
 # Master task tracker — 19 original tasks
 
+## Final bugfix closure — current engineering status
+
+Starting checkpoint0ba602f. The historical Mock classifier ignored “0 đồng” and selected5M from history; the original failed trace remains unchanged. A Supervisor-only literal guard now binds the explicit current cap, preserves zero, retains the current cap only when none is supplied, and rejects ambiguous assignments without approving an old cap. agents.py and historical behavior remain unchanged. The production structured boundary is guarded for the same supported literal syntax. DIRECT provisional output now has PARTIAL status/outcome; actual failures remain FAILED.
+
+Verification:48 targeted tests; exactly one canonical full matrix after runtime corrections with984 tests+4subtests,22/22 jobs,zero external network and protected assets verified. Tested snapshot:HEAD0ba602f plus staged tree89cc46a9c208470e4bf97eba34628373a45f7c1f. Real Chrome Mock downloads verify5M→2M→0,allocations4M→1.6M→0,distinct review identities and rendered zero reference budget/total. No API calls,new experiments,Phase6C,main merge,release or tag.
+
+Only affected budget/status/matrix statements and figure11 were updated; the other10 figures are unchanged. The report remains44pages after rebuilding affected sources. The16-slide deck is updated; actual Office rendering remains OFFICE_RENDERING_PENDING and the PDF is a source-layout preview. C experiments retain runtime9061450 and original human ratings. Raw archives remain NOT_AVAILABLE; genuine human re-evaluation and final acceptance remain HUMAN_REQUIRED.
+
+Engineering gate:PASS within verified scope. Proceed to human demonstration/report/deck acceptance rather than automatic main merge. New archive checksum,publication SHA and clean/remote identity are recorded after publication in final-bugfix-closure/STATE.json and final-completion state. This supersedes earlier open zero-budget/DIRECT defect statements without rewriting historical failures. See [bugfix closure](BUGFIX_RELEASE_CLOSURE.md).
+
 ## Final completion snapshot — 16/12/2026
 
 This snapshot supersedes earlier readiness claims. Runtime, tests and provider configuration remain unchanged; no matrix, benchmark or API rerun. Accepted 971 tests + 4 subtests, 22 jobs and eight Mock/stub cases are retained as their original evidence.
