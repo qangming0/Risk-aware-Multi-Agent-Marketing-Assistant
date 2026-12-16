@@ -133,7 +133,7 @@ def main():
                            ('LINEBELOW', (0, 0), (-1, -1), .4, colors.HexColor('#c7dce4'))])),
              Spacer(1, 54), Paragraph('Bản dự thảo • 16/12/2026', center),
              PageBreak(), Paragraph('Tóm tắt', chapter),
-             Paragraph('Đồ án xây dựng hệ thống tư vấn marketing tiếng Việt gồm Coordinator, Research, Strategy, Risk &amp; Cost và Creative. Sau 144 lượt mô phỏng, nhóm thực hiện hai đợt so sánh ba cấu hình trên sáu tình huống bằng Gemini 3.1 Flash-Lite. Trong đợt Supervisor v2, 11 trên 18 lượt hoàn tất quy trình. Hệ thống ghi nhận 2 phản hồi hoàn chỉnh, 13 phản hồi một phần và 3 lượt chờ làm rõ. Tổng cộng 60 yêu cầu sử dụng 143.164 token. Có 9 trong 16 lần sửa thành công. Kết quả gợi ý cần kiểm tra bước điều phối và bàn giao giữa các vai trò. Việc so sánh chất lượng tư vấn còn cần điểm chấm độc lập.', body),
+             Paragraph('Đồ án xây dựng hệ thống tư vấn marketing tiếng Việt gồm Coordinator, Research, Strategy, Risk &amp; Cost và Creative. Sau 144 lượt mô phỏng, nhóm thực hiện hai đợt so sánh ba cấu hình trên sáu tình huống bằng Gemini 3.1 Flash-Lite. Trong đợt Supervisor v2, 11 trên 18 lượt hoàn tất quy trình. Hệ thống ghi nhận 2 phản hồi hoàn chỉnh, 13 phản hồi một phần và 3 lượt chờ làm rõ. Tổng cộng 60 yêu cầu sử dụng 143.164 token. Có 9 trong 16 lần sửa thành công. Kết quả gợi ý cần kiểm tra bước điều phối và bàn giao giữa các vai trò. Hai thành viên chấm riêng 18 phản hồi. Có 391 trong 393 điểm hợp lệ ở mức tối đa, kể cả các phản hồi báo lỗi. Vì vậy, điểm chấm chưa đủ để xếp hạng ba cấu hình.', body),
              Paragraph('Từ khóa: LLM agents; multi-agent; grounding; risk-aware; evaluation.', body),
              PageBreak(), Paragraph('Mục lục', chapter)]
     toc = TableOfContents()
@@ -158,7 +158,8 @@ def main():
               'Bảng 6.3 - So sánh ba cấu hình trên Gemini 3.1 Flash-Lite',
               'Bảng 6.4 - Tổng số token theo từng tình huống',
               'Bảng 6.5 - Điểm đánh giá bổ sung bằng AI',
-              'Bảng 6.6 - Tài nguyên và mức hoàn tất của đợt Supervisor v2']
+              'Bảng 6.6 - Tài nguyên và mức hoàn tất của đợt Supervisor v2',
+              'Bảng 6.7 - Mức đồng thuận và điểm trung bình theo cấu hình']
     for caption in tables:
         story.append(Paragraph(escape(caption), body))
 
@@ -190,7 +191,7 @@ def main():
         for element in tree:
             tag = element.tag
             if tag in ('h1', 'h2', 'h3', 'h4'):
-                if tag == 'h2' and (element.text or '').startswith(('6.7.', '6.9.')):
+                if tag == 'h2' and (element.text or '').startswith(('6.7.', '6.9.', '6.10.')):
                     story.append(PageBreak())
                 story.append(Paragraph(inline(element), {'h1': chapter, 'h2': section}.get(tag, minor)))
                 if tag == 'h2' and (element.text or '').startswith('6.9.'):

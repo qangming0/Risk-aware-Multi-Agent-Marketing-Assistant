@@ -32,7 +32,9 @@ Fixture expectation pass được tính theo outcome cho phép của từng case
 
 Đợt Supervisor v2 dùng phiếu riêng. Mỗi tình huống có tối đa ba phản hồi, được xáo thứ tự và ẩn tên cấu hình. Người chấm đọc yêu cầu, lịch sử hội thoại, bằng chứng giả lập và phản hồi trước khi xem nhật ký phối hợp. Phiếu bao gồm cả phản hồi chưa hoàn chỉnh. Giọng văn và chi tiết chẩn đoán có thể làm lộ cấu hình.
 
-Kế hoạch yêu cầu hai người chấm độc lập với ít nhất 25% phản hồi trùng nhau. Với từng tiêu chí, nhóm chỉ tính tỷ lệ đồng thuận và độ lệch tuyệt đối trung bình trên các cặp có đủ hai điểm. Số điểm thiếu và lý do bất đồng được ghi riêng. Điểm AI của đợt đầu không đưa vào phép tính này.
+Hai thành viên chấm riêng cùng 18 phản hồi. Mỗi người chọn nhận định tương ứng với 0, 1, 2 hoặc N/A. Biểu mẫu ghép các nhận định đã chọn thành nhận xét. Nhóm dùng hai phiếu trắc nghiệm mới nhất, loại hai bản trước khi đổi biểu mẫu và tách riêng điểm AI của đợt đầu. Người chấm đã có thể tiếp cận một số kết quả dự án trước khi chấm, nên việc ẩn tên cấu hình chỉ giảm một phần nguy cơ thiên lệch.
+
+Một cặp điểm gồm hai đánh giá cho cùng phản hồi và tiêu chí. Nhóm loại cặp có N/A khi tính tỷ lệ trùng điểm và độ lệch tuyệt đối trung bình. Khi so sánh ba cấu hình, nhóm chỉ lấy tình huống có đủ điểm từ cả hai người cho cả ba cấu hình theo từng tiêu chí. Hai điểm gốc được giữ riêng khi có bất đồng.
 
 ## 5.5. Tái lập và xử lý thất bại
 

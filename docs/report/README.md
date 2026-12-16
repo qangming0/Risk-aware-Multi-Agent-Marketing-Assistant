@@ -1,6 +1,6 @@
 # Báo cáo task C
 
-**Ngày 16/12/2026.** Đã thực hiện 18 lượt mới trên Supervisor v2. Xem [kết quả và hướng dẫn C03](../../evaluation/task_c/supervisor-v2/README.md). Điểm cá nhân lưu trên máy người chấm. Bản PDF hiện tại chờ tổng hợp phiếu thật và rà soát A03.
+**Ngày 16/12/2026.** Đã thực hiện 18 lượt mới trên Supervisor v2. Xem [kết quả và hướng dẫn C03](../../evaluation/task_c/supervisor-v2/README.md). Điểm cá nhân lưu trên máy người chấm. Bản PDF hiện tại đã có điểm của hai thành viên ở mục 6.10 và đang chờ rà soát A03.
 
 **Ngày 13/12/2026.** Nhóm đã chuyển đợt so sánh sang [Gemini Free Tier](../../evaluation/task_c/gemini-v1/README.md).
 Đã đạt 721 kiểm thử ngoại tuyến, gồm hai kiểm thử mới cho Gemini. Chưa có điểm chấm độc lập.
@@ -33,11 +33,11 @@ Các commit Task C nằm trên nhánh riêng. File phân công gốc không bị
 |---|---|---|
 | C01 | Hoàn thành protocol v1 | EXPERIMENT_PROTOCOL.md, HUMAN_EVALUATION.md, protocol-lock.json, case-catalog.csv |
 | C02 | Hai đợt Gemini, mỗi đợt 18 lượt | [Supervisor v2](../../evaluation/task_c/supervisor-v2/results/comparison.csv) dùng 60 yêu cầu, 143.164 token |
-| C03 | [Phiếu mới](../../evaluation/task_c/supervisor-v2/cham-diem.html) | Chờ kết quả của hai người chấm |
+| C03 | [Tổng hợp hai phiếu](../../evaluation/task_c/supervisor-v2/results/human-summary.json) | 193/195 cặp trùng điểm. Cần lưu ý ba phản hồi báo lỗi được chấm tối đa |
 | C04 | 144 lượt mô phỏng và hai đợt Gemini | Chương 6 phân tích riêng từng phiên bản |
 | C05 | Có Introduction/Related Work và 6 nguồn | Đối chiếu metadata/abstracts; chưa phải systematic review |
-| C06 | Đã tích hợp kết quả Gemini và đánh giá AI | Mục 5.4 và 6.8 nêu phạm vi và giới hạn |
-| C07 | Đã xuất PDF dự thảo | Chờ điểm chấm và thành viên A rà soát theo A03 |
+| C06 | Đã tích hợp kết quả Gemini và hai nguồn đánh giá | Mục 6.10 phân tích điểm chấm của nhóm |
+| C07 | Đã xuất PDF dự thảo | Chờ thành viên A rà soát theo A03 |
 
 PDF: `output/pdf/CS311_Report_Review.pdf`. Không gọi đây là bản cuối sẵn sàng nộp.
 Người dùng chưa có template và cho phép thiết kế rõ ràng/dễ đọc; dùng A4, font Arial hỗ trợ tiếng Việt,
@@ -94,7 +94,7 @@ Giữ mapping trong artifacts (Git ignored), mỗi reviewer dùng file riêng. S
 
 Agreement tool chỉ so sánh cùng output_id, loại cặp null khỏi mẫu số và giữ disagreements;
 không tự tạo semantic quality, không thay adjudication bằng trung bình âm thầm.
-Chưa có ratings thực tế hoặc correspondence với thành viên khác được gửi trong phiên này.
+Kết quả chấm Supervisor v2 được lưu riêng với đợt Gemini v1.
 
 ## Kiểm tra và các phần cần bổ sung
 
@@ -104,6 +104,6 @@ xem Chương 6 và validation.json, không xem 144 fixture passes là thay thế
 Không chỉnh source production hoặc frozen expected hashes trong task C.
 
 Trang bìa đã có thông tin nhóm 8, Trường Đại học Công nghệ Thông tin (UIT),
-lớp CS311.R11 và giảng viên Đặng Văn Thìn. Trước khi nộp, bổ sung kết quả
-live, điểm chấm độc lập và rà soát PDF theo FINAL_REVIEW_CHECKLIST.md.
+lớp CS311.R11 và giảng viên Đặng Văn Thìn. Trước khi nộp, thành viên A cần
+rà soát PDF theo FINAL_REVIEW_CHECKLIST.md.
 Chỉ push sau khi người dùng cho phép.

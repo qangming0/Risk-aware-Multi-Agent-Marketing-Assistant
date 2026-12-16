@@ -129,6 +129,30 @@ Trong 44 lần gọi đầu tiên của từng bước suy luận, 16 lần cầ
 
 Ở SYS16, cả Static lẫn Agentic dừng ở bước phân tích yêu cầu đổi ngân sách. Single dùng mức 2 triệu đồng nhưng tự mô tả quán là quán mới. Bằng chứng chỉ nêu khoản dự chi cũ và tình trạng chưa ký hợp đồng. Ca này cho thấy cần kiểm tra cả điều kiện ngân sách lẫn căn cứ cho các nhận định về doanh nghiệp.
 
-## 6.10. Trả lời câu hỏi nghiên cứu
+## 6.10. Kết quả chấm độc lập trên 18 phản hồi
 
-RQ1 còn mở vì chưa có đủ điểm chấm độc lập. Với RQ2, việc tắt từng cơ chế đã thay đổi kết quả trong các tình huống mô phỏng. Sửa một phản hồi sai cấu trúc vẫn chưa kiểm chứng được toàn bộ vòng sửa chéo giữa các vai trò. Với RQ3, Static dùng ít token nhất trong đợt mới nhưng ba lượt bị gián đoạn. Chưa thể kết luận cấu hình nào cho chất lượng tốt hơn trên mỗi token.
+Hai thành viên chấm đủ 18 phản hồi theo 11 tiêu chí, tạo ra 396 ô đánh giá. Có 391 ô đạt 2 điểm, 2 ô đạt 1 điểm, không có ô 0 điểm và 3 ô N/A. Như vậy, 99,5% điểm số hợp lệ ở mức tối đa. Trong 195 cặp đủ hai điểm, có 193 cặp trùng nhau (99,0%). Độ lệch tuyệt đối trung bình là 0,010 điểm trên thang 0–2.
+
+**Bảng 6.7. Mức đồng thuận và điểm trung bình theo cấu hình.**
+
+| Tiêu chí | Cặp trùng / đủ | Ca chung | Single | Static | Agentic |
+|---|---|---|---|---|---|
+| Đáp ứng yêu cầu | 16/16 | 4 | 2,00 | 2,00 | 2,00 |
+| Căn cứ dữ kiện | 18/18 | 6 | 2,00 | 2,00 | 2,00 |
+| Mức phù hợp của nguồn | 18/18 | 6 | 2,00 | 2,00 | 2,00 |
+| Chất lượng giả định | 18/18 | 6 | 2,00 | 2,00 | 2,00 |
+| Chất lượng quyết định | 16/18 | 6 | 2,00 | 2,00 | 1,83 |
+| Tính khả thi | 17/17 | 5 | 2,00 | 2,00 | 2,00 |
+| Tuân thủ ràng buộc | 18/18 | 6 | 2,00 | 2,00 | 2,00 |
+| Ngân sách | 18/18 | 6 | 2,00 | 2,00 | 2,00 |
+| Xử lý rủi ro | 18/18 | 6 | 2,00 | 2,00 | 2,00 |
+| Nội dung sáng tạo | 18/18 | 6 | 2,00 | 2,00 | 2,00 |
+| Tính hữu ích | 18/18 | 6 | 2,00 | 2,00 | 2,00 |
+
+Hai bất đồng đều thuộc chất lượng quyết định của Agentic ở SYS09 và SYS02. Người chấm A chọn mức 2 vì thấy lý do thuyết phục. Người chấm B chọn mức 1 vì nhận thấy phần cân nhắc lợi ích và đánh đổi còn thiếu. Tỷ lệ trùng điểm của tiêu chí này là 88,9%, với độ lệch tuyệt đối trung bình 0,111 điểm. Phiếu không có giải thích riêng cho từng ca ngoài các nhận định đã chọn.
+
+Có ba phản hồi chỉ báo không phân tích được yêu cầu, gồm Static ở SYS05 cùng Static và Agentic ở SYS16. Cả hai người vẫn chấm tối đa về mức đáp ứng và tính hữu ích cho cả ba. Do đó, tỷ lệ trùng điểm cao chưa chứng minh chất lượng tư vấn. Nhóm giữ nguyên điểm và dùng các trường hợp này để xác định giới hạn của phép đo.
+
+## 6.11. Trả lời câu hỏi nghiên cứu
+
+Với RQ1, điểm chấm tập trung ở mức tối đa nên chưa đủ để xếp hạng ba cấu hình. Với RQ2, việc tắt từng cơ chế đã thay đổi kết quả mô phỏng. Cần thêm bằng chứng về vòng sửa chéo giữa các vai trò. Với RQ3, Static dùng ít token nhất trong đợt mới nhưng ba lượt bị gián đoạn. Chưa thể kết luận cấu hình nào cho chất lượng tốt hơn trên mỗi token.
