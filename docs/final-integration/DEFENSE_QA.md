@@ -32,7 +32,7 @@ Các trả lời dưới đây bám evidence hiện có. Không thay human accep
 
 15. **Đóng góp chính là gì?** Compact supervisor, adapter theo role, independent review, bounded handoff/support/revision và evidence-preserving evaluation. Phân tích negative results cũng là đóng góp thực nghiệm trung thực.
 
-16. **Nếu có thêm thời gian sẽ ưu tiên gì?** Quyết định correction tối thiểu cho lỗi Mock budget, chuyển giao raw archive và calibrated human review. Live mới chỉ chạy nếu có mục tiêu khoa học, protocol và approval riêng.
+16. **Nếu có thêm thời gian sẽ ưu tiên gì?** Lỗi Mock budget đã được sửa và kiểm chứng. Ưu tiên chuyển giao raw archive,Office deck review và calibrated human review. Live mới chỉ chạy nếu có mục tiêu khoa học, protocol và approval riêng.
 
 17. **Execution completion khác answer completion thế nào?** Execution-completed là unit đã kết thúc quy trình. COMPLETE là answer đạt điều kiện runtime; cả hai đều không chứng nhận factuality hoặc hiệu quả chiến dịch.
 

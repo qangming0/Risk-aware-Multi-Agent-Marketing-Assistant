@@ -94,8 +94,8 @@
     {
       "path": "docs/final-integration/BUILD_REPRODUCIBILITY.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 2253,
-      "sha256": "5124e341d2360e43747c916ba5ff4ae067e11876c0bbcf2415e2e69e50497728"
+      "size_bytes": 2396,
+      "sha256": "e9b33cbc8961dc3b01d6c6d5fc378fe9ef84f2c4ef69bd90d2bac49fd47627aa"
     },
     {
       "path": "docs/final-integration/DECISION_LOG.md",
@@ -106,8 +106,8 @@
     {
       "path": "docs/final-integration/DEFENSE_QA.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 7418,
-      "sha256": "0ce9c9949e3ba855d8a506d36faa823494666a70c9e8c0c4c8d3ef8ec4f338f3"
+      "size_bytes": 7441,
+      "sha256": "2a55b0334c7498792debb94121b275c8cc9baff02e9056b74e2b3492214b9b0a"
     },
     {
       "path": "docs/final-integration/FINAL_ACCEPTANCE_PROPOSAL.md",
@@ -244,8 +244,8 @@
     {
       "path": "docs/final-integration/PRESENTATION_SCRIPT.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 6241,
-      "sha256": "e75a91a1c527cfb9115c4c6512fb8e3b7360bc8c873eb88992ceb1f84f656321"
+      "size_bytes": 6274,
+      "sha256": "ec9a96ab0cecd182f00f4543ddce005637f54e7164eb7fbfac1c7b73e388b0c0"
     },
     {
       "path": "docs/final-integration/README.md",

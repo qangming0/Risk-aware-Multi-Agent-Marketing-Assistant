@@ -1,7 +1,7 @@
 {
   "archive": "output/submission/CS311_Final_Submission.zip",
-  "sha256": "4fe9b561a3788bccfd5c00de9ed237d82abf178a41f5b1ef6f10a8b035e0227a",
-  "size_bytes": 8846066,
+  "sha256": "4d2d7cae112e3b933bf0c5b3f48bbe148fa3a990438af7f3db2f969808b8a4d5",
+  "size_bytes": 8846179,
   "file_count": 434,
   "internal_manifest": "CS311/MANIFEST.json",
   "all_file_hashes_verified": true,

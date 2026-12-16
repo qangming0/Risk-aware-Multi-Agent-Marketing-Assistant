@@ -54,13 +54,13 @@ Nhấn mạnh: Tối đa1Research support round +1revision/re-review; đây là 
 
 Financial review dùng tổng do Python tính; unknown không chuyển zero. Browser5M→2M có identity mới. Zero-budget đã được sửa theo literal assignment và kiểm qua browser;không nói guard parse được mọi cách diễn đạt.
 
-Nhấn mạnh: Unknown không là zero; review phải khớp proposal hiện tại. Zero-budget Mock có lỗi đã ghi nhận.
+Nhấn mạnh: Unknown không là zero; review phải khớp proposal hiện tại. Zero-budget Mock đã sửa;before/after evidence được giữ.
 
 ## Slide 10 — Demo thật qua browser, chế độ Mock
 
 Mở app_supervisor.py ở Mock, thực hiện caption, plan5M và follow-up2M. Tải trace/PNG rồi mở thật. Nêu before/after zero-budget và sự khác biệt giữa automated browser acceptance với human approval.
 
-Nhấn mạnh: Chrome headless real round-trip; chưa có human acceptance; không sửa runtime trong finalization.
+Nhấn mạnh: Chrome headless real round-trip; chưa có human acceptance; bugfix hẹp không đổi kiến trúc.
 
 ## Slide 11 — Thiết kế so sánh lịch sử
 
@@ -72,7 +72,7 @@ Nhấn mạnh: 6scenarios ×3configurations · Gemini3.1Flash-Lite · localevide
 
 984tests+4subtests và22jobs kiểm implementation, zero external network. Bugfix đã thay runtime nên chạy một matrix mới;natural-language regression và browser cùng kiểm đường input từng bỏ sót. Không dùng số test làm quality score.
 
-Nhấn mạnh: Không chạy lại benchmark/matrix trong completion; bảo toàn protected assets.
+Nhấn mạnh: Một canonical matrix sau correction:984tests+4subtests/22jobs;protected assets nguyên vẹn.
 
 ## Slide 13 — Live: outcomes và token cost
 
