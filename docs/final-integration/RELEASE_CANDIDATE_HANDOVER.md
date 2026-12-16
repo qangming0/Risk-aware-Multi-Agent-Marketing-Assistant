@@ -1,5 +1,8 @@
 # Release candidate team handover — 16 December 2026
 
+**Later completion evidence:** real browser/download checks now exist,with a confirmed Mock zero-budget failure. Earlier readiness statements below are dated snapshots. See FINAL_DEMO_GUIDE.md and FINAL_ACCEPTANCE_PROPOSAL.md;human approval remains pending.
+
+
 This candidate consolidates the accepted A/B work, Option B supervisor implementation and member C research/reporting history. It is ready for bounded Mock demonstration. Final human acceptance, raw evidence transfer and report review remain pending. No live calls or new live experiments were performed during finalization. No claim of Agentic superiority is supported.
 
 ## Source and verification

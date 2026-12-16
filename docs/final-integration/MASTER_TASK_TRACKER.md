@@ -1,5 +1,19 @@
 # Master task tracker — 19 original tasks
 
+## Final completion snapshot — 16/12/2026
+
+This snapshot supersedes earlier readiness claims. Runtime, tests and provider configuration remain unchanged; no matrix, benchmark or API rerun. Accepted 971 tests + 4 subtests, 22 jobs and eight Mock/stub cases are retained as their original evidence.
+
+F00 verified b0c7ddb. F01 used real Chrome against Mock Streamlit, downloaded six trace JSON files and one readable PNG, and verified a new review identity for 5M → 2M. **F01 PARTIAL: a zero-budget user query after that history returned 5M/COMPLETE.** Evidence is preserved; no runtime correction was attempted. Unconditional main acceptance is blocked pending the user's decision. Explicit ExecutionContext zero-budget tests cover a different input path.
+
+F02 technical review is complete. F03 confirms 18 runs, 11 execution-completed, 60 HTTP requests, 16 repairs, 143,164 tokens and 242.68145 HTTP seconds; raw archives remain NOT_AVAILABLE. F04 preserves original ratings and supplies a new response-only form and calibration instructions: genuine re-evaluation is HUMAN_REQUIRED. The original 391/393 maximum scores do not support architecture ranking.
+
+F05 reviewed all report chapters; F06 produced eleven figures. F07 built the final 44-page report, rendered every page and completed assistant visual/technical review. F08 supplies an editable 16-slide PPTX, a labelled source-layout PDF preview and notes; actual Office rendering remains pending because Impress is absent. F09 supplies the demo guide and 28 defense questions. F10 supplies a review submission ZIP and file checksums. F11 publication identity is recorded in local final state. F12 remains human approval, not automatically executed.
+
+Original tasks: A01/A02/B08/C06 documentation is consolidated. A03 assistant review is complete, but human/instructor acceptance remains. B06 browser/download behavior was observed with the zero-budget failure; B07 accepted runtime verification is unchanged. No final-source live/semantic acceptance is claimed for B01–B05. B09/C03 require genuine calibrated re-evaluation. C02/C04 await raw archive transfer for deeper verification. C05 reuses existing reference checks, not a new systematic review. C07 report build and assistant inspection are complete; presentation Office validation, course-specific submission rules and human approval remain open. Overall completion is not claimed.
+
+Current documents: [acceptance proposal](FINAL_ACCEPTANCE_PROPOSAL.md), [demo](FINAL_DEMO_GUIDE.md), [technical review](FINAL_AGENT_TECHNICAL_REVIEW.md), [experiment review](FINAL_EXPERIMENT_EVIDENCE_REVIEW.md), [human audit](HUMAN_EVALUATION_AUDIT.md). Durable state: artifacts/final-integration/final-completion/FINAL_COMPLETION_STATE.json. Historical snapshots below are preserved.
+
 ## Current release candidate status — 16/12/2026
 
 Master finalization supersedes the dated snapshots below. A/B accepted commits and current C tip045c835 are unified with Option B final guards (local commit a6b9d2f; merge7d4d2b3). Architecture stays Lightweight Supervisor-based Multi-Agent with Bounded Collaboration. No new API calls, experiments, features, validator relaxation or Phase6C continuation. Production CLI and app_supervisor.py select supervisor-v2; historical paths remain available.

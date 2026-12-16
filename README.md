@@ -1,5 +1,8 @@
 # CS311 — Risk-Aware Multi-Agent Marketing Assistant
 
+Final completion package: [demo and known limits](docs/final-integration/FINAL_DEMO_GUIDE.md), [acceptance proposal](docs/final-integration/FINAL_ACCEPTANCE_PROPOSAL.md), report in output/pdf,16-slide editable presentation/source-layout preview in output/presentation. **Known Mock UI defect:** a zero-budget request after5M→2M history returned5M/COMPLETE. Not fixed in finalization;unconditional main acceptance remains pending. Original971-test evidence is reused and does not negate this observed gap.
+
+
 Option B — Lightweight Supervisor-based Multi-Agent System with Bounded Collaboration • Python 3.10+ • Advisory-only
 
 Hệ thống hỗ trợ nghiên cứu, phân tích, tư vấn và tạo sản phẩm marketing nháp. Không đăng bài, chạy quảng cáo, thanh toán, gửi tin nhắn hoặc thực thi chiến dịch thực tế. Đây là baseline để phát triển dần, không phải sản phẩm hoàn chỉnh.

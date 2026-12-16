@@ -19,7 +19,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, PageBreak,
-                               Image, LongTable, TableStyle)
+                               Image, LongTable, TableStyle, KeepTogether)
 from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.graphics.shapes import Drawing, Rect, String
 
@@ -144,9 +144,11 @@ def main():
     for name in CHAPTERS:
         text = (SOURCE / name).read_text(encoding='utf-8')
         figures.extend(re.findall(r'!\[([^\]]+)\]\([^)]+\)', text))
+    listing = ParagraphStyle('FigureListing', parent=body, fontSize=9, leading=12, spaceAfter=4)
+    figures.append('Hình 6.2 - Trạng thái của 18 phản hồi trong đợt Supervisor v2')
+    figures.sort(key=lambda caption: tuple(map(int, re.search(r'(\d+)\.(\d+)', caption).groups())))
     for caption in figures:
-        story.append(Paragraph(escape(caption), body))
-    story.append(Paragraph('Hình 6.2 - Trạng thái của 18 phản hồi trong đợt Supervisor v2', body))
+        story.append(Paragraph(escape(caption), listing))
     tables = ['Bảng tại mục 2.4 - Đối chiếu công trình liên quan',
               'Bảng 3.1 - Vai trò và quan hệ thông tin của năm Agent',
               'Bảng 3.2 - Các nhóm dữ liệu dùng trong quá trình thực thi',
@@ -161,7 +163,7 @@ def main():
               'Bảng 6.6 - Tài nguyên và mức hoàn tất của đợt Supervisor v2',
               'Bảng 6.7 - Mức đồng thuận và điểm trung bình theo cấu hình']
     for caption in tables:
-        story.append(Paragraph(escape(caption), body))
+        story.append(Paragraph(escape(caption), listing))
 
     def inline(element):
         text = escape(element.text or '')
@@ -227,7 +229,8 @@ def main():
                 with PILImage.open(path) as original:
                     w, h = original.size
                 scale = min(475 / w, 540 / h)
-                story += [Image(str(path), width=w * scale, height=h * scale), Spacer(1, 8)]
+                caption = Paragraph(escape(img.get('alt', path.stem)), body)
+                story += [KeepTogether([caption, Image(str(path), width=w * scale, height=h * scale)]), Spacer(1, 8)]
             elif tag not in ('hr',):
                 story.append(Paragraph(inline(element), body))
 

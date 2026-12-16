@@ -1,0 +1,99 @@
+# Kịch bản thuyết trình — 16 slides
+
+Mục tiêu12–15phút cộngdemo/Q&A. Đọc số liệu theo source. Đây là companion notes; editable PPTX có text/layout,chartimages có SVG/source script riêng.
+
+## Slide 01 — Risk-aware Multi-Agent Marketing Assistant
+
+Giới thiệu tên đề tài và nhóm theo metadata có sẵn. Miền quán cà phê giúp tạo nhiệm vụ có constraint; mục tiêu chính là nghiên cứu coordination và decision-making của Agent.
+
+Nhấn mạnh: Đề tài nghiên cứu điều phối AI Agent, không đo hiệu quả kinh doanh.
+
+## Slide 02 — Vì sao nghiên cứu nhiều Agent?
+
+Một caption có thể chỉ cần Creative. Kế hoạch có ngân sách cần proposer và reviewer. Ta hỏi việc thêm vai trò có tạo giá trị đủ bù token và failure hay không, chứ không đặt trước kết luận.
+
+Nhấn mạnh: Không mặc định Multi-Agent tốt hơn Single-Agent.
+
+## Slide 03 — Mục tiêu và câu hỏi nghiên cứu
+
+Phân biệt RQ1 chất lượng quyết định, RQ2 cơ chế cộng tác và RQ3 tài nguyên. Test count không trả lời cả ba; chúng tôi giữ kết luận mở khi human evidence thiếu độ phân biệt.
+
+Nhấn mạnh: Fixtures kiểm cơ chế; semantic quality cần output live và đánh giá đáng tin.
+
+## Slide 04 — MVP quán cà phê / F&B
+
+Đây là advisory prototype. Không tự chi tiền hoặc chạy chiến dịch. Mọi hình Mock đều có nhãn; COMPLETE chỉ là điều kiện runtime, không chứng nhận hiệu quả kinh doanh.
+
+Nhấn mạnh: Mock demo là minh họa scripted; không phải live inference.
+
+## Slide 05 — Kiến trúc Supervisor có giới hạn
+
+Coordinator chọn semantic tasks; adapter và scheduler xác định relationships. Chỉ chạy specialists phù hợp. Shared state giữ actual products và evidence; năm vai trò có thể dùng một model.
+
+Nhấn mạnh: 5 vai trò logic · shared state · execution tuần tự trong Python.
+
+## Slide 06 — Năm vai trò và ranh giới
+
+Strategy tạo allocation; Risk & Cost nhận đúng proposal để phản biện. Research chịu trách nhiệm evidence/handoff; Creative giữ unknowns và placeholders. Role separation không làm errors độc lập thống kê.
+
+Nhấn mạnh: Risk & Cost review độc lập với Strategy; không tạo Agent thứ sáu.
+
+## Slide 07 — Coordinator V2 → scheduler
+
+Coordinator V2 bỏ graph trên wire và chỉ liệt kê tasks được chọn. Python giữ canonical Analysis để tái sử dụng scheduler. Historical interfaces còn riêng để không ghi lại baseline.
+
+Nhấn mạnh: Compact contract không có dependencies hay tám inactive boxes.
+
+## Slide 08 — Cộng tác: handoff và revision
+
+Support hướng Research có một round; revision có một vòng sửa và review lại. Trong hình là đường logic/stub evidence. Không cố ý làm proposal sai để có sự kiện cộng tác.
+
+Nhấn mạnh: Tối đa1Research support round +1revision/re-review; đây là sequence đã kiểm bằng stub.
+
+## Slide 09 — Financial review và đổi ngân sách
+
+Financial review dùng tổng do Python tính; unknown không chuyển zero. Browser5M→2M có identity mới. Nhưng0đồng sau lịch sử thất bại, nên không nói preservation đã đúng mọi đầu vào.
+
+Nhấn mạnh: Unknown không là zero; review phải khớp proposal hiện tại. Zero-budget Mock có lỗi đã ghi nhận.
+
+## Slide 10 — Demo thật qua browser, chế độ Mock
+
+Mở app_supervisor.py ở Mock, thực hiện caption, plan5M và follow-up2M. Tải trace/PNG rồi mở thật. Nêu lỗi0đồng và sự khác biệt giữa automated browser acceptance với human approval.
+
+Nhấn mạnh: Chrome headless real round-trip; chưa có human acceptance; không sửa runtime trong finalization.
+
+## Slide 11 — Thiết kế so sánh lịch sử
+
+Dữ liệu C gồm6case×3configuration, một lần mỗi ca và local evidence. Runtime9061450 khác candidate cuối. Cùng trần không bảo đảm cùng chi phí; fixed order là một confound.
+
+Nhấn mạnh: 6scenarios ×3configurations · Gemini3.1Flash-Lite · localevidence · runtime9061450.
+
+## Slide 12 — Offline verification: đúng phạm vi
+
+971tests và22jobs kiểm implementation, zero external network. Không rerun matrix trong completion vì runtime/tests không đổi. Browser gap cho thấy phải kiểm nhiều input path, không dùng số test làm quality score.
+
+Nhấn mạnh: Không chạy lại benchmark/matrix trong completion; bảo toàn protected assets.
+
+## Slide 13 — Live: outcomes và token cost
+
+Execution11/18 khác answer COMPLETE2/18. Single6/6execution nhưng6PARTIAL. Agentic tốn58742token soSingle45360 vàStatic39062; không suy significance hoặc superiority.
+
+Nhấn mạnh: 18runs;11execution-completed;2COMPLETE/13PARTIAL/3WAITING;60requests;143164tokens.
+
+## Slide 14 — Failure analysis và giới hạn
+
+23invalidresponses chia16semantic,3contextual,2schema,2adapter. Chỉ coi chúng là nhãn quan sát. Raw archive chưa có cục bộ nên exact field/root cause còn unknown.
+
+Nhấn mạnh: 23invalid responses;16repairs. Nhãn validation không tự xác định root cause; raw archive thiếu.
+
+## Slide 15 — Kết luận bảo thủ và việc còn mở
+
+Đóng góp chủ yếu là kiến trúc nhẹ, bounded mechanisms và evidence-preserving tooling. Human391/393max không đủ ranking. Cần raw archive,calibration và quyết định vềMockdefect trướcacceptance.
+
+Nhấn mạnh: Tài liệu nghiên cứu có thể trình bày trung thực; chưa đủ điều kiện merge main vô điều kiện.
+
+## Slide 16 — Trao đổi và bảo vệ
+
+Kết thúc bằng giới hạn và câu hỏi nghiên cứu. Thảo luận deterministic/runtime versus model semantics. Người dùng/ChatGPT quyết định bước tiếp;không tự merge main hoặc gọi model thêm.
+
+Nhấn mạnh: Không có live call, experiment mới, main merge hoặc release/tag trong finalization.

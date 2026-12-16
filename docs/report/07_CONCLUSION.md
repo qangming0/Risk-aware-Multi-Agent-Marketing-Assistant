@@ -28,3 +28,8 @@ Về kỹ thuật, cần xác minh quy trình phối hợp của năm agent khi 
 Implementation offline đã hợp nhất A/B/C và sửa DIRECT có giới hạn; kết quả live của C là bằng chứng trên runtime 9061450, khác candidate cuối. Raw experiment archive và các phiếu gốc cần chuyển giao riêng để đối chiếu sâu; không dựng artifacts thay thế. Manual demo, kiểm tra PDF cuối và quyết định nghiệm thu còn thuộc nhóm/người dùng. Không có kết luận Agentic tốt hơn Single/Static.
 
 Vòng chấm lại nên giữ phiếu cũ, tạo phiếu phiên bản mới, yêu cầu người chấm đọc từng output cùng query/context và ghi trích dẫn cho điểm. Hiệu chỉnh trước cách chấm ba output chỉ báo lỗi: mức 0 cho tiêu chí có thể đánh giá nhưng không đáp ứng, N/A khi thực sự không áp dụng/không đủ căn cứ. Hai người chấm độc lập trước khi xem cấu hình/trace, sau đó đối chiếu bất đồng và ghi riêng adjudication. Không thay điểm người bằng điểm Codex.
+
+
+## 7.5. Quyết định bàn giao bảo thủ
+
+Báo cáo, hình và presentation được hoàn tất trên bằng chứng hiện có. Lỗi budget=0 của Mock browser và raw archive thiếu vẫn mở; người dùng/ChatGPT quyết định sửa tối thiểu và nghiệm thu tiếp, không tự mở vòng phát triển. Không cần gọi thêm model chỉ để cải thiện kết quả. Phân tích causal/quality ranking vẫn cần protocol và human evaluation đáng tin nếu nhóm muốn đưa ra claim mạnh hơn. Có thể dùng tài liệu hiện tại để trình bày nghiên cứu bảo thủ, nhưng chưa tuyên bố human acceptance hay tuân thủ các quy định nộp chưa được cung cấp.

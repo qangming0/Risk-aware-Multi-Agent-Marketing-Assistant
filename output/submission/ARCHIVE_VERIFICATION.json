@@ -1,0 +1,23 @@
+{
+  "archive": "output/submission/CS311_Final_Submission.zip",
+  "sha256": "18a8baa05a39b478533bbe7aa5e3548337700a7222cb2868b5fc3d17ddff814d",
+  "size_bytes": 8328032,
+  "file_count": 422,
+  "internal_manifest": "CS311/MANIFEST.json",
+  "all_file_hashes_verified": true,
+  "excluded_private": [
+    "evaluation/task_c/ablation-cross_agent_feedback.log",
+    "evaluation/task_c/ablation-dynamic_support.log",
+    "evaluation/task_c/ablation-research_refinement.log",
+    "evaluation/task_c/gemini-v1/review/reviewer-A.jsonl",
+    "evaluation/task_c/gemini-v1/review/reviewer-B.jsonl",
+    "evaluation/task_c/matched-agentic.log",
+    "evaluation/task_c/matched-single.log",
+    "evaluation/task_c/matched-static.log",
+    "evaluation/task_c/natural-agentic.log",
+    "evaluation/task_c/natural-single.log",
+    "evaluation/task_c/natural-static.log",
+    "evaluation/task_c/regression.log"
+  ],
+  "runtime_unchanged": true
+}

@@ -52,3 +52,12 @@ Nhóm giữ cùng mô hình, bằng chứng và giới hạn ở mục 5.3. Mỗ
 ## 5.7. Kiểm chứng release candidate cuối
 
 Bản hợp nhất A/B/C được kiểm tại commit `7d4d2b32350801a505007f6dc2ce6b25b175e7eb`, gồm sửa DIRECT và evidence-review sau 9061450. Canonical offline matrix chạy một lần: 971 tests và 4 subtests đạt, 22/22 jobs đạt, không có external network và protected assets khớp manifest. Tám kịch bản acceptance Mock/structured-stub đạt; UI dùng AppTest, không phải manual browser acceptance. Các kết quả này kiểm implementation, không là một lần thực nghiệm LLM mới. Đợt Supervisor v2 của C vẫn dùng runtime 9061450; không gán kết quả live cũ cho source release candidate.
+
+
+## 5.8. Đối chiếu cấu hình và audit đánh giá
+
+![Hình 5.1 — Single, Static và Agentic trong đợt C](figures/final/05-configurations.png)
+
+Matched comparison có sáu mẫu mỗi cấu hình, một lần chạy mỗi mẫu; cùng trần không có nghĩa cùng chi phí thực. Đợt này giữ local simulated evidence, không đo chất lượng web mới. File human-summary.json loại N/A theo từng dimension: paired scores có 195 cặp, còn common-case denominator giữa ba cấu hình là 4 cho intent, 5 cho feasibility và 6 cho các dimension khác. Không dùng mọi 18 phản hồi làm mẫu số chất lượng chung.
+
+Audit cuối giữ nguyên 391 điểm tối đa và ba output chỉ báo lỗi. Nhóm đã chuẩn bị phiếu response-only mới, hướng dẫn 0/N/A và calibration; chưa có đánh giá lại của con người. Phiếu không bao gồm cấu hình/trace/điểm cũ nhưng nội dung vẫn có thể làm lộ vai trò. Không tạo điểm AI thay thế.

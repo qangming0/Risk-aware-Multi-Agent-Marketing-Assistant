@@ -1,5 +1,8 @@
 # Release candidate verification — 16 December 2026
 
+**Later completion evidence:** real browser/download checks now exist,with a confirmed Mock zero-budget failure. Earlier readiness statements below are dated snapshots. See FINAL_DEMO_GUIDE.md and FINAL_ACCEPTANCE_PROPOSAL.md;human approval remains pending.
+
+
 The unified implementation passes the offline release gate and is suitable for a Mock demonstration. Overall scientific/human acceptance remains open. No live provider/search/image requests, new experiments, Phase6C continuation, main merge or release/tag were performed.
 
 | Milestone | Status | Evidence/result |

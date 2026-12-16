@@ -1,0 +1,59 @@
+# Câu hỏi bảo vệ — 28 câu
+
+Các trả lời dưới đây bám evidence hiện có. Không thay human acceptance hoặc dữ liệu gốc.
+
+1. **Vì sao Multi-Agent thay Single-Agent?** Để phân tách nhiệm vụ, proposal, review và evidence handoff, giúp quan sát phối hợp. Đây là giả thuyết nghiên cứu; kết quả chưa chứng minh chất lượng tốt hơn Single.
+
+2. **Vì sao năm Agent?** Năm vai trò tương ứng hiểu yêu cầu, tìm nguồn, xây phương án, phản biện và tạo nội dung. Không cần năm model hay năm process, cũng không bắt mọi yêu cầu dùng đủ năm vai trò.
+
+3. **Scheduler Python có làm hệ thống mất tính agentic?** Model vẫn chọn task, phương án, support và critique theo ngữ nghĩa. Python giới hạn quyền, kiểm invariant và dừng vòng lặp; arithmetic không được gọi là intelligence.
+
+4. **Coordinator mới khác bản lịch sử thế nào?** CoordinatorDecisionV2 chỉ liệt kê task được chọn, input source và nhu cầu evidence. Runtime tạo canonical graph. Analysis tám boxes và dependencies cũ được giữ riêng để tái lập baseline.
+
+5. **Actual collaboration là gì?** Agent sau nhận và dùng sản phẩm thực tế của bước trước: evidence, proposal hoặc reviewer feedback. Stub tests kiểm được các đối tượng handoff; chúng không tự chứng minh cộng tác live thành công.
+
+6. **Vì sao Risk & Cost độc lập?** Tách proposer khỏi reviewer để kiểm phương án và yêu cầu correction. Các vai trò có thể dùng cùng model, nên không độc lập thống kê và vẫn có thể mắc lỗi tương quan.
+
+7. **Ngăn loop vô hạn thế nào?** Mỗi lượt có tối đa một Research support round, một revision/re-review và một structured repair cho mỗi logical call, cộng request/call/deadline caps. Khi chưa đủ căn cứ, trả PARTIAL hoặc WAITING.
+
+8. **Xử lý hallucination thế nào?** Dùng typed contracts, evidence IDs, provenance/context guards, claim screening và unknowns. Những kiểm tra hữu hạn này không chứng minh toàn bộ prose đúng hoặc nguồn thực sự entail mọi claim.
+
+9. **Khi budget đổi thì sao?** Browser Mock quan sát được 5M → 2M với allocation và review identity mới. Tuy nhiên, “0 đồng” sau lịch sử lại trả 5M: lỗi này chưa sửa, nên không tuyên bố preservation đúng mọi đầu vào.
+
+10. **Vì sao live thất bại?** Metrics ghi 23 invalid responses: 16 semantic, 3 contextual, 2 schema và 2 adapter validation. Raw archive chưa có cục bộ để xác định nguyên nhân sâu từng field.
+
+11. **Single có đáng tin hơn trong experiment này?** Single có 6/6 execution-completed, Static 3/6, Agentic 2/6. Nhưng Single vẫn trả sáu PARTIAL, không có answer COMPLETE. Không suy chất lượng hoặc quan hệ nhân quả chung từ sáu ca.
+
+12. **971 tests chứng minh AI intelligence không?** Không. Chúng kiểm contract, scheduling, guards và fixtures. Browser còn phát hiện gap khác đường vào đã test; số test không là semantic quality score.
+
+13. **Human evaluation có đáng tin?** Có 391/393 điểm hợp lệ ở mức tối đa và ba error-only outputs được chấm tối đa. Agreement cao không đảm bảo validity; cần calibration và chấm lại trước khi xếp hạng.
+
+14. **Vì sao chưa kết luận Agentic superiority?** Cỡ mẫu nhỏ, case đã biết, mỗi tổ hợp chỉ chạy một lần, model dùng chung, confounds về thứ tự/tài nguyên và human scores thiếu độ phân biệt.
+
+15. **Đóng góp chính là gì?** Compact supervisor, adapter theo role, independent review, bounded handoff/support/revision và evidence-preserving evaluation. Phân tích negative results cũng là đóng góp thực nghiệm trung thực.
+
+16. **Nếu có thêm thời gian sẽ ưu tiên gì?** Quyết định correction tối thiểu cho lỗi Mock budget, chuyển giao raw archive và calibrated human review. Live mới chỉ chạy nếu có mục tiêu khoa học, protocol và approval riêng.
+
+17. **Execution completion khác answer completion thế nào?** Execution-completed là unit đã kết thúc quy trình. COMPLETE là answer đạt điều kiện runtime; cả hai đều không chứng nhận factuality hoặc hiệu quả chiến dịch.
+
+18. **Có đo fresh web search không?** Đợt C dùng local simulated evidence. Historical Tavily retrieval được giữ riêng, không chứng minh độ mới hoặc chất lượng downstream của đợt này.
+
+19. **Compact schema có giảm token không?** Có phép đo UTF-8 schema bytes nhỏ hơn, chưa có tokenizer savings được đo. Không chuyển phần trăm giảm bytes thành phần trăm giảm token hoặc chi phí.
+
+20. **So sánh có công bằng không?** Cùng model, facts, evidence và ceilings giúp kiểm soát một phần. Single có interface khác theo kiến trúc; thứ tự cố định, shared case cap, prompt length và số bước vẫn là confounds.
+
+21. **Research có thể bịa nguồn không?** Runtime chặn reference ID không tồn tại và một số grounding violations. Nguồn tồn tại không đủ chứng minh claim được nguồn hỗ trợ hoặc nguồn còn mới.
+
+22. **Vì sao không review mọi thứ?** Role selection giúp tránh công việc không cần thiết. Material cost/risk cần independent review; caption đơn giản không cần ép Strategy. MVP ghi deferred rõ khi có nhiều review subjects.
+
+23. **Unknown cost được xử lý thế nào?** Giữ None/UNKNOWN; không đổi thành zero và không approve affordability khi thiếu căn cứ. User proposal free text chưa parse được costs thì giữ kết luận có điều kiện/PARTIAL.
+
+24. **Repair thành công bao nhiêu lần?** C ghi nhận 9/16 repairs vượt qua kiểm tra, 7 vẫn lỗi. Đây là kết quả validation, không phải quality score hoặc bằng chứng đầy đủ của cross-agent revision.
+
+25. **Có thể kết luận provider không hỗ trợ schema không?** Không chỉ từ HTTP400 lịch sử hoặc schema_validation label. Cần exact request, response và diagnostic để phân biệt submission, generation và local validation.
+
+26. **Có rerun để lấy kết quả đẹp không?** Completion không gọi API hoặc chạy experiment mới. C records giữ một attempt cho mỗi case/configuration; failed, PARTIAL và WAITING được bảo toàn.
+
+27. **Final candidate đã được con người chấp nhận chưa?** Chưa. Browser automation và assistant PDF review không thay human approval. Archive, re-evaluation, lỗi zero-budget và Office rendering còn giới hạn cụ thể.
+
+28. **Có thể nộp hoặc merge main chưa?** Tài liệu có thể trình bày nghiên cứu theo kết luận bảo thủ. Cần người dùng quyết định về defect và nghiệm thu; chưa được tự merge main hoặc tuyên bố tuân thủ quy định nộp chưa được cung cấp.

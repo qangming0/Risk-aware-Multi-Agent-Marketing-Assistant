@@ -110,7 +110,7 @@ Trace/events cho biết box nào được lập lịch, Agent nào được gọ
 
 ## 4.7. Bằng chứng kiểm thử và giới hạn kết luận
 
-Ở follow-up trên Windows, offline suite chạy bằng:
+Mốc lịch sử follow-up trên Windows (không phải candidate cuối), offline suite chạy bằng:
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 scripts\offline_validate.py pytest -q
@@ -156,3 +156,14 @@ python3 -m venv .venv
 ```
 
 Lệnh cuối chạy toàn bộ offline tests qua network guard; kết quả hợp lệ phải báo `external_network_attempts=0` và `protected_assets_verified=true`. Không đổi sang live mode trong quy trình này. Live provider/model, tool budgets và authorization là các điều kiện riêng; dry-run không thực hiện request trả phí và không thay thế phê duyệt live.
+
+
+## 4.10. Sequence giới hạn và follow-up
+
+![Hình 4.2 — Một revision và một re-review khi cần](figures/final/04-revision-sequence.png)
+
+Hình 4.2 mô tả đường đi được kiểm bằng stub, không khẳng định đã có live trace hoàn tất vòng sửa.
+
+![Hình 4.3 — Đổi ngân sách và review identity](figures/final/11-budget-followup.png)
+
+Browser Mock thực tế giữ đúng 5M → 2M và tạo review identity mới. Riêng yêu cầu ngân sách 0 đồng sau lịch sử trên trả về 5M; đây là lỗi observable trong Mock/context path, khác với test ExecutionContext budget=0. Không sửa source hoặc che kết quả khi hoàn tất báo cáo.

@@ -1,0 +1,66 @@
+{
+  "status": "PARTIAL",
+  "browser": "Chrome headless realCDP",
+  "human_acceptance": false,
+  "downloads": [
+    {
+      "file": "03-followup-2M-execution.json",
+      "readable": true,
+      "supervisor": true,
+      "outcome": "COMPLETE",
+      "budget": 2000000
+    },
+    {
+      "file": "04-zero-execution.json",
+      "readable": true,
+      "supervisor": true,
+      "outcome": "COMPLETE",
+      "budget": 5000000
+    },
+    {
+      "file": "06-artifact-execution.json",
+      "readable": true,
+      "supervisor": true,
+      "outcome": "COMPLETE",
+      "budget": null
+    },
+    {
+      "file": "05-unsupported-execution.json",
+      "readable": true,
+      "supervisor": true,
+      "outcome": "BLOCKED",
+      "budget": null
+    },
+    {
+      "file": "02-plan-5M-execution.json",
+      "readable": true,
+      "supervisor": true,
+      "outcome": "COMPLETE",
+      "budget": 5000000
+    },
+    {
+      "file": "01-caption-execution.json",
+      "readable": true,
+      "supervisor": true,
+      "outcome": "COMPLETE",
+      "budget": null
+    },
+    {
+      "file": "c4dcd034043744e592b58a9a68048931.png",
+      "readable_image": true,
+      "sha256": "b88f13794e3b4deeee99f191c68d05f76a87c506c221b961294ad6ac5b67a80d"
+    }
+  ],
+  "proposal_review_identity": {
+    "plan_review_proposal": "96af8fdcbb3c740969262d06297a820cc7ea39dbebda4f9770a675b39d000ecb",
+    "followup_review_proposal": "2e629e97f56a8f15471d571d2e2923d054dcbebd5f0c5b1e9aa76ba6b7101f9c",
+    "review_changed": true
+  },
+  "findings": [
+    "Zero-budget query after5M\u21922M returnsbudget5000000/COMPLETE;budgetpreservationFAIL",
+    "DIRECT typed unknowncost behavior only existingstubverified,not reached throughMockbrowser",
+    "Clarification fixture not selected in browser;unsupportedexecutionBLOCKED verified"
+  ],
+  "source": "b0c7ddba700e01c5504ebe5274ff13cd121435e6",
+  "no_runtime_fix": true
+}

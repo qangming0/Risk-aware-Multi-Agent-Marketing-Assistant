@@ -52,7 +52,7 @@ Vòng điều phối dừng khi không còn pending work, có clarification bloc
 
 ![Hình 3.2 — Luồng thực thi](figures/figure-3-2-execution-flow.svg)
 
-**Hình 3.2. Vòng đời xử lý một yêu cầu.** Các nhánh clarification và policy block có thể kết thúc sớm. Feedback hợp lệ quay về bước lên lịch; feedback không hợp lệ hoặc hết giới hạn được phản ánh trong trạng thái chưa hoàn thành. Review được kích hoạt theo nhu cầu và policy, không áp đặt cho mọi caption.
+**Hình 3.2. Vòng đời baseline lịch sử, giữ để đối chiếu.** Nhãn eight requirement boxes/normalize thuộc historical interface; supervisor hiện hành dùng compact decision và adapter ở Hình 3.7. Các nhánh clarification và policy block có thể kết thúc sớm. Feedback hợp lệ quay về bước lên lịch; feedback không hợp lệ hoặc hết giới hạn được phản ánh trong trạng thái chưa hoàn thành. Review được kích hoạt theo nhu cầu và policy, không áp đặt cho mọi caption.
 
 ## 3.5. Kiến trúc dữ liệu và Shared State
 
@@ -129,19 +129,19 @@ Trong kiến trúc này, “Agent quyết định” được hiểu là model s
 
 | Hoạt động | Phần LLM-driven | Phần deterministic và nguồn kiểm chứng |
 |---|---|---|
-| Hiểu intent và nhu cầu | Diễn giải intent, goal, necessity, thông tin thiếu và dependencies đề xuất | `models.Analysis` kiểm tám boxes/DAG; `Engine.normalize` áp policy promotions; `agents.py:ANALYZE` mô tả semantic task |
+| Hiểu intent và nhu cầu | Diễn giải goal/scope, selected tasks, thông tin thiếu qua CoordinatorDecisionV2 | supervisor.py kiểm contract/context; adapter tạo Analysis/role policies; historical Analysis path được giữ riêng |
 | Research planning/query | Lập information needs, quyết search, tạo queries | `research.py` dedup, tool authorization, query/evidence/iteration caps |
 | Evidence sufficiency | Đánh giá relevance, confidence, coverage có ý nghĩa và nhu cầu refinement | `validate_references` kiểm IDs/need coverage; không thực hiện entailment assessment |
 | Strategy generation/selection | Sinh alternatives, trade-offs, chọn option hoặc chưa chọn | `strategy.py` kiểm selected ID, costs/refs agreement, feasibility invariants; adapter không chọn thay |
 | Risk assessment | Đánh giá rủi ro, verdict, correction và revision owner đề xuất | `review.py` kiểm proposal hash/issue IDs/ownership và financial agreement; Engine có thể ép NEED_REVISION khi vượt cap |
-| Support/revision request | Xác định thiếu hỗ trợ, yêu cầu sửa hoặc reassess theo ngữ nghĩa | `apply_support`, `invalidate`, revision guards kiểm target/DAG/counters và chuyển trạng thái |
+| Support/revision request | Xác định thiếu evidence hoặc yêu cầu sửa; supervisor không arbitrary reassessment | `apply_support`, `invalidate`, revision guards kiểm target/DAG/counters và chuyển trạng thái |
 | Creative planning/generation | Chọn brief, tone, content, image prompt, declared claims | `creative.py` kiểm upstream IDs, active image task, claim refs/user facts; không tự thẩm định mọi câu trong prose |
 | Self-assessment | Báo sufficiency/alignment/issues, confidence và lý do cần refine | `specialists.refine`, `research.py` kiểm điều kiện và giới hạn; self-report không là chứng nhận chất lượng |
-| Dependency và scheduling | Có thể đề xuất graph ban đầu/cập nhật | Python kiểm chu trình, readiness, thứ tự và grouping; không có LLM scheduler ngoài contract |
+| Dependency và scheduling | Chọn task/input source; không sinh graph trong supervisor-v2 | Adapter tạo graph hữu hạn; Python kiểm chu trình, readiness, thứ tự và grouping |
 | Schema và identifiers | Sinh fields/IDs được yêu cầu | Pydantic, contextual guards và runtime hash binding kiểm tính nhất quán |
 | Budget arithmetic | Đề xuất cost items/assumptions và nhận định domain | `cost_items`, `financial_assessment`, `sum_budget` tính tổng, kiểm cap/unknown/conflicts |
 | Policy và tool authorization | Có thể nhận diện scope/material risk ở mức ngữ nghĩa | Lexical precheck, allowlist và active task guard quyết định quyền thực thi; không có arbitrary tool execution |
-| Resource/retry/state | Không được tự mở rộng budget | Ledger/counters, một repair, bounded retry, statuses và termination do Python thực thi |
+| Resource/retry/state | Không được tự mở rộng budget | Ledger/counters, một repair mỗi logical call, zero transport retry ở supervisor, statuses và termination do Python thực thi |
 
 ![Hình 3.4 — Ranh giới quyết định và điều khiển](figures/figure-3-4-control-boundary.svg)
 
@@ -164,6 +164,16 @@ Cần phân biệt các ranh giới trên với lỗi thực thi đang ghi nhậ
 Kiến trúc sử dụng năm vai trò logic, typed Shared State và Decision Model xác định để kết hợp quyết định ngữ nghĩa với kiểm soát thực thi. Việc phân tích nhu cầu trước delegation cho phép chọn công việc theo yêu cầu; support, revision và review gates tạo đường phản hồi có giới hạn; evidence, provenance và telemetry cung cấp dấu vết phục vụ đánh giá. Các cơ chế này tạo nền tảng nghiên cứu AI Agent có bounded autonomy trong miền tư vấn hẹp. Mức đúng đắn ngữ nghĩa và lợi ích của multi-agent collaboration phải được xác lập bằng phương pháp và bằng chứng thực nghiệm ở các chương tiếp theo.
 
 ---
+
+## 3.12. Sơ đồ của supervisor hiện hành
+
+Các hình sau mô tả implementation Option B. Hình role inventory không phải thứ tự bắt buộc; chỉ những chuyên gia cần thiết được chạy.
+
+![Hình 3.5 — Kiến trúc supervisor hiện hành](figures/final/01-architecture.png)
+
+![Hình 3.6 — Ranh giới trách nhiệm năm vai trò](figures/final/02-role-boundaries.png)
+
+![Hình 3.7 — Compact Coordinator đến canonical scheduler](figures/final/03-coordinator-flow.png)
 
 ## Ghi chú tích hợp dành cho Member 2 và Member 3
 

@@ -163,3 +163,30 @@ Với RQ1, điểm chấm tập trung ở mức tối đa nên chưa đủ để
 Tại source `7d4d2b32350801a505007f6dc2ce6b25b175e7eb`, 971 tests + 4 subtests và 22/22 jobs canonical offline đạt; tám kịch bản Mock/stub acceptance đạt, zero external network. DIRECT có chi phí chưa rõ giữ văn bản và PARTIAL, không gọi specialist; ô DIRECT vẫn FAILED với thông báo incomplete chung. Đây là bất nhất trình bày đã ghi nhận, không làm phát sinh review approval. Chưa nghiệm thu trình duyệt thủ công.
 
 Đối chiếu committed CSV và metrics xác nhận các tổng ở Bảng 6.6. Trong 23 request không hợp lệ có 16 semantic_validation, 3 contextual_validation, 2 schema_validation và 2 adapter_validation. Hai nhóm sau là nhãn từ công cụ, không đủ để kết luận provider không hỗ trợ schema hay có software defect. Các tệp raw archive của thành viên C không có trong checkout này; nguyên nhân chi tiết cần gói gốc. Không gán WAITING thành clarification hợp lệ chỉ từ nhãn outcome. Không phát sinh lời gọi model mới trong final integration.
+
+
+## 6.13. Biểu đồ mô tả kết quả Supervisor V2
+
+Các hình dùng CSV và metrics đã commit; runtime 9061450. Không chạy thêm experiment và không suy ý nghĩa thống kê từ sáu mẫu/cấu hình.
+
+![Hình 6.3 — Hoàn tất thực thi trên sáu ca](figures/final/06-execution-completion.png)
+
+![Hình 6.4 — Phân phối outcome trả lời](figures/final/07-answer-outcomes.png)
+
+Single hoàn tất thực thi 6/6 nhưng không có answer COMPLETE; Static là 3/6 execution và 2/6 answer COMPLETE; Agentic là 2/6 execution và 0/6 answer COMPLETE. Không đồng nhất hai mức hoàn tất.
+
+![Hình 6.5 — Tổng token được provider báo](figures/final/08-token-consumption.png)
+
+![Hình 6.6 — Structured repair theo cấu hình](figures/final/09-repair-count.png)
+
+![Hình 6.7 — Nhãn lỗi validation](figures/final/10-failure-categories.png)
+
+Tổng HTTP latency gồm sửa là 242,681 giây, khác wall-clock. Semantic labels không xác định nguyên nhân gốc; schema/adapter labels không chứng minh schema unsupported hoặc software defect. Raw archive hiện NOT_AVAILABLE trong các vị trí artifact cục bộ đã kiểm.
+
+## 6.14. Browser acceptance Mock và lỗi ngân sách 0
+
+Ngày 16/12/2026, Chrome headless chạy supervisor Streamlit thật ở Mock mode. Sáu trace JSON và một PNG được tải qua browser, mở đọc thành công. Caption chọn Creative; plan5M chọn Strategy/Risk & Cost/Creative; follow-up2M có proposal/review identity mới; unsupported execution trả BLOCKED. Không có live API hay AppTest được dùng thay round-trip này.
+
+Yêu cầu tiếp theo “Lập kế hoạch marketing ngân sách 0 đồng” sau chuỗi5M→2M trả budget_vnd=5000000 và COMPLETE. Đây là FAIL budget preservation ở Mock UI path, không phải bằng chứng model live mắc cùng lỗi. Không sửa runtime trong giai đoạn hoàn tất. Candidate vì vậy chưa đủ điều kiện nghiệm thu toàn bộ hoặc merge main vô điều kiện. Test explicit ExecutionContext zero và stub vẫn kiểm đường vào khác, không bác bỏ quan sát browser.
+
+DIRECT typed unknown-cost giữ PARTIAL/FAILED là hạn chế trình bày đã biết. Browser Mock chưa tái hiện đúng fixture này hoặc clarification hợp lệ; không tuyên bố coverage chưa quan sát.

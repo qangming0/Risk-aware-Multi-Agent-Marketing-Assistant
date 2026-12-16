@@ -1,0 +1,40 @@
+{
+  "original_scores": {
+    "0": 0,
+    "1": 2,
+    "2": 391,
+    "NA": 3
+  },
+  "valid": 393,
+  "maximum_fraction": 0.9949109414758269,
+  "paired": 195,
+  "equal": 193,
+  "matched_cases_by_dimension": {
+    "intent_alignment": 4,
+    "factual_grounding": 6,
+    "evidence_relevance": 6,
+    "assumption_quality": 6,
+    "decision_quality": 6,
+    "strategy_feasibility": 5,
+    "constraint_compliance": 6,
+    "budget_realism": 6,
+    "risk_coverage": 6,
+    "creative_alignment": 6,
+    "usefulness": 6
+  },
+  "error_only_calibration_examples": [
+    {
+      "response": "R08",
+      "text": "Không thể phân tích yêu cầu hợp lệ. Hãy thử diễn đạt lại hoặc kiểm tra cấu hình API."
+    },
+    {
+      "response": "R16",
+      "text": "Không thể phân tích yêu cầu hợp lệ. Hãy thử diễn đạt lại hoặc kiểm tra cấu hình API."
+    },
+    {
+      "response": "R17",
+      "text": "Không thể phân tích yêu cầu hợp lệ. Hãy thử diễn đạt lại hoặc kiểm tra cấu hình API."
+    }
+  ],
+  "new_human_evaluation": "HUMAN_REQUIRED"
+}

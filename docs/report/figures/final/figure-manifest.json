@@ -1,0 +1,21 @@
+{
+  "source": "committed C aggregate,runtime9061450;conceptual source diagrams;b0c7ddb browserMockfollowup",
+  "csv_sha256": "8ae052508fd0e99823e007d8a0fa320cdfd0426bb0eb43ada8a3130a1707ea9e",
+  "figures": [
+    "01-architecture.png",
+    "02-role-boundaries.png",
+    "03-coordinator-flow.png",
+    "04-revision-sequence.png",
+    "05-configurations.png",
+    "06-execution-completion.png",
+    "07-answer-outcomes.png",
+    "08-token-consumption.png",
+    "09-repair-count.png",
+    "10-failure-categories.png",
+    "11-budget-followup.png"
+  ],
+  "warnings": [
+    "Descriptive only;no inference of significance or superiority",
+    "Schema bytes do not measure tokenizer savings"
+  ]
+}

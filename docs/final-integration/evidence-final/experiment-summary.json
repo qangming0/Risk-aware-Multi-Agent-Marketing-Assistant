@@ -1,0 +1,70 @@
+{
+  "source_runtime": "9061450e5fe3397baa0e19701ee8bf37d01790cf",
+  "committed_C_source": "10b077f325616749753d063b00af4b9e979b5300",
+  "runs": 18,
+  "execution_completed": 11,
+  "outcomes": {
+    "PARTIAL": 13,
+    "COMPLETE": 2,
+    "WAITING": 3
+  },
+  "requests": 60,
+  "repairs": 16,
+  "tokens": 143164,
+  "http_ms": 242681.45,
+  "configurations": {
+    "single": {
+      "runs": 6,
+      "execution_completed": 6,
+      "outcomes": {
+        "PARTIAL": 6
+      },
+      "requests": 24,
+      "repairs": 3,
+      "tokens": 45360,
+      "http_ms": 101687.04
+    },
+    "static": {
+      "runs": 6,
+      "execution_completed": 3,
+      "outcomes": {
+        "PARTIAL": 3,
+        "COMPLETE": 2,
+        "WAITING": 1
+      },
+      "requests": 16,
+      "repairs": 5,
+      "tokens": 39062,
+      "http_ms": 53018.05
+    },
+    "agentic": {
+      "runs": 6,
+      "execution_completed": 2,
+      "outcomes": {
+        "PARTIAL": 4,
+        "WAITING": 2
+      },
+      "requests": 20,
+      "repairs": 8,
+      "tokens": 58742,
+      "http_ms": 87976.36
+    }
+  },
+  "failure_categories": {
+    "semantic_validation": 16,
+    "contextual_validation": 3,
+    "schema_validation": 2,
+    "adapter_validation": 2
+  },
+  "missing_data": [
+    "Raw request/response archives and original private Supervisor human sheets NOT_AVAILABLE locally",
+    "No perrequest input/output token split or actual monetary charges in committed aggregate",
+    "semantic_quality column empty; no accepted quality ranking",
+    "WAITING label does not by itself prove legitimate clarification"
+  ],
+  "duration_definition": "Sum of HTTP latencies including repairs,not wallclock/excludes wait",
+  "matched_denominators": {
+    "execution_outcomes": "6cases/configuration,18runs;one attempt each",
+    "human": "Per-dimension matched cases in both_reviewers;N/A excluded,not blanket18qualitysamples"
+  }
+}

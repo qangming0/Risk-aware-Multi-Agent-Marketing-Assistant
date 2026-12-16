@@ -36,3 +36,8 @@ Trong phân tích lỗi, Yao và cộng sự ghi nhận hiện tượng lặp l�
 Ví dụ truy xuất tài liệu trong AutoGen tách vai trò tìm nguồn khỏi vai trò trả lời [3, tr. 6]. Toolformer nêu giới hạn khi từng lời gọi công cụ được tạo độc lập và thiếu ví dụ dùng kết quả công cụ này làm đầu vào cho công cụ khác [5, mục 7]. Với SYS09, phép kiểm tra tương ứng là theo dõi xem báo giá trong bằng chứng có đi vào khoản chi mà Strategy đề xuất và Risk & Cost kiểm tra hay không. Việc tìm lại cùng một đoạn văn nhiều lần không tạo thêm nguồn độc lập.
 
 Zhang và cộng sự phân biệt câu trả lời mơ hồ với phát biểu sai sự thật [6, bảng 2]. Khi chấm kế hoạch ngân sách, thiếu giải thích cho chi phí ảnh hưởng đến tính hữu ích. Nếu câu trả lời gán mức giá cho một nguồn không chứa con số ấy, người chấm cần ghi riêng lỗi sử dụng bằng chứng. Cách phân loại này cho phép hai câu trả lời cùng có trạng thái PARTIAL nhận nhận xét khác nhau.
+
+
+## 2.6. Phạm vi rà soát nguồn
+
+Bản hoàn tất đối chiếu sáu reference với C05_SOURCE_CHECK.md và danh mục đã có; không thêm tài liệu hay suy hiệu quả của framework khác sang đồ án. Biên bản C05 xác nhận metadata/abstract, không thay systematic review hoặc xác minh độc lập mọi trích dẫn theo trang. Các so sánh ở đây dùng để định vị cơ chế; kết quả thực nghiệm chỉ lấy từ artifacts của nhóm.
