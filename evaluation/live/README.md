@@ -1,5 +1,8 @@
 # Stage 3 — Gated live evaluation infrastructure
 
+Examples below are historical harness usage,not spending authorization. Current exact proposed workload: [FINAL_LIVE_VALIDATION_PROPOSAL.md](../../docs/final-integration/FINAL_LIVE_VALIDATION_PROPOSAL.md),requires separate approval. Do not resume stopped Phase6C or rerun incomplete outputs without a new decision.
+
+
 Preparation implemented; no real API execution was authorized or performed. Mock is the default.
 Application version remains 0.4.1. The five production Agents and their canonical contracts remain.
 

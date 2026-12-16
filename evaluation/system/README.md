@@ -1,5 +1,8 @@
 # Offline system experiments
 
+Historical fixture default remains guided-v2. For the current product interface,select --coordinator-interface supervisor-v2 explicitly. Current setup and evidence scopes: [root README](../../README.md).
+
+
 Three configurations share `SystemAnswer`, `SystemEvaluationCase.runtime_input()` and the same
 common scorer. `fixture`, `expected`, IDs, split and rubric are evaluator-only. Providers are
 explicit authored scripts: results test software behavior, not model quality or creativity.

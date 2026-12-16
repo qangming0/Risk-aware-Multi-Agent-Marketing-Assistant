@@ -1,6 +1,6 @@
 # Build and submission reproducibility
 
-Application setup/Mock commands: FINAL_DEMO_GUIDE.md and README.md. No credentials are required for Mock. The pre-bugfix971-test evidence is historical. The authorized runtime correction passed one new canonical gate:984tests+4subtests,22jobs,plus48targeted tests. No new model experiment was run.
+Application setup/Mock commands: root README and FINAL_DEMO_GUIDE.md. No credentials are required for Mock. Consolidation passed one canonical gate at 7e443c8: 984 tests + 4 subtests, 22 jobs, zero external network; 84 focused tests ran during implementation. Earlier 967/971/984-test records retain their own source identities. No live model experiment was run.
 
 Documentation tooling is optional and separate from the app. `requirements-deliverables.txt` declares the already-used Matplotlib3.11.2 plus report dependencies;Python>=3.11 is required for that version. No versions were upgraded and no fresh installation was performed in consolidation. Existing environment pip check passed.
 
@@ -18,4 +18,4 @@ PresentationPDF is explicitly a source-layout preview. Existing LibreOfficeWrite
 
 Submission ZIP is assembled from an explicit source/docs/summary allowlist plus protected dependencies,not the filesystem wholesale. It excludes secrets,envs,caches,rawhumanprivate mappings,unnecessarylogs andduplicate UIreview archives. The manifest lists every includedfile,size,purpose,SHA256. Archive is outside its selected inputtree andnever includes itself. MissingCarchives are listed as external dependencies,not fabricated replacements.
 
-The package identity is content-based and records bugfix starting source0ba602f and exact tested staged tree89cc46a9;finalpublication SHA is in local FINAL_COMPLETION_STATE.json. This avoids a self-referential archive/commit hash. Internal content manifest and external publication metadata have different purposes.
+The package identity is content-based. The current-source-verification.json record pins consolidation starting source 560bb90 and tested commit 7e443c8 with per-file Git blob identities. Packaging requires its PASS gate and unchanged source objects. Final publication SHA is recorded externally in repository-consolidation/CONSOLIDATION_STATE.json to avoid a circular archive/commit hash. Earlier package manifests remain historical evidence.

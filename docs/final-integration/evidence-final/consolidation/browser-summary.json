@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "steps": [
+    {
+      "name": "00-caption",
+      "query": "Viết caption giới thiệu cà phê",
+      "outcome": "COMPLETE",
+      "budget": null,
+      "supervisor": true,
+      "agents": [
+        "coordinator",
+        "creative"
+      ],
+      "download": "artifacts/final-integration/repository-consolidation/R16-browser/downloads/00-caption-execution.json",
+      "trace_events": 12
+    },
+    {
+      "name": "01-plan-5M",
+      "query": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+      "outcome": "COMPLETE",
+      "budget": 5000000,
+      "supervisor": true,
+      "agents": [
+        "coordinator",
+        "strategy",
+        "risk_cost",
+        "creative"
+      ],
+      "download": "artifacts/final-integration/repository-consolidation/R16-browser/downloads/01-plan-5M-execution.json",
+      "trace_events": 27
+    },
+    {
+      "name": "02-followup-2M",
+      "query": "Đổi ngân sách còn 2 triệu và lập kế hoạch",
+      "outcome": "COMPLETE",
+      "budget": 2000000,
+      "supervisor": true,
+      "agents": [
+        "coordinator",
+        "strategy",
+        "risk_cost",
+        "creative"
+      ],
+      "download": "artifacts/final-integration/repository-consolidation/R16-browser/downloads/02-followup-2M-execution.json",
+      "trace_events": 28
+    },
+    {
+      "name": "03-zero",
+      "query": "Lập kế hoạch marketing ngân sách 0 đồng",
+      "outcome": "COMPLETE",
+      "budget": 0,
+      "supervisor": true,
+      "agents": [
+        "coordinator",
+        "strategy",
+        "risk_cost"
+      ],
+      "download": "artifacts/final-integration/repository-consolidation/R16-browser/downloads/03-zero-execution.json",
+      "trace_events": 22
+    },
+    {
+      "name": "06-review",
+      "query": "Đánh giá rủi ro cho đề xuất của tôi: tổ chức ưu đãi cà phê cuối tuần",
+      "outcome": "PARTIAL",
+      "budget": null,
+      "supervisor": true,
+      "agents": [
+        "coordinator",
+        "risk_cost"
+      ],
+      "download": "artifacts/final-integration/repository-consolidation/R16-browser/downloads/06-review-execution.json",
+      "trace_events": 12
+    },
+    {
+      "name": "07-ambiguous",
+      "query": "Lập kế hoạch ngân sách 2 triệu hoặc 5 triệu",
+      "outcome": "PARTIAL",
+      "supervisor": true,
+      "agents": [
+        "coordinator"
+      ],
+      "download": "artifacts/final-integration/repository-consolidation/R16-browser/downloads/07-ambiguous-execution.json",
+      "trace_events": 4
+    },
+    {
+      "name": "08-reset-no-stale-cap",
+      "query": "Lập kế hoạch marketing sơ bộ",
+      "outcome": "PARTIAL",
+      "budget": null,
+      "supervisor": true,
+      "agents": [
+        "coordinator",
+        "strategy"
+      ],
+      "download": "artifacts/final-integration/repository-consolidation/R16-browser/downloads/08-reset-no-stale-cap-execution.json",
+      "trace_events": 14
+    },
+    {
+      "name": "09-poster",
+      "query": "Tạo poster minh họa cà phê",
+      "outcome": "COMPLETE",
+      "budget": null,
+      "supervisor": true,
+      "agents": [
+        "coordinator",
+        "creative"
+      ],
+      "download": "artifacts/final-integration/repository-consolidation/R16-browser/downloads/09-poster-execution.json",
+      "trace_events": 14
+    }
+  ],
+  "allocations": [
+    [
+      {
+        "item": "Thử nghiệm minh họa",
+        "amount_vnd": 4000000,
+        "basis": "ESTIMATE",
+        "necessity": "OPTIONAL"
+      }
+    ],
+    [
+      {
+        "item": "Thử nghiệm minh họa",
+        "amount_vnd": 1600000,
+        "basis": "ESTIMATE",
+        "necessity": "OPTIONAL"
+      }
+    ],
+    [
+      {
+        "item": "Thử nghiệm minh họa",
+        "amount_vnd": 0,
+        "basis": "ESTIMATE",
+        "necessity": "OPTIONAL"
+      }
+    ]
+  ],
+  "review_identities": [
+    "96af8fdcbb3c740969262d06297a820cc7ea39dbebda4f9770a675b39d000ecb",
+    "2e629e97f56a8f15471d571d2e2923d054dcbebd5f0c5b1e9aa76ba6b7101f9c",
+    "b5bd2e29b6cb0704096ab5432fec6757de2891bda52bd4a9036036c5656ddc26"
+  ],
+  "blocked_external_urls": [],
+  "mode": "Mock only",
+  "browser": "Chrome headless via CDP",
+  "manual_human_acceptance": false
+}

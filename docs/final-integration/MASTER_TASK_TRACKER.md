@@ -1,5 +1,15 @@
 # Master task tracker — 19 original tasks
 
+## Repository consolidation — current engineering status
+
+Starting checkpoint `560bb90`; runtime cleanup `d67f905`; final tested snapshot `7e443c8`. R00–R16 audits, conservative cleanup and verification are complete within documented scope. Confirmed changes: straightline provisional DIRECT finalization, actionable ambiguous-budget PARTIAL response, five unused imports removed, optional build dependencies/font portability and current documentation hierarchy. No Agent/prompt/contract/dataset/validator redesign, historical asset change or live API call.
+
+Exactly one settled-source canonical matrix passed: **984 tests + 4 subtests, 22/22 jobs, zero external network, protected assets unchanged**; 84 focused tests preceded it. Twelve distinct Supervisor OFFLINE_MOCK comparison runs passed fixture expectations, without semantic-quality claims. Actual Chrome Mock verified caption, 5M→2M→0 and new review IDs, independent review, ambiguous input, conversation reset, timeline, eight JSON downloads and one PNG download.
+
+Report rebuilt and inspected: **48 pages** using portable DejaVu fonts; existing eleven figures unchanged. Deck:16 slides, XML/ZIP valid, source-layout preview only; **OFFICE_RENDERING_PENDING**. Original C raw archive and genuine human re-evaluation remain unavailable/pending. No final-source live semantic acceptance is claimed for B01–B05; all existing scientific caveats remain.
+
+Current source verification, packaging and feature publication supersede older release snapshots below. See [consolidation summary](CONSOLIDATION_SUMMARY.md), [source verification](evidence-final/current-source-verification.json) and [new live proposal](FINAL_LIVE_VALIDATION_PROPOSAL.md). The proposal requires separate approval:19logical/25HTTP/6repairs/921600reservedtokens/USD0.512 maximum estimated token cost before fees. Do not resume old Phase6C or start official experiments automatically. Main integration, release/tag and human course acceptance remain **HUMAN_REQUIRED**.
+
 ## Final bugfix closure — current engineering status
 
 Starting checkpoint0ba602f. The historical Mock classifier ignored “0 đồng” and selected5M from history; the original failed trace remains unchanged. A Supervisor-only literal guard now binds the explicit current cap, preserves zero, retains the current cap only when none is supplied, and rejects ambiguous assignments without approving an old cap. agents.py and historical behavior remain unchanged. The production structured boundary is guarded for the same supported literal syntax. DIRECT provisional output now has PARTIAL status/outcome; actual failures remain FAILED.
