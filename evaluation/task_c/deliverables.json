@@ -36,12 +36,12 @@
     "evaluation/task_c/gemini-v1/ai-review/README.md": "e24f9852d3a2189807807c0a4ebf580a30a2211ce93af8a1732a7dde5b79cd34",
     "evaluation/task_c/gemini-v1/ai-review/scores.md": "19520102d9ac249665bd8cd054fad346428d6594464d66bff4e6a1b2bf7d6bc9",
     "scripts/build_task_c_form.py": "38422f7b792e15487ecf303484fb884a6b2755013d6d00cb2e126ccce553d00b",
-    "scripts/task_c_form.html": "f01db33c3916b44d5463f4edb47bfda0ed63762bb0cdde5f11d5399e61641f64",
+    "scripts/task_c_form.html": "b1a339aea4cd1b471646f6f7a993d9a4212ffbdd369a3f1bbdd55a06e447476b",
     "evaluation/task_c/gemini-v1/review/cham-diem.html": "ab28b270e62e85ccdef874c9e89e4d64d4c807bb6ec4a1d0d55b8a6d1f7c1997",
     "evaluation/task_c/gemini-v1/ai-review/ai-matched.csv": "031a666a620280f08c341239bd640687a1f3732d854b5ec63a8aff860d1d4a42",
     "evaluation/task_c/supervisor-v2/candidate.json": "d7c1b4b178eaa013836709c28c439dc98607cffc5cb6218b82b672753a14d307",
     "evaluation/task_c/supervisor-v2/cham-diem.html": "6d0eb635d11bc3d53743d5ae8a54e44c1bb22d3cbe04fdf0f30411e97e3a0064",
-    "evaluation/task_c/supervisor-v2/README.md": "a7180f642c28823947068679ccf50836fbe96c7206c892d27729df99df1f02a1",
+    "evaluation/task_c/supervisor-v2/README.md": "e6bbb3b375f2269c88cf16800a0939864c0b03a6f456967525e162d8a640a7e6",
     "evaluation/task_c/supervisor-v2/results/comparison.csv": "8ae052508fd0e99823e007d8a0fa320cdfd0426bb0eb43ada8a3130a1707ea9e",
     "evaluation/task_c/supervisor-v2/results/metrics.json": "7a49ea6f222697c965f0c9478e8559956ced880c2527cb33a07be9c60db49ea8",
     "docs/report/C05_SOURCE_CHECK.md": "bf2f46afb303e7fe098ebac426347f71bd529c6d3963f10c19d412f274c4eebb",
@@ -50,7 +50,8 @@
     "scripts/task_c_pilot_summary.py": "85db022216a2e94b4e5846c4e8704860b5f698308052d4264e09d9647eb537ee",
     "scripts/task_c_review_server.py": "1d37f2029af18e357b8f76999ca7c04f4157b01bb87e99cc2e4acb317ce64125",
     "scripts/task_c_supervisor_plan.py": "f89b87b414dd55ea305c81e997a46acf5327da32ef32b6a635ad6c2678726849",
-    "scripts/task_c_verify_history.py": "05e547ff1df2f2a2e9f610d53f8acb9643bbe5250fbb415da04e938842c8b30e"
+    "scripts/task_c_verify_history.py": "05e547ff1df2f2a2e9f610d53f8acb9643bbe5250fbb415da04e938842c8b30e",
+    "evaluation/task_c/supervisor-v2/cham-trac-nghiem.html": "8b283629cdeb66dcbe431118ed0e7b274722b3306f9af078f09cd18e630495d7"
   },
   "supervisor_runtime": "9061450e5fe3397baa0e19701ee8bf37d01790cf"
 }

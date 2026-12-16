@@ -4,14 +4,20 @@ Ngày 16/12/2026, cả 18 lượt dùng giao diện điều phối `supervisor-v
 
 ## Chấm C03
 
-Tải [phiếu HTML](cham-diem.html) về máy và mở bằng trình duyệt. Người chấm A và B dùng máy hoặc hồ sơ trình duyệt riêng. Chọn vai trò, nhập họ tên, chọn điểm cho 11 tiêu chí và ghi lý do. Dùng N/A cho tiêu chí không áp dụng. Khi đã chấm đủ, chọn **Tổng hợp và xuất** rồi **Tải phiếu JSONL**. Nút **Sao lưu** lưu bản nháp để chuyển máy. Không đọc bảng kết quả theo cấu hình trước khi hoàn thành phiếu.
+**[Tải phiếu trắc nghiệm tiếng Việt](cham-trac-nghiem.html)** và mở bằng trình duyệt. Bản này lưu riêng với [phiếu điểm cũ](cham-diem.html). Trên máy chủ cục bộ, mở lại trang hoặc nhấn Ctrl+F5 để dùng trắc nghiệm.
+
+Chọn một nhận định cho mỗi câu hỏi. Mỗi lựa chọn ghi điểm và chuyển sang tiêu chí chưa chấm tiếp theo. Có hai lý do cho N/A, gồm không áp dụng và thiếu dữ kiện. Cả hai đều để trống điểm. Bấm số tiêu chí để đổi lựa chọn. Mở **Nhận xét từ lựa chọn** để xem các câu đã chọn. Có thể ghi thêm ví dụ hoặc trích dẫn nếu muốn.
+
+Tệp **Sao lưu** của bản trắc nghiệm có đuôi `-backup-quiz.json`. Khi chấm xong, tải `reviewer-A-quiz.jsonl` hoặc `reviewer-B-quiz.jsonl` để tổng hợp. Các nhận xét do biểu mẫu ghép từ lựa chọn của người chấm, phần viết thêm là tùy chọn. Giữ hai phiếu ở máy riêng và không đưa tệp có tên người chấm lên kho công khai.
+
+Người chấm A và B dùng máy hoặc hồ sơ trình duyệt riêng. Chọn vai trò và nhập họ tên. Sau khi hoàn thành cả 18 phản hồi, chọn **Tổng hợp và xuất** rồi **Tải phiếu JSONL**. Không đọc bảng kết quả theo cấu hình trước khi hoàn thành phiếu.
 
 Trên máy thực nghiệm có thể dùng `python -X utf8 scripts/task_c_review_server.py` rồi mở http://127.0.0.1:8311/. Phiếu web và tệp HTML lưu tiến độ ở hai nơi khác nhau. Dùng **Mở bản lưu** khi chuyển giữa hai nơi.
 
 Sau khi tải phiếu, dùng các lệnh sau từ thư mục gốc với đường dẫn thực của người chấm. Bảng ánh xạ riêng trong artifacts chỉ có trên máy thực nghiệm. Khi mới có một người chấm, bỏ đường dẫn thứ hai để tính các điểm hiện có, giữ mức đồng thuận trống.
 
 ```powershell
-python -X utf8 scripts/task_c_human_summary.py reviewer-A.jsonl reviewer-B.jsonl --output artifacts/c03-summary.json
+python -X utf8 scripts/task_c_human_summary.py reviewer-A-quiz.jsonl reviewer-B-quiz.jsonl --output artifacts/c03-summary.json
 ```
 
 ## C01 · Kế hoạch so sánh

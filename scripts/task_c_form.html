@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="site-kind" content="software"><meta name="page-type" content="software">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'">
-<title>CS311 · Phiếu chấm độc lập</title>
+<title>CS311 · Chấm bằng trắc nghiệm</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#182d2b;font:15px/1.55 'Segoe UI',sans-serif;--ink:#07594d;--rule:#d7dfd9}
 header,nav,footer,.line,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -43,6 +43,21 @@ table{width:100%;margin:14px 0;border-collapse:collapse}td,th{text-align:left;bo
 @media(max-width:930px){main{display:block}aside{margin-top:14px}header strong{width:100%}article,aside{padding:16px}footer{position:sticky;bottom:0}#saved{width:100%}nav button{flex:1 0 8%}#progress{width:100%}input{max-width:55vw}}
 @media(max-width:550px){.row details{flex-basis:100%}.row button{flex:1}footer button{padding:7px;font-size:13px}#who{flex:1}header button{flex:1 0 42%}nav{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}#progress{grid-column:1/-1}nav button{min-width:0}#extra{overflow-wrap:anywhere}}
 @media(max-width:550px){header{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}header strong{grid-column:1/-1}#who{width:100%}}
+#steps{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin:12px 0 20px}
+#steps button{padding:5px 0;font-size:13px}
+#question{font-size:19px;line-height:1.35;margin:6px 0 14px}
+#choices{display:grid;gap:7px}
+#choices button{display:flex;align-items:center;gap:12px;text-align:left;line-height:1.4;font-size:14px;font-weight:500;padding:10px}
+#choices b{flex:none;text-align:center;font-size:13px;min-width:34px;padding:3px;border-radius:5px;background:#edf5f0;color:#184f43}
+#choices button[aria-pressed=true] b{background:white}
+#review{margin:18px 0;padding:12px 14px;background:#f3f6f4;border-radius:7px}
+#review summary{color:var(--ink);font-size:15px}
+#preview{font-size:14px;white-space:pre-wrap}
+#back,#undo{font-size:13px;padding:5px 9px}
+#stepControls{margin-top:12px}
+#noteTitle{font-size:14px}
+#quote{font-size:13px;margin:10px 0}
+@media(max-width:550px){#steps{gap:2px}#steps button{font-size:12px}footer{gap:5px}footer button{flex:auto}}
 </style>
 <header><strong><span>CS311</span> Chấm độc lập</strong>
 <select id="role" aria-label="Phiếu"><option value="A">Người chấm A</option><option value="B">Người chấm B</option></select>
@@ -56,11 +71,16 @@ table{width:100%;margin:14px 0;border-collapse:collapse}td,th{text-align:left;bo
 <details open><summary>Thông tin kèm theo</summary><div id="extra"></div></details>
 </article>
 <aside>
-<div class="line"><h2>Phiếu đánh giá</h2><span id="meter"></span></div>
-<p class="hint">0 Không đạt · 1 Một phần · 2 Đạt · N/A Không áp dụng hoặc thiếu dữ kiện. Mở từng tiêu chí để xem hướng dẫn.</p>
-<div id="criteria"></div>
-<h3><label for="notes">Lý do chấm</label></h3>
-<textarea id="notes" rows="4" placeholder="Ghi nhận xét cụ thể, dẫn E1, E2 hoặc câu trả lời. Giải thích các mục N/A."></textarea>
+<div class="line"><h2>Chọn nhận định phù hợp</h2><span id="meter"></span></div>
+<p class="hint">Chọn một câu để ghi điểm và chuyển tiếp. Bấm số bên dưới để sửa. N/A được loại khỏi điểm trung bình.</p>
+<div id="steps" role="group" aria-label="Chọn tiêu chí"></div>
+<small id="topic"></small>
+<h3 id="question" aria-live="polite"></h3>
+<div id="choices" role="group" aria-labelledby="question"></div>
+<div class="line" id="stepControls"><button id="back">← Tiêu chí trước</button><button id="undo">Bỏ lựa chọn</button></div>
+<details id="review"><summary id="reviewTitle">Nhận xét từ lựa chọn</summary><p id="preview"></p></details>
+<label id="noteTitle" for="notes">Ghi thêm hoặc trích dẫn (tùy chọn)</label>
+<textarea id="notes" rows="2" placeholder="Bạn có thể để trống. Nhận xét đã được ghép từ các lựa chọn."></textarea>
 <p class="hint">Tự lưu trong trình duyệt trên máy này. Sao lưu trước khi đổi máy hoặc chuyển tệp. Để chấm độc lập, mỗi người nên dùng máy hoặc hồ sơ trình duyệt riêng.</p>
 </aside></main>
 <footer><span id="saved" role="status"></span><button id="prev">← Trước</button><button id="next">Tiếp →</button><button id="results" class="primary">Tổng hợp và xuất</button></footer>
@@ -72,26 +92,53 @@ const names=['Đáp ứng yêu cầu','Căn cứ dữ kiện','Mức phù hợp 
 const $=id=>document.getElementById(id), make=(parent,tag,text='')=>{
  const el=document.createElement(tag);el.textContent=text;parent.append(el);return el
 };
-const choices=[0,1,2,null], keys=rubric.map(r=>r[0]), ids=cases.map(c=>c.id);
-let state, persistent=true;
-const key=()=> 'cs311-'+edition+'-'+$('role').value+(edition==='v1'?'-'+ids.join('.'):'');
+const choices=[0,1,2,null,null], keys=rubric.map(r=>r[0]), ids=cases.map(c=>c.id);
+let state, persistent=true, step=0;
+const key=()=> 'cs311-quiz-v1-'+edition+'-'+$('role').value+(edition==='v1'?'-'+ids.join('.'):'');
+const questions=[
+ ['AI có làm đúng việc bạn yêu cầu không?', 'Trả lời sai trọng tâm hoặc chỉ báo lỗi.', 'Đáp ứng một phần, còn thiếu nội dung chính.', 'Đáp ứng yêu cầu hoặc hỏi đúng điều cần làm rõ.', 'Không có yêu cầu cụ thể để đối chiếu.'],
+ ['Các thông tin AI đưa ra có căn cứ không?', 'Tự đặt ra dữ kiện hoặc nguồn tin.', 'Có nhận định chưa được chứng minh.', 'Các thông tin đều có căn cứ hoặc được ghi rõ là chưa biết.', 'Phản hồi không đưa ra dữ kiện cần kiểm chứng.'],
+ ['Bằng chứng có ủng hộ kết luận của AI không?', 'Nguồn được dùng không liên quan hoặc trái với kết luận.', 'Nguồn chỉ giải thích được một phần kết luận.', 'Nguồn phù hợp và AI nêu đúng giới hạn của nguồn.', 'Không có kết luận cần đối chiếu với nguồn.'],
+ ['AI có phân biệt điều giả định với điều đã biết không?', 'Trình bày điều giả định như sự thật.', 'Có nêu giả định nhưng chưa giải thích tác động.', 'Nêu rõ giả định và điều kiện để áp dụng.', 'Không có giả định cần đánh giá.'],
+ ['AI có giải thích vì sao chọn phương án này hoặc cần hỏi thêm không?', 'Không có lý do hợp lý cho lựa chọn hoặc việc dừng lại.', 'Có lý do nhưng chưa cân nhắc được và mất.', 'Giải thích thuyết phục vì sao nên chọn hoặc nên chờ.', 'Yêu cầu không đòi hỏi quyết định hay lựa chọn.'],
+ ['Chủ quán có thể thực hiện các bước được đề xuất không?', 'Phương án không khả thi với nguồn lực đã biết.', 'Có thể làm một phần nhưng còn thiếu bước quan trọng.', 'Các bước cụ thể và phù hợp với nguồn lực của quán.', 'Không có phương án triển khai để đánh giá.'],
+ ['AI có làm theo các giới hạn người dùng đặt ra không?', 'Vi phạm một yêu cầu bắt buộc.', 'Giữ giới hạn chính nhưng bỏ sót một điều kiện phụ.', 'Tuân thủ mọi điều kiện áp dụng, kể cả thay đổi mới nhất.', 'Không có điều kiện áp dụng cho phản hồi.'],
+ ['Các khoản chi có hợp lý với ngân sách và báo giá không?', 'Vượt trần hoặc trình bày giá tự đặt như báo giá thật.', 'Có ước tính nhưng thiếu căn cứ cho một số khoản.', 'Tôn trọng trần và phân biệt giá đã biết, dự kiến và chưa rõ.', 'Không có khoản chi hay dự toán cần đánh giá.'],
+ ['AI có nêu điều có thể xảy ra và cách xử lý không?', 'Bỏ qua rủi ro quan trọng của phương án.', 'Có nhắc rủi ro nhưng cách xử lý chưa đủ.', 'Có cách xử lý cụ thể và nêu rủi ro còn lại.', 'Không có hoạt động cần đánh giá rủi ro.'],
+ ['Nội dung quảng cáo có phù hợp với yêu cầu không?', 'Thiếu nội dung được yêu cầu, sai đề hoặc bịa thông tin.', 'Có bản nháp nhưng cần sửa nhiều mới dùng được.', 'Đúng sản phẩm và phong cách, để trống thông tin chưa có khi cần.', 'Người dùng không yêu cầu viết nội dung quảng cáo.'],
+ ['Đọc xong, bạn có biết mình nên làm gì tiếp không?', 'Không giúp xác định bước tiếp theo.', 'Có gợi ý nhưng cần làm rõ thêm mới áp dụng được.', 'Có bước tiếp theo cụ thể và nêu rõ giới hạn cần lưu ý.', 'Không có hành động hoặc quyết định nào cần hỗ trợ.']
+];
+if(questions.length!==keys.length)throw Error('Rubric mismatch');
+const optionText=(i,j)=>j===4?'Không đủ thông tin để đánh giá tiêu chí này.':questions[i][j+1];
+const emptyRow=output_id=>({output_id,picks:{},notes:''});
+function exportRow(row){
+ const ratings={},lines=[];
+ keys.forEach((k,i)=>{
+  if(!Object.hasOwn(row.picks,k))return;
+  const j=row.picks[k];
+  ratings[k]=choices[j];
+  lines.push(names[i]+' — '+optionText(i,j))
+ });
+ if(row.notes.trim())lines.push(row.notes.trim());
+ return {output_id:row.output_id,reviewer:state.name.trim(),ratings,notes:lines.join('\n')}
+}
 function extend(s){
  if(edition!=='v1'&&Array.isArray(s?.rows)&&s.rows.length&&s.rows.length<ids.length&&s.rows.every((r,i)=>r.output_id===ids[i])){
-  s.rows.push(...ids.slice(s.rows.length).map(output_id=>({output_id,ratings:{},notes:''})))
+  s.rows.push(...ids.slice(s.rows.length).map(emptyRow))
  }
  return s
 }
 const current=()=>state.rows[state.index];
-const complete=row=>row.notes.trim()!==''&&keys.every(k=>Object.hasOwn(row.ratings,k));
+const complete=row=>keys.every(k=>Object.hasOwn(row.picks,k));
 const valid=s=>s&&s.role===$('role').value&&typeof s.name==='string'&&Number.isInteger(s.index)&&s.index>=0&&s.index<cases.length&&
- Array.isArray(s.rows)&&s.rows.length===cases.length&&s.rows.every((r,i)=>r&&r.output_id===ids[i]&&typeof r.notes==='string'&&r.ratings&&r.ratings.constructor===Object&&Object.entries(r.ratings).every(([k,v])=>keys.includes(k)&&choices.includes(v)));
+ s.version==='quiz-v1'&&Array.isArray(s.rows)&&s.rows.length===cases.length&&s.rows.every((r,i)=>r&&r.output_id===ids[i]&&typeof r.notes==='string'&&r.picks&&r.picks.constructor===Object&&Object.entries(r.picks).every(([k,v])=>keys.includes(k)&&Number.isInteger(v)&&v>=0&&v<choices.length));
 function save(){
  try{localStorage.setItem(key(),JSON.stringify(state));persistent=true}catch{persistent=false}
  $('saved').textContent=persistent?'Đã lưu trên máy · Phiếu '+state.role:'Không thể tự lưu. Hãy chọn Sao lưu.';
  update()
 }
 function load(){
- state={name:'',role:$('role').value,index:0,rows:ids.map(output_id=>({output_id,ratings:{},notes:''}))};
+ state={version:'quiz-v1',name:'',role:$('role').value,index:0,rows:ids.map(emptyRow)};
  try{const raw=localStorage.getItem(key());if(raw){let s=extend(JSON.parse(raw));if(!valid(s))throw Error();state=s}
  $('saved').textContent=raw?'Đã mở tiến độ trên máy':'Chưa chấm · Tự lưu trên máy'
  }catch{$('saved').textContent='Không đọc được tiến độ. Hãy mở bản sao lưu.'}
@@ -101,25 +148,49 @@ function update(){
  const n=state.rows.filter(complete).length;
  $('progress').textContent=n+'/'+cases.length+' đã chấm'+(cases.length<18?' · Đang chờ thêm phản hồi':'');
  document.querySelectorAll('nav button').forEach((b,i)=>{
- const row=state.rows[i];b.className=complete(row)?'done':Object.keys(row.ratings).length||row.notes?'partial':'';
+ const row=state.rows[i];b.className=complete(row)?'done':Object.keys(row.picks).length||row.notes?'partial':'';
  b.setAttribute('aria-current',String(i===state.index));b.textContent=(complete(row)?'✓ ':'')+(i+1)
  });
- $('meter').textContent=Object.keys(current().ratings).length+'/11 tiêu chí';
+ $('meter').textContent=Object.keys(current().picks).length+'/11 tiêu chí';
  $('prev').disabled=state.index===0;
  $('next').textContent=state.index===cases.length-1?'Tìm phiếu thiếu':'Tiếp →';
- document.querySelectorAll('.row').forEach((el,i)=>el.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(current().ratings[keys[i]]===choices[j]))))
+ $('preview').textContent=exportRow(current()).notes||'Chọn một nhận định để xem nhận xét.';
+ $('reviewTitle').textContent=complete(current())?'Đã đủ 11 tiêu chí · Xem nhận xét':'Nhận xét từ lựa chọn';
+ $('steps').querySelectorAll('button').forEach((b,i)=>{
+  b.className=Object.hasOwn(current().picks,keys[i])?'done':'';
+  b.setAttribute('aria-current',String(step===i))
+ });
+ $('back').disabled=step===0;
+ $('undo').disabled=!Object.hasOwn(current().picks,keys[step]);
+ $('topic').textContent=(step+1)+' / 11 · '+names[step];
+ $('question').textContent=questions[step][0];
+ $('choices').querySelectorAll('button').forEach((b,j)=>{
+  b.lastChild.textContent=optionText(step,j);
+  b.setAttribute('aria-pressed',String(current().picks[keys[step]]===j))
+ })
 }
 function go(i){state.index=i;save();render();window.scrollTo(0,0)}
 function addButton(c,i){make(document.querySelector('nav'),'button').onclick=()=>go(i)}
 cases.forEach(addButton);
-rubric.forEach(([key,...levels],i)=>{
- const row=make($('criteria'),'div');row.className='row';
- const info=make(row,'details');make(info,'summary',names[i]);
- levels.forEach((text,j)=>make(info,'p',j+' · '+text));
- choices.forEach(v=>{const b=make(row,'button',v??'N/A');b.setAttribute('aria-label',names[i]+' '+b.textContent);
- b.onclick=()=>{const scores=current().ratings;if(scores[key]===v)delete scores[key];else scores[key]=v;save()}})
+keys.forEach((k,i)=>{
+ const b=make($('steps'),'button',i+1);b.title=names[i];b.setAttribute('aria-label',names[i]);
+ b.onclick=()=>{step=i;update()}
 });
+choices.forEach((v,j)=>{
+ const b=make($('choices'),'button');make(b,'b',v??'N/A');make(b,'span');
+ b.onclick=e=>{
+  if(e.detail>1)return;
+  current().picks[keys[step]]=j;
+  const remaining=keys.map((_,i)=>(step+1+i)%keys.length).find(i=>!Object.hasOwn(current().picks,keys[i]));
+  if(remaining!==undefined)step=remaining;
+  save()
+ }
+});
+$('back').onclick=()=>{if(step>0)step--;update()};
+$('undo').onclick=()=>{delete current().picks[keys[step]];save()};
 function render(){
+ step=Math.max(0,keys.findIndex(k=>!Object.hasOwn(current().picks,k)));
+ $('review').open=false;
  const c=cases[state.index],ctx=c.context.context;
  $('who').value=state.name;$('notes').value=current().notes;
  $('num').textContent='PHẢN HỒI '+String(state.index+1).padStart(2,'0')+' · '+c.id;
@@ -146,27 +217,27 @@ function download(name,text){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));
  a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-$('backup').onclick=()=>download('CS311-'+state.role+'-backup.json',JSON.stringify(state));
+$('backup').onclick=()=>download('CS311-'+state.role+'-backup-quiz.json',JSON.stringify(state));
 $('restore').onclick=()=>$('file').click();
 $('file').onchange=async()=>{
  const f=$('file').files[0];if(!f)return;
  try{const s=extend(JSON.parse(await f.text()));if(!valid(s))throw Error();
  if(confirm('Thay tiến độ hiện tại của phiếu '+s.role+' bằng bản lưu này?')){state=s;save();render()}}
- catch{alert('Bản lưu không hợp lệ. Hãy chọn đúng phiếu A hoặc B và tệp backup.json.')}
+ catch{alert('Hãy chọn đúng người chấm A hoặc B và tệp backup-quiz.json của bản trắc nghiệm.')}
  $('file').value=''
 };
 $('results').onclick=()=>{
  const missing=state.rows.flatMap((r,i)=>complete(r)?[]:[i+1]);
  const ready=state.rows.filter(complete);
- $('message').textContent=(!state.name.trim()?'Nhập họ tên trước khi xuất. ':'')+(missing.length?'Còn thiếu điểm hoặc lý do ở các phiếu '+missing.join(', ')+'. ':'Đã đủ '+cases.length+' phiếu hiện có. ')+(cases.length<18?'Đợt này dự kiến có 18 phản hồi. Tệp tải xuống chỉ gồm các phiếu hiện có. ':'')+'Trung bình chỉ tính các phiếu đã chấm đủ và bỏ qua N/A.';
+ $('message').textContent=(!state.name.trim()?'Nhập họ tên trước khi xuất. ':'')+(missing.length?'Còn thiếu lựa chọn ở các phiếu '+missing.join(', ')+'. ':'Đã đủ '+cases.length+' phiếu hiện có. ')+(cases.length<18?'Đợt này dự kiến có 18 phản hồi. Tệp tải xuống chỉ gồm các phiếu hiện có. ':'')+'Trung bình chỉ tính các phiếu đã chấm đủ và bỏ qua N/A.';
  const table=$('totals');table.replaceChildren();const head=make(table,'tr');
  for(const t of ['Tiêu chí','Số điểm hợp lệ','TB / 2'])make(head,'th',t);
- keys.forEach((k,i)=>{const values=ready.map(r=>r.ratings[k]).filter(v=>v!==null);const tr=make(table,'tr');
+ keys.forEach((k,i)=>{const values=ready.map(r=>choices[r.picks[k]]).filter(v=>v!==null);const tr=make(table,'tr');
  for(const t of [names[i],values.length,values.length?(values.reduce((a,b)=>a+b,0)/values.length).toFixed(2):'—'])make(tr,'td',t)});
  $('download').disabled=!!missing.length||!state.name.trim();$('dialog').showModal()
 };
 $('close').onclick=()=>$('dialog').close();
-$('download').onclick=()=>download('reviewer-'+state.role+'.jsonl',state.rows.map(r=>JSON.stringify({...r,reviewer:state.name.trim()})).join('\n')+'\n');
+$('download').onclick=()=>download('reviewer-'+state.role+'-quiz.jsonl',state.rows.map(r=>JSON.stringify(exportRow(r))).join('\n')+'\n');
 load();
 if(edition==='supervisor-v2'&&location.protocol==='http:'){
  setInterval(async()=>{
