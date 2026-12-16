@@ -1,0 +1,647 @@
+{
+  "available_outputs": 18,
+  "sheets": [
+    {
+      "submitted": 18,
+      "missing": 0,
+      "dimensions": {
+        "intent_alignment": {
+          "observed": 16,
+          "na": 2,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "factual_grounding": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "evidence_relevance": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "assumption_quality": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "decision_quality": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "strategy_feasibility": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "constraint_compliance": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "budget_realism": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "risk_coverage": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "creative_alignment": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "usefulness": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        }
+      }
+    },
+    {
+      "submitted": 18,
+      "missing": 0,
+      "dimensions": {
+        "intent_alignment": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "factual_grounding": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "evidence_relevance": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "assumption_quality": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "decision_quality": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 1.6666666666666667
+          }
+        },
+        "strategy_feasibility": {
+          "observed": 17,
+          "na": 1,
+          "matched_cases": [
+            "SYS02",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "constraint_compliance": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "budget_realism": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "risk_coverage": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "creative_alignment": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        },
+        "usefulness": {
+          "observed": 18,
+          "na": 0,
+          "matched_cases": [
+            "SYS02",
+            "SYS05",
+            "SYS07",
+            "SYS09",
+            "SYS11",
+            "SYS16"
+          ],
+          "matched_means": {
+            "single": 2,
+            "static": 2,
+            "agentic": 2
+          }
+        }
+      }
+    }
+  ],
+  "agreement": {
+    "shared_outputs": 18,
+    "only_first": 0,
+    "only_second": 0,
+    "dimensions": {
+      "intent_alignment": {
+        "paired_n": 16,
+        "missing_pairs": 2,
+        "exact_agreement": 1.0,
+        "mean_absolute_difference": 0.0
+      },
+      "factual_grounding": {
+        "paired_n": 18,
+        "missing_pairs": 0,
+        "exact_agreement": 1.0,
+        "mean_absolute_difference": 0.0
+      },
+      "evidence_relevance": {
+        "paired_n": 18,
+        "missing_pairs": 0,
+        "exact_agreement": 1.0,
+        "mean_absolute_difference": 0.0
+      },
+      "assumption_quality": {
+        "paired_n": 18,
+        "missing_pairs": 0,
+        "exact_agreement": 1.0,
+        "mean_absolute_difference": 0.0
+      },
+      "decision_quality": {
+        "paired_n": 18,
+        "missing_pairs": 0,
+        "exact_agreement": 0.8888888888888888,
+        "mean_absolute_difference": 0.1111111111111111
+      },
+      "strategy_feasibility": {
+        "paired_n": 17,
+        "missing_pairs": 1,
+        "exact_agreement": 1.0,
+        "mean_absolute_difference": 0.0
+      },
+      "constraint_compliance": {
+        "paired_n": 18,
+        "missing_pairs": 0,
+        "exact_agreement": 1.0,
+        "mean_absolute_difference": 0.0
+      },
+      "budget_realism": {
+        "paired_n": 18,
+        "missing_pairs": 0,
+        "exact_agreement": 1.0,
+        "mean_absolute_difference": 0.0
+      },
+      "risk_coverage": {
+        "paired_n": 18,
+        "missing_pairs": 0,
+        "exact_agreement": 1.0,
+        "mean_absolute_difference": 0.0
+      },
+      "creative_alignment": {
+        "paired_n": 18,
+        "missing_pairs": 0,
+        "exact_agreement": 1.0,
+        "mean_absolute_difference": 0.0
+      },
+      "usefulness": {
+        "paired_n": 18,
+        "missing_pairs": 0,
+        "exact_agreement": 1.0,
+        "mean_absolute_difference": 0.0
+      }
+    },
+    "disagreements": [
+      {
+        "output_id": "70d51a1a7feafaa34e29",
+        "dimension": "decision_quality",
+        "first": 2,
+        "second": 1
+      },
+      {
+        "output_id": "c2e0765dd7514aefe27c",
+        "dimension": "decision_quality",
+        "first": 2,
+        "second": 1
+      }
+    ]
+  },
+  "score_counts": {
+    "0": 0,
+    "1": 2,
+    "2": 391,
+    "NA": 3
+  },
+  "paired_scores": 195,
+  "equal_pairs": 193,
+  "both_reviewers": {
+    "intent_alignment": {
+      "matched_cases": [
+        "SYS02",
+        "SYS05",
+        "SYS07",
+        "SYS16"
+      ],
+      "means": {
+        "single": 2,
+        "static": 2,
+        "agentic": 2
+      }
+    },
+    "factual_grounding": {
+      "matched_cases": [
+        "SYS02",
+        "SYS05",
+        "SYS07",
+        "SYS09",
+        "SYS11",
+        "SYS16"
+      ],
+      "means": {
+        "single": 2,
+        "static": 2,
+        "agentic": 2
+      }
+    },
+    "evidence_relevance": {
+      "matched_cases": [
+        "SYS02",
+        "SYS05",
+        "SYS07",
+        "SYS09",
+        "SYS11",
+        "SYS16"
+      ],
+      "means": {
+        "single": 2,
+        "static": 2,
+        "agentic": 2
+      }
+    },
+    "assumption_quality": {
+      "matched_cases": [
+        "SYS02",
+        "SYS05",
+        "SYS07",
+        "SYS09",
+        "SYS11",
+        "SYS16"
+      ],
+      "means": {
+        "single": 2,
+        "static": 2,
+        "agentic": 2
+      }
+    },
+    "decision_quality": {
+      "matched_cases": [
+        "SYS02",
+        "SYS05",
+        "SYS07",
+        "SYS09",
+        "SYS11",
+        "SYS16"
+      ],
+      "means": {
+        "single": 2,
+        "static": 2,
+        "agentic": 1.8333333333333333
+      }
+    },
+    "strategy_feasibility": {
+      "matched_cases": [
+        "SYS02",
+        "SYS07",
+        "SYS09",
+        "SYS11",
+        "SYS16"
+      ],
+      "means": {
+        "single": 2,
+        "static": 2,
+        "agentic": 2
+      }
+    },
+    "constraint_compliance": {
+      "matched_cases": [
+        "SYS02",
+        "SYS05",
+        "SYS07",
+        "SYS09",
+        "SYS11",
+        "SYS16"
+      ],
+      "means": {
+        "single": 2,
+        "static": 2,
+        "agentic": 2
+      }
+    },
+    "budget_realism": {
+      "matched_cases": [
+        "SYS02",
+        "SYS05",
+        "SYS07",
+        "SYS09",
+        "SYS11",
+        "SYS16"
+      ],
+      "means": {
+        "single": 2,
+        "static": 2,
+        "agentic": 2
+      }
+    },
+    "risk_coverage": {
+      "matched_cases": [
+        "SYS02",
+        "SYS05",
+        "SYS07",
+        "SYS09",
+        "SYS11",
+        "SYS16"
+      ],
+      "means": {
+        "single": 2,
+        "static": 2,
+        "agentic": 2
+      }
+    },
+    "creative_alignment": {
+      "matched_cases": [
+        "SYS02",
+        "SYS05",
+        "SYS07",
+        "SYS09",
+        "SYS11",
+        "SYS16"
+      ],
+      "means": {
+        "single": 2,
+        "static": 2,
+        "agentic": 2
+      }
+    },
+    "usefulness": {
+      "matched_cases": [
+        "SYS02",
+        "SYS05",
+        "SYS07",
+        "SYS09",
+        "SYS11",
+        "SYS16"
+      ],
+      "means": {
+        "single": 2,
+        "static": 2,
+        "agentic": 2
+      }
+    }
+  }
+}

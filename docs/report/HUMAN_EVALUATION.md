@@ -23,4 +23,4 @@ Không áp dụng/không đủ dữ kiện: null kèm lý do, không gán 0. M�
 
 Tập giao nhau của hai reviewer: ít nhất 25% units, phân tầng case/configuration. Tính tỷ lệ điểm bằng nhau và trung bình |A-B| trên từng dimension; báo n, missing và disagreements. Không giải quyết bất đồng bằng cách xóa điểm thấp. Bản hòa giải giữ rationale và cả hai điểm ban đầu.
 
-Trạng thái hiện tại: chưa có output live chính thức hoặc human ratings. Không có semantic score được tạo trong task C này.
+Ngày 16/12/2026, hai thành viên đã chấm riêng 18 phản hồi Supervisor v2. Xem [kết quả tổng hợp](../../evaluation/task_c/supervisor-v2/results/human-summary.json) và mục 6.10 của báo cáo. Ba phản hồi chỉ báo lỗi vẫn nhận điểm tối đa, nên chưa thể dùng điểm này để xếp hạng.
