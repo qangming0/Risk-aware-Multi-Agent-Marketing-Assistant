@@ -59,7 +59,7 @@ Nhật ký Static cho thấy Strategy chờ Cost, trong khi quy tắc kiểm tra
 
 Trên Windows với Streamlit 1.67.0, 721 kiểm thử đạt, bao gồm hai kiểm thử kết nối Gemini bằng phản hồi giả lập. Bộ kiểm tra không ghi nhận kết nối mạng ngoài và xác nhận các tài sản đóng băng khớp với bản gốc.
 
-## 6.6. So sánh trên Gemini 3.1 Flash-Lite
+## 6.6. Đợt Gemini đầu tiên với role-decision-v1
 
 **Bảng 6.3. Số yêu cầu, trạng thái trả lời và mức sử dụng tài nguyên.**
 
@@ -96,7 +96,7 @@ Agentic dùng ít token hơn Single trong năm ca nhưng lại có tổng cao h�
 
 Hệ thống dừng ở lượt đầu nên chưa quan sát được chi phí trả lời sau khi người dùng bổ sung dữ liệu. Vì vậy, bảng này chỉ phản ánh lượng token đến lần phản hồi đầu tiên.
 
-## 6.8. Đánh giá bổ sung bằng AI
+## 6.8. Điểm AI của đợt đầu
 
 Codex chấm một lần trên 18 phản hồi theo 11 tiêu chí, thang 0 đến 2. AI đã tham gia triển khai và biết kết quả chạy. Đây là phân tích thăm dò, có thể chịu ảnh hưởng từ thông tin đã biết. Trong 198 ô, 131 ô có điểm. Nhóm loại khỏi trung bình 67 ô thiếu căn cứ hoặc không áp dụng.
 
@@ -110,6 +110,25 @@ Codex chấm một lần trên 18 phản hồi theo 11 tiêu chí, thang 0 đế
 
 Trong 11 lượt WAITING, chỉ 9 lượt có câu hỏi. Ở SYS16, cả Static và Agentic trả lời “Không có.” khi người dùng giảm ngân sách xuống 2 triệu đồng. Hai phản hồi này nhận 0 điểm hữu ích. Ngược lại, câu hỏi về thời hạn ở SYS09 giúp xác định cách chia ngân sách. Chỉ SYS07 và SYS09 có đủ điểm căn cứ dữ kiện cho cả ba cấu hình. Hai ca này chưa đủ để xếp hạng.
 
-## 6.9. Trả lời câu hỏi nghiên cứu
+## 6.9. Đợt Supervisor v2 trên cùng sáu tình huống
 
-RQ1 còn mở vì chưa có điểm chấm độc lập. Với RQ2, việc tắt từng cơ chế đã thay đổi kết quả trong các tình huống mô phỏng. Sửa một phản hồi sai cấu trúc vẫn chưa kiểm chứng được toàn bộ vòng sửa chéo giữa các vai trò. Với RQ3, nhóm đo được tài nguyên sử dụng ở lượt đầu. Chưa thể kết luận cấu hình nào cho chất lượng tốt hơn trên mỗi token.
+**Bảng 6.6. Tài nguyên và mức hoàn tất của đợt Supervisor v2.**
+
+| Cấu hình | Chạy xong | Yêu cầu | Lần sửa | Token | HTTP (giây) |
+|---|---|---|---|---|---|
+| Single | 6/6 | 24 | 3 | 45.360 | 101,69 |
+| Static | 3/6 | 16 | 5 | 39.062 | 53,02 |
+| Agentic | 2/6 | 20 | 8 | 58.742 | 87,98 |
+| Tổng | 11/18 | 60 | 16 | 143.164 | 242,68 |
+
+Cả 18 lượt đều có văn bản trả về. Có 11 lượt hoàn tất quy trình và 7 lượt dừng do phản hồi vẫn không hợp lệ sau khi sửa. Hệ thống gắn nhãn COMPLETE cho 2 phản hồi, PARTIAL cho 13 và WAITING cho 3. Single hoàn tất cả sáu quy trình nhưng cả sáu câu trả lời đều ở mức PARTIAL. Cột HTTP cộng thời gian gọi dịch vụ, gồm cả lần sửa và loại trừ thời gian nghỉ giữa các yêu cầu.
+
+Trong 44 lần gọi đầu tiên của từng bước suy luận, 16 lần cần sửa. Có 9 lần sửa thành công và 7 lần vẫn lỗi. Tính cả lần sửa, 23 phản hồi không qua kiểm tra. Trong đó, 16 lỗi thuộc quy tắc ngữ nghĩa, 3 lỗi liên quan ngữ cảnh, 2 lỗi cấu trúc và 2 lỗi chuyển đổi quyết định. Đây là kết quả kiểm tra tự động.
+
+Ở SYS11, Static hoàn tất đề xuất sau khi Strategy và Risk & Cost xử lý phương án. Agentic tiếp tục chuyển việc cho Creative. Cả hai lần trả lời của Creative đều không qua kiểm tra ngữ cảnh. Riêng ca này tiêu thụ 26.064 token của Agentic, khoảng 44,4% tổng lượng token của cấu hình đó. Thêm một bước xử lý có thể tăng chi phí nhưng vẫn để lại công việc chưa hoàn thành.
+
+Ở SYS16, cả Static lẫn Agentic dừng ở bước phân tích yêu cầu đổi ngân sách. Single dùng mức 2 triệu đồng nhưng tự mô tả quán là quán mới. Bằng chứng chỉ nêu khoản dự chi cũ và tình trạng chưa ký hợp đồng. Ca này cho thấy cần kiểm tra cả điều kiện ngân sách lẫn căn cứ cho các nhận định về doanh nghiệp.
+
+## 6.10. Trả lời câu hỏi nghiên cứu
+
+RQ1 còn mở vì chưa có đủ điểm chấm độc lập. Với RQ2, việc tắt từng cơ chế đã thay đổi kết quả trong các tình huống mô phỏng. Sửa một phản hồi sai cấu trúc vẫn chưa kiểm chứng được toàn bộ vòng sửa chéo giữa các vai trò. Với RQ3, Static dùng ít token nhất trong đợt mới nhưng ba lượt bị gián đoạn. Chưa thể kết luận cấu hình nào cho chất lượng tốt hơn trên mỗi token.

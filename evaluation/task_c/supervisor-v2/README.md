@@ -1,6 +1,18 @@
 # Task C trên bản tích hợp 9061450
 
-Ngày 16/12/2026, nhóm kiểm tra ngoại tuyến bản tích hợp với giao diện điều phối `supervisor-v2`. [Kế hoạch dự kiến](candidate.json) chưa dùng quota. Chưa có kết quả thực nghiệm chính thức trên phiên bản này.
+Ngày 16/12/2026, cả 18 lượt dùng giao diện điều phối `supervisor-v2` đã được thực hiện theo [kế hoạch lưu trước khi chạy](candidate.json). Trạng thái PROPOSED_OFFLINE_ONLY trong tệp là trạng thái tại thời điểm lập kế hoạch. Dữ liệu thực thi mới nằm trong [bảng kết quả](results/comparison.csv) và [nhật ký tổng hợp](results/metrics.json). Đợt này dùng mã thực thi tại 9061450 trên nhánh C ở 10b077f. Nếu bản tích hợp thay đổi, cần kiểm tra lại trước khi áp dụng kết luận.
+
+## Chấm C03
+
+Tải [phiếu HTML](cham-diem.html) về máy và mở bằng trình duyệt. Người chấm A và B dùng máy hoặc hồ sơ trình duyệt riêng. Chọn vai trò, nhập họ tên, chọn điểm cho 11 tiêu chí và ghi lý do. Dùng N/A cho tiêu chí không áp dụng. Khi đã chấm đủ, chọn **Tổng hợp và xuất** rồi **Tải phiếu JSONL**. Nút **Sao lưu** lưu bản nháp để chuyển máy. Không đọc bảng kết quả theo cấu hình trước khi hoàn thành phiếu.
+
+Trên máy thực nghiệm có thể dùng `python -X utf8 scripts/task_c_review_server.py` rồi mở http://127.0.0.1:8311/. Phiếu web và tệp HTML lưu tiến độ ở hai nơi khác nhau. Dùng **Mở bản lưu** khi chuyển giữa hai nơi.
+
+Sau khi tải phiếu, dùng các lệnh sau từ thư mục gốc với đường dẫn thực của người chấm. Bảng ánh xạ riêng trong artifacts chỉ có trên máy thực nghiệm. Khi mới có một người chấm, bỏ đường dẫn thứ hai để tính các điểm hiện có, giữ mức đồng thuận trống.
+
+```powershell
+python -X utf8 scripts/task_c_human_summary.py reviewer-A.jsonl reviewer-B.jsonl --output artifacts/c03-summary.json
+```
 
 ## C01 · Kế hoạch so sánh
 
@@ -34,7 +46,16 @@ Lệnh đầu đối chiếu mã nguồn, prompt, bộ chuyển đổi, cấu h�
 
 Trên Windows, lần chạy đầu có 966 kiểm thử đạt và một lỗi tại test_supervisor_ui_review_artifact_trace_and_followup. Cả hai kiểm thử của mô-đun giao diện đạt khi kiểm tra riêng. Chạy lại toàn bộ bằng `python scripts/offline_validate.py pytest -q --tb=short` với PYTHONUTF8=1 cho 967 kiểm thử và 4 kiểm thử con đạt. Cả hai lần chạy toàn bộ đều xác minh tệp bảo vệ và ghi nhận 0 lần truy cập mạng. Chưa xác định nguyên nhân lỗi lần đầu.
 
-Chỉ chuyển sang thực nghiệm chính thức sau khi nhóm xác nhận bản cuối và duyệt khối lượng cho đợt mới. Không dùng lệnh chạy cũ của role-decision-v1. Lưu manifest, đầu ra, nhật ký quyết định, lỗi, thời gian, token và từng lần sửa. Không đổi mô hình hoặc chạy lại để chọn kết quả đẹp. Giữ cả lượt thất bại, thiếu dữ liệu và chưa chạy.
+Sau khi thêm hai kiểm thử C03, lần chạy toàn bộ đầu tiên có 968 kiểm thử đạt và một lỗi AppTest quá 3 giây tại tests/test_supervisor_ui.py dòng 15. Lần chạy lại sau khi kết thúc thực nghiệm đạt 969 kiểm thử cùng 4 kiểm thử con. Không sửa mã giao diện hoặc ngưỡng chờ. Cả hai lượt đều không có kết nối mạng ngoài trong tiến trình kiểm thử.
+
+Ví dụ kiểm tra ca SYS09 và tổng hợp lại kết quả có sẵn trên máy thực nghiệm vào thư mục mới. Không thêm cờ gọi API khi chỉ kiểm tra kế hoạch.
+
+```powershell
+python -X utf8 scripts/task_c_fixed.py SYS09 --provider gemini --supervisor-v2 --output artifacts/check-v2-SYS09
+python -X utf8 scripts/task_c_fixed_summary.py --version supervisor-v2 --output artifacts/summary-v2
+```
+
+Đã lưu đầu ra, nhật ký, định danh nguồn, cấu hình và lỗi vào gói cục bộ artifacts/CS311-supervisor-v2.zip. Công cụ scripts/task_c_archive.py xác minh 117 tệp. Không đưa gói này vào bộ phiếu người chấm. Không chạy lại những lượt chưa hoàn tất để chọn kết quả tốt hơn.
 
 ## C03–C07 · Sau khi có kết quả mới
 

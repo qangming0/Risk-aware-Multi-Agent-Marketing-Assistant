@@ -20,4 +20,4 @@ Về kỹ thuật, cần xác minh quy trình phối hợp của năm agent khi 
 
 Đồ án cung cấp một prototype tư vấn marketing với năm vai trò logic, điều phối có giới hạn, typed state và risk-aware review. Ma trận offline kiểm tra được hành vi hỗ trợ, sửa phương án và dừng trong các tình huống có kiểm soát. Đây là bằng chứng về cơ chế phần mềm.
 
-Chưa có bằng chứng đủ để kết luận agentic system vượt single/static về chất lượng quyết định hoặc hiệu quả kinh doanh. Đóng góp hiện tại là implementation có thể kiểm tra, protocol so sánh và bộ artifacts truy vết được. Báo cáo phân biệt rõ phần đã quan sát với phần còn cần live experiment và human evaluation.
+Đợt Supervisor v2 cho thấy 9 trong 16 lần sửa giúp phản hồi vượt qua kiểm tra, nhưng 7 lượt vẫn dừng sớm. Nhóm cần ưu tiên phân tích các lỗi ở bước điều phối và bàn giao trước khi tăng ngân sách gọi mô hình. Hai lần chạy trên cùng bộ tình huống dùng mã nguồn khác nhau và không có lần lặp độc lập trong mỗi đợt. Chưa đủ bằng chứng để quy thay đổi cho riêng Supervisor hoặc kết luận kiến trúc nào tạo ra quyết định tốt hơn.

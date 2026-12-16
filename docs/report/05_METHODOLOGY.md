@@ -4,7 +4,7 @@
 
 Báo cáo dùng ba lớp: regression tests kiểm tính đúng đắn phần mềm; scripted system matrix kiểm hành vi cơ chế; live evaluation đo đầu ra của model thật. Human review là lớp ngữ nghĩa bổ sung cho live outputs. Một test có live adapter stub vẫn thuộc offline. Pilot lịch sử không phải đợt chính thức matched comparison.
 
-Protocol chi tiết và rubric được lưu riêng trong EXPERIMENT_PROTOCOL.md và HUMAN_EVALUATION.md, cùng protocol-lock.json ghi SHA256 source, prompts và dataset trước khi chạy matrix task C. Baseline sử dụng commit ba356af từ nhánh đã tích hợp A/B. Files task C chưa commit khiến git_dirty=true; source hash giúp định danh chính xác implementation đã chạy.
+Ma trận mô phỏng dùng bản tích hợp A/B tại ba356af. Hai đợt gọi Gemini dùng cùng sáu tình huống nhưng khác phiên bản điều phối. Đợt đầu dùng role-decision-v1. Đợt ngày 16/12/2026 dùng mã thực thi của bản tích hợp 9061450 trên nhánh Task C tại 10b077f. Nhóm đối chiếu mã băm của mã nguồn, đầu vào, hướng dẫn cho mô hình và ngân sách với tệp candidate.json trước khi chạy từng ca.
 
 ## 5.2. Dữ liệu và cấu hình
 
@@ -24,16 +24,24 @@ Do hạn mức Groq, nhóm mở đợt so sánh riêng trên Gemini 3.1 Flash-Li
 
 Trần chung và thứ tự cố định có thể khiến cấu hình cuối thiếu tài nguyên. Nhóm ghi riêng các lượt chưa chạy. Tìm kiếm chỉ trả lại bằng chứng mô phỏng của từng ca. Thực nghiệm không đo độ mới của nguồn web. Mỗi ca chỉ chạy một lần cho từng cấu hình nên chưa đo được mức biến thiên giữa các lần sinh.
 
-## 5.4. Chỉ số và human evaluation
+## 5.4. Chỉ số và đánh giá độc lập
 
 Fixture expectation pass được tính theo outcome cho phép của từng case. COMPLETE/PARTIAL/WAITING/BLOCKED là trạng thái task, khác với việc một experiment unit chạy xong. Bảng common checks có mẫu số evaluated riêng; null không phải pass hoặc fail. Calls, delegations, support và revisions là diagnostics cơ chế, không phải điểm intelligence.
 
-Trong đợt này, Codex chấm 18 phản hồi theo 11 tiêu chí. Mỗi tiêu chí nhận 0, 1 hoặc 2 điểm. Nếu thiếu căn cứ hoặc tiêu chí không áp dụng, AI ghi lý do và để trống điểm. Ba tiêu chí chính gồm chất lượng quyết định, căn cứ dữ kiện và tuân thủ ràng buộc. Khi so sánh trực tiếp, nhóm chỉ dùng các ca mà cả ba cấu hình có điểm cho cùng tiêu chí.
+Ở đợt đầu, Codex chấm 18 phản hồi theo 11 tiêu chí. Mỗi tiêu chí nhận 0, 1 hoặc 2 điểm. Mục không áp dụng hoặc thiếu căn cứ được ghi lý do và loại khỏi trung bình. Ba tiêu chí chính gồm chất lượng quyết định, căn cứ dữ kiện và tuân thủ ràng buộc. Khi so sánh trực tiếp, nhóm chỉ dùng các ca mà cả ba cấu hình có điểm cho cùng tiêu chí.
 
-Kế hoạch ban đầu dự kiến hai người chấm độc lập với ít nhất 25% phản hồi trùng nhau. Nhóm chưa thực hiện bước này. Kết quả hiện tại chỉ phản ánh nhận xét của một AI nên không có số liệu về mức đồng thuận giữa người chấm.
+Đợt Supervisor v2 dùng phiếu riêng. Mỗi tình huống có tối đa ba phản hồi, được xáo thứ tự và ẩn tên cấu hình. Người chấm đọc yêu cầu, lịch sử hội thoại, bằng chứng giả lập và phản hồi trước khi xem nhật ký phối hợp. Phiếu bao gồm cả phản hồi chưa hoàn chỉnh. Giọng văn và chi tiết chẩn đoán có thể làm lộ cấu hình.
+
+Kế hoạch yêu cầu hai người chấm độc lập với ít nhất 25% phản hồi trùng nhau. Với từng tiêu chí, nhóm chỉ tính tỷ lệ đồng thuận và độ lệch tuyệt đối trung bình trên các cặp có đủ hai điểm. Số điểm thiếu và lý do bất đồng được ghi riêng. Điểm AI của đợt đầu không đưa vào phép tính này.
 
 ## 5.5. Tái lập và xử lý thất bại
 
 Mỗi job xuất run_config.json, cases.jsonl, metrics.json và report.md. Task C bổ sung summary.csv, summary.json, execution.json và protocol lock. Lệnh tái lập dùng Python UTF-8 trên Windows để đọc fixtures tiếng Việt. Không sửa frozen hashes để làm đẹp kết quả. Các lỗi schema, transport, quota, timeout, not-started được giữ và phân loại; không tự fallback model hoặc mock khi live lỗi.
 
 Với tập nhỏ tự biên soạn, nhóm chỉ thống kê mô tả. Thời gian chạy offline chỉ phản ánh thực thi trên máy. Nhóm dùng số token mà từng nhà cung cấp trả về và ghi riêng yêu cầu thiếu số liệu. Các đợt thử Groq không tham gia phép so sánh trên Gemini.
+
+## 5.6. Thiết kế đợt Supervisor v2
+
+Single tiếp tục dùng SingleDecision. Static và Agentic nhận quyết định điều phối qua CoordinatorDecisionV2. Trình thực thi chuyển quyết định sang kế hoạch dùng chung, kiểm tra dữ liệu bàn giao và ràng buộc từng vai trò. Các chương 3 và 4 mô tả kiến trúc nền. Phân tích đợt mới xét thêm bước điều phối này.
+
+Nhóm giữ cùng mô hình, bằng chứng và giới hạn ở mục 5.3. Mỗi ca có trần 24 yêu cầu, 18 lần suy luận và 12 lần sửa. Không tự động thử lại lỗi truyền tải. Mọi lần sửa đều tiêu tốn ngân sách. Một lượt có thể có phản hồi để chấm dù quy trình không hoàn tất. Do đó, nhóm báo cáo riêng số lượt thực thi hoàn tất và số yêu cầu người dùng được giải quyết trọn vẹn.

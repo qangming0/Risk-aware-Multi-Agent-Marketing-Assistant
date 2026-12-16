@@ -1,5 +1,7 @@
 # Báo cáo task C
 
+**Ngày 16/12/2026.** Đã thực hiện 18 lượt mới trên Supervisor v2. Xem [kết quả và hướng dẫn C03](../../evaluation/task_c/supervisor-v2/README.md). Điểm cá nhân lưu trên máy người chấm. Bản PDF hiện tại chờ tổng hợp phiếu thật và rà soát A03.
+
 **Ngày 13/12/2026.** Nhóm đã chuyển đợt so sánh sang [Gemini Free Tier](../../evaluation/task_c/gemini-v1/README.md).
 Đã đạt 721 kiểm thử ngoại tuyến, gồm hai kiểm thử mới cho Gemini. Chưa có điểm chấm độc lập.
 
@@ -30,9 +32,9 @@ Các commit Task C nằm trên nhánh riêng. File phân công gốc không bị
 | Task | Trạng thái | Đầu ra / điều kiện còn thiếu |
 |---|---|---|
 | C01 | Hoàn thành protocol v1 | EXPERIMENT_PROTOCOL.md, HUMAN_EVALUATION.md, protocol-lock.json, case-catalog.csv |
-| C02 | Chạy xong 18/18 lượt Gemini | 39 yêu cầu, 104.513 token, 7 PARTIAL và 11 WAITING |
-| C03 | [AI đã chấm 18 phản hồi](../../evaluation/task_c/gemini-v1/ai-review/README.md) | [Hai người cần chấm độc lập](../../evaluation/task_c/gemini-v1/review/README.md) |
-| C04 | Phân tích 144 lượt mô phỏng và 18 lượt Gemini | [Điểm AI trên các ca chung](../../evaluation/task_c/gemini-v1/ai-review/ai-matched.csv) |
+| C02 | Hai đợt Gemini, mỗi đợt 18 lượt | [Supervisor v2](../../evaluation/task_c/supervisor-v2/results/comparison.csv) dùng 60 yêu cầu, 143.164 token |
+| C03 | [Phiếu mới](../../evaluation/task_c/supervisor-v2/cham-diem.html) | Chờ kết quả của hai người chấm |
+| C04 | 144 lượt mô phỏng và hai đợt Gemini | Chương 6 phân tích riêng từng phiên bản |
 | C05 | Có Introduction/Related Work và 6 nguồn | Đối chiếu metadata/abstracts; chưa phải systematic review |
 | C06 | Đã tích hợp kết quả Gemini và đánh giá AI | Mục 5.4 và 6.8 nêu phạm vi và giới hạn |
 | C07 | Đã xuất PDF dự thảo | Chờ điểm chấm và thành viên A rà soát theo A03 |
