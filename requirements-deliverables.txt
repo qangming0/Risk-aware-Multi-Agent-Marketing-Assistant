@@ -1,0 +1,4 @@
+# Optional report/figure/presentation builds; Python >=3.11 for Matplotlib.
+# Observed version, not a fresh-environment installation claim.
+-r requirements-report.txt
+matplotlib==3.11.2

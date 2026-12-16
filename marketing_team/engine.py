@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 from .models import *
 from .policy import clean, redact, allowed, assess_request, LIMITS
-from .agents import ANALYZE, ROLES, mock_analysis, mock_result
+from .agents import ROLES, mock_analysis, mock_result
 from .providers import MockProvider, ProviderError, CallBudgetExceeded, conflicts_with_budget_review
 from .coordinator import coordinator_instructions, validate_coordinator_context
 from .runtime import ExecutionPolicy, ExecutionContext, ExecutionControls
@@ -269,10 +269,17 @@ class Engine:
             self.event(s, 'ANALYZE', 'coordinator')
             if self.supervisor_mode:
                 from .supervisor import explicit_budget
-                cap = explicit_budget(permitted)
-                if cap is not None:
-                    if context.budget_vnd is not None and context.budget_vnd != cap:
+                try:
+                    cap = explicit_budget(permitted)
+                    if cap is not None and context.budget_vnd is not None and context.budget_vnd != cap:
                         raise ValueError('Current budget contradicts supplied context')
+                except ValueError:
+                    s.outcome = 'PARTIAL'
+                    s.response = ('Ngân sách hiện tại chưa rõ hoặc mâu thuẫn với ngữ cảnh đã cung cấp. '
+                                  'Vui lòng nêu một mức ngân sách duy nhất, ví dụ 2 triệu hoặc 0 đồng.')
+                    self.event(s, 'BUDGET_INPUT_REJECTED', detail='Ambiguous, unsupported or conflicting current budget')
+                    return s
+                if cap is not None:
                     context = context.model_copy(update={'budget_vnd':cap})
                     self.event(s, 'ROLE_POLICY', detail='Bind explicit current budget: '+str(cap)+' VND')
             payload = {'query': permitted, 'history': s.history,
@@ -837,22 +844,21 @@ class Engine:
                             incomplete.append('Câu trả lời trực tiếp cần review độc lập; chưa được duyệt.')
                             self.event(s, 'ROLE_POLICY', detail='DIRECT retained provisionally; no automatic specialist promotion')
                             provisional_direct = True
-                            raise ValueError('Direct decision requires separately selected review')
-                        for review in [Box.RISK] + ([Box.COST] if result.costs else []):
-                            self.require(s, review, 'Cần đánh giá độc lập trước khi đưa ra kết luận trực tiếp')
-                            s.statuses[review] = Status.BLOCKED
-                        self.normalize(s)
-                        incomplete.append('Cần đánh giá độc lập rủi ro/chi phí trước khi kết luận.')
-                        raise ValueError('Direct result needs specialist review')
+                            s.statuses[Box.DIRECT] = Status.PARTIAL
+                        else:
+                            for review in [Box.RISK] + ([Box.COST] if result.costs else []):
+                                self.require(s, review, 'Cần đánh giá độc lập trước khi đưa ra kết luận trực tiếp')
+                                s.statuses[review] = Status.BLOCKED
+                            self.normalize(s)
+                            incomplete.append('Cần đánh giá độc lập rủi ro/chi phí trước khi kết luận.')
+                            raise ValueError('Direct result needs specialist review')
                     text = result.text
-                parts.append(text)
-                s.statuses[Box.DIRECT] = Status.COMPLETED
+                if not provisional_direct:
+                    parts.append(text)
+                    s.statuses[Box.DIRECT] = Status.COMPLETED
             except Exception:
-                if provisional_direct:
-                    s.statuses[Box.DIRECT] = Status.PARTIAL
-                else:
-                    incomplete.append('Không thể tạo câu trả lời trực tiếp hợp lệ.')
-                    s.statuses[Box.DIRECT] = Status.FAILED
+                incomplete.append('Không thể tạo câu trả lời trực tiếp hợp lệ.')
+                s.statuses[Box.DIRECT] = Status.FAILED
         elif not required and not s.results:
             incomplete.append('unresolved_requirements')
         unique = []

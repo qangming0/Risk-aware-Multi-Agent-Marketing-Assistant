@@ -4,6 +4,7 @@ import csv
 from collections import Counter
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
@@ -86,13 +87,15 @@ class Report(SimpleDocTemplate):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / 'output/pdf/CS311_Report_Review.pdf')
-    parser.add_argument('--font-dir', type=Path, default=Path('C:/Windows/Fonts'))
+    parser.add_argument('--font-dir', type=Path, default=Path('C:/Windows/Fonts') if os.name=='nt' else Path('/usr/share/fonts/truetype/dejavu'))
     args = parser.parse_args()
     font_dir = args.font_dir
     regular = font_dir / 'arial.ttf'
     bold = font_dir / 'arialbd.ttf'
     if not regular.exists() or not bold.exists():
-        raise SystemExit('Provide --font-dir containing arial.ttf and arialbd.ttf (Vietnamese coverage required)')
+        regular, bold = font_dir / 'DejaVuSans.ttf', font_dir / 'DejaVuSans-Bold.ttf'
+    if not regular.exists() or not bold.exists():
+        raise SystemExit('Provide --font-dir containing Arial or DejaVu Sans regular/bold fonts with Vietnamese coverage')
     pdfmetrics.registerFont(TTFont('Report', str(regular)))
     pdfmetrics.registerFont(TTFont('ReportBold', str(bold)))
     pdfmetrics.registerFontFamily('Report', normal='Report', bold='ReportBold', italic='Report', boldItalic='ReportBold')

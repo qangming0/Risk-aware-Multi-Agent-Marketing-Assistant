@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from .agents import ANALYZE
-from .models import Box, Need, actionable_question
+from .models import Need, actionable_question
 
 
 def coordinator_instructions(version='guided-v2'):

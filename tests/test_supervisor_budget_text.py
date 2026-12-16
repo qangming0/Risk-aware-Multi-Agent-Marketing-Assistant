@@ -60,6 +60,9 @@ def test_ambiguous_current_budget_never_approves_an_old_cap(text):
     state=turn(engine,text,old)
     assert state.outcome!='COMPLETE'
     assert Box.STRATEGY not in state.results and Box.RISK not in state.results
+    assert 'Vui lòng nêu một mức ngân sách duy nhất' in state.response
+    assert 'API' not in state.response
+    assert any(e.kind=='BUDGET_INPUT_REJECTED' for e in state.events)
 
 
 def test_live_boundary_rejects_old_budget_for_explicit_current_zero(monkeypatch):

@@ -1,5 +1,4 @@
 import re
-from .models import Box, AGENTS
 
 # Deliberately conservative prototype filters, not a full DLP system.
 PATTERNS = [

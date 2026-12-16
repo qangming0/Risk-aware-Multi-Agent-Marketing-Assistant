@@ -1,5 +1,5 @@
 """Strategy semantic output validation; arithmetic/reference checks are deterministic."""
-from .models import (AgentResult, Box, Feedback, StrategyReport, SupportRequest)
+from .models import (Box, Feedback, StrategyReport, SupportRequest)
 
 
 def enforce_strategy(result, state):
