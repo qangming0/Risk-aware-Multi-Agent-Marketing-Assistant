@@ -33,6 +33,37 @@ def test_rejects_same_reviewer_and_boolean_score(tmp_path):
         agreement(a, b)
 
 
+def test_current_review_matches_only_shared_cases(tmp_path):
+    from scripts.task_c_human_summary import summarize as summarize_humans
+    key = {str(i): ('case', cfg) for i, cfg in enumerate(('single', 'static', 'agentic'))}
+    a, b = tmp_path / 'a.jsonl', tmp_path / 'b.jsonl'
+    annotation(a, 'Reviewer1', [0, 1, 2])
+    annotation(b, 'Reviewer2', [1, None])
+    assert summarize_humans([a], key)['agreement'] is None
+    result = summarize_humans([a, b], key)
+    assert result['sheets'][0]['dimensions']['decision_quality']['matched_means']['single'] == 0
+    assert result['sheets'][1]['dimensions']['decision_quality']['matched_cases'] == []
+    assert result['agreement']['dimensions']['decision_quality']['paired_n'] == 1
+    assert result['paired_scores'] == 1 and result['equal_pairs'] == 0
+    assert result['both_reviewers']['decision_quality']['matched_cases'] == []
+    annotation(b, 'Reviewer2', [1, 1, 2])
+    paired = summarize_humans([a, b], key)
+    assert paired['equal_pairs'] == 2
+    assert paired['both_reviewers']['decision_quality']['means']['single'] == 0.5
+    assert paired['score_counts'] == {'0': 1, '1': 3, '2': 2, 'NA': 60}
+    assert 'Reviewer1' not in json.dumps(result)
+    with pytest.raises(ValueError, match='Unknown IDs'):
+        summarize_humans([a], {})
+    annotation(a, 'AI-Codex', [1])
+    with pytest.raises(ValueError, match='AI reviews'):
+        summarize_humans([a], key)
+
+
+def test_form_escapes_untrusted_model_text():
+    from scripts.task_c_review_server import page
+    assert '</script><script>attack' not in page([{'answer': '</script><script>attack'}])
+
+
 def test_summary_keeps_partial_and_unknown_semantics(tmp_path):
     run = tmp_path / 'matched-single'
     run.mkdir()

@@ -22,4 +22,4 @@ RQ1 hỏi liệu kiến trúc agentic có khác single/static về chất lượ
 
 Đầu ra kỹ thuật gồm prototype có typed contracts, bounded orchestration, evidence references, risk/cost review và bộ công cụ đánh giá có nhận diện nguồn dữ liệu. Đầu ra nghiên cứu hiện có là protocol so sánh, rubric, ma trận kiểm chứng offline và phân tích giới hạn của bằng chứng lịch sử. Báo cáo chưa xác lập rằng multi-agent vượt trội single agent hoặc cải thiện doanh thu thực tế.
 
-Phạm vi ứng dụng là tư vấn marketing quán cà phê với tình huống tổng hợp. Nhóm chưa triển khai thực địa hoặc đo doanh thu. Đợt chạy trên Gemini cho phép đối chiếu cách phản hồi và mức sử dụng tài nguyên. Chất lượng tư vấn còn chờ hai người chấm độc lập.
+Phạm vi ứng dụng là tư vấn marketing quán cà phê với tình huống tổng hợp. Nhóm chưa triển khai thực địa hoặc đo doanh thu. Đợt chạy trên Gemini cho phép đối chiếu phản hồi và mức sử dụng tài nguyên. Hai thành viên đã chấm 18 phản hồi của đợt Supervisor v2. Điểm tập trung ở mức tối đa nên khó phân biệt chất lượng giữa các cấu hình.

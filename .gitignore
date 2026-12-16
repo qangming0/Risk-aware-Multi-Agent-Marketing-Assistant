@@ -10,3 +10,7 @@ __pycache__/
 artifacts/
 outputs/
 logs/
+# Local C03 browser exports contain personal names and review notes.
+/reviewer-A*.jsonl
+/reviewer-B*.jsonl
+/CS311-?-backup*.json

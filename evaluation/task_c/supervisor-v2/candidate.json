@@ -1,0 +1,143 @@
+{
+  "status": "PROPOSED_OFFLINE_ONLY",
+  "blocks": {
+    "SYS09": {
+      "identity_sha256": "907d940668cc377611c106a90d2ed85398677c2669041df44013a8472145b07b",
+      "runtime_sha256": "b0d6de4050223f1e3556b1b9fad82d3b0cd0bb1a22d0283ad6247bbd2b965cff",
+      "estimated_first_bytes": 11392
+    },
+    "SYS02": {
+      "identity_sha256": "e6d379fa80ee04b155bb25f2c5c0c31a5bca8d5ea2b3d6c9b7d7a9cd27416d1d",
+      "runtime_sha256": "98cd3281a34a0a0e3ce695a53031538fecebadf0cc502dfe83b4d709b60c026f",
+      "estimated_first_bytes": 11093
+    },
+    "SYS05": {
+      "identity_sha256": "f7def6d17194a214a2304f6d17d4679599ebe2cafdad3ac25c660b3f1bed5c51",
+      "runtime_sha256": "cb371a59cccc8fa7dd75dbe12d23b1960d1582e852abae7d2ab2f1bf5804d693",
+      "estimated_first_bytes": 11409
+    },
+    "SYS07": {
+      "identity_sha256": "17c345536196c8c6ab18b9048bf16d95e34c76ae28aa4f1e8e126cb32d58abfd",
+      "runtime_sha256": "4b4a5ee121141f80a42c986c880f0b76824f7c0d86e6b9bfddd37d6074ebb027",
+      "estimated_first_bytes": 11313
+    },
+    "SYS11": {
+      "identity_sha256": "3d1d690227601a972d8de853dbed031073b69af54ef7f372a5c97d84f1f9a425",
+      "runtime_sha256": "8dacf2413de0ce440507de5fe73e62f8b8f593030dc11b01eb2fc81bd27997e6",
+      "estimated_first_bytes": 11183
+    },
+    "SYS16": {
+      "identity_sha256": "3542d326e67cf7d1091e47588d2523e6d4a80b0e6222c07786da98ae75007f23",
+      "runtime_sha256": "c081063f4dff8eef220113894ef7a5fba6043c787db9bd2daf0f8acf71c06210",
+      "estimated_first_bytes": 11229
+    }
+  },
+  "settings": {
+    "suite": "system",
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "interface_version": "supervisor-v2",
+    "research_plan_schema_mode": "strict",
+    "groq_compatibility": "strict",
+    "strategy_prompt": "baseline",
+    "risk_cost_prompt": "baseline",
+    "creative_prompt": "baseline",
+    "configurations": [
+      "single",
+      "static",
+      "agentic"
+    ],
+    "protocol": "matched",
+    "ablations": [],
+    "repetitions": 1,
+    "generation": {
+      "temperature": null,
+      "seed": null
+    },
+    "allow_external_search": false,
+    "allow_external_images": false,
+    "image_model": "gpt-image-1",
+    "quota_scope": "local-default",
+    "per_case_requests": 8,
+    "per_case_logical_calls": 6
+  },
+  "dataset": "evaluation/task_c/fixed-v2/cases.vi.json",
+  "dataset_sha256": "926ebbbd9c1f96b0658813623cdc1b280e5e1d8c2e842d5c5c2fccee685eb261",
+  "source_sha256": {
+    "marketing_team/__init__.py": "cdbdd739d8b1d43c3fa167f36a8c7aec41fd4c9779c2973d1a50e7daf10fdd20",
+    "marketing_team/agents.py": "acfe3cfb516608394cec45a4f5c7a049cd8d43d352a7b4621e2ac5b0f2c400cf",
+    "marketing_team/coordinator.py": "05c461a4c6328b3999c0747138117e43f131719b893ba0034f0448593995ceff",
+    "marketing_team/creative.py": "ee64e9d6f3f1cc8e71cc3a7bcb1a7308d279c78e1ba2958eb7c569359a6f1462",
+    "marketing_team/decisions.py": "6a622395a8c8caf107954664b6d6a918a3e3d580fc8da2bb519cd69fc7005091",
+    "marketing_team/engine.py": "d27edcf307f1daf6b7698d8aafa87ce43b8df6ba2f421bd034098d1526157e0e",
+    "marketing_team/external_tools.py": "460559278d47a9df949c9ea38116d0e097fd14d9c513677f2e9c2648f43145af",
+    "marketing_team/grounding.py": "794e702811a30c1f3e5ad64ddea1c5b3674485d3512b7406ee706e86e2603cbc",
+    "marketing_team/models.py": "ca6a3054f6ef352f9c1cdf222c214dedce4824a8875a8fdc304e243daa15d3f8",
+    "marketing_team/policy.py": "f0b870ef96cb8f8d50ccd751e3c66d23abcf6021d86cdfb60c0c1d69b07d3fc4",
+    "marketing_team/providers.py": "5abb6d2c2dfd100ff0b5b67f5e4688c2ce20a6efbe11afbb7119a73620cb2cb5",
+    "marketing_team/research.py": "c2bb7a6440f7e1afb5c89c0dd981b031bdce3f057136bc8512deca9744829d14",
+    "marketing_team/research_fixtures.py": "863462ea5c25dfb3bbff7e8b2c486996160a0493453fc2ff6c2d0ae2abd5aa74",
+    "marketing_team/resources.py": "1035c0bdaa388803d0a1354d30e904071aedd65b6ca98c3d025d4d7b508ab1e9",
+    "marketing_team/review.py": "325f3be7ed01936943f9c7f983c52cb8a8673689cdecaf1ab363d5767abf8c6e",
+    "marketing_team/runtime.py": "3b86695a49a3161f295e2a3ac943d1305332e2e0078abea4f3719be38986b289",
+    "marketing_team/specialists.py": "5ceffe70d8e94d9c134a1a33bbabb74b7881c48909b9dfef8b8dd46bd0c2dd9c",
+    "marketing_team/strategy.py": "cb27fc8ee71ac230a0eeec73b130a666f16bd3e607acae4932c03bd142817cf8",
+    "marketing_team/supervisor.py": "5d55a059e677e53e7b18846370a1b2044cc9b065953494e70367bd9a26db2377",
+    "marketing_team/prompts/coordinator_guided_v2.txt": "98b06b67ceb2344142c6eeac3e7398ce8c63655e71198ec8a11530cdc87ae5df",
+    "marketing_team/prompts/coordinator_supervisor_v2.txt": "923b535162f37b50386478131b89b724c920802e5922098db3a70e1771e586cf",
+    "marketing_team/prompts/creative_contract_v2.txt": "b81824bb60da7116a9d568b2f46b782e63f1e4e2cbe5eac9e45ff3d59003f9e1",
+    "marketing_team/prompts/creative_contract_v3.txt": "e7a0b729e0e2f1b084a8377cc4eb467ae1aa99e457e9277645bc078b7e67b03a",
+    "marketing_team/prompts/creative_decision_v1.txt": "8c445b7be2af89c35b41d1b0609a655b8cce6102098a5011abdd647c8e2b45a5",
+    "marketing_team/prompts/creative_v1.txt": "1fdd649ea844726a4f1640ddaba492ad28b47f23d702c7e4ecc2865fc097a2d2",
+    "marketing_team/prompts/research_plan_v1.txt": "5cb0b777ab667cc57fa60625440fd4377730c2668ce0e52e0bb51da51b626b04",
+    "marketing_team/prompts/research_synthesis_v1.txt": "12edcc199e9ba9124b248af83dda6f2593eb5787cde972e0f5c90c4145a22263",
+    "marketing_team/prompts/risk_cost_context_v2.txt": "1999f0ecaeb1f1928372a3e87760a46a43179f3580c523d004277f5f29e79747",
+    "marketing_team/prompts/risk_cost_decision_v1.txt": "c3a50683eb11336e983f4ce7fc015f11a46aff2bb27c71c8e9fa18b0d9574914",
+    "marketing_team/prompts/risk_cost_v1.txt": "98faf4230b451492fe14d56e71996b73759aedab7d385ca4da8c02642af0013f",
+    "marketing_team/prompts/strategy_contract_v2.txt": "dacb3d9a99da0734458294f8eeb8063c8a7f40ada7e9134d65a10cf8dd949710",
+    "marketing_team/prompts/strategy_decision_v1.txt": "96d54075cea1797303b9659154c4149dd88a4358c11aed2057c3a0b47d371076",
+    "marketing_team/prompts/strategy_v1.txt": "8926f219868b1edc983a2f027d1fa9fb1ac2c2e5a585896d26eee3ee450f43e2",
+    "evaluation/live/__init__.py": "a4bddb888f9e91cdf6645e05b27bdc2504e0bf42a8059cf3e14787fd2adf08ab",
+    "evaluation/live/__main__.py": "e5c93513e877eb57d81d49373de59ce4639de07a366eecd0ccd25879c0f64c6c",
+    "evaluation/live/cases.py": "10fbc91ee9b272d2432e396482085e6cd33741eee7dbe169207d06350612a74e",
+    "evaluation/live/models.py": "664be64b7f7e78ee5baf137ce0550d229cb432e5db89cceaa31fe0d84cae216f",
+    "evaluation/live/provider.py": "a516862061540c37c4c34363bd5da656b0a6a37aec66487fc75c120cc5e9acd4",
+    "evaluation/live/quota.py": "73bc6f8a705769f0b9fab450b7ba0d9607783aa987c62f89a3f084afdfe73f29",
+    "evaluation/live/review.py": "0612cc7326d4900b877455908562a330bb0b0a2146a09601e18b52e439a71326",
+    "evaluation/live/role_decision_offline.py": "67fa0d40f0a480c71597215b1eb8d626e60631e534bdc6eaaace7a3ed8de5d12",
+    "evaluation/live/runner.py": "6d6f59c6f0b3bc033f20d970004bf2372acbb6eb552f0af07cc403375b2a0b47",
+    "evaluation/live/schemas.py": "8edceed85613fe4c6486466f9c977cd36ff691beb8ba9c0e18aebf49d2c53d96",
+    "evaluation/live/search.py": "46a597aa37a0ae8a94ef47b0b1bc55b6c63f460703fe5d1499f4d424932ee31c",
+    "evaluation/live/security.py": "f6b2e897882e840c89c3973c08fa9a48037696f90ba7fb2cccef544f6fad00bd",
+    "evaluation/system/__init__.py": "448f2878b8bc47e58dafb17904be213cfc0a3c236741603588d34b66d1fbde5b",
+    "evaluation/system/__main__.py": "dccc921adcc49be4e4d83e9c1bbe2f53acc484618773440a6fbcd98d7eec8432",
+    "evaluation/system/fixtures.py": "12cfe0edf8a1577950a6cc64ef8c91792b6708c7ff916d78b265da6a87d45a74",
+    "evaluation/system/models.py": "420f2e56ae1b295661ba24a2a3d88a278ac5bc60ec67d40de1fb1b38d4875440",
+    "evaluation/system/runner.py": "2266743edfd65c0dfdb6073a237d6f5cba7ed49f0c566e87597dd30a2f39312c",
+    "evaluation/manifest.json": "341e6b0e025708dce5bbbc86520f102c63cdd80f6638f62085889f88b0224e62",
+    "evaluation/prompts/coordinator_v040.txt": "ef0e4c75d5acbd75ee1d8a5c67fd9c9f551fb07ffad08a773888987a0926c7fa",
+    "evaluation/prompts/coordinator_v041.txt": "47d68377b5967e431696bee434e400107d45e7e210460741b7698b1f8e2b1cac"
+  },
+  "budget_per_block": {
+    "max_requests": 24,
+    "max_logical_calls": 18,
+    "max_repairs": 12,
+    "max_completion_tokens": 4000,
+    "max_input_tokens_per_request": 40000,
+    "max_total_tokens": 440000,
+    "requests_per_minute": 3,
+    "tokens_per_minute": null,
+    "requests_per_day": 144,
+    "min_interval_seconds": 21.0,
+    "max_search_requests": 0,
+    "max_image_requests": 0,
+    "max_case_seconds": 800.0,
+    "max_experiment_seconds": 2400.0,
+    "max_consecutive_failures": 3,
+    "max_transport_retries": 0,
+    "max_backoff_seconds": 70.0
+  },
+  "max_requests": 144,
+  "max_total_tokens": 2640000,
+  "units": 18
+}

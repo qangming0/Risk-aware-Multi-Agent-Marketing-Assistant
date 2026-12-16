@@ -1,5 +1,7 @@
 """Build the integrated Vietnamese A4 review PDF from versioned Markdown."""
 import argparse
+import csv
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -19,12 +21,39 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, PageBreak,
                                Image, LongTable, TableStyle)
 from reportlab.platypus.tableofcontents import TableOfContents
+from reportlab.graphics.shapes import Drawing, Rect, String
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'docs/report'
 CHAPTERS = ['01_INTRODUCTION.md', '02_RELATED_WORK.md', '03_SYSTEM_ARCHITECTURE.md',
             '04_AGENT_DESIGN_AND_COLLABORATION.md', '05_METHODOLOGY.md',
             '06_RESULTS_DISCUSSION.md', '07_CONCLUSION.md', 'REFERENCES.md']
+
+
+def supervisor_chart():
+    path = ROOT / 'evaluation/task_c/supervisor-v2/results/comparison.csv'
+    with path.open(encoding='utf8', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    canvas = Drawing(475, 135)
+    colors_by_status = {'COMPLETE': '#086858', 'PARTIAL': '#33658a', 'WAITING': '#935519'}
+    for j, (status, fill) in enumerate(colors_by_status.items()):
+        canvas.add(Rect(84+124*j, 113, 10, 10, fillColor=colors.HexColor(fill), strokeColor=None))
+        canvas.add(String(100+124*j, 114, status, fontName='Report', fontSize=9))
+    for i, name in enumerate(('single', 'static', 'agentic')):
+        counts = Counter(r['outcome'] for r in rows if r['configuration'] == name)
+        if sum(counts.values()) != 6 or counts.keys() - colors_by_status.keys():
+            raise ValueError('Review chart categories before building the report')
+        y = 81 - i*32
+        canvas.add(String(0, y+6, name.capitalize(), fontName='ReportBold', fontSize=10))
+        x = 84
+        for status, fill in colors_by_status.items():
+            n = counts[status]
+            if n:
+                canvas.add(Rect(x, y, 65*n-1, 21, fillColor=colors.HexColor(fill), strokeColor=None))
+                canvas.add(String(x+32.5*n, y+7, str(n), fontName='ReportBold', fontSize=10,
+                                  textAnchor='middle', fillColor=colors.white))
+                x += 65*n
+    return canvas
 
 
 def chart(font_path):
@@ -102,9 +131,9 @@ def main():
                            ('TEXTCOLOR', (0, 0), (-1, -1), colors.HexColor('#15334b')),
                            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#dcebf0')),
                            ('LINEBELOW', (0, 0), (-1, -1), .4, colors.HexColor('#c7dce4'))])),
-             Spacer(1, 54), Paragraph('Bản dự thảo • 13/12/2026', center),
+             Spacer(1, 54), Paragraph('Bản dự thảo • 16/12/2026', center),
              PageBreak(), Paragraph('Tóm tắt', chapter),
-             Paragraph('Đồ án xây dựng hệ thống tư vấn marketing tiếng Việt gồm Coordinator, Research, Strategy, Risk &amp; Cost và Creative. Sau 144 lượt kiểm thử mô phỏng, nhóm so sánh ba cấu hình trên sáu tình huống bằng Gemini 3.1 Flash-Lite. Trong 18 lượt chạy, hệ thống trả lời một phần ở 7 lượt, hỏi thêm thông tin ở 9 lượt và trả lời “Không có.” ở 2 lượt. Chưa lượt nào giải quyết trọn vẹn yêu cầu. Static dùng ít token nhất nhưng dừng ở trạng thái chờ trong cả sáu tình huống. Codex đã chấm sơ bộ các phản hồi. Nhóm còn cần điểm độc lập của người chấm để đánh giá chất lượng quyết định.', body),
+             Paragraph('Đồ án xây dựng hệ thống tư vấn marketing tiếng Việt gồm Coordinator, Research, Strategy, Risk &amp; Cost và Creative. Sau 144 lượt mô phỏng, nhóm thực hiện hai đợt so sánh ba cấu hình trên sáu tình huống bằng Gemini 3.1 Flash-Lite. Trong đợt Supervisor v2, 11 trên 18 lượt hoàn tất quy trình. Hệ thống ghi nhận 2 phản hồi hoàn chỉnh, 13 phản hồi một phần và 3 lượt chờ làm rõ. Tổng cộng 60 yêu cầu sử dụng 143.164 token. Có 9 trong 16 lần sửa thành công. Kết quả gợi ý cần kiểm tra bước điều phối và bàn giao giữa các vai trò. Hai thành viên chấm riêng 18 phản hồi. Có 391 trong 393 điểm hợp lệ ở mức tối đa, kể cả các phản hồi báo lỗi. Vì vậy, điểm chấm chưa đủ để xếp hạng ba cấu hình.', body),
              Paragraph('Từ khóa: LLM agents; multi-agent; grounding; risk-aware; evaluation.', body),
              PageBreak(), Paragraph('Mục lục', chapter)]
     toc = TableOfContents()
@@ -117,6 +146,7 @@ def main():
         figures.extend(re.findall(r'!\[([^\]]+)\]\([^)]+\)', text))
     for caption in figures:
         story.append(Paragraph(escape(caption), body))
+    story.append(Paragraph('Hình 6.2 - Trạng thái của 18 phản hồi trong đợt Supervisor v2', body))
     tables = ['Bảng tại mục 2.4 - Đối chiếu công trình liên quan',
               'Bảng 3.1 - Vai trò và quan hệ thông tin của năm Agent',
               'Bảng 3.2 - Các nhóm dữ liệu dùng trong quá trình thực thi',
@@ -127,7 +157,9 @@ def main():
               'Bảng 6.2 - Hai đợt chạy thử với Groq',
               'Bảng 6.3 - So sánh ba cấu hình trên Gemini 3.1 Flash-Lite',
               'Bảng 6.4 - Tổng số token theo từng tình huống',
-              'Bảng 6.5 - Điểm đánh giá bổ sung bằng AI']
+              'Bảng 6.5 - Điểm đánh giá bổ sung bằng AI',
+              'Bảng 6.6 - Tài nguyên và mức hoàn tất của đợt Supervisor v2',
+              'Bảng 6.7 - Mức đồng thuận và điểm trung bình theo cấu hình']
     for caption in tables:
         story.append(Paragraph(escape(caption), body))
 
@@ -159,9 +191,12 @@ def main():
         for element in tree:
             tag = element.tag
             if tag in ('h1', 'h2', 'h3', 'h4'):
-                if tag == 'h2' and (element.text or '').startswith('6.7.'):
+                if tag == 'h2' and (element.text or '').startswith(('6.7.', '6.9.', '6.10.')):
                     story.append(PageBreak())
                 story.append(Paragraph(inline(element), {'h1': chapter, 'h2': section}.get(tag, minor)))
+                if tag == 'h2' and (element.text or '').startswith('6.9.'):
+                    story.append(Paragraph('Hình 6.2. Trạng thái của 18 phản hồi trong đợt Supervisor v2', body))
+                    story.append(supervisor_chart())
             elif tag == 'table':
                 data = [[Paragraph(inline(c), cell) for c in row] for row in element.findall('.//tr')]
                 widths = [475 / len(data[0])] * len(data[0])
@@ -201,7 +236,7 @@ def main():
         if doc.page > 1:
             canvas.setFont('Report', 8)
             canvas.setFillColor(colors.HexColor('#5a6c7c'))
-            canvas.drawString(60, 28, 'CS311 | Bản thảo | Đánh giá bằng AI')
+            canvas.drawString(60, 28, 'CS311 | Bản thảo | Thực nghiệm Supervisor v2')
             canvas.drawRightString(A4[0] - 60, 28, str(doc.page))
     doc = Report(str(args.output), pagesize=A4, leftMargin=60, rightMargin=60,
                  topMargin=48, bottomMargin=48, title='CS311 - Risk-aware Multi-Agent Marketing Assistant',
