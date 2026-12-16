@@ -17,7 +17,7 @@ Năm Agent là năm vai trò logic, không phải năm dịch vụ, process hay 
 
 | Vai trò | Quyết định hoặc công việc | Handoff điển hình | Guard phần mềm |
 |---|---|---|---|
-| Coordinator | Diễn giải mục tiêu, thông tin/giả định, tám Requirement Boxes, necessity và dependency; có thể yêu cầu clarification hoặc trả lời trực tiếp | `Analysis` sang Engine; reassessment/synthesis chỉ ở những nhánh được phép | Kiểm đúng tám boxes, enum, objective/reason, dependency DAG, scope và yêu cầu bị cấm |
+| Coordinator | Diễn giải mục tiêu, chọn task, facts/assumptions và information needs | `CoordinatorDecisionV2` sang adapter; DIRECT/CLARIFY/BLOCKED được xử lý riêng | Compact contract, role-compatible input, user provenance và scope; Python tạo canonical plan |
 | Research | Lập research plan, xác định information needs, thực hiện search được cấp quyền, chọn evidence và tổng hợp findings/limitations | `ResearchReport`, evidence IDs và thông tin cho Strategy/Risk/Creative | Reference phải trỏ tới evidence có sẵn; giới hạn query/result/refinement; downstream chỉ đi tiếp theo cờ handoff hợp lệ |
 | Strategy | Xây dựng phương án, trade-off, điều kiện lựa chọn hoặc nhu cầu hỗ trợ | `StrategyReport`, proposal, chi phí và decision rationale cho Risk & Cost/Creative | Context chứa constraints/budget; option selection và proposal context được kiểm nhất quán |
 | Risk & Cost | Đánh giá proposal về rủi ro/chi phí, unknowns, điều kiện và correction cần thiết | `ReviewReport`, verdict, issues và `NEED_REVISION` target | Financial totals do Python tính; unknown không được đổi thành zero; review gắn với proposal identity |
@@ -27,7 +27,7 @@ Tám Requirement Boxes không tương ứng tám Agent. `content` và `image` đ
 
 ## 4.3. Contracts và ngữ cảnh được chia sẻ
 
-Coordinator trả `Analysis`, gồm goal, constraints, information, assumptions, budget, blocking question và chính xác tám `Requirement`. Mỗi Requirement mô tả box, necessity, objective, reason, origin và dependencies. Trạng thái necessity (`REQUIRED`, `RECOMMENDED`, `NOT_NEEDED`, `UNDETERMINED`) tách biệt với execution status (`PENDING`, `RUNNING`, `COMPLETED`, `WAITING`, `SKIPPED`, `FAILED`, `BLOCKED`, `PARTIAL`). `UNDETERMINED` không tự động đồng nghĩa với việc gọi Agent.
+Coordinator trả `CoordinatorDecisionV2` theo Chương 3. Adapter tạo canonical Analysis với tám Requirement để dùng scheduler hiện có. Mỗi task trên wire chỉ chứa task/objective/input_source/needs_evidence; không có dependency graph. Necessity trong state khác với execution status; inactive tasks không được promote vì finalization. Historical Analysis path và frozen baseline vẫn được giữ để tái lập kết quả cũ.
 
 Các vai trò chuyên môn trả `AgentResult`, có thể bao gồm typed `ResearchReport`, `StrategyReport`, `ReviewReport` hoặc `CreativeReport`, costs, risks, evidence references, feedback, revision target, placeholders và artifact metadata. Hợp đồng kiểm hình dạng; các validators theo vai trò kiểm thêm quan hệ với context. Ví dụ, review phải gắn với proposal hiện tại, Creative nhận upstream identity của Strategy/Review, và evidence reference phải tồn tại trong state.
 
@@ -47,7 +47,8 @@ Luồng thực thi cấp cao:
 
 ```text
 Query + context
-    -> Coordinator đề xuất Analysis
+    -> Coordinator chọn semantic tasks qua CoordinatorDecisionV2
+    -> Python adapter tạo canonical Analysis và role policies
     -> Python kiểm contracts, scope, dependency DAG và policy
     -> Engine chọn task PENDING có dependencies sẵn sàng
     -> Agent xử lý nhóm task cùng role/dependencies
@@ -55,7 +56,7 @@ Query + context
     -> COMPLETE / PARTIAL / WAITING / BLOCKED / FAILED
 ```
 
-Sau khi xác thực Analysis, Engine chuẩn hóa một số ràng buộc: clarification blocking được promote; material risk có thể kích hoạt Risk; Strategy cùng budget có thể kéo theo Cost/Risk; dependency cần thiết của task REQUIRED được promote. Scheduler ưu tiên task REQUIRED rồi dùng thứ tự ổn định `Research -> Strategy -> Risk -> Cost -> Content -> Image`. Các box chỉ được gộp khi cùng role và có cùng dependencies. Nhờ vậy, model đề xuất ý nghĩa và quan hệ công việc, còn code sở hữu chính sách thực thi.
+Adapter và runtime sở hữu role policies: Strategy tạo proposal/allocation; Risk & Cost review độc lập sau proposal có budget hoặc exposure; review user proposal không ép Strategy; Creative chỉ nhận đúng nguồn được chọn và matching review. Scheduler tiếp tục dùng thứ tự ổn định Research → Strategy → Risk → Cost → Content → Image khi dependencies sẵn sàng. Model quyết định nội dung chuyên môn, Python kiểm relationships, tài nguyên, số học và acceptance. DIRECT/finalization không promote optional work. Historical normalization được cô lập khỏi supervisor mode.
 
 Khi có task thiếu thông tin, `information_decision` xem xét mức ảnh hưởng theo task. Thiếu thông tin blocking có thể kết thúc lượt ở `WAITING` để hỏi người dùng; thiếu thông tin có thể xử lý có điều kiện được phản ánh trong kết quả; thông tin không thiết yếu không nhất thiết chặn toàn workflow. `COMPLETE` có nghĩa các điều kiện runtime của lượt được đáp ứng, không phải phê duyệt triển khai hoặc chứng nhận mọi phát biểu là đúng.
 
@@ -67,10 +68,10 @@ Khi có task thiếu thông tin, `information_decision` xem xét mức ảnh hư
 
 ### 4.5.1. Dynamic support
 
-Nếu một vai trò cần đầu vào chuyên môn khác, nó có thể trả `NEED_SUPPORT` cùng các `SupportRequest`. Engine xác thực target, objective, reason và affected task; dựng candidate Analysis; kiểm lại dependency/cycle/policy rồi mới thêm công việc cần thiết. Khi hỗ trợ hoàn tất, task phụ thuộc được lên lịch lại với support context. Yêu cầu không hợp lệ, target không phù hợp, chu trình hoặc vượt giới hạn sẽ bị từ chối và ghi event thay vì được thực thi ngầm.
+Trong supervisor mode, Strategy/Risk/Creative có thể yêu cầu Research hỗ trợ với objective, reason và affected task cụ thể. Runtime cho tối đa một support round mỗi turn, kiểm candidate Analysis rồi chuyển evidence/report/limitations thực tế vào payload khi tiếp tục. Không có recursive support hoặc arbitrary Coordinator reassessment. Khi thiếu dữ liệu sau hỗ trợ, kết quả giữ PARTIAL/conditional hoặc hỏi user nếu genuinely blocking.
 
 ```text
-Strategy/Creative -> NEED_SUPPORT(Research, mục tiêu và lý do)
+Strategy/Risk/Creative -> NEED_SUPPORT(Research, mục tiêu và lý do)
 Engine            -> validate target + candidate dependency graph
 Research          -> evidence/report/limitations
 Engine            -> reroute task phụ thuộc với support context
@@ -90,6 +91,8 @@ Engine -> lưu revision context; invalidate proposal/dependents
 Strategy -> sửa proposal
 Risk & Cost -> review lại phiên bản hiện tại
 ```
+
+Supervisor giới hạn một revision và một re-review mỗi turn. Proposal đã hợp lệ không bị cố tình làm sai để kích hoạt sửa. Follow-up 5M → 2M tạo review trên proposal mới; chi phí unknown không trở thành zero. Nhiều review targets được ghi deferred nếu chưa hỗ trợ an toàn. Structured repair có tối đa một lần mỗi logical call; không transport retry/fallback. Những trace dùng Mock/stub chứng minh đường đi phần mềm, không chứng minh model thật cộng tác thành công.
 
 Revision chỉ được nhận khi target đã có kết quả, không nằm trong group hiện hành, còn quota và role-specific limits hợp lệ. Invalidation lan xuống các task phụ thuộc; output downstream cũ không được coi là output của proposal đã sửa. Engine giữ previous result/review và feedback giới hạn trong revision context để Agent biết lý do sửa.
 

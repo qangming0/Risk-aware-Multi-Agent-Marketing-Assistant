@@ -1,5 +1,10 @@
 # Báo cáo task C
 
+## Release candidate integration — 16/12/2026
+
+Current CLI/Streamlit uses supervisor-v2; launch `python -m streamlit run app_supervisor.py` in Mock mode. Historical `app.py` remains available for reproducibility. Chapters 3–4 now describe compact Coordinator/adapter and bounded collaboration. Unified source `7d4d2b3` passed 971 tests +4 subtests and22/22 offline jobs;8/8 Mock/stub acceptance. Live C results remain tied to9061450. The dated counts/statuses below are historical snapshots. Human re-evaluation, raw archive transfer and A03 final PDF/manual review remain pending. See [candidate handover](../final-integration/RELEASE_CANDIDATE_HANDOVER.md).
+
+
 **Ngày 16/12/2026.** Đã thực hiện 18 lượt mới trên Supervisor v2. Xem [kết quả và hướng dẫn C03](../../evaluation/task_c/supervisor-v2/README.md). Điểm cá nhân lưu trên máy người chấm. Bản PDF hiện tại đã có điểm của hai thành viên ở mục 6.10 và đang chờ rà soát A03.
 
 **Ngày 13/12/2026.** Nhóm đã chuyển đợt so sánh sang [Gemini Free Tier](../../evaluation/task_c/gemini-v1/README.md).

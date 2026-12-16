@@ -10,9 +10,9 @@ Các mục tiêu kiến trúc gồm bảo toàn nguồn gốc thông tin, phân 
 
 ## 3.2. Kiến trúc tổng thể
 
-Hệ thống được tổ chức thành lớp giao diện, lớp suy luận theo vai trò, lớp điều phối và trạng thái, lớp tích hợp provider/công cụ, cùng hạ tầng đánh giá. `cli.py` cung cấp giao diện dòng lệnh; `app.py` và `ui/` cung cấp hội thoại Streamlit, trình bày kết quả, báo cáo và trace. Các entry points cùng sử dụng `Engine` trong `marketing_team/engine.py`, tránh duy trì hai cơ chế điều phối khác nhau.
+Hệ thống được tổ chức thành lớp giao diện, lớp suy luận theo vai trò, lớp điều phối và trạng thái, lớp tích hợp provider/công cụ, cùng hạ tầng đánh giá. `cli.py` cung cấp giao diện dòng lệnh; `app_supervisor.py` tái sử dụng `app.py` và `ui/` để cung cấp hội thoại Streamlit với supervisor-v2, trình bày kết quả, báo cáo và trace. Các entry points cùng sử dụng `Engine` trong `marketing_team/engine.py`, tránh duy trì hai cơ chế điều phối khác nhau.
 
-Coordinator sinh đối tượng phân tích yêu cầu, còn Decision Model được cài đặt trong Engine chịu trách nhiệm kiểm tra và thực thi đồ thị công việc. Bốn chuyên gia gồm Research, Strategy, Risk & Cost và Creative. Các vai trò dùng `Shared State` để chuyển kết quả có cấu trúc và evidence cho công việc phụ thuộc. Chúng không trao đổi qua message broker hoặc dịch vụ phân tán. Mọi lời gọi specialist trong một lượt được thực hiện tuần tự trong cùng tiến trình Python.
+Bản tích hợp cuối sử dụng Lightweight Supervisor-based Multi-Agent System with Bounded Collaboration. Coordinator sinh `CoordinatorDecisionV2` với mục tiêu và các công việc được chọn. Bộ chuyển đổi Python tạo canonical `Analysis` và quan hệ vai trò hữu hạn; LLM không sinh đồ thị dependency. Bốn chuyên gia gồm Research, Strategy, Risk & Cost và Creative nhận sản phẩm thực tế qua Shared State, chạy tuần tự trong cùng tiến trình. `app.py` và đường Coordinator Analysis cũ được giữ riêng để tái lập baseline.
 
 ![Hình 3.1 — Kiến trúc tổng thể](figures/figure-3-1-system-architecture.svg)
 
@@ -28,7 +28,7 @@ Năm Agent là năm vai trò logic được biểu diễn bằng instructions, n
 
 | Agent | Trách nhiệm kiến trúc | Đầu vào chính | Đầu ra và phụ thuộc |
 |---|---|---|---|
-| Coordinator | Diễn giải yêu cầu, xác định mục tiêu và nhu cầu; hỗ trợ reassessment/tổng hợp có điều kiện | Query, lịch sử giới hạn, previous Analysis, facts/constraints | `Analysis` với tám boxes; direct response hoặc synthesis trong các nhánh tương ứng |
+| Coordinator | Diễn giải mục tiêu, chọn công việc và nhu cầu thông tin | Query, lịch sử giới hạn, previous brief, facts/constraints | `CoordinatorDecisionV2`; Python chuyển sang canonical Analysis; DIRECT/CLARIFY không là specialist task |
 | Research | Lập kế hoạch thông tin, truy vấn, chọn evidence, tổng hợp và đánh giá mức đầy đủ | Task, information needs, constraints, evidence hiện có, support context | `ResearchPlan`, `ResearchReport`, evidence và handoff cho downstream |
 | Strategy | Sinh phương án, lựa chọn hoặc trì hoãn lựa chọn, xác định nhu cầu hỗ trợ | Tasks, budget, facts/evidence, prior results và feedback | `StrategyReport`, selected option, costs, support request hoặc kết quả có điều kiện |
 | Risk & Cost | Review proposal theo rủi ro và chi phí, đề nghị sửa khi cần | Proposal/results, evidence, financial context tính bởi Python, proposal identity | `ReviewReport`, verdict, issues, correction và revision target |
@@ -40,13 +40,13 @@ Phạm vi chương này là cấu trúc và các interface giữa vai trò. Chi 
 
 ## 3.4. Decision Model và điều phối
 
-Coordinator biểu diễn yêu cầu bằng `Analysis`, trong đó bắt buộc có đúng tám Requirement Boxes: `research`, `strategy`, `content`, `image`, `risk`, `cost`, `clarification` và `direct_response`. Mỗi box chứa objective, reason, origin và dependencies. Bốn mức necessity là `REQUIRED`, `RECOMMENDED`, `NOT_NEEDED`, `UNDETERMINED`; chúng diễn tả mức cần thiết, khác với execution status. `RECOMMENDED` mặc định không được thực thi, trừ khi bật lựa chọn tương ứng; dependency bắt buộc có thể được nâng thành `REQUIRED`.
+Wire contract hiện hành là `CoordinatorDecisionV2`: goal, scope, mode, tasks, budget_vnd, constraints, facts, assumptions, missing_information và question. Scope gồm IN_SCOPE/MIXED/OUT_OF_SCOPE; mode gồm DIRECT/DELEGATE/CLARIFY/BLOCKED. Mỗi task chỉ có task, objective, input_source và needs_evidence; loại task là research/strategy/review/content/image. Missing information có impact BLOCKING/CONDITIONAL/OPTIONAL; facts chỉ có nguồn user/context. Contract không chứa dependencies hoặc tám inactive boxes. Canonical Analysis bên trong vẫn có tám Requirement Boxes để dùng lại scheduler và historical interfaces.
 
-LLM live đề xuất mục tiêu, necessity, thông tin thiếu và quan hệ phụ thuộc dựa trên ngữ nghĩa. Sau đó, `Analysis.valid_analysis` kiểm đủ tám boxes và loại chu trình. `Engine.normalize` áp dụng các quy tắc xác định: kích hoạt clarification khi có blocking question; kích hoạt risk khi có material risk; bổ sung cost/risk phụ thuộc Strategy khi Strategy đang active và có ngân sách; nâng các dependency cần thiết. Như vậy, đồ thị cuối cùng là kết quả của đề xuất LLM và ràng buộc phần mềm, không hoàn toàn do một phía quyết định.
+LLM chọn công việc theo ngữ nghĩa; adapter kiểm role-compatible inputs và producer, tạo Strategy → Risk & Cost khi có ngân sách. Runtime cũng yêu cầu review khi sản phẩm phát sinh financial exposure/material risk. Risk & Cost đánh giá phương án hiện tại, không phân bổ ngân sách thay Strategy. Creative nhận user brief hoặc đúng proposal/review tương ứng. DIRECT chứa chi phí chưa được review được giữ PARTIAL, không tự kích hoạt specialist. Trong supervisor mode không có dependency promotion do finalization; cơ chế normalize cũ chỉ dùng cho historical path.
 
 Decision Model là thành phần điều phối xác định trong Python, **không phải AI Agent thứ sáu**. Engine lựa chọn các task `PENDING` có dependencies sẵn sàng, ưu tiên theo mức necessity và thứ tự cố định Research, Strategy, Risk, Cost, Content, Image. Các box cùng role và cùng tập dependencies có thể tạo thành một invocation. Một Research `PARTIAL` chỉ cho downstream đi tiếp khi report xác nhận `downstream_may_proceed`; trạng thái partial thông thường không tự thỏa dependency.
 
-Khi specialist trả `NEED_SUPPORT`, Engine kiểm tra yêu cầu bổ sung, tạo candidate graph, kiểm hợp lệ rồi mới cập nhật state. Support không được trỏ về task đang chạy hoặc target đã hoàn thành. Nếu specialist yêu cầu reassessment, Coordinator có thể phân tích lại ở live trong giới hạn cho phép; cơ chế này không được dùng để tự thay mục tiêu, ngân sách hay tạo dữ kiện đã xác minh. Khi `NEED_REVISION` được chấp nhận, previous proposal/review được lưu trong revision context, target cùng downstream bị invalidation và được lên lịch lại. Review gates có thể bổ sung Risk/Cost trước khi chấp nhận kết quả có chi phí hoặc rủi ro đáng kể.
+Supervisor cho phép tối đa một support round có yêu cầu Research actionable. Specialist nhận evidence/handoff và kết quả trước khi tiếp tục; không có recursive delegation hoặc arbitrary reassessment. Khi reviewer yêu cầu sửa, runtime lưu proposal và feedback, cho tối đa một revision cùng một re-review trên phiên bản mới. Review cũ không được chuyển sang proposal mới hoặc lượt đổi budget. Với nhiều đối tượng review, MVP chỉ xử lý một mục tiêu chính và ghi rõ các mục tiêu deferred, không tuyên bố đã duyệt toàn bộ.
 
 Vòng điều phối dừng khi không còn pending work, có clarification blocking, không còn task sẵn sàng, hoặc chạm giới hạn thực thi. Vì counter, retry và revision đều có trần, workflow không cho phép vòng support/revision vô hạn trong cấu hình được cài đặt. Deadline vẫn là cooperative; điều này không tương đương khả năng ngắt cứng một HTTP request đang chờ.
 
@@ -81,7 +81,7 @@ Persistence của ứng dụng giới hạn ở bộ nhớ phiên. Mỗi lượt
 
 ## 3.6. Luồng điều khiển và vòng đời thực thi
 
-Đầu vào được redaction và kiểm phạm vi advisory-only trước khi phân tích. Yêu cầu chỉ chứa hành động ngoài phạm vi có thể bị chặn; yêu cầu hỗn hợp chỉ giữ phần tư vấn được phép. Đây là lexical prototype guard, không phải bộ phân loại an toàn ngữ nghĩa tổng quát. Với đầu vào hợp lệ, Coordinator tạo Analysis; Engine kiểm hợp đồng, bổ sung user context và normalize graph. Nếu phân tích thất bại sau các cơ chế validation/repair hiện có, lượt trả `PARTIAL` thay vì giả định đã hiểu yêu cầu.
+Đầu vào được redaction và kiểm phạm vi advisory-only trước khi phân tích. Yêu cầu chỉ chứa hành động ngoài phạm vi có thể bị chặn; yêu cầu hỗn hợp chỉ giữ phần tư vấn được phép. Đây là lexical prototype guard, không phải bộ phân loại an toàn ngữ nghĩa tổng quát. Với đầu vào hợp lệ, Coordinator tạo CoordinatorDecisionV2; adapter kiểm user context và tạo canonical Analysis, Engine kiểm kế hoạch. Historical interface vẫn tạo Analysis trực tiếp và dùng normalize cũ. Nếu phân tích thất bại sau các cơ chế validation/repair hiện có, lượt trả `PARTIAL` thay vì giả định đã hiểu yêu cầu.
 
 Luồng tổng quát được thể hiện tại Hình 3.2.
 

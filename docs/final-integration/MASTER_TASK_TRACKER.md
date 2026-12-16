@@ -1,5 +1,42 @@
 # Master task tracker — 19 original tasks
 
+## Current release candidate status — 16/12/2026
+
+Master finalization supersedes the dated snapshots below. A/B accepted commits and current C tip045c835 are unified with Option B final guards (local commit a6b9d2f; merge7d4d2b3). Architecture stays Lightweight Supervisor-based Multi-Agent with Bounded Collaboration. No new API calls, experiments, features, validator relaxation or Phase6C continuation. Production CLI and app_supervisor.py select supervisor-v2; historical paths remain available.
+
+M00–M04 passed: verified remote identities, saved pending patch/checksum, merged C with history/no conflict, targeted audit/protected integrity/security/dependencies, then canonical matrix ONCE at7d4d2b32350801a505007f6dc2ce6b25b175e7eb:971tests+4subtests,22/22jobs,zeroexternalnetwork. Eight Mock/structured-stub acceptance cases passed; automated UI only. No production changes after matrix; subsequent edits are report/docs/PDF. Existing967matrix/40targeted OptionB evidence stays historical.
+
+M05 PARTIAL: committed C records corroborate18runs/11execution-completed/2COMPLETE/13PARTIAL/3WAITING/60requests/16repairs/143164tokens on runtime9061450, not final candidate. Original archives/private raw ratings are NOT_AVAILABLE locally; C must transfer sanitized originals/checksums. M06 report integration/PDF technical build passed:38pages,noempty,source/PDFhashesmatch; assistant inspected sample pages11/35. A03 human content/visual review pending. C03 summary391/393maximum scores (including3error-onlyoutputs) is not reliable architecture-ranking evidence; preserve original ratings and re-evaluate separately.
+
+M07 handover/demo/presentation outline prepared. M08 publication and exact local/remote SHA are recorded in local master execution state/FINAL_SOURCE_IDENTITY.json after commit. M09 remains human approval only; no main merge/release/tag. No claim of final overall acceptance or Agentic superiority.
+
+| Original task | Current verified evidence | Remaining acceptance |
+|---|---|---|
+| A01 Source handover | A/B/C history unified; reproducible candidate package | Human source handover acceptance |
+| A02 Architecture | Report chapters3/4 reconciled with compact contract/runtime | Human architectural/report review |
+| A03 Final review |38pagePDF built/technical hashes verified | Human final PDF/visual/citation review |
+| B01 Coordinator | Compact contract/adapter and guards971-test offline gate; C live semantic failures retained | Final-source semantic/live acceptance not established |
+| B02 Specialists | Typed interfaces/bounded repair validated offline; C mixed live outcomes | Full compatibility/decision quality not established |
+| B03 Grounding | Evidence/reference/context/Creative uncertainty guards and regressions | Semantic truth/fresh-source and final live uncertainty acceptance |
+| B04 Collaboration | Five-role actual-object handoff/support/revision stubs; C live failures retained | Meaningful final-source live collaboration not established |
+| B05 Tools | Historical real Tavily retrieval retained; local evidence fixtures used by C | Fresh search and real downstream consumption not established by finalization |
+| B06 UI/demo |8Mock/stubcases,automatedUI/downloadcontrols pass | Manual browser/trace download round-trip |
+| B07 Integration | Unified971tests+4/22jobs/security/dependencygate | Human RC acceptance; publication identity external |
+| B08 Agent design | Current role/contract/bounded-collaboration chapter updated | Human technical review |
+| B09 Secondary ratings | Two actual C03 summaries preserved; ceiling effect | Independent calibrated re-evaluation/adjudication |
+| C01 Protocol | Historical locked protocols/source identities retained | Any new final-source protocol requires separate decision |
+| C02 Experiments | Existing18supervisor runs verified from committed aggregates | Transfer original archives; no new experiment authorized |
+| C03 Human evaluation |391/393maximum,193/195equal pairs; originals unchanged | Calibrated new-version human scoring, preserve old data |
+| C04 Results | Outcomes/tokens/validation categories reconciled; negative results retained | Raw-trace independent verification after archive transfer |
+| C05 Related work | Existing reference/source checks preserved | Final citation/claim review by humans |
+| C06 Research chapters | Architecture/method/results/limits reconciled with source-separated evidence | Human scientific/content acceptance |
+| C07 Report/PDF | Updated source and38pagebuild/noempty/hashmatch | A03 review and submission acceptance |
+
+Known limits: DIRECT financial output is PARTIAL with retained text/unknown costs while DIRECT box displays FAILED; no automatic specialist promotion. One primary review subject; unparsed user costs unknown; finite lexical provenance; Mock does not prove intelligence. Human/download checks and raw archive transfer pending. Official experiments and main merge are not started.
+
+Evidence: `artifacts/final-integration/master-finalization/MASTER_EXECUTION_STATE.json`, `M03-matrix/validation.json`, `M04-acceptance/summary.json`, `M05-evidence-summary.json`, `M06-PDF-verification.json`. Shareable handover: [RELEASE_CANDIDATE_HANDOVER.md](RELEASE_CANDIDATE_HANDOVER.md). Historical sections below are preserved as dated evidence, not current status.
+
+
 ## Option B offline implementation — Milestone 4
 
 CLI defaults to supervisor-v2; product provider factory selects the same interface. New Streamlit entrypoint app_supervisor.py reuses app.py with supervisor enabled; historical app.py/6protected UI tests remain unchanged in acceptance. New UI tests verify selected-only caption,independent review without forced revision,image/text/trace controls and5M→2Mfollowup. Protected test_ui.py was initially edited to match new behavior but integrity guard rejected it before tests;original file restored byte-for-byte,then new tests/entrypoint added instead. No protected manifest/criterion weakened.

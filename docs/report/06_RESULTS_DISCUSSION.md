@@ -156,3 +156,10 @@ Có ba phản hồi chỉ báo không phân tích được yêu cầu, gồm Sta
 ## 6.11. Trả lời câu hỏi nghiên cứu
 
 Với RQ1, điểm chấm tập trung ở mức tối đa nên chưa đủ để xếp hạng ba cấu hình. Với RQ2, việc tắt từng cơ chế đã thay đổi kết quả mô phỏng. Cần thêm bằng chứng về vòng sửa chéo giữa các vai trò. Với RQ3, Static dùng ít token nhất trong đợt mới nhưng ba lượt bị gián đoạn. Chưa thể kết luận cấu hình nào cho chất lượng tốt hơn trên mỗi token.
+
+
+## 6.12. Kiểm chứng bản hợp nhất cuối
+
+Tại source `7d4d2b32350801a505007f6dc2ce6b25b175e7eb`, 971 tests + 4 subtests và 22/22 jobs canonical offline đạt; tám kịch bản Mock/stub acceptance đạt, zero external network. DIRECT có chi phí chưa rõ giữ văn bản và PARTIAL, không gọi specialist; ô DIRECT vẫn FAILED với thông báo incomplete chung. Đây là bất nhất trình bày đã ghi nhận, không làm phát sinh review approval. Chưa nghiệm thu trình duyệt thủ công.
+
+Đối chiếu committed CSV và metrics xác nhận các tổng ở Bảng 6.6. Trong 23 request không hợp lệ có 16 semantic_validation, 3 contextual_validation, 2 schema_validation và 2 adapter_validation. Hai nhóm sau là nhãn từ công cụ, không đủ để kết luận provider không hỗ trợ schema hay có software defect. Các tệp raw archive của thành viên C không có trong checkout này; nguyên nhân chi tiết cần gói gốc. Không gán WAITING thành clarification hợp lệ chỉ từ nhãn outcome. Không phát sinh lời gọi model mới trong final integration.

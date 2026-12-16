@@ -47,3 +47,8 @@ Với tập nhỏ tự biên soạn, nhóm chỉ thống kê mô tả. Thời gi
 Single tiếp tục dùng SingleDecision. Static và Agentic nhận quyết định điều phối qua CoordinatorDecisionV2. Trình thực thi chuyển quyết định sang kế hoạch dùng chung, kiểm tra dữ liệu bàn giao và ràng buộc từng vai trò. Các chương 3 và 4 mô tả kiến trúc nền. Phân tích đợt mới xét thêm bước điều phối này.
 
 Nhóm giữ cùng mô hình, bằng chứng và giới hạn ở mục 5.3. Mỗi ca có trần 24 yêu cầu, 18 lần suy luận và 12 lần sửa. Không tự động thử lại lỗi truyền tải. Mọi lần sửa đều tiêu tốn ngân sách. Một lượt có thể có phản hồi để chấm dù quy trình không hoàn tất. Do đó, nhóm báo cáo riêng số lượt thực thi hoàn tất và số yêu cầu người dùng được giải quyết trọn vẹn.
+
+
+## 5.7. Kiểm chứng release candidate cuối
+
+Bản hợp nhất A/B/C được kiểm tại commit `7d4d2b32350801a505007f6dc2ce6b25b175e7eb`, gồm sửa DIRECT và evidence-review sau 9061450. Canonical offline matrix chạy một lần: 971 tests và 4 subtests đạt, 22/22 jobs đạt, không có external network và protected assets khớp manifest. Tám kịch bản acceptance Mock/structured-stub đạt; UI dùng AppTest, không phải manual browser acceptance. Các kết quả này kiểm implementation, không là một lần thực nghiệm LLM mới. Đợt Supervisor v2 của C vẫn dùng runtime 9061450; không gán kết quả live cũ cho source release candidate.

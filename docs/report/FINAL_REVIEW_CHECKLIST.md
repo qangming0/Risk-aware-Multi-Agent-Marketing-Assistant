@@ -1,6 +1,6 @@
 # A03 — Checklist chuẩn bị review PDF cuối
 
-**Trạng thái: `PENDING_EXTERNAL_DEPENDENCY` — 11/12/2026 (Asia/Ho_Chi_Minh).** Kiểm tra repository không tìm thấy near-final academic PDF. Chưa thực hiện PDF review, chưa có findings hoặc kết luận đạt. Phụ thuộc: Member 2 hoàn thành phần kỹ thuật, Member 3 tích hợp báo cáo và cung cấp PDF gần cuối cùng cùng SHA source tương ứng. Checklist này chỉ chuẩn bị cho A03.
+**Trạng thái: `PENDING_HUMAN_REVIEW` — 16/12/2026 (Asia/Ho_Chi_Minh).** Near-final draft được tích hợp từ C và cập nhật mô tả supervisor cùng dữ liệu verification của candidate. PDF build/technical checks không thay thế A03 review nội dung và visual của thành viên A. Dùng output/pdf/build-validation.json để đối chiếu đúng PDF/source. Chưa có human final acceptance. Giữ checklist bên dưới cho review thực tế.
 
 - [ ] Nội dung bám mục tiêu dự án và AI Agent research; không thay bằng quảng bá marketing.
 - [ ] Kiến trúc, contracts, figures và default configuration khớp source commit cuối được chỉ rõ.

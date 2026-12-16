@@ -21,3 +21,10 @@ Về kỹ thuật, cần xác minh quy trình phối hợp của năm agent khi 
 Đồ án cung cấp một prototype tư vấn marketing với năm vai trò logic, điều phối có giới hạn, typed state và risk-aware review. Ma trận offline kiểm tra được hành vi hỗ trợ, sửa phương án và dừng trong các tình huống có kiểm soát. Đây là bằng chứng về cơ chế phần mềm.
 
 Đợt Supervisor v2 cho thấy 9 trong 16 lần sửa giúp phản hồi vượt qua kiểm tra, nhưng 7 lượt vẫn dừng sớm. Nhóm cần ưu tiên phân tích các lỗi ở bước điều phối và bàn giao trước khi tăng ngân sách gọi mô hình. Hai lần chạy trên cùng bộ tình huống dùng mã nguồn khác nhau và không có lần lặp độc lập trong mỗi đợt. Chưa đủ bằng chứng để quy thay đổi cho riêng Supervisor hoặc kết luận kiến trúc nào tạo ra quyết định tốt hơn.
+
+
+## 7.4. Trạng thái bàn giao release candidate
+
+Implementation offline đã hợp nhất A/B/C và sửa DIRECT có giới hạn; kết quả live của C là bằng chứng trên runtime 9061450, khác candidate cuối. Raw experiment archive và các phiếu gốc cần chuyển giao riêng để đối chiếu sâu; không dựng artifacts thay thế. Manual demo, kiểm tra PDF cuối và quyết định nghiệm thu còn thuộc nhóm/người dùng. Không có kết luận Agentic tốt hơn Single/Static.
+
+Vòng chấm lại nên giữ phiếu cũ, tạo phiếu phiên bản mới, yêu cầu người chấm đọc từng output cùng query/context và ghi trích dẫn cho điểm. Hiệu chỉnh trước cách chấm ba output chỉ báo lỗi: mức 0 cho tiêu chí có thể đánh giá nhưng không đáp ứng, N/A khi thực sự không áp dụng/không đủ căn cứ. Hai người chấm độc lập trước khi xem cấu hình/trace, sau đó đối chiếu bất đồng và ghi riêng adjudication. Không thay điểm người bằng điểm Codex.
