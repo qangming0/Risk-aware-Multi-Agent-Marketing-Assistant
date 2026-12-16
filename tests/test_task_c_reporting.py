@@ -44,6 +44,13 @@ def test_current_review_matches_only_shared_cases(tmp_path):
     assert result['sheets'][0]['dimensions']['decision_quality']['matched_means']['single'] == 0
     assert result['sheets'][1]['dimensions']['decision_quality']['matched_cases'] == []
     assert result['agreement']['dimensions']['decision_quality']['paired_n'] == 1
+    assert result['paired_scores'] == 1 and result['equal_pairs'] == 0
+    assert result['both_reviewers']['decision_quality']['matched_cases'] == []
+    annotation(b, 'Reviewer2', [1, 1, 2])
+    paired = summarize_humans([a, b], key)
+    assert paired['equal_pairs'] == 2
+    assert paired['both_reviewers']['decision_quality']['means']['single'] == 0.5
+    assert paired['score_counts'] == {'0': 1, '1': 3, '2': 2, 'NA': 60}
     assert 'Reviewer1' not in json.dumps(result)
     with pytest.raises(ValueError, match='Unknown IDs'):
         summarize_humans([a], {})

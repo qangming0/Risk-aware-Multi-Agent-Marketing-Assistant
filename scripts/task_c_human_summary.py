@@ -32,14 +32,16 @@ def summarize(sheets, key):
     if not 1 <= len(sheets) <= 2:
         raise ValueError('Expected one or two human sheets')
     result = {'available_outputs': len(key), 'sheets': [], 'agreement': None}
+    configs = ('single', 'static', 'agentic')
+    submissions = []
     for sheet in sheets:
         rows, _ = load_annotations(sheet)
+        submissions.append(rows)
         if not rows.keys() <= key.keys():
             raise ValueError('Unknown IDs. Use only the current Supervisor v2 form.')
         if not any(v is not None for row in rows.values() for v in row['ratings'].values()):
             raise ValueError('No scored dimensions')
         stats = {}
-        configs = ('single', 'static', 'agentic')
         for dim in DIMENSIONS:
             scores = {key[k]: row['ratings'][dim] for k, row in rows.items() if row['ratings'][dim] is not None}
             shared = sorted(c for c, cfg in scores if cfg == 'single' and all((c, t) in scores for t in configs))
@@ -52,6 +54,20 @@ def summarize(sheets, key):
         paired = agreement(*sheets)
         paired.pop('reviewers')
         result['agreement'] = paired
+        left, right = submissions
+        common = left.keys() & right.keys()
+        values = [v for rows in submissions for row in rows.values() for v in row['ratings'].values()]
+        result['score_counts'] = {str(v) if v is not None else 'NA': values.count(v) for v in (0, 1, 2, None)}
+        result['paired_scores'] = sum(d['paired_n'] for d in paired['dimensions'].values())
+        result['equal_pairs'] = result['paired_scores'] - len(paired['disagreements'])
+        result['both_reviewers'] = {}
+        for dim in DIMENSIONS:
+            scores = {key[k]: (left[k]['ratings'][dim], right[k]['ratings'][dim]) for k in common}
+            shared = sorted(c for c, cfg in scores if cfg == 'single' and
+                            all((c,t) in scores and None not in scores[c,t] for t in configs))
+            result['both_reviewers'][dim] = {
+                'matched_cases': shared,
+                'means': {t: mean(v for c in shared for v in scores[c,t]) if shared else None for t in configs}}
     return result
 
 
