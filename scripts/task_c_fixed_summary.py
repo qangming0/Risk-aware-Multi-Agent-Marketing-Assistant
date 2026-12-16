@@ -13,10 +13,15 @@ def read(path):
 
 
 def collect(data=DATA):
-    dataset_dir = DATA if data.name == 'gemini-v1' else data
+    dataset_dir = DATA if data.name in ('gemini-v1', 'supervisor-v2') else data
     rows = []
     blocks = {}
-    for case, expected in read(data / 'lock.json').items():
+    if data.name == 'supervisor-v2':
+        blocks_plan = read(data / 'candidate.json')['blocks']
+        locks = {case: item['identity_sha256'] for case, item in blocks_plan.items()}
+    else:
+        locks = read(data / 'lock.json')
+    for case, expected in locks.items():
         folder = ROOT / 'artifacts' / (data.name + '-' + case)
         units = {}
         if folder.exists():
@@ -59,7 +64,7 @@ def collect(data=DATA):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
-    parser.add_argument('--version', choices=['fixed-v1', 'fixed-v2', 'gemini-v1'], default=DATA.name)
+    parser.add_argument('--version', choices=['fixed-v1', 'fixed-v2', 'gemini-v1', 'supervisor-v2'], default=DATA.name)
     args = parser.parse_args()
     output = args.output
     rows, blocks = collect(DATA.with_name(args.version))

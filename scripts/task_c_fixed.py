@@ -42,6 +42,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('case', choices=[c.id for c in cases])
     parser.add_argument('--provider', choices=['groq', 'gemini'], default='groq')
+    parser.add_argument('--supervisor-v2', action='store_true', help='Use the separate registered Gemini Supervisor comparison')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--authorize-live', action='store_true')
     parser.add_argument('--approval-budget-sha256')
@@ -50,9 +51,13 @@ def main():
     gemini = args.provider == 'gemini'
     plan = DATA.with_name('gemini-v1') if gemini else DATA
     budget_path = plan / 'budget.json'
+    if args.supervisor_v2:
+        if not gemini:
+            parser.error('The supervisor-v2 plan uses Gemini only.')
+        plan = DATA.with_name('supervisor-v2')
     budget = ExperimentBudget.model_validate_json(budget_path.read_text(encoding='utf-8'))
     settings = RunSettings(suite='system', provider=args.provider, model='gemini-3.1-flash-lite' if gemini else MODEL,
-        configurations=CONFIGS, protocol='matched', interface_version='role-decision-v1',
+        configurations=CONFIGS, protocol='matched', interface_version='supervisor-v2' if args.supervisor_v2 else 'role-decision-v1',
         groq_compatibility='strict' if gemini else 'shared-best-effort', per_case_requests=8, per_case_logical_calls=6)
     identity = source_identity(dataset, settings, budget, [selected])
     # Keep the preregistration portable. The live runner separately pins the
@@ -66,7 +71,11 @@ def main():
     for config in CONFIGS:
         params.extend(['--configuration', config])
     if args.authorize_live:
-        lock = json.loads((plan / 'lock.json').read_text(encoding='utf-8'))
+        if args.supervisor_v2:
+            blocks = json.loads((plan / 'candidate.json').read_bytes())['blocks']
+            lock = {case_id: block['identity_sha256'] for case_id, block in blocks.items()}
+        else:
+            lock = json.loads((plan / 'lock.json').read_text(encoding='utf-8'))
         if digest(identity) != lock[args.case]:
             parser.error('Source, dataset or settings differ from the registered plan.')
         if not gemini:
