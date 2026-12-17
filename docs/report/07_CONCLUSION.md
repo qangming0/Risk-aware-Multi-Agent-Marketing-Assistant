@@ -25,7 +25,17 @@ Về kỹ thuật, cần xác minh quy trình phối hợp của năm agent khi 
 
 ## 7.4. Trạng thái bàn giao release candidate
 
-Implementation offline đã hợp nhất A/B/C và sửa DIRECT có giới hạn; kết quả live của C là bằng chứng trên runtime 9061450, khác candidate cuối. Raw experiment archive và các phiếu gốc cần chuyển giao riêng để đối chiếu sâu; không dựng artifacts thay thế. Manual demo, kiểm tra PDF cuối và quyết định nghiệm thu còn thuộc nhóm/người dùng. Không có kết luận Agentic tốt hơn Single/Static.
+Tính đến 17/12/2026, runtime của candidate là `4e9be3b`. So với bản dùng cho thực nghiệm live ở Chương 6, candidate bổ sung chặn ngân sách theo literal rõ ràng (`7486671`) và thông báo lỗi Coordinator theo đúng loại lỗi (`4e9be3b`). Gate offline gần nhất chạy lại sau khi chỉ đổi timeout của Streamlit AppTest trong `tests/test_supervisor_ui.py`, không đổi runtime. Kết quả: 1014 tests và 4 subtests đạt, ma trận 22/22 jobs đạt, không có truy cập mạng ngoài, tài sản được bảo vệ khớp hash, Python 3.14.7. Đây là bằng chứng về cơ chế phần mềm ở chế độ Mock, không phải điểm chất lượng tư vấn.
+
+Ở chế độ Mock, ứng dụng đã được diễn tập từ một bản clone mới: cài đặt từ requirements, chạy caption, kế hoạch 5 triệu, đổi còn 2 triệu, ngân sách 0 đồng, tải trace JSON và ảnh PNG trong trình duyệt. Deck đã render bằng LibreOffice Impress 24.2.7 mà không vỡ layout; PowerPoint chưa được kiểm. Kết quả live trong báo cáo vẫn là bằng chứng trên runtime `9061450` với Gemini 3.1 Flash-Lite, khác candidate; nhóm không gọi thêm API ở giai đoạn hoàn thiện.
+
+Các điểm còn mở:
+
+- Lượt “Đổi ngân sách còn 2 triệu và lập kế hoạch” trong Mock vẫn sinh ảnh, vì router Mock lịch sử kế thừa yêu cầu poster của lượt trước. Ngân sách 2 triệu, phân bổ 1,6 triệu và review mới vẫn đúng. Lỗi này được ghi trong KNOWN_ISSUES, chưa sửa.
+- SYS09 chưa chạy lại live. Nguyên nhân lỗi HTTP 400 ở bước repair chưa xác định; bản sửa chỉ làm thông báo trung thực hơn, outcome vẫn PARTIAL.
+- Cần chấm lại bởi người: 391/393 điểm ở mức tối đa, nên thang điểm hiện tại chưa phân biệt được chất lượng.
+- Raw experiment archive gốc của Task C không có trong repository (NOT_AVAILABLE); nhóm không dựng artifacts thay thế.
+- Merge vào main và nghiệm thu cuối thuộc về nhóm/người dùng. Không có kết luận Agentic tốt hơn Single/Static.
 
 Vòng chấm lại nên giữ phiếu cũ, tạo phiếu phiên bản mới, yêu cầu người chấm đọc từng output cùng query/context và ghi trích dẫn cho điểm. Hiệu chỉnh trước cách chấm ba output chỉ báo lỗi: mức 0 cho tiêu chí có thể đánh giá nhưng không đáp ứng, N/A khi thực sự không áp dụng/không đủ căn cứ. Hai người chấm độc lập trước khi xem cấu hình/trace, sau đó đối chiếu bất đồng và ghi riêng adjudication. Không thay điểm người bằng điểm Codex.
 

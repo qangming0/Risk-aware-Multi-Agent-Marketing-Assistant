@@ -2,8 +2,8 @@
   "format": "CS311-review-submission-v3",
   "source_base_commit": "0d41805a009e386f8f1a5345ed3d14442f52f7d5",
   "runtime_verification_source": {
-    "head": "4e9be3b14c296b2d6ff972f17fa97e4d716c47b0",
-    "staged_tree": "428840833713289cf025901b11626c10d1cac977",
+    "head": "b9e7f3fc8b091d7f4f47eec4134d4283004c8bea",
+    "staged_tree": "d50a186729b25f1c1d12e71806a37f952a626c63",
     "runtime_commits_since_starting_checkpoint": [
       "7486671f865bb96c94454f256345bf5c0dd4f142",
       "4e9be3b14c296b2d6ff972f17fa97e4d716c47b0"
@@ -336,7 +336,7 @@
       "tests/test_supervisor_budget_text.py": "a21872b8bc41bb7317e998fbaa7c174ba84988fb",
       "tests/test_supervisor_evaluation.py": "daaff482dd75f3cc47497574616228ca10c5502a",
       "tests/test_supervisor_lifecycle.py": "3547087995bff8e9ddbc6fac584a2592cda35640",
-      "tests/test_supervisor_ui.py": "b96b2af18991c322cd2f624bc5e4e00effe3d517",
+      "tests/test_supervisor_ui.py": "c44887ef78062905da576efacac016977e76661c",
       "tests/test_supervisor_v2.py": "ab3c9e0c32f3b637a647063c3f227d8db218b23b",
       "tests/test_sys02_context_budget.py": "72f00b10c9ee875dcb4e92893a84899ec5b27e71",
       "tests/test_sys09_schema_failure_regression.py": "6c646378abac7e83e6670cb28061a6a9e808726d",
@@ -352,20 +352,20 @@
     "runtime_trees": {
       "marketing_team": "9655b3b69f08aa1bc60af1b092f66be809937b9a",
       "evaluation": "aec71d7dd2c281399f1b92c51f8443fa3e07e0b2",
-      "tests": "3cddde5fba964ac99f67d63838dee7ae9fe03afe",
+      "tests": "17468df9f7545cefc0ac2a5267347babee5caa97",
       "ui": "c59c7d12288621be6b1fb9f3645d0f692ae73932",
-      "scripts": "89a0b867def6c2a8aeb79185dd4f963b3b110774"
+      "scripts": "ba4365293bbe0ca9ab2685f57b4a4265332e477c"
     },
-    "tested_content_identity": "Phase 1 gates ran on the worktree at 7486671 plus the then-uncommitted changes that became 4e9be3b. Those three files were last modified at 16:16:03-16:16:54 +07:00, before the full suite (16:17:19) and matrix; 4e9be3b was committed at 16:21:39 with the same content. No runtime or test file has changed since 4e9be3b.",
+    "tested_content_identity": "Phase 5 gates ran on the worktree at b9e7f3f with only tests/test_supervisor_ui.py changed and staged (default_timeout=30); git write-tree gave the staged tree above before the full suite and matrix. Documentation edits made during the run are not read by any test. Runtime is unchanged since 4e9be3b; tests/test_supervisor_ui.py blob b96b2af18991c322cd2f624bc5e4e00effe3d517 -> c44887ef78062905da576efacac016977e76661c.",
     "post_gate_tooling_delta": {
-      "scope": "Post-gate changes are limited to deck/figure build tooling: slide text in build_final_presentation.py (Phase 2 and the follow-up docs commit) and chart footnote size/position in build_final_figures.py. Neither is imported by the app or tests; both are excluded from source_objects and listed here.",
+      "scope": "Deck/figure build tooling is excluded from source_objects (not imported by the app or tests). The phase 5 gate ran with the blobs listed; tested_blob equals current_blob, so there is no post-gate tooling delta.",
       "paths": {
         "scripts/build_final_presentation.py": {
-          "tested_blob": "bda4ce77908c8f38099be64bf41e20fad6439263",
+          "tested_blob": "4764a63f75fd0ede99c8b941f38be8aa01fc48cc",
           "current_blob": "4764a63f75fd0ede99c8b941f38be8aa01fc48cc"
         },
         "scripts/build_final_figures.py": {
-          "tested_blob": "c43b0d2626b8e778eb572054723057292964a0ab",
+          "tested_blob": "1333b51895649e1c3042db9045dc988a916d2b2e",
           "current_blob": "1333b51895649e1c3042db9045dc988a916d2b2e"
         }
       }
@@ -416,8 +416,8 @@
     {
       "path": "README.md",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 9251,
-      "sha256": "d8d7e937e94d1894adc6c67b7afc001b62e37c8a02f5fc83f0c0cc491e5cd040"
+      "size_bytes": 9349,
+      "sha256": "7796695cf880376f83a35a886a3bc26bc650b74b51e881368c39652b92414bef"
     },
     {
       "path": "app.py",
@@ -452,8 +452,8 @@
     {
       "path": "docs/final-integration/BUILD_REPRODUCIBILITY.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 2922,
-      "sha256": "b1b81de689231549075556a232cc6895ebc7578e6b08db97277bd8369830c9bd"
+      "size_bytes": 3173,
+      "sha256": "aa3c90b7b79ade6d3e1b91f52ad30faba3e7918875c67a1bc143a8e53a4173a3"
     },
     {
       "path": "docs/final-integration/CONSOLIDATION_SUMMARY.md",
@@ -488,8 +488,8 @@
     {
       "path": "docs/final-integration/FINAL_DEMO_GUIDE.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 6108,
-      "sha256": "0f7f62bfabf231600c6366fbb71f6eb7cc451c83da390832b3fdcbfa224c5efb"
+      "size_bytes": 6618,
+      "sha256": "12688113c02bcd2cdf79e5a385c1dd958000a233cab09f979e7df41a61750e05"
     },
     {
       "path": "docs/final-integration/FINAL_EXPERIMENT_EVIDENCE_REVIEW.md",
@@ -512,14 +512,14 @@
     {
       "path": "docs/final-integration/KNOWN_ISSUES.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 9270,
-      "sha256": "b53931258cdf27e02766a36533e1dc04c84913ef308ac73e58c09fd481c1bb41"
+      "size_bytes": 9388,
+      "sha256": "6604a9824f71e4dac4b8b9863e67e07134da4011a7f407e0571c8f88b740b8c3"
     },
     {
       "path": "docs/final-integration/MASTER_TASK_TRACKER.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 80645,
-      "sha256": "bb6c40cc766db08be57cd5cc8fa67ce777bb76b9f238f812a9e4e896d773cfa9"
+      "size_bytes": 81329,
+      "sha256": "ea87744815aabe926c1a833f7f299150737340f75b9362e018a469127459e8c2"
     },
     {
       "path": "docs/final-integration/PHASE_01_BASELINE.md",
@@ -800,8 +800,8 @@
     {
       "path": "docs/final-integration/evidence-final/current-source-verification.json",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 41268,
-      "sha256": "b267acf699777e92b62847f201b66c1d6255ea25098114354cf8aaa29aa909ee"
+      "size_bytes": 41361,
+      "sha256": "3e03f6bb92907f29380fc447f936cb0a65a14bd91b29bd0d6b799c3ff9cf4da4"
     },
     {
       "path": "docs/final-integration/evidence-final/experiment-summary.json",
@@ -826,6 +826,18 @@
       "purpose": "documentation and shareable deliverable",
       "size_bytes": 1874,
       "sha256": "e9ef25150d280ed2712fb257e7cfa18a0653477ee230d4a86d18e52516f3f502"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/finalization-20261217/phase5-summary.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 894,
+      "sha256": "174967d83d911b8e6f4537fedd8a33092c415ff65719fee2eccb47f666c63cf8"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/finalization-20261217/source-verification-4e9be3b.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 41268,
+      "sha256": "b267acf699777e92b62847f201b66c1d6255ea25098114354cf8aaa29aa909ee"
     },
     {
       "path": "docs/final-integration/evidence-final/human-audit-summary.json",
@@ -914,8 +926,8 @@
     {
       "path": "docs/report/03_SYSTEM_ARCHITECTURE.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 32526,
-      "sha256": "ccdf416706c0f60b0b09cd912afcf09a4b2da9aa165f7ea2e35f1a75243e5a8a"
+      "size_bytes": 33261,
+      "sha256": "01039cdab77e7ada2d687ffa8fba338c5a364b31d28eb12c1c84263eec130d56"
     },
     {
       "path": "docs/report/04_AGENT_DESIGN_AND_COLLABORATION.md",
@@ -938,8 +950,8 @@
     {
       "path": "docs/report/07_CONCLUSION.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 5372,
-      "sha256": "e7fce2b7139ced5cfa2eb684a566cc090d64b40dd16f6d5d32aed410d2a15f38"
+      "size_bytes": 7122,
+      "sha256": "dbc40e84bcb146b544c2c56234661b0655cf60adb29ab6e1847f00f35300e651"
     },
     {
       "path": "docs/report/C05_SOURCE_CHECK.md",
@@ -2570,14 +2582,14 @@
     {
       "path": "output/pdf/CS311_Report_Review.pdf",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 2406181,
-      "sha256": "7e358373dedc0a211c1de550dd48d0724dbbe4212e1e11001f9a1633642fb763"
+      "size_bytes": 2407631,
+      "sha256": "a1f7e146a4c102b3d9e53e5744f7e4ecd173b25a75909ce6b6181f294e074b63"
     },
     {
       "path": "output/pdf/build-validation.json",
       "purpose": "documentation and shareable deliverable",
       "size_bytes": 923,
-      "sha256": "1468f8f3c7bd3da1af79d28ef3c1b88b18db852c51374e729a8536fdd2670a65"
+      "sha256": "2dcb4f9eb42750967b69a0cb23726fc3e123d6092453875541332034c7fe5c78"
     },
     {
       "path": "output/presentation/CS311_Final_Presentation.pdf",
@@ -3062,8 +3074,8 @@
     {
       "path": "tests/test_supervisor_ui.py",
       "purpose": "evaluation/test reproducibility",
-      "size_bytes": 6273,
-      "sha256": "da4f82af5cb4ad4fba87f2a37596e08cb106305600c92659fcad4ad68b694b2b"
+      "size_bytes": 6349,
+      "sha256": "7aa9cbec6b2d42e41b9770a1f603b1a90ff4d79aba93b651e089837392edafde"
     },
     {
       "path": "tests/test_supervisor_v2.py",

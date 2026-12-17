@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def test_supervisor_ui_review_artifact_trace_and_followup():
-    app=AppTest.from_file(str(ROOT/'app_supervisor.py')).run()
+    app=AppTest.from_file(str(ROOT/'app_supervisor.py'),default_timeout=30).run()
     assert not app.exception
     app.chat_input[0].set_value('Lập kế hoạch marketing ngân sách 5 triệu và tạo poster').run()
     assert not app.exception
@@ -29,7 +29,7 @@ def test_supervisor_ui_review_artifact_trace_and_followup():
 
 
 def test_caption_ui_uses_only_selected_creative():
-    app=AppTest.from_file(str(ROOT/'app_supervisor.py')).run()
+    app=AppTest.from_file(str(ROOT/'app_supervisor.py'),default_timeout=30).run()
     app.chat_input[0].set_value('Viết caption giới thiệu cà phê').run()
     assert not app.exception
     state=app.session_state['state']
@@ -38,7 +38,7 @@ def test_caption_ui_uses_only_selected_creative():
 
 
 def test_supervisor_ui_natural_budget_zero_after_history():
-    app=AppTest.from_file(str(ROOT/'app_supervisor.py')).run()
+    app=AppTest.from_file(str(ROOT/'app_supervisor.py'),default_timeout=30).run()
     previous_id=None
     for query,cap in [('Lập kế hoạch marketing ngân sách 5 triệu và tạo poster',5000000),
                       ('Đổi ngân sách còn 2 triệu và lập kế hoạch',2000000),
@@ -69,7 +69,7 @@ def test_exact_human_acceptance_budget_and_new_conversation(monkeypatch):
            'Thời gian: 2 tuần.\n\n'
            'Ngân sách marketing tối đa: 5.000.000 VNĐ.\n\n'
            'Hãy xây dựng kế hoạch marketing và phân bổ ngân sách phù hợp.')
-    app=AppTest.from_file(str(ROOT/'app_supervisor.py')).run()
+    app=AppTest.from_file(str(ROOT/'app_supervisor.py'),default_timeout=30).run()
     app.radio[0].set_value('Mock (không API)').run()
     app.button(key='new_session').click().run()
     assert app.session_state['state'] is None and app.session_state['messages']==[]

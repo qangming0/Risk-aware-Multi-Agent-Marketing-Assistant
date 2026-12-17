@@ -1,24 +1,34 @@
 # Kịch bản demo cuối — Mock, không API
 
-Trình diễn cơ chế phần mềm, không trình diễn live intelligence. Browser Chrome thật đã tải sáu execution JSON và một PNG, mở đọc được. Caption/plan5M/follow-up2M hoạt động; zero-budget sau history từng thất bại,đã được sửa và kiểm browser trong bugfix closure. Matrix mới984tests+4subtests/22jobs gồm natural-language regressions;không dùng test count làm intelligence score.
+Trình diễn cơ chế phần mềm, không trình diễn live intelligence. Trong các lần diễn tập, browser Chrome thật đã tải execution trace JSON và ảnh PNG Mock, cả hai mở đọc được. Caption/plan 5M/follow-up 2M hoạt động; zero-budget sau history từng thất bại, đã được sửa và kiểm browser trong bugfix closure. Kết quả gate offline mới nhất (pytest + matrix 22 jobs, gồm natural-language regressions) nằm trong `docs/final-integration/evidence-final/current-source-verification.json`; không dùng số test làm intelligence score.
 
 ## Khởi chạy
 
-Từ integration worktree hiện tại:
+Chạy từ thư mục gốc của repository (fresh clone hoặc worktree), dùng venv `.venv` như README; không cần API key.
+
+Linux/macOS:
 
 ```bash
-cd /home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/cs311-integration-20261215T103246+0700
-DEMO_PY=../artifacts/final-integration/manual-qa/run-kbuwyv/venv/bin/python
-"$DEMO_PY" -m streamlit run app_supervisor.py --browser.gatherUsageStats=false
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt -r requirements-ui.txt
+.venv/bin/python -m streamlit run app_supervisor.py --browser.gatherUsageStats=false
 ```
 
-Trên máy mới, tạo venv rồi cài requirements-dev.txt và requirements-ui.txt theo README; không cần API key. Giữ **Mock (không API)**. Không chọn Live hoặc thêm --live.
+Windows (PowerShell):
 
-CLI dự phòng:
+```powershell
+py -3 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt -r requirements-ui.txt
+.venv\Scripts\python.exe -m streamlit run app_supervisor.py --browser.gatherUsageStats=false
+```
+
+Nếu `.venv` đã có thì bỏ qua hai lệnh đầu. Giữ **Mock (không API)**. Không chọn Live hoặc thêm --live.
+
+CLI dự phòng (Windows thay `.venv/bin/python` bằng `.venv\Scripts\python.exe`):
 
 ```bash
-"$DEMO_PY" cli.py 'Viết caption giới thiệu cà phê' --coordinator-interface supervisor-v2 --json
-"$DEMO_PY" cli.py --coordinator-interface supervisor-v2 --json
+.venv/bin/python cli.py 'Viết caption giới thiệu cà phê' --coordinator-interface supervisor-v2 --json
+.venv/bin/python cli.py --coordinator-interface supervisor-v2 --json
 ```
 
 ## Kịch bản 5–7 phút
@@ -43,7 +53,7 @@ Trước sửa tại0ba602f,sau5M→2M,query0đồngtrả5M/COMPLETE. Historical
 
 Finalization 17/12/2026 (source `4e9be3b`, Mock, Python 3.14.7): có thể thêm câu “Ngân sách marketing của tôi giảm xuống còn 3 triệu đồng, lập kế hoạch” → budget 3M, allocation 2.4M, review mới, không ảnh. Khi Coordinator không phân tích được, thông báo nay nêu đúng loại lỗi (ví dụ mô hình không tạo được output đúng cấu trúc) thay vì luôn bảo kiểm tra cấu hình API; outcome vẫn PARTIAL. Demo Mock không tái hiện lỗi này; nếu được hỏi, dùng [SYS09_SCHEMA_FAILURE_NOTE.md](SYS09_SCHEMA_FAILURE_NOTE.md) và test `tests/test_sys09_schema_failure_regression.py`.
 
-Không có claim live intelligence mới hoặc full natural-language financial parsing. Human acceptance và Office deck render vẫn pending.
+Không có claim live intelligence mới hoặc full natural-language financial parsing. Human acceptance vẫn pending. Deck đã render bằng LibreOffice Impress 24.2.7; PowerPoint chưa kiểm.
 
 ## Dự phòng và troubleshooting
 

@@ -13,6 +13,8 @@ Known open item from this gate: turn 3 (“Đổi ngân sách còn 2 triệu…�
 
 Phase 3: demo rehearsed from a fresh clone of `3b8427f` (fresh `pip install` of dev+UI requirements passed; guide steps 1–5 incl. “Tải hình ảnh”, 4b and 7 passed in Mock). Deck đã render bằng LibreOffice Impress 24.2.7, PowerPoint chưa kiểm. Follow-up docs commit: guide step 6 now points to committed `evidence-final/finalization-20261217/m04-evidence-handoff.json`; slide text spacing; chart footnotes 06–09 enlarged.
 
+Phase 5: `tests/test_supervisor_ui.py` dùng `AppTest.from_file(..., default_timeout=30)` ở 4 chỗ; `tests/test_ui.py` là test gốc được bảo vệ nên giữ nguyên. Gate chạy lại trên `b9e7f3f` + thay đổi test (staged tree `d50a186`), Python 3.14.7: targeted UI 10 passed, full suite **1014 tests + 4 subtests**, matrix **22/22 jobs**, 0 external network, 0 live API call. Record mới thay record `4e9be3b` (giữ byte-identical tại `evidence-final/finalization-20261217/source-verification-4e9be3b.json`). Cùng commit: demo guide dùng `.venv` và đường dẫn tương đối; report ch.3 thêm Gemini, §7.4 viết lại theo trạng thái hiện tại.
+
 Phase 2 (documentation, verification record, report/deck rebuild, ZIP) changes no runtime or test file. New verification record: [current-source-verification.json](evidence-final/current-source-verification.json); the 7e443c8 record is kept byte-identical at [consolidation/source-verification-7e443c8.json](evidence-final/consolidation/source-verification-7e443c8.json). B01–B05 live acceptance is still pending; SYS09 was not rerun live. Main merge, push, release/tag and human acceptance remain **HUMAN_REQUIRED**.
 
 ## Repository consolidation — current engineering status

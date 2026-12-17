@@ -2,7 +2,7 @@
 
 ## Finalization 17/12/2026 — current open items
 
-Source kiểm: `4e9be3b` (runtime `7486671` + `4e9be3b`). Môi trường: **Python 3.14.7**, venv `manual-qa/run-kbuwyv/venv` (cùng venv với evidence của `7486671`). Gate offline: 1014 tests + 4 subtests, 22/22 jobs, 0 external network, 0 live API call. Record: [current-source-verification.json](evidence-final/current-source-verification.json).
+Source kiểm: runtime `4e9be3b` (`7486671` + `4e9be3b`); gate chạy lại ở phase 5 trên `b9e7f3f` + thay đổi `default_timeout=30` trong `tests/test_supervisor_ui.py`. Môi trường: **Python 3.14.7**, venv `manual-qa/run-kbuwyv/venv` (cùng venv với evidence của `7486671`). Gate offline: 1014 tests + 4 subtests, 22/22 jobs, 0 external network, 0 live API call. Record: [current-source-verification.json](evidence-final/current-source-verification.json).
 
 | Issue | Evidence/state | Follow-up |
 |---|---|---|

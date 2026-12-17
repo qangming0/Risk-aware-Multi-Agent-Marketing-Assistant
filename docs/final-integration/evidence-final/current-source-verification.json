@@ -1,10 +1,10 @@
 {
-  "record": "finalization-20261217",
+  "record": "finalization-20261217-phase5",
   "starting_checkpoint": "0d41805a009e386f8f1a5345ed3d14442f52f7d5",
   "validation_status": "PASS",
   "tested_source": {
-    "head": "4e9be3b14c296b2d6ff972f17fa97e4d716c47b0",
-    "staged_tree": "428840833713289cf025901b11626c10d1cac977",
+    "head": "b9e7f3fc8b091d7f4f47eec4134d4283004c8bea",
+    "staged_tree": "d50a186729b25f1c1d12e71806a37f952a626c63",
     "runtime_commits_since_starting_checkpoint": [
       "7486671f865bb96c94454f256345bf5c0dd4f142",
       "4e9be3b14c296b2d6ff972f17fa97e4d716c47b0"
@@ -337,7 +337,7 @@
       "tests/test_supervisor_budget_text.py": "a21872b8bc41bb7317e998fbaa7c174ba84988fb",
       "tests/test_supervisor_evaluation.py": "daaff482dd75f3cc47497574616228ca10c5502a",
       "tests/test_supervisor_lifecycle.py": "3547087995bff8e9ddbc6fac584a2592cda35640",
-      "tests/test_supervisor_ui.py": "b96b2af18991c322cd2f624bc5e4e00effe3d517",
+      "tests/test_supervisor_ui.py": "c44887ef78062905da576efacac016977e76661c",
       "tests/test_supervisor_v2.py": "ab3c9e0c32f3b637a647063c3f227d8db218b23b",
       "tests/test_sys02_context_budget.py": "72f00b10c9ee875dcb4e92893a84899ec5b27e71",
       "tests/test_sys09_schema_failure_regression.py": "6c646378abac7e83e6670cb28061a6a9e808726d",
@@ -353,20 +353,20 @@
     "runtime_trees": {
       "marketing_team": "9655b3b69f08aa1bc60af1b092f66be809937b9a",
       "evaluation": "aec71d7dd2c281399f1b92c51f8443fa3e07e0b2",
-      "tests": "3cddde5fba964ac99f67d63838dee7ae9fe03afe",
+      "tests": "17468df9f7545cefc0ac2a5267347babee5caa97",
       "ui": "c59c7d12288621be6b1fb9f3645d0f692ae73932",
-      "scripts": "89a0b867def6c2a8aeb79185dd4f963b3b110774"
+      "scripts": "ba4365293bbe0ca9ab2685f57b4a4265332e477c"
     },
-    "tested_content_identity": "Phase 1 gates ran on the worktree at 7486671 plus the then-uncommitted changes that became 4e9be3b. Those three files were last modified at 16:16:03-16:16:54 +07:00, before the full suite (16:17:19) and matrix; 4e9be3b was committed at 16:21:39 with the same content. No runtime or test file has changed since 4e9be3b.",
+    "tested_content_identity": "Phase 5 gates ran on the worktree at b9e7f3f with only tests/test_supervisor_ui.py changed and staged (default_timeout=30); git write-tree gave the staged tree above before the full suite and matrix. Documentation edits made during the run are not read by any test. Runtime is unchanged since 4e9be3b; tests/test_supervisor_ui.py blob b96b2af18991c322cd2f624bc5e4e00effe3d517 -> c44887ef78062905da576efacac016977e76661c.",
     "post_gate_tooling_delta": {
-      "scope": "Post-gate changes are limited to deck/figure build tooling: slide text in build_final_presentation.py (Phase 2 and the follow-up docs commit) and chart footnote size/position in build_final_figures.py. Neither is imported by the app or tests; both are excluded from source_objects and listed here.",
+      "scope": "Deck/figure build tooling is excluded from source_objects (not imported by the app or tests). The phase 5 gate ran with the blobs listed; tested_blob equals current_blob, so there is no post-gate tooling delta.",
       "paths": {
         "scripts/build_final_presentation.py": {
-          "tested_blob": "bda4ce77908c8f38099be64bf41e20fad6439263",
+          "tested_blob": "4764a63f75fd0ede99c8b941f38be8aa01fc48cc",
           "current_blob": "4764a63f75fd0ede99c8b941f38be8aa01fc48cc"
         },
         "scripts/build_final_figures.py": {
-          "tested_blob": "c43b0d2626b8e778eb572054723057292964a0ab",
+          "tested_blob": "1333b51895649e1c3042db9045dc988a916d2b2e",
           "current_blob": "1333b51895649e1c3042db9045dc988a916d2b2e"
         }
       }
@@ -378,7 +378,7 @@
     "venv": "artifacts/final-integration/manual-qa/run-kbuwyv/venv (project root; same venv as the 7486671 evidence)",
     "report_and_deck_preview_build_venv": "artifacts/final-integration/manual-qa/run-kbuwyv/report-venv (Python 3.14.7)"
   },
-  "targeted_tests": 75,
+  "targeted_tests": 10,
   "canonical_matrix": {
     "runs": 1,
     "jobs": 22,
@@ -408,7 +408,8 @@
       }
     },
     "metrics_identical_to_R11_excluding_timing": true,
-    "mode": "OFFLINE_MOCK"
+    "mode": "OFFLINE_MOCK",
+    "carried_from": "finalization-20261217 (runtime unchanged since 4e9be3b; not rerun in phase 5)"
   },
   "browser": {
     "status": "PASS",
@@ -419,11 +420,13 @@
     "PNG_downloads": 0,
     "reset_cleared_history_and_budget": true,
     "manual_human_acceptance": false,
-    "blocked_external_urls": 0
+    "blocked_external_urls": 0,
+    "carried_from": "finalization-20261217 (runtime unchanged since 4e9be3b; not rerun in phase 5)"
   },
   "streamlit_apptest": {
     "turns": 8,
-    "sequence": "caption; 5M+poster; 2M; 0; ambiguous 2 or 3M (PARTIAL); giảm xuống còn 3M; reset; fresh"
+    "sequence": "caption; 5M+poster; 2M; 0; ambiguous 2 or 3M (PARTIAL); giảm xuống còn 3M; reset; fresh",
+    "carried_from": "finalization-20261217 (runtime unchanged since 4e9be3b; not rerun in phase 5)"
   },
   "known_issues": [
     {
@@ -440,29 +443,33 @@
   },
   "live_API_calls": 0,
   "local_evidence_sha256": {
-    "artifacts/final-integration/finalization-20261217/phase-1/PHASE1_SUMMARY.json": "e9ef25150d280ed2712fb257e7cfa18a0653477ee230d4a86d18e52516f3f502",
-    "artifacts/final-integration/finalization-20261217/phase-1/L1-targeted.log": "77824a3f610b4bfdbb9d30311306bd0bb1322bdddaf3580e833e77d58ad75a1b",
-    "artifacts/final-integration/finalization-20261217/phase-1/L2-full-pytest.log": "b1ec26dc37cd16878b99a4fb5b1dc50faf724fb98bcf116d9f3ab15a4db8462a",
-    "artifacts/final-integration/finalization-20261217/phase-1/L3-matrix.log": "cf5c7070df1d74756b6c06455be621cc61f4aa309c1b3446204849a06594ccd3",
-    "artifacts/final-integration/finalization-20261217/phase-1/full-offline-matrix/validation.json": "37eaa4ce6f86059d6ca36797620cd54ff679df200f23bb7130bab168025efadb",
-    "artifacts/final-integration/finalization-20261217/phase-1/L4-agentic/metrics.json": "4fd5404b0b7c326352180148ce659ecbfea4d2af7939bb7a75a994d4061aa516",
-    "artifacts/final-integration/finalization-20261217/phase-1/L5-apptest/summary.json": "507cfd4e03fbee3bde32f5e9587e706f9f1cbf5162feb64ee57a539c560be85a",
-    "artifacts/final-integration/finalization-20261217/phase-1/L5-browser/summary.json": "08621efd94150389b64885847fc14e0d0560829b618dfcabe872428d0db90990"
+    "artifacts/final-integration/finalization-20261217/phase-5/full-pytest.log": "67c4154cc0a538ac335951b0d550ba477d590a92607c6110e1bd1d810464a273",
+    "artifacts/final-integration/finalization-20261217/phase-5/matrix.log": "8ad88a5bc823561dff6bd3c638d94b1a9edf64269c4cf96c7a3b044a12bcd5a4",
+    "artifacts/final-integration/finalization-20261217/phase-5/targeted-ui.log": "14cbccaec0213b6ee16ee1ec2cc96b21f39bd75e0466e47aea23643657b238da",
+    "artifacts/final-integration/finalization-20261217/phase-5/full-offline-matrix/validation.json": "b3c87c1e9f028a7dbe9bcf4a237c0226eb4e2cafa0daf30b9b5d14a3899aa093"
   },
   "shareable_evidence": [
     "docs/final-integration/evidence-final/finalization-20261217/phase1-summary.json",
-    "docs/final-integration/evidence-final/finalization-20261217/phase1-l5-apptest-summary.json"
+    "docs/final-integration/evidence-final/finalization-20261217/phase1-l5-apptest-summary.json",
+    "docs/final-integration/evidence-final/finalization-20261217/phase5-summary.json"
   ],
   "previous_record": {
-    "path": "docs/final-integration/evidence-final/consolidation/source-verification-7e443c8.json",
-    "sha256": "73a3b799e8fbe2a6db5d26b303374b84a67ad1ad43aa51843f5b8f6b10c05605",
-    "tested_head": "7e443c88993df63b113d5bd6414615d02582875f"
+    "path": "docs/final-integration/evidence-final/finalization-20261217/source-verification-4e9be3b.json",
+    "sha256": "b267acf699777e92b62847f201b66c1d6255ea25098114354cf8aaa29aa909ee",
+    "tested_head": "4e9be3b14c296b2d6ff972f17fa97e4d716c47b0",
+    "record": "finalization-20261217"
   },
-  "post_gate_change_policy": "Documentation, verification metadata, report/deck rebuild and package only; all listed source objects must remain equal.",
+  "post_gate_change_policy": "Documentation, verification metadata, report rebuild and package only; all listed source objects must remain equal.",
   "deck_render": {
     "libreoffice_impress": "24.2.7 (libreoffice-impress 4:24.2.7-0ubuntu0.24.04.7)",
     "slides": 16,
     "broken_layout": 0,
     "powerpoint": "NOT_TESTED"
+  },
+  "test_change": {
+    "path": "tests/test_supervisor_ui.py",
+    "summary": "Streamlit AppTest default_timeout=30 at 4 call sites",
+    "protected_test_ui_unchanged": true,
+    "tests_ui_sha256": "6a90c998e6b4394d57beadbb13e310f0a0ff608b35527497c27325f61281a19d"
   }
 }
