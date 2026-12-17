@@ -1,5 +1,9 @@
 # Presentation export status
 
+**Current status (17/12/2026):** đã render bằng LibreOffice Impress 24.2.7, PowerPoint chưa kiểm. The 16-slide PPTX was opened and exported to PDF with `soffice --headless --convert-to pdf` (libreoffice-impress 4:24.2.7). All 16 pages were checked automatically (no out-of-page or overlapping text, DejaVu Sans embedded) and inspected visually. No broken layout was found. Microsoft PowerPoint rendering is **not tested**. `CS311_Final_Presentation.pdf` in this folder is still the source-layout preview; the Impress export is kept as local evidence under `artifacts/final-integration/finalization-20261217/`.
+
+The notes below are historical and kept unchanged.
+
 - 16-slide editable PPTX generated; all XML parts and ZIP structure parse correctly.
 - Text/layout is editable; chart images have separate SVG files and a figure-generation script.
 - Existing LibreOffice has Writer but lacks the Impress import/render module. Its PPTX→PDF conversion returned “source file could not be loaded”. This is an environment capability limit; actual PPTX Office rendering is NOT_VERIFIED.

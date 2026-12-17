@@ -19,6 +19,7 @@
     "Schema bytes do not measure tokenizer savings"
   ],
   "updates": {
-    "11-budget-followup": "Corrected natural-language budget guard;browser5M\u21922M\u21920;matrix984+4at89cc46a9;other10figuresunchanged"
+    "11-budget-followup": "Corrected natural-language budget guard;browser5M\u21922M\u21920;matrix984+4at89cc46a9;other10figuresunchanged",
+    "06-09-footnotes": "Finalization 17/12/2026: chart footnote 8pt->11pt and moved below axis labels for slide/report legibility; data, bars and labels unchanged; regenerated with Matplotlib 3.11.2; other figures unchanged"
   }
 }

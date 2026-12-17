@@ -14,7 +14,7 @@ python scripts/render_final_presentation_preview.py
 
 The report builder accepts Arial(arial.ttf/arialbd.ttf) or DejaVu Sans(DejaVuSans.ttf/DejaVuSans-Bold.ttf). Linux defaults to /usr/share/fonts/truetype/dejavu;Windows to C:/Windows/Fonts. --font-dir remains explicit for other installations. Vietnamese coverage is required;the report template is retained. Existing historical offline chart is an evidence asset:build checks preserve its original bytes rather than committing incidental regeneration. Do not rebuild unaffected figures/decks merely to refresh timestamps.
 
-PresentationPDF is explicitly a source-layout preview. Existing LibreOfficeWriter could not importPPTX because Impress was absent;actual Office render pending. OpenPPTX andexport PDF in a supported environment before submission.
+PresentationPDF is explicitly a source-layout preview. The PPTX itself has been rendered with LibreOffice Impress 24.2.7 (headless PDF export, 16/16 slides checked, no broken layout); Microsoft PowerPoint has not been tested. Earlier notes that Impress was absent are historical.
 
 Submission ZIP is assembled from an explicit source/docs/summary allowlist plus protected dependencies,not the filesystem wholesale. It excludes secrets,envs,caches,rawhumanprivate mappings,unnecessarylogs andduplicate UIreview archives. The manifest lists every includedfile,size,purpose,SHA256. Archive is outside its selected inputtree andnever includes itself. MissingCarchives are listed as external dependencies,not fabricated replacements.
 

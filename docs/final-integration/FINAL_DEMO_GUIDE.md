@@ -31,7 +31,7 @@ CLI dự phòng:
 |4|Lập kế hoạch marketing ngân sách 0 đồng|Sau correction:budget0,allocation0,reviewidentitymới;chỉ làMockfixture,không chứng nhận kinh doanh|
 |4b|Hiện chi tiết,Agent Trace|Phân biệt raw compact decision/canonical plan/ROLE_POLICY/HANDOFF/review;event không phải intelligence score|
 |5|Tải execution trace JSON;Tải hình ảnh khi có|Mở JSON/PNG sau tải;không chỉ chỉ vào nút|
-|6|Mở evidence Research/stub đã lưu|Dùng master-finalization/M04-acceptance/evidence-handoff.json;actual upstream objects/evidence IDs nhưng LOCAL_FIXTURE_ONLY|
+|6|Mở evidence Research/stub đã lưu|Mở `docs/final-integration/evidence-final/finalization-20261217/m04-evidence-handoff.json` (có sẵn trong fresh clone). Đây là bản sao byte-identical của trace M04 tại source 7d4d2b3, loại EXISTING_STRUCTURED_STUB_LOCAL_EVIDENCE: Coordinator → Research → Strategy → Risk & Cost → Creative, evidence ID `E1`, nguồn `example.test`. Trace ghi `mode: live` vì chạy qua code path live với stub; không có API call thật. Chỉ ra event RESEARCH_HANDOFF/HANDOFF và evidence ID, không gọi đây là live run|
 |7|Giải thích revision/re-review|Dùng test_actual_proposal_revision_and_rereview_once và sơ đồ4.2;không tạo proposal sai để ép sự kiện|
 |8|Nêu PARTIAL/limits|Unknowncost không được chuyểnzero;DIRECT typed stub giữ PARTIAL và box hiển thị PARTIAL (“Một phần”);không giả vờ browser đã chạy fixture đó|
 

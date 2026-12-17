@@ -82,7 +82,7 @@ Single giữ SingleDecision;Static và Agentic có thể dùng cùng compact int
 - 391/393 human scores ở mức tối đa,kể cả error-only outputs:không hỗ trợ ranking đáng tin. Genuine calibrated re-evaluation vẫn HUMAN_REQUIRED;không dùng AI thay người chấm.
 - Raw C archive chưa có trong các project artifact locations đã kiểm:NOT_AVAILABLE. Có summary/forms và transfer manifest;không dựng archive thay thế.
 - Evidence IDs hợp lệ không chứng minh entailment,freshness hay credibility. Cached real leads và synthetic fixtures được ghi riêng;không claim fresh web-search quality từ local cache.
-- Editable PPTX có text/layout và chart assets;PDF hiện là source-layout preview. Actual Office rendering vẫn OFFICE_RENDERING_PENDING nếu không có Impress/PowerPoint.
+- Editable PPTX có text/layout và chart assets;PDF hiện là source-layout preview. PPTX đã render bằng LibreOffice Impress 24.2.7 (16/16 slide không vỡ layout), PowerPoint chưa kiểm.
 - Gate hiện hành (17/12/2026, source `4e9be3b`, Python 3.14.7, offline): 1014 tests + 4 subtests, 22/22 jobs, 0 external network, 0 live API call. Open items gồm lượt follow-up “Đổi ngân sách còn 2 triệu…” vẫn sinh ảnh trong Mock và SYS09 live chưa chạy lại: xem [KNOWN_ISSUES](docs/final-integration/KNOWN_ISSUES.md) và [SYS09 note](docs/final-integration/SYS09_SCHEMA_FAILURE_NOTE.md).
 - Software gates không là intelligence metrics. Human acceptance,main merge và official release/tag cần quyết định riêng.
 

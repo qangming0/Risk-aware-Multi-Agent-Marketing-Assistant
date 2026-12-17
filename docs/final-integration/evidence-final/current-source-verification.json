@@ -271,7 +271,6 @@
       "requirements-task-c.txt": "18c4283349e5359d37172c86d748e7bd25b61c72",
       "requirements-ui.txt": "9bf04dc4715af8b3b055a3b030b007cc39eaa238",
       "requirements.txt": "6b8686ed5e68c871dac75c01f90c5f26d238f7b0",
-      "scripts/build_final_figures.py": "c43b0d2626b8e778eb572054723057292964a0ab",
       "scripts/build_task_c_form.py": "8301644cd95982db40ae3888e1a887fa186caee3",
       "scripts/build_task_c_report.py": "41b6a72db1f4bb419409c23f5d66e7b0ce3db401",
       "scripts/offline_validate.py": "e46a23c7810efa41423f09482b07b8933999b406",
@@ -360,11 +359,15 @@
     },
     "tested_content_identity": "Phase 1 gates ran on the worktree at 7486671 plus the then-uncommitted changes that became 4e9be3b. Those three files were last modified at 16:16:03-16:16:54 +07:00, before the full suite (16:17:19) and matrix; 4e9be3b was committed at 16:21:39 with the same content. No runtime or test file has changed since 4e9be3b.",
     "post_gate_tooling_delta": {
-      "scope": "Phase 2 changed only slide-12 text in the deck builder. It is not imported by the app or tests; it is excluded from source_objects and listed here.",
+      "scope": "Post-gate changes are limited to deck/figure build tooling: slide text in build_final_presentation.py (Phase 2 and the follow-up docs commit) and chart footnote size/position in build_final_figures.py. Neither is imported by the app or tests; both are excluded from source_objects and listed here.",
       "paths": {
         "scripts/build_final_presentation.py": {
           "tested_blob": "bda4ce77908c8f38099be64bf41e20fad6439263",
-          "current_blob": "3149f7b4e71a75acfdeb046e477de39fce5237f5"
+          "current_blob": "4764a63f75fd0ede99c8b941f38be8aa01fc48cc"
+        },
+        "scripts/build_final_figures.py": {
+          "tested_blob": "c43b0d2626b8e778eb572054723057292964a0ab",
+          "current_blob": "1333b51895649e1c3042db9045dc988a916d2b2e"
         }
       }
     }
@@ -455,5 +458,11 @@
     "sha256": "73a3b799e8fbe2a6db5d26b303374b84a67ad1ad43aa51843f5b8f6b10c05605",
     "tested_head": "7e443c88993df63b113d5bd6414615d02582875f"
   },
-  "post_gate_change_policy": "Documentation, verification metadata, report/deck rebuild and package only; all listed source objects must remain equal."
+  "post_gate_change_policy": "Documentation, verification metadata, report/deck rebuild and package only; all listed source objects must remain equal.",
+  "deck_render": {
+    "libreoffice_impress": "24.2.7 (libreoffice-impress 4:24.2.7-0ubuntu0.24.04.7)",
+    "slides": 16,
+    "broken_layout": 0,
+    "powerpoint": "NOT_TESTED"
+  }
 }

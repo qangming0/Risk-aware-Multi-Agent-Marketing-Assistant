@@ -11,6 +11,8 @@ Phase 1 gate on `4e9be3b`, **Python 3.14.7**, OFFLINE_MOCK: targeted 75 passed; 
 
 Known open item from this gate: turn 3 (“Đổi ngân sách còn 2 triệu…”) still produces an image because the historical Mock router carries over turn 2's poster request. Not fixed; recorded in [KNOWN_ISSUES.md](KNOWN_ISSUES.md). DIRECT provisional box already shows PARTIAL; the stale demo-guide line was corrected.
 
+Phase 3: demo rehearsed from a fresh clone of `3b8427f` (fresh `pip install` of dev+UI requirements passed; guide steps 1–5 incl. “Tải hình ảnh”, 4b and 7 passed in Mock). Deck đã render bằng LibreOffice Impress 24.2.7, PowerPoint chưa kiểm. Follow-up docs commit: guide step 6 now points to committed `evidence-final/finalization-20261217/m04-evidence-handoff.json`; slide text spacing; chart footnotes 06–09 enlarged.
+
 Phase 2 (documentation, verification record, report/deck rebuild, ZIP) changes no runtime or test file. New verification record: [current-source-verification.json](evidence-final/current-source-verification.json); the 7e443c8 record is kept byte-identical at [consolidation/source-verification-7e443c8.json](evidence-final/consolidation/source-verification-7e443c8.json). B01–B05 live acceptance is still pending; SYS09 was not rerun live. Main merge, push, release/tag and human acceptance remain **HUMAN_REQUIRED**.
 
 ## Repository consolidation — current engineering status

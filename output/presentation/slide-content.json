@@ -97,7 +97,7 @@
       "Caption → Creative; plan 5M → Strategy + Risk & Cost.",
       "5M → 2M → 0: budget và review identity mới được giữ.",
       "Trace JSON và PNG tải qua browser, mở đọc được.",
-      "Trước sửa:0 đồng → 5M sai; sau sửa:0 đồng → 0 đúng."
+      "Trước sửa: 0 đồng → 5M sai; sau sửa: 0 đồng → 0 đúng."
     ],
     "figures": [],
     "note": "Chrome headless real round-trip; chưa có human acceptance; bugfix hẹp, không đổi kiến trúc."
@@ -115,7 +115,7 @@
     "slide": 12,
     "title": "Offline verification: đúng phạm vi",
     "bullets": [
-      "1014 tests + 4 subtests;22/22 jobs;zero network (4e9be3b).",
+      "1014 tests + 4 subtests; 22/22 jobs; zero network (4e9be3b).",
       "Lỗi Coordinator báo đúng loại; SYS09 live chưa chạy lại.",
       "Browser Mock: 5M → 2M → 0 → giảm còn 3M; reset sạch.",
       "Test PASS không chứng minh semantic intelligence."
@@ -149,7 +149,8 @@
       "Đóng góp: compact supervisor, bounded collaboration, traceable guards.",
       "Chưa chứng minh Agentic hoặc human preference superiority.",
       "391/393 scores tối đa: cần calibrated human re-evaluation.",
-      "Raw archive, Office render và final human acceptance còn mở."
+      "Raw archive và final human acceptance còn mở.",
+      "Deck đã render bằng LibreOffice Impress 24.2.7; PowerPoint chưa kiểm."
     ],
     "figures": [],
     "note": "Tài liệu nghiên cứu có thể trình bày trung thực; chưa đủ điều kiện merge main vô điều kiện."
