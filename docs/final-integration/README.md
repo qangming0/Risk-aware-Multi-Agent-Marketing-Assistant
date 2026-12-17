@@ -5,7 +5,9 @@ Use the root [README](../../README.md) for the recommended product setup and Moc
 | Need | Authoritative path |
 |---|---|
 | Product/demo | [FINAL_DEMO_GUIDE.md](FINAL_DEMO_GUIDE.md) |
-| Current consolidation decisions/results | [CONSOLIDATION_SUMMARY.md](CONSOLIDATION_SUMMARY.md) |
+| Current status (finalization 17/12/2026, source `4e9be3b`) | [MASTER_TASK_TRACKER.md](MASTER_TASK_TRACKER.md) top section,[KNOWN_ISSUES.md](KNOWN_ISSUES.md),[verification record](evidence-final/current-source-verification.json) |
+| SYS09 schema failure | [SYS09_SCHEMA_FAILURE_NOTE.md](SYS09_SCHEMA_FAILURE_NOTE.md) |
+| Consolidation decisions/results (7e443c8 snapshot) | [CONSOLIDATION_SUMMARY.md](CONSOLIDATION_SUMMARY.md) |
 | Local durable inventory/ledgers/state | `artifacts/final-integration/repository-consolidation/` (ignored evidence,not another Git tracker) |
 | Canonical task progress | [MASTER_TASK_TRACKER.md](MASTER_TASK_TRACKER.md),newest snapshot first |
 | New proposed live workload | [FINAL_LIVE_VALIDATION_PROPOSAL.md](FINAL_LIVE_VALIDATION_PROPOSAL.md),**separate approval required** |

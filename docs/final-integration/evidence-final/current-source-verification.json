@@ -1,9 +1,14 @@
 {
-  "starting_checkpoint": "560bb905110e440767afc7911adbe3c0146b2cbe",
+  "record": "finalization-20261217",
+  "starting_checkpoint": "0d41805a009e386f8f1a5345ed3d14442f52f7d5",
   "validation_status": "PASS",
   "tested_source": {
-    "head": "7e443c88993df63b113d5bd6414615d02582875f",
-    "staged_tree": "4ed701fde4202b59573295a895c960afd4f2b5af",
+    "head": "4e9be3b14c296b2d6ff972f17fa97e4d716c47b0",
+    "staged_tree": "428840833713289cf025901b11626c10d1cac977",
+    "runtime_commits_since_starting_checkpoint": [
+      "7486671f865bb96c94454f256345bf5c0dd4f142",
+      "4e9be3b14c296b2d6ff972f17fa97e4d716c47b0"
+    ],
     "source_objects": {
       ".streamlit/config.toml": "7f01cdb0b0ff7dc1c5d5ae9302f9e5ffd5a71f6d",
       "app.py": "dad0cea83b31e1de52d8ddcd2f3f1e90c38a1234",
@@ -246,7 +251,7 @@
       "marketing_team/coordinator.py": "f115cce9328fcccee07e16fcef4a20b808ec5094",
       "marketing_team/creative.py": "054c257470c6607ba00011b82dbd0e6b1881b6d7",
       "marketing_team/decisions.py": "f188382a8da844d367a4ddfc8daa6b7862e2a9a9",
-      "marketing_team/engine.py": "4d7ff7303cc06e1bc31884425e46470d7a6919c8",
+      "marketing_team/engine.py": "38a631399d7e257acf6b62fd19f54c8576c6e456",
       "marketing_team/external_tools.py": "aa111e0c89fd42656c380edcf28f89c84c6a27dc",
       "marketing_team/grounding.py": "20c4aa2f1004a9ec2770da1fb96964681e643b6f",
       "marketing_team/models.py": "6a3744396de5c0544c304c5fd2d6e34aaae3c459",
@@ -259,7 +264,7 @@
       "marketing_team/runtime.py": "92e99f892d62739eb45a101e10be76c744f60dcb",
       "marketing_team/specialists.py": "cb6f835350fa1af4d2edf93d033bd22a630c3a2f",
       "marketing_team/strategy.py": "29b47d010f65b3edd6c09bd4cc8d7ef943ce063a",
-      "marketing_team/supervisor.py": "08efbfb483b74fe3d7051e1caffe95d502a249aa",
+      "marketing_team/supervisor.py": "e843f9e746f3592ec2db28ad2daf3f7c3b65837c",
       "requirements-deliverables.txt": "2a175eb6e58496170f6f3863f73e060e8df22f6b",
       "requirements-dev.txt": "0765da3ed33147b56ff17caa45b6b1db29264f79",
       "requirements-report.txt": "7300e1b89b9441018282c0f4ea5e8b4b23cadaa8",
@@ -267,7 +272,6 @@
       "requirements-ui.txt": "9bf04dc4715af8b3b055a3b030b007cc39eaa238",
       "requirements.txt": "6b8686ed5e68c871dac75c01f90c5f26d238f7b0",
       "scripts/build_final_figures.py": "c43b0d2626b8e778eb572054723057292964a0ab",
-      "scripts/build_final_presentation.py": "bda4ce77908c8f38099be64bf41e20fad6439263",
       "scripts/build_task_c_form.py": "8301644cd95982db40ae3888e1a887fa186caee3",
       "scripts/build_task_c_report.py": "41b6a72db1f4bb419409c23f5d66e7b0ce3db401",
       "scripts/offline_validate.py": "e46a23c7810efa41423f09482b07b8933999b406",
@@ -296,6 +300,7 @@
       "tests/fixtures/strategy/ls02-support-failures.json": "3dcfc0cbff87fb6b95c3afbaf316c423943d7500",
       "tests/fixtures/sys09_supervisor_historical_analysis.json": "22def716cb2b040750b08ede81c623522b76ebaf",
       "tests/fixtures/system/sys02-live-context.json": "f0885e2ed4785fee38ef0cfebf7780950dd6c9d0",
+      "tests/test_analysis_failure_messages.py": "69c0c3a7a1a677653fceed25766dd526a1856d80",
       "tests/test_contract_repair.py": "6e5d927eb35bc9bb570a24acf402a4490914d8b8",
       "tests/test_controlled_search.py": "da67e86f3012fb5f6c43c957fb2f9822ea2ab24c",
       "tests/test_coordinator_evaluation.py": "931b438172e7e6ed6875e553878e03edf29f048c",
@@ -330,12 +335,13 @@
       "tests/test_shared_schema_audit.py": "c7882d6bc8c488898471a0642ea0b5985bcbefd4",
       "tests/test_specialist_bound_reliability.py": "c40fd6502e01cc2eae8328ed0e79725598e8662f",
       "tests/test_strategy_agent.py": "51bddcda3129ea429721a125c3007e09be94fcd3",
-      "tests/test_supervisor_budget_text.py": "bb4f636b4a52fdebb7a39e752fb44ed5d1e81a73",
+      "tests/test_supervisor_budget_text.py": "a21872b8bc41bb7317e998fbaa7c174ba84988fb",
       "tests/test_supervisor_evaluation.py": "daaff482dd75f3cc47497574616228ca10c5502a",
       "tests/test_supervisor_lifecycle.py": "3547087995bff8e9ddbc6fac584a2592cda35640",
-      "tests/test_supervisor_ui.py": "d73e6dbd0da49783a3b7676a27a4440fe72ff120",
+      "tests/test_supervisor_ui.py": "b96b2af18991c322cd2f624bc5e4e00effe3d517",
       "tests/test_supervisor_v2.py": "ab3c9e0c32f3b637a647063c3f227d8db218b23b",
       "tests/test_sys02_context_budget.py": "72f00b10c9ee875dcb4e92893a84899ec5b27e71",
+      "tests/test_sys09_schema_failure_regression.py": "6c646378abac7e83e6670cb28061a6a9e808726d",
       "tests/test_system_evaluation.py": "830621186bccd76876c2f1d08dc2a5be96be214f",
       "tests/test_task_c_fixed.py": "1df6225142ba493caff41cb4475868e67e472b1b",
       "tests/test_task_c_reporting.py": "0e476ef59854b9afbc3362f97b350fdfcaa20f57",
@@ -346,40 +352,108 @@
       "ui/workspace.css": "99dadae161e578e3372f521b8ab7a53ec484302c"
     },
     "runtime_trees": {
-      "marketing_team": "200de557658972090481e82446fad8170963b6da",
-      "evaluation": "1ddf758b30033fb0a470db5ffeabf9118fe9f754",
-      "tests": "4aa29c1ac5fa93d248e5d9e1b71a64465bc04442",
+      "marketing_team": "9655b3b69f08aa1bc60af1b092f66be809937b9a",
+      "evaluation": "aec71d7dd2c281399f1b92c51f8443fa3e07e0b2",
+      "tests": "3cddde5fba964ac99f67d63838dee7ae9fe03afe",
       "ui": "c59c7d12288621be6b1fb9f3645d0f692ae73932",
       "scripts": "89a0b867def6c2a8aeb79185dd4f963b3b110774"
     },
-    "documentation_worktree_delta": {
-      "recorded_status": " M evaluation/live/README.md\n M evaluation/system/README.md\n",
-      "scope": "Two README banners were uncommitted during the matrix; production, tests, configuration and build scripts match the pinned commit.",
-      "paths": [
-        "evaluation/live/README.md",
-        "evaluation/system/README.md"
-      ]
+    "tested_content_identity": "Phase 1 gates ran on the worktree at 7486671 plus the then-uncommitted changes that became 4e9be3b. Those three files were last modified at 16:16:03-16:16:54 +07:00, before the full suite (16:17:19) and matrix; 4e9be3b was committed at 16:21:39 with the same content. No runtime or test file has changed since 4e9be3b.",
+    "post_gate_tooling_delta": {
+      "scope": "Phase 2 changed only slide-12 text in the deck builder. It is not imported by the app or tests; it is excluded from source_objects and listed here.",
+      "paths": {
+        "scripts/build_final_presentation.py": {
+          "tested_blob": "bda4ce77908c8f38099be64bf41e20fad6439263",
+          "current_blob": "3149f7b4e71a75acfdeb046e477de39fce5237f5"
+        }
+      }
     }
   },
+  "environment": {
+    "python": "3.14.7",
+    "python_build": "3.14.7 | packaged by Anaconda, Inc. | (main, Aug 14 2026) [GCC 14.3.0]",
+    "venv": "artifacts/final-integration/manual-qa/run-kbuwyv/venv (project root; same venv as the 7486671 evidence)",
+    "report_and_deck_preview_build_venv": "artifacts/final-integration/manual-qa/run-kbuwyv/report-venv (Python 3.14.7)"
+  },
+  "targeted_tests": 75,
   "canonical_matrix": {
     "runs": 1,
     "jobs": 22,
-    "tests": 984,
+    "tests": 1014,
     "subtests": 4,
     "external_network_attempts": 0,
     "protected_assets_verified": true
   },
-  "focused_tests": 84,
+  "representative_supervisor_cases": {
+    "cases": [
+      "SYS02",
+      "SYS05",
+      "SYS09",
+      "SYS16"
+    ],
+    "outcomes": {
+      "single": {
+        "COMPLETE": 3,
+        "PARTIAL": 1
+      },
+      "static": {
+        "COMPLETE": 2,
+        "PARTIAL": 2
+      },
+      "agentic": {
+        "COMPLETE": 4
+      }
+    },
+    "metrics_identical_to_R11_excluding_timing": true,
+    "mode": "OFFLINE_MOCK"
+  },
   "browser": {
     "status": "PASS",
-    "queries": 8,
-    "trace_downloads": 8,
-    "PNG_downloads": 1,
     "mode": "OFFLINE_MOCK",
-    "timeline_clicked_and_visually_inspected": true,
+    "browser": "Chrome headless CDP, app_supervisor.py",
+    "queries": 7,
+    "trace_downloads": 7,
+    "PNG_downloads": 0,
     "reset_cleared_history_and_budget": true,
-    "manual_human_acceptance": false
+    "manual_human_acceptance": false,
+    "blocked_external_urls": 0
+  },
+  "streamlit_apptest": {
+    "turns": 8,
+    "sequence": "caption; 5M+poster; 2M; 0; ambiguous 2 or 3M (PARTIAL); giảm xuống còn 3M; reset; fresh"
+  },
+  "known_issues": [
+    {
+      "id": "turn3-image",
+      "summary": "Turn 3 (Đổi ngân sách còn 2 triệu và lập kế hoạch) still runs Creative and produces a new Mock image. The historical Mock analysis appends the previous query to follow-ups starting with đổi/giảm/tăng..., so the turn-2 poster request carries over. Budget 2M, allocation 1.6M and a new review id are correct. Not fixed (no runtime change in finalization).",
+      "see": "docs/final-integration/KNOWN_ISSUES.md"
+    }
+  ],
+  "sys09": {
+    "fix": "Category-specific Coordinator failure messages; outcome stays PARTIAL",
+    "live_rerun": false,
+    "root_cause_of_http400": "UNKNOWN",
+    "see": "docs/final-integration/SYS09_SCHEMA_FAILURE_NOTE.md"
   },
   "live_API_calls": 0,
-  "post_gate_change_policy": "Documentation, verification metadata and package only; all listed source objects must remain equal."
+  "local_evidence_sha256": {
+    "artifacts/final-integration/finalization-20261217/phase-1/PHASE1_SUMMARY.json": "e9ef25150d280ed2712fb257e7cfa18a0653477ee230d4a86d18e52516f3f502",
+    "artifacts/final-integration/finalization-20261217/phase-1/L1-targeted.log": "77824a3f610b4bfdbb9d30311306bd0bb1322bdddaf3580e833e77d58ad75a1b",
+    "artifacts/final-integration/finalization-20261217/phase-1/L2-full-pytest.log": "b1ec26dc37cd16878b99a4fb5b1dc50faf724fb98bcf116d9f3ab15a4db8462a",
+    "artifacts/final-integration/finalization-20261217/phase-1/L3-matrix.log": "cf5c7070df1d74756b6c06455be621cc61f4aa309c1b3446204849a06594ccd3",
+    "artifacts/final-integration/finalization-20261217/phase-1/full-offline-matrix/validation.json": "37eaa4ce6f86059d6ca36797620cd54ff679df200f23bb7130bab168025efadb",
+    "artifacts/final-integration/finalization-20261217/phase-1/L4-agentic/metrics.json": "4fd5404b0b7c326352180148ce659ecbfea4d2af7939bb7a75a994d4061aa516",
+    "artifacts/final-integration/finalization-20261217/phase-1/L5-apptest/summary.json": "507cfd4e03fbee3bde32f5e9587e706f9f1cbf5162feb64ee57a539c560be85a",
+    "artifacts/final-integration/finalization-20261217/phase-1/L5-browser/summary.json": "08621efd94150389b64885847fc14e0d0560829b618dfcabe872428d0db90990"
+  },
+  "shareable_evidence": [
+    "docs/final-integration/evidence-final/finalization-20261217/phase1-summary.json",
+    "docs/final-integration/evidence-final/finalization-20261217/phase1-l5-apptest-summary.json"
+  ],
+  "previous_record": {
+    "path": "docs/final-integration/evidence-final/consolidation/source-verification-7e443c8.json",
+    "sha256": "73a3b799e8fbe2a6db5d26b303374b84a67ad1ad43aa51843f5b8f6b10c05605",
+    "tested_head": "7e443c88993df63b113d5bd6414615d02582875f"
+  },
+  "post_gate_change_policy": "Documentation, verification metadata, report/deck rebuild and package only; all listed source objects must remain equal."
 }

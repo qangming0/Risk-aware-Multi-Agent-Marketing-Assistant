@@ -24,7 +24,7 @@ Các trả lời dưới đây bám evidence hiện có. Không thay human accep
 
 11. **Single có đáng tin hơn trong experiment này?** Single có 6/6 execution-completed, Static 3/6, Agentic 2/6. Nhưng Single vẫn trả sáu PARTIAL, không có answer COMPLETE. Không suy chất lượng hoặc quan hệ nhân quả chung từ sáu ca.
 
-12. **984 tests chứng minh AI intelligence không?** Không. Chúng kiểm contract, scheduling, guards và fixtures. Browser đã phát hiện gap input tự nhiên;bugfix thêm regression cho đường đó. Số test vẫn không là semantic quality score.
+12. **1014 tests (gate hiện hành; 984 ở consolidation) chứng minh AI intelligence không?** Không. Chúng kiểm contract, scheduling, guards và fixtures. Browser đã phát hiện gap input tự nhiên;bugfix thêm regression cho đường đó. Số test vẫn không là semantic quality score.
 
 13. **Human evaluation có đáng tin?** Có 391/393 điểm hợp lệ ở mức tối đa và ba error-only outputs được chấm tối đa. Agreement cao không đảm bảo validity; cần calibration và chấm lại trước khi xếp hạng.
 

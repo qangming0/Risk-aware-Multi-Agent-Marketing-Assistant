@@ -1,5 +1,18 @@
 # Known issues and deferred work
 
+## Finalization 17/12/2026 — current open items
+
+Source kiểm: `4e9be3b` (runtime `7486671` + `4e9be3b`). Môi trường: **Python 3.14.7**, venv `manual-qa/run-kbuwyv/venv` (cùng venv với evidence của `7486671`). Gate offline: 1014 tests + 4 subtests, 22/22 jobs, 0 external network, 0 live API call. Record: [current-source-verification.json](evidence-final/current-source-verification.json).
+
+| Issue | Evidence/state | Follow-up |
+|---|---|---|
+| **Lượt 3 (“Đổi ngân sách còn 2 triệu và lập kế hoạch”) vẫn sinh ảnh** | Browser và AppTest Mock: lượt 3 chạy Creative, `image=true`, artifact PNG mới, dù lượt 3 không yêu cầu poster. Nguyên nhân quan sát được: Mock `mock_analysis` (agents.py, historical, không sửa) nối query lượt trước khi câu bắt đầu bằng “đổi/giảm/tăng/…”, nên lượt 3 kế thừa “tạo poster” của lượt 2. Lượt 6 (“Ngân sách marketing … giảm xuống còn 3 triệu”) không có ảnh. Budget/allocation/review identity của lượt 3 vẫn đúng (2M/1.6M/review mới). Chỉ là hành vi routing của Mock fixture; chưa kiểm với model live. | Chưa sửa (không đổi runtime trong finalization). Khi demo: nói rõ ảnh ở lượt 3 là do Mock routing kế thừa yêu cầu poster, không phải yêu cầu mới. [phase1-l5-apptest-summary.json](evidence-final/finalization-20261217/phase1-l5-apptest-summary.json) |
+| SYS09 live vẫn PARTIAL trong lịch sử | `4e9be3b` chỉ sửa thông báo lỗi trung thực theo category; nguyên nhân HTTP 400 `json_validate_failed` chưa xác định; không chạy lại live | B01, xem [SYS09_SCHEMA_FAILURE_NOTE.md](SYS09_SCHEMA_FAILURE_NOTE.md) |
+| Budget literal guard | `7486671` thêm cú pháp “ngân sách marketing [của tôi] giảm xuống còn …” và “triệu đồng”; vẫn là bounded literal syntax, không phải financial parsing tổng quát | Giữ PARTIAL cho input mơ hồ |
+| Report PDF / deck | Report PDF và deck preview được rebuild từ Markdown/slide source mới; PPTX vẫn **OFFICE_RENDERING_PENDING** | Mở PPTX bằng PowerPoint/Impress trước khi nộp |
+
+Các mục bên dưới là snapshot lịch sử, giữ nguyên.
+
 None of these issues was fixed during Phase 1. Historical evidence remains unchanged.
 
 | Issue | Evidence/state | Follow-up |

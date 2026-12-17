@@ -1,8 +1,8 @@
 {
   "archive": "output/submission/CS311_Final_Submission.zip",
-  "sha256": "7121c35e6b544581df3bbb83f48d956f1e143af45033a5c69c07a0627c3e9272",
-  "size_bytes": 9067533,
-  "file_count": 449,
+  "sha256": "b56edd7721992ea8cdb3d2ddc4a27e8eb1bc104c2209aeec8e1b7933e30771b4",
+  "size_bytes": 9099549,
+  "file_count": 455,
   "internal_manifest": "CS311/MANIFEST.json",
   "all_file_hashes_verified": true,
   "excluded_private": [
@@ -21,5 +21,5 @@
   ],
   "runtime_matches_tested_snapshot": true,
   "runtime_changed_from_previous_release": true,
-  "tested_source": "4ed701fde4202b59573295a895c960afd4f2b5af"
+  "tested_source": "428840833713289cf025901b11626c10d1cac977"
 }

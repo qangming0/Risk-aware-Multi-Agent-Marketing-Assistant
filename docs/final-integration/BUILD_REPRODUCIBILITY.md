@@ -1,6 +1,6 @@
 # Build and submission reproducibility
 
-Application setup/Mock commands: root README and FINAL_DEMO_GUIDE.md. No credentials are required for Mock. Consolidation passed one canonical gate at 7e443c8: 984 tests + 4 subtests, 22 jobs, zero external network; 84 focused tests ran during implementation. Earlier 967/971/984-test records retain their own source identities. No live model experiment was run.
+Application setup/Mock commands: root README and FINAL_DEMO_GUIDE.md. No credentials are required for Mock. Current gate (finalization 17/12/2026): tested commit `4e9be3b`, Python 3.14.7, 1014 tests + 4 subtests, 22/22 jobs, zero external network, zero live API call. Earlier gates (967/971/984 tests, including consolidation at 7e443c8) retain their own source identities. No live model experiment was run.
 
 Documentation tooling is optional and separate from the app. `requirements-deliverables.txt` declares the already-used Matplotlib3.11.2 plus report dependencies;Python>=3.11 is required for that version. No versions were upgraded and no fresh installation was performed in consolidation. Existing environment pip check passed.
 
@@ -18,4 +18,4 @@ PresentationPDF is explicitly a source-layout preview. Existing LibreOfficeWrite
 
 Submission ZIP is assembled from an explicit source/docs/summary allowlist plus protected dependencies,not the filesystem wholesale. It excludes secrets,envs,caches,rawhumanprivate mappings,unnecessarylogs andduplicate UIreview archives. The manifest lists every includedfile,size,purpose,SHA256. Archive is outside its selected inputtree andnever includes itself. MissingCarchives are listed as external dependencies,not fabricated replacements.
 
-The package identity is content-based. The current-source-verification.json record pins consolidation starting source 560bb90 and tested commit 7e443c8 with per-file Git blob identities. Packaging requires its PASS gate and unchanged source objects. Final publication SHA is recorded externally in repository-consolidation/CONSOLIDATION_STATE.json to avoid a circular archive/commit hash. Earlier package manifests remain historical evidence.
+The package identity is content-based. `evidence-final/current-source-verification.json` now pins starting checkpoint 0d41805 and tested commit 4e9be3b with per-file Git blob identities; the 7e443c8 record is kept byte-identical at `evidence-final/consolidation/source-verification-7e443c8.json`. Packaging requires the PASS gate and unchanged source objects. The only post-gate tooling change is the slide text in `scripts/build_final_presentation.py`, listed separately in the record. Publication SHA is recorded outside the archive to avoid a circular archive/commit hash. Earlier package manifests remain historical evidence.

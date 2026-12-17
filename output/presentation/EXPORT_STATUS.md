@@ -8,3 +8,5 @@
 - Companion speaking script: docs/final-integration/PRESENTATION_SCRIPT.md.
 
 Bugfix closure updates only affected budget/matrix/status slides and budget-followup chart. Status remains **OFFICE_RENDERING_PENDING**; no new Office renderer is available. Historical experiment source remains9061450.
+
+Finalization 17/12/2026: only slide 12 text changed (gate 1014 tests + 4 subtests at 4e9be3b, SYS09 note, turn-3 Mock image known issue). PPTX rebuilt; source-layout preview regenerated with Python 3.14.7. Status remains **OFFICE_RENDERING_PENDING**.

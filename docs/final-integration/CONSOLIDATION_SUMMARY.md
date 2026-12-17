@@ -1,5 +1,7 @@
 # Repository consolidation — current summary
 
+> Snapshot tại 7e443c8. Trạng thái mới hơn (finalization 17/12/2026, source `4e9be3b`, 1014 tests + 4 subtests): xem [MASTER_TASK_TRACKER.md](MASTER_TASK_TRACKER.md) và [KNOWN_ISSUES.md](KNOWN_ISSUES.md). Nội dung bên dưới giữ nguyên.
+
 Starting source: `560bb905110e440767afc7911adbe3c0146b2cbe`, preserved in Git history and local `recovery/pre-consolidation-560bb90`. Runtime checkpoint: `d67f90514097a0fd1c25430be13339601ccc1a30`. Final canonical verification source: `7e443c8` (full identity and per-file blobs in [verification](evidence-final/current-source-verification.json)). Subsequent publication changes are documentation, verification evidence and packaging only.
 
 Engineering gate **PASS** within the scope below. Human acceptance, Office rendering, scientific re-evaluation and main integration remain separate decisions. No live API call, main merge, release or tag was executed.

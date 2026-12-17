@@ -1,5 +1,18 @@
 # Master task tracker — 19 original tasks
 
+## Finalization 17/12/2026 — current engineering status
+
+Starting checkpoint `0d41805` (consolidation package). Two runtime commits after it, both offline-verified:
+
+- `7486671`: Supervisor literal budget guard accepts “ngân sách marketing [của tôi] giảm xuống còn …” and “triệu đồng”; Mock adapter keeps labelled `Mục tiêu:`/`Thời gian:` brief facts on follow-ups. Ambiguous or multiple caps still give PARTIAL.
+- `4e9be3b`: Coordinator-analysis failure message now depends on failure category instead of always blaming API configuration; SYS09 repair-stage `json_validate_failed` replayed through the stub transport. Outcome stays PARTIAL; no retry/repair/cap/schema/prompt/validator change. See [SYS09_SCHEMA_FAILURE_NOTE.md](SYS09_SCHEMA_FAILURE_NOTE.md).
+
+Phase 1 gate on `4e9be3b`, **Python 3.14.7**, OFFLINE_MOCK: targeted 75 passed; full suite **1014 tests + 4 subtests**; matrix **22/22 jobs**; 0 external network; protected assets verified. Representative SupervisorV2 cases SYS02/05/09/16: metrics identical to the earlier R11 run except timing. Streamlit AppTest and real Chrome Mock: caption, 5M+poster, 2M, 0, ambiguous, “giảm xuống còn 3 triệu”, reset; 7 trace JSON downloads. Live API calls: 0.
+
+Known open item from this gate: turn 3 (“Đổi ngân sách còn 2 triệu…”) still produces an image because the historical Mock router carries over turn 2's poster request. Not fixed; recorded in [KNOWN_ISSUES.md](KNOWN_ISSUES.md). DIRECT provisional box already shows PARTIAL; the stale demo-guide line was corrected.
+
+Phase 2 (documentation, verification record, report/deck rebuild, ZIP) changes no runtime or test file. New verification record: [current-source-verification.json](evidence-final/current-source-verification.json); the 7e443c8 record is kept byte-identical at [consolidation/source-verification-7e443c8.json](evidence-final/consolidation/source-verification-7e443c8.json). B01–B05 live acceptance is still pending; SYS09 was not rerun live. Main merge, push, release/tag and human acceptance remain **HUMAN_REQUIRED**.
+
 ## Repository consolidation — current engineering status
 
 Starting checkpoint `560bb90`; runtime cleanup `d67f905`; final tested snapshot `7e443c8`. R00–R16 audits, conservative cleanup and verification are complete within documented scope. Confirmed changes: straightline provisional DIRECT finalization, actionable ambiguous-budget PARTIAL response, five unused imports removed, optional build dependencies/font portability and current documentation hierarchy. No Agent/prompt/contract/dataset/validator redesign, historical asset change or live API call.

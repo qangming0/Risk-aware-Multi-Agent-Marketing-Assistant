@@ -115,13 +115,13 @@
     "slide": 12,
     "title": "Offline verification: đúng phạm vi",
     "bullets": [
-      "984 tests + 4 subtests;22/22 jobs;zero network.",
-      "Consolidated runtime: d67f905; final QA/source được lưu.",
-      "84 focused tests; browser kiểm5M → 2M → 0.",
+      "1014 tests + 4 subtests;22/22 jobs;zero network (4e9be3b).",
+      "Lỗi Coordinator báo đúng loại; SYS09 live chưa chạy lại.",
+      "Browser Mock: 5M → 2M → 0 → giảm còn 3M; reset sạch.",
       "Test PASS không chứng minh semantic intelligence."
     ],
     "figures": [],
-    "note": "Consolidation giữ canonical gate; không suy semantic superiority."
+    "note": "Python 3.14.7 · Mock · 0 live API call. Lượt 2M vẫn sinh ảnh do Mock router (known issue)."
   },
   {
     "slide": 13,

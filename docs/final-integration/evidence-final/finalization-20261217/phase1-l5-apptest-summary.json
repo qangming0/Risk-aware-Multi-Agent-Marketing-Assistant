@@ -1,0 +1,91 @@
+[
+  {
+    "turn": 1,
+    "query": "Viết caption cho cà phê muối",
+    "outcome": "COMPLETE",
+    "budget_vnd": null,
+    "allocation": null,
+    "review_id": null,
+    "image": false,
+    "history_turns": 0,
+    "analysis_failed": [],
+    "response_head": "Một chút cà phê, một chút thư giãn – ghé quán để tận hưởng khoảnh khắc của bạn!\n\nThông tin chưa rõ: Thông tin kinh doanh chưa cung cấp\n\nGiới hạn bản nháp: MOCK:"
+  },
+  {
+    "turn": 2,
+    "query": "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster",
+    "outcome": "COMPLETE",
+    "budget_vnd": 5000000,
+    "allocation": 4000000,
+    "review_id": "96af8fdcbb3c740969262d06297a820cc7ea39dbebda4f9770a675b39d000ecb",
+    "image": true,
+    "history_turns": 1,
+    "analysis_failed": [],
+    "response_head": "[Mock] Phương án thử nghiệm có điều kiện; chưa xác minh hiệu quả.\n\nChi phí đề xuất: Thử nghiệm minh họa: 4000000 VND (ESTIMATE)\n\nChỉ nên cân nhắc thử nghiệm giớ"
+  },
+  {
+    "turn": 3,
+    "query": "Đổi ngân sách còn 2 triệu và lập kế hoạch",
+    "outcome": "COMPLETE",
+    "budget_vnd": 2000000,
+    "allocation": 1600000,
+    "review_id": "2e629e97f56a8f15471d571d2e2923d054dcbebd5f0c5b1e9aa76ba6b7101f9c",
+    "image": true,
+    "history_turns": 2,
+    "analysis_failed": [],
+    "response_head": "[Mock] Phương án thử nghiệm có điều kiện; chưa xác minh hiệu quả.\n\nChi phí đề xuất: Thử nghiệm minh họa: 1600000 VND (ESTIMATE)\n\nChỉ nên cân nhắc thử nghiệm giớ"
+  },
+  {
+    "turn": 4,
+    "query": "Lập kế hoạch marketing ngân sách 0 đồng",
+    "outcome": "COMPLETE",
+    "budget_vnd": 0,
+    "allocation": 0,
+    "review_id": "b5bd2e29b6cb0704096ab5432fec6757de2891bda52bd4a9036036c5656ddc26",
+    "image": false,
+    "history_turns": 3,
+    "analysis_failed": [],
+    "response_head": "[Mock] Phương án thử nghiệm có điều kiện; chưa xác minh hiệu quả.\n\nChi phí đề xuất: Thử nghiệm minh họa: 0 VND (ESTIMATE)\n\nChỉ nên cân nhắc thử nghiệm giới hạn."
+  },
+  {
+    "turn": 5,
+    "query": "Lập kế hoạch marketing ngân sách 2 hoặc 3 triệu",
+    "outcome": "PARTIAL",
+    "budget_vnd": null,
+    "allocation": null,
+    "review_id": null,
+    "image": false,
+    "history_turns": 4,
+    "analysis_failed": [],
+    "response_head": "Ngân sách hiện tại chưa rõ hoặc mâu thuẫn với ngữ cảnh đã cung cấp. Vui lòng nêu một mức ngân sách duy nhất, ví dụ 2 triệu hoặc 0 đồng."
+  },
+  {
+    "turn": 6,
+    "query": "Ngân sách marketing của tôi giảm xuống còn 3 triệu đồng, lập kế hoạch",
+    "outcome": "COMPLETE",
+    "budget_vnd": 3000000,
+    "allocation": 2400000,
+    "review_id": "32e5d5a95fbd5b76e93533f531773315bcb9caeed8098416b9217fbebbb64496",
+    "image": false,
+    "history_turns": 4,
+    "analysis_failed": [],
+    "response_head": "[Mock] Phương án thử nghiệm có điều kiện; chưa xác minh hiệu quả.\n\nChi phí đề xuất: Thử nghiệm minh họa: 2400000 VND (ESTIMATE)\n\nChỉ nên cân nhắc thử nghiệm giớ"
+  },
+  {
+    "turn": 7,
+    "action": "reset",
+    "state_cleared": true
+  },
+  {
+    "turn": 8,
+    "query": "Lập kế hoạch marketing sơ bộ",
+    "outcome": "PARTIAL",
+    "budget_vnd": null,
+    "allocation": 0,
+    "review_id": null,
+    "image": false,
+    "history_turns": 0,
+    "analysis_failed": [],
+    "response_head": "[Mock] Phương án thử nghiệm có điều kiện; chưa xác minh hiệu quả.\n\nChi phí đề xuất: Thử nghiệm minh họa: chưa rõ VND (UNKNOWN)\n\nTổng các khoản đã có số tiền (gồ"
+  }
+]
