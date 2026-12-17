@@ -52,3 +52,58 @@ def test_supervisor_ui_natural_budget_zero_after_history():
         assert identity!=previous_id
         previous_id=identity
         assert any(b.proto.label=='Tải execution trace JSON' for b in app.get('download_button'))
+
+
+def test_exact_human_acceptance_budget_and_new_conversation(monkeypatch):
+    import marketing_team.engine as engine_module
+    from marketing_team.review import proposal_identity
+    downstream=[]
+    original=engine_module.mock_result
+    def observe(agent, boxes, state, refs, feedback):
+        downstream.append((agent,state.analysis.budget_vnd,
+                           {i.name:i.value for i in state.analysis.information if i.origin=='USER'}))
+        return original(agent,boxes,state,refs,feedback)
+    monkeypatch.setattr(engine_module,'mock_result',observe)
+    query=('Tôi đang kinh doanh một quán cà phê tại Thủ Đức, TP.HCM.\n\n'
+           'Mục tiêu: Tăng lượng khách đến quán vào buổi chiều.\n\n'
+           'Thời gian: 2 tuần.\n\n'
+           'Ngân sách marketing tối đa: 5.000.000 VNĐ.\n\n'
+           'Hãy xây dựng kế hoạch marketing và phân bổ ngân sách phù hợp.')
+    app=AppTest.from_file(str(ROOT/'app_supervisor.py')).run()
+    app.radio[0].set_value('Mock (không API)').run()
+    app.button(key='new_session').click().run()
+    assert app.session_state['state'] is None and app.session_state['messages']==[]
+    app.chat_input[0].set_value(query).run()
+    assert not app.exception
+    state=app.session_state['state']
+    assert state.query==query and state.history==[]
+    assert state.supervisor_mode and state.mode=='mock' and state.outcome=='COMPLETE'
+    assert state.analysis.budget_vnd==5000000
+    assert state.coordinator_decision['budget_vnd']==5000000
+    assert state.canonical_plan['budget_vnd']==5000000
+    assert {e.agent for e in state.events if e.kind=='DELEGATE'}=={'strategy','risk_cost'}
+    assert sum(c.amount_vnd for c in state.results[Box.STRATEGY].costs)==4000000
+    assert any(b.proto.label=='Tải execution trace JSON' for b in app.get('download_button'))
+    for text,cap in [('Ngân sách marketing của tôi giảm xuống còn 2.000.000 VNĐ. Hãy cập nhật lại kế hoạch, giữ nguyên mục tiêu ban đầu.',2000000),
+                     ('Ngân sách marketing của tôi giảm xuống còn 0 đồng. Hãy cập nhật lại kế hoạch, giữ nguyên mục tiêu ban đầu.',0)]:
+        app.chat_input[0].set_value(text).run()
+        assert not app.exception
+        current=app.session_state['state']
+        assert current.analysis.budget_vnd==cap and current.outcome=='COMPLETE'
+        assert current.coordinator_decision['budget_vnd']==current.canonical_plan['budget_vnd']==cap
+        assert sum(c.amount_vnd for c in current.results[Box.STRATEGY].costs)==cap*4//5
+        assert current.results[Box.RISK].review.proposal_id==proposal_identity(current.results[Box.STRATEGY])
+        assert current.results[Box.RISK].review.proposal_id!=state.results[Box.RISK].review.proposal_id
+        state=current
+    for cap in (5000000,2000000,0):
+        for agent in ('strategy','risk_cost'):
+            seen=[facts for name,budget,facts in downstream if name==agent and budget==cap]
+            assert seen
+            assert all(facts['Mục tiêu']=='Tăng lượng khách đến quán vào buổi chiều.' and facts['Thời gian']=='2 tuần.' for facts in seen)
+    app.button(key='new_session').click().run()
+    assert app.session_state['state'] is None and app.session_state['messages']==[]
+    app.chat_input[0].set_value('Thời gian: 2 tuần. Hãy lập kế hoạch marketing sơ bộ.').run()
+    assert not app.exception
+    fresh=app.session_state['state']
+    assert fresh.history==[] and fresh.analysis.budget_vnd is None
+    assert fresh.session_id!=state.session_id

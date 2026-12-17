@@ -85,12 +85,12 @@ class CoordinatorDecisionV2(Contract):
 def explicit_budget(query):
     """Read only literal budget assignments, never quotes/prices or task routing.
 
-    Supported: ngân sách [còn/là/mới/tối đa] NUMBER triệu/tr/đồng/VND.
+    Supported: ngân sách [marketing] [của tôi] [còn/là/mới/tối đa/giảm xuống còn] NUMBER triệu/tr/đồng/VND.
     Multiple assignments or an immediate range/alternative require clarification.
     Historical queries are deliberately excluded.
     """
-    money = r'(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(triệu|tr\b|đồng|vnd\b|vnđ\b|đ\b|₫)'
-    assignment = r'ngân\s+sách\s*(?:(?:còn|là|mới|tối đa)\s*)?[:=]?\s*' + money
+    money = r'(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(triệu(?:\s+đồng)?|tr\b|đồng|vnd\b|vnđ\b|đ\b|₫)'
+    assignment = r'ngân\s+sách(?:\s+marketing)?\s*(?:của\s+tôi\s*)?(?:(?:giảm\s+xuống\s+còn|còn|là|mới|tối đa)\s*)?[:=]?\s*' + money
     matches = list(re.finditer(assignment, query, re.IGNORECASE))
     if not matches:
         if re.search(r'ngân\s+sách', query, re.IGNORECASE) and re.search(money, query, re.IGNORECASE):
@@ -103,7 +103,7 @@ def explicit_budget(query):
                 query[match.end():], re.IGNORECASE):
         raise ValueError('Current budget has alternatives; clarify the spending cap')
     value, unit = match.groups()
-    if unit.casefold() in ('triệu', 'tr'):
+    if unit.casefold().split()[0] in ('triệu', 'tr'):
         amount = Decimal(value.replace(',', '.')) * 1000000
     else:
         if not re.fullmatch(r'\d+|\d{1,3}(?:[.,]\d{3})+', value):
@@ -251,9 +251,13 @@ def mock_supervisor(query, history):
         needs_evidence=b==Box.RESEARCH) for b in (Box.RESEARCH,Box.STRATEGY,Box.CONTENT,Box.IMAGE) if b in selected]
     if not tasks and selected.intersection({Box.RISK,Box.COST}):
         tasks=[SupervisorTaskV2(task='review',objective=query,input_source='user_proposal',needs_evidence=False)]
+    # Literal labelled brief fields only; the adapter retains these USER facts on follow-ups.
+    facts = {}
+    for match in re.finditer(r'^[ \t]*(Mục tiêu|Thời gian)[ \t]*:[ \t]*([^\r\n]+)', query, re.IGNORECASE | re.MULTILINE):
+        facts[match[1].casefold()] = UserFactV2(name=match[1], value=match[2].strip())
     return CoordinatorDecisionV2(goal=old.goal,scope=old.scope,
         mode='BLOCKED' if old.scope=='OUT_OF_SCOPE' else 'DELEGATE' if tasks else 'DIRECT',tasks=tasks,
-        budget_vnd=budget,constraints=old.constraints,facts=[],assumptions=['Mock routing fixture; không phải suy luận LLM.'],
+        budget_vnd=budget,constraints=old.constraints,facts=list(facts.values()),assumptions=['Mock routing fixture; không phải suy luận LLM.'],
         missing_information=[],question='')
 
 

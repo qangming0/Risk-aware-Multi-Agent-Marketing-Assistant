@@ -53,7 +53,14 @@ def test_no_budget_is_none_not_zero():
 
 @pytest.mark.parametrize('text',['Lập kế hoạch ngân sách 2 triệu hoặc 5 triệu',
     'Lập kế hoạch ngân sách 2 triệu; ngân sách 5 triệu',
-    'Lập kế hoạch ngân sách từ 2 triệu đến 5 triệu'])
+    'Lập kế hoạch ngân sách từ 2 triệu đến 5 triệu',
+    'Lập kế hoạch ngân sách marketing tối đa: 5.000.000 VNĐ hoặc 2.000.000 VNĐ',
+    'Lập kế hoạch ngân sách marketing 5 triệu đồng hoặc 2 triệu đồng',
+    'Lập kế hoạch ngân sách 5 triệu đồng hoặc 2 triệu đồng',
+    'Lập kế hoạch ngân sách marketing từ 2 triệu đến 5 triệu',
+    'Lập kế hoạch ngân sách marketing 2 triệu; ngân sách marketing 5 triệu',
+    'Ngân sách marketing của tôi giảm xuống còn 2.000.000 VNĐ hoặc 5.000.000 VNĐ. Hãy cập nhật kế hoạch.',
+    'Ngân sách marketing của tôi giảm xuống còn 2 triệu; ngân sách marketing còn 5 triệu. Hãy cập nhật kế hoạch.'])
 def test_ambiguous_current_budget_never_approves_an_old_cap(text):
     engine=Engine(MockProvider(),coordinator_prompt='supervisor-v2')
     old=turn(engine,'Lập kế hoạch ngân sách 5 triệu')
@@ -63,6 +70,51 @@ def test_ambiguous_current_budget_never_approves_an_old_cap(text):
     assert 'Vui lòng nêu một mức ngân sách duy nhất' in state.response
     assert 'API' not in state.response
     assert any(e.kind=='BUDGET_INPUT_REJECTED' for e in state.events)
+
+
+@pytest.mark.parametrize('amount',['5.000.000 VNĐ','5 triệu đồng','5000000 VND'])
+def test_marketing_budget_with_duration_through_engine(amount):
+    text=f'Thời gian: 2 tuần.\n\nNgân sách marketing tối đa: {amount}.\n\nHãy xây dựng kế hoạch marketing.'
+    state=turn(Engine(MockProvider(),coordinator_prompt='supervisor-v2'),text)
+    assert state.analysis.budget_vnd==5000000
+    assert state.coordinator_decision['budget_vnd']==5000000
+    assert state.canonical_plan['budget_vnd']==5000000
+    assert state.outcome=='COMPLETE'
+    assert Box.STRATEGY in state.results and Box.RISK in state.results
+    assert not any(e.kind=='BUDGET_INPUT_REJECTED' for e in state.events)
+
+
+def test_campaign_duration_is_not_a_budget():
+    state=turn(Engine(MockProvider(),coordinator_prompt='supervisor-v2'),
+               'Thời gian: 2 tuần. Hãy lập kế hoạch marketing và phân bổ ngân sách phù hợp.')
+    assert state.analysis.budget_vnd is None
+    assert state.coordinator_decision['budget_vnd'] is None
+    assert not any(e.kind=='BUDGET_INPUT_REJECTED' for e in state.events)
+
+
+@pytest.mark.parametrize('update',[
+    'Ngân sách marketing của tôi giảm xuống còn 2.000.000 VNĐ. Hãy cập nhật lại kế hoạch, giữ nguyên mục tiêu ban đầu.',
+    'Giảm ngân sách còn 2 triệu. Hãy cập nhật kế hoạch.',
+])
+def test_current_budget_update_supersedes_history_and_retains_brief(update):
+    engine=Engine(MockProvider(),coordinator_prompt='supervisor-v2')
+    first=turn(engine,'Mục tiêu: Tăng khách buổi chiều.\nThời gian: 2 tuần.\nNgân sách marketing tối đa: 5.000.000 VNĐ.\nHãy lập kế hoạch marketing.')
+    second=turn(engine,update,first)
+    zero=turn(engine,'Ngân sách marketing của tôi giảm xuống còn 0 đồng. Hãy cập nhật kế hoạch.',second)
+    identities=[]
+    for state,cap in [(first,5000000),(second,2000000),(zero,0)]:
+        assert state.outcome=='COMPLETE'
+        assert state.analysis.budget_vnd==state.coordinator_decision['budget_vnd']==state.canonical_plan['budget_vnd']==cap
+        facts={i.name:i.value for i in state.analysis.information if i.origin=='USER'}
+        assert facts['Mục tiêu']=='Tăng khách buổi chiều.' and facts['Thời gian']=='2 tuần.'
+        assert sum(c.amount_vnd for c in state.results[Box.STRATEGY].costs)==cap*4//5
+        assert state.results[Box.RISK].review.proposal_id==proposal_identity(state.results[Box.STRATEGY])
+        identities.append(state.results[Box.RISK].review.proposal_id)
+    assert len(set(identities))==3
+    assert second.history[0]['query']==first.query
+    assert zero.history[-1]['query']==update
+    unchanged=turn(engine,'Tiếp tục cập nhật kế hoạch, giữ nguyên mục tiêu ban đầu.',zero)
+    assert unchanged.analysis.budget_vnd==0
 
 
 def test_live_boundary_rejects_old_budget_for_explicit_current_zero(monkeypatch):
