@@ -13,6 +13,54 @@ from .runtime import ExecutionPolicy, ExecutionContext, ExecutionControls
 from .resources import ResourceLedger
 
 
+ANALYSIS_FAILURE_MESSAGES = {
+    'constrained_generation':
+        'Mô hình không tạo được kết quả theo đúng cấu trúc bắt buộc nên chưa có kế hoạch nào được lập. '
+        'Bạn có thể thử lại sau hoặc diễn đạt lại yêu cầu.',
+    'configuration':
+        'Không thể phân tích yêu cầu do lỗi xác thực hoặc cấu hình mô hình. '
+        'Hãy kiểm tra cấu hình API (khóa API và tên mô hình).',
+    'limit':
+        'Không thể phân tích yêu cầu vì đã chạm giới hạn hạn mức hoặc tốc độ gọi API. '
+        'Hãy thử lại sau khi giới hạn được đặt lại.',
+    'validation':
+        'Không thể phân tích yêu cầu thành một kế hoạch hợp lệ. '
+        'Hãy diễn đạt lại hoặc nêu rõ một mục tiêu hay một mức ngân sách cụ thể.',
+    'other':
+        'Không thể phân tích yêu cầu lúc này nên chưa có kế hoạch nào được lập. Hãy thử lại sau.',
+}
+
+
+def analysis_failure(exc):
+    """Map a Coordinator-analysis failure to (trace detail, user message).
+
+    Uses only controlled fields (exception type, provider category, sanitized
+    schema_failure_kind); never raw provider bodies or exception text.
+    """
+    detail = type(exc).__name__
+    if isinstance(exc, ProviderError):
+        category = exc.category
+        kind = (exc.schema_details or {}).get('schema_failure_kind')
+        detail += '; category=' + str(category) + ('; schema_failure_kind=' + kind if kind else '')
+        if category == 'schema' and kind == 'constrained_generation_failure':
+            key = 'constrained_generation'
+        elif category in ('authentication', 'unsupported_model'):
+            key = 'configuration'
+        elif category in ('quota', 'rate_limit'):
+            key = 'limit'
+        elif category == 'structured_output':
+            key = 'validation'
+        else:
+            key = 'other'
+    elif isinstance(exc, ValueError):  # includes pydantic ValidationError
+        detail += '; category=local_validation'
+        key = 'validation'
+    else:
+        detail += '; category=other'
+        key = 'other'
+    return detail, ANALYSIS_FAILURE_MESSAGES[key]
+
+
 class Engine:
     def __init__(self, provider=None, artifact_dir='artifacts', include_recommended=False, limits=None, policy=None, controls=None, coordinator_prompt=None):
         self.provider = provider or MockProvider()
@@ -348,8 +396,8 @@ class Engine:
             self.normalize(s)
         except Exception as exc:
             s.outcome = 'PARTIAL'
-            s.response = 'Không thể phân tích yêu cầu hợp lệ. Hãy thử diễn đạt lại hoặc kiểm tra cấu hình API.'
-            self.event(s, 'ANALYSIS_FAILED', detail=type(exc).__name__)
+            detail, s.response = analysis_failure(exc)
+            self.event(s, 'ANALYSIS_FAILED', detail=detail)
             return s
         self.event(s, 'ANALYSIS_READY', 'coordinator', 'Eight requirement boxes validated')
         for row in s.analysis.boxes:
