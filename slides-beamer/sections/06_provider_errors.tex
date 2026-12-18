@@ -1,0 +1,50 @@
+% ---------------------------------------------------------------------
+\section{\texorpdfstring{Lỗi provider $\Rightarrow$ PARTIAL}{Lỗi provider → PARTIAL}}
+
+\begin{frame}{Lỗi provider $\Rightarrow$ PARTIAL, không bao giờ COMPLETE giả}
+  \centering
+  \begin{tikzpicture}[scale=0.8, transform shape, node distance=5mm and 6mm,
+      sm/.style={box,font=\scriptsize,text width=2.9cm}]
+    % sources
+    \node[sm] (p) at (0,1.9) {\textbf{providers.post()}\\HTTP / network / thiếu key $\rightarrow$ \code{category}};
+    \node[sm] (s) at (0,0.4) {\textbf{structured()}\\refusal · invalid sau \textbf{1} repair};
+    \node[sm] (l) at (0,-1.1) {\textbf{CallBudgetExceeded}\\ledger · giới hạn gọi};
+    % completion
+    \node[sm, py, text width=3.2cm] (c) at (4.1,0.4) {\textbf{\_completion()}\\ghi diagnostic; \textbf{dừng} với auth / quota / rate\_limit / schema / 1010 / model — không retry, không fallback};
+    % catch points
+    \node[sm, text width=3.0cm] (a) at (8.3,1.9) {\textbf{Coordinator}\\\code{analysis\_failure(exc)}\\\code{ANALYSIS\_FAILED}};
+    \node[sm, text width=3.0cm] (f) at (8.3,0.4) {\textbf{Specialist}\\\code{AGENT\_FAILED}: box FAILED, phụ thuộc BLOCKED};
+    \node[sm, text width=3.0cm] (t) at (8.3,-1.1) {\textbf{Tool image}\\\code{IMAGE\_PARTIAL}: giữ text};
+    % outcomes
+    \node[bad, font=\scriptsize, text width=2.9cm] (ap) at (12.4,1.9) {Lượt \textbf{PARTIAL}\\không chạy specialist};
+    \node[bad, font=\scriptsize, text width=2.9cm] (fz) at (12.4,-0.35) {finalize: box chưa COMPLETED $\Rightarrow$ \texttt{incomplete} $\Rightarrow$ lượt \textbf{PARTIAL}};
+    \draw[arr] (p) -- (c); \draw[arr] (s) -- (c); \draw[arr] (l) -- (c);
+    \draw[arr] (c) -- (a); \draw[arr] (c) -- (f); \draw[arr] (c) -- (t);
+    \draw[arr] (a) -- (ap); \draw[arr] (f) -- (fz); \draw[arr] (t) -- (fz);
+    % UI
+    \node[box, fill=softgray, font=\scriptsize, text width=13.6cm] (ui) at (6.2,-2.75)
+      {\textbf{UI:} thông báo theo loại lỗi · badge ``Một phần'' · cảnh báo ``Lượt xử lý chưa hoàn tất.
+      Không xem phương án này là đã được duyệt.'' · trace JSON giữ \code{category} đã làm sạch};
+    \draw[arr] (ap.south) -- (ap.south |- ui.north);
+    \draw[arr] (fz.south) -- (fz.south |- ui.north);
+  \end{tikzpicture}
+  \medskip
+
+  \small \code{ExecutionState.outcome} chỉ có RUNNING/COMPLETE/PARTIAL/WAITING/BLOCKED —
+  \alert{mọi lỗi đều hạ lượt xuống PARTIAL}; body thô của provider không bao giờ được chép.
+  \src{graphify-out/PROVIDER\_ERROR\_FLOW.md §1–4; marketing\_team/providers.py, engine.py, models.py}
+  \note{
+  Đây là luồng lỗi được trace từ code (providers.py → engine.py → UI). Lỗi phát sinh ở ba
+  nơi: HTTP/network, structured output vẫn sai sau một repair, hoặc vượt ngân sách gọi.
+  \_completion() ghi diagnostic và với lỗi terminal như auth, quota, schema thì dừng hẳn —
+  không retry, không tự đổi provider.
+  Engine bắt ở ba điểm: Coordinator (trả PARTIAL ngay, không chạy specialist), specialist
+  (box FAILED, phụ thuộc BLOCKED, rồi finalize hạ lượt xuống PARTIAL), và ảnh (giữ text).
+  Điểm then chốt: outcome của lượt không có giá trị FAILED, và không nhánh lỗi nào dẫn tới
+  COMPLETE. UI luôn hiện ``Một phần'' và cảnh báo chưa được duyệt.\\
+  Ví dụ thật: SYS09 (Groq) — HTTP 200 nhưng bị validation từ chối, repair bị HTTP 400; lượt
+  trả PARTIAL; commit 4e9be3b chỉ sửa thông báo theo category (2 physical attempts, 1 repair, 5.117 tokens;
+  nguyên nhân HTTP 400 vẫn UNKNOWN).
+  }
+\end{frame}
+

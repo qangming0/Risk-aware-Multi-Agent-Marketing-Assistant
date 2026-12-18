@@ -27,3 +27,17 @@ docs/ui-review/after/
 docs/ui-review/refinement/
 # Task C console logs (excluded from the submission ZIP).
 /evaluation/task_c/*.log
+# Beamer defense deck: LaTeX build by-products (main.pdf stays tracked).
+slides-beamer/**/*.aux
+slides-beamer/**/*.log
+slides-beamer/**/*.nav
+slides-beamer/**/*.out
+slides-beamer/**/*.snm
+slides-beamer/**/*.toc
+slides-beamer/**/*.vrb
+slides-beamer/**/*.xdv
+slides-beamer/**/*.fls
+slides-beamer/**/*.fdb_latexmk
+slides-beamer/**/*.synctex.gz
+# Overleaf bundle, rebuilt from slides-beamer/.
+/slides-beamer.zip

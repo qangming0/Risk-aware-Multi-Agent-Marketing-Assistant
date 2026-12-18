@@ -1,0 +1,30 @@
+% ---------------------------------------------------------------------
+\section{Demo}
+
+\begin{frame}{Demo (Mock, không API, 5–7 phút)}
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}c >{\raggedright}p{5.6cm} X@{}}
+    \toprule
+    & \textbf{Nhập / thao tác} & \textbf{Quan sát}\\
+    \midrule
+    1 & ``Viết caption giới thiệu cà phê'' & Chỉ Coordinator + Creative — không ép đủ 5 vai trò\\
+    2 & ``Lập kế hoạch marketing ngân sách 5 triệu và tạo poster'' & Strategy 4M; Risk \& Cost review độc lập\\
+    3 & ``Đổi ngân sách còn 2 triệu và lập kế hoạch'' & 2M / 1,6M, review mới. \alert{Vẫn sinh ảnh} (known issue)\\
+    4 & ``Lập kế hoạch marketing ngân sách 0 đồng'' & cap 0, allocation 0, review mới\\
+    5 & Agent Trace; tải và mở trace JSON & Compact decision, canonical plan, \code{ROLE\_POLICY}, \code{HANDOFF}\\
+    \bottomrule
+  \end{tabularx}
+  \src{docs/final-integration/FINAL\_DEMO\_GUIDE.md · \code{streamlit run app\_supervisor.py}, chế độ Mock}
+  \note{
+  Demo dùng Mock, không cần API key, chạy hoàn toàn cục bộ. Bước 1 cho thấy caption chỉ gọi
+  Creative. Bước 2 kế hoạch 5 triệu: allocation do Strategy đề xuất, review độc lập, phép tính
+  do runtime. Bước 3 đổi 2 triệu: review identity mới; nói rõ ảnh ở lượt này là do Mock router
+  kế thừa yêu cầu poster của lượt 2, không phải yêu cầu mới. Bước 4 ngân sách 0. Bước 5: hiện
+  chi tiết → Agent Trace, tải trace JSON/PNG và mở thật, không chỉ chỉ vào nút.\\
+  Nếu còn thời gian: mở \code{m04-evidence-handoff.json} (stub có sẵn: Coordinator → Research →
+  Strategy → Risk \& Cost → Creative, evidence E1) và giải thích revision/re-review bằng test
+  \code{test\_actual\_proposal\_revision\_and\_rereview\_once} — không gọi đó là live run.
+  Nếu demo lỗi: dùng hai ảnh browser ở slide ví dụ budget guard.
+  }
+\end{frame}

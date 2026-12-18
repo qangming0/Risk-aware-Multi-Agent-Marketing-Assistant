@@ -1,0 +1,149 @@
+% ---------------------------------------------------------------------
+\section{Kiến trúc multi-agent}
+
+\begin{frame}{Kiến trúc: Supervisor nhẹ với cộng tác có giới hạn}
+  \centering
+  \begin{tikzpicture}[node distance=6mm, scale=0.9, transform shape]
+    % Center
+    \node[core] (eng) at (0,0.55) {\textbf{Engine / Decision Model}\\[-1pt]
+      {\scriptsize lập lịch xác định · kiểm invariant · dừng}};
+    \node[agent, fill=accent!8, draw=accent, minimum width=3.4cm] (coord) at (0,2.35)
+      {\textbf{Coordinator Agent}\\[-1pt]{\scriptsize \code{CoordinatorDecisionV2}}};
+    \node[box, minimum width=2.7cm] (ui) at (-5.0,2.35)
+      {\textbf{Người dùng}\\[-1pt]{\scriptsize Streamlit · CLI}};
+    \node[py, minimum width=2.7cm] (pol) at (-5.0,0.55)
+      {\textbf{Policy \& tài nguyên}\\[-1pt]{\scriptsize allowlist · caps · ledger}};
+    \node[box, fill=softgray, minimum width=2.7cm] (st) at (5.0,0.55)
+      {\textbf{Shared State}\\[-1pt]{\scriptsize results · evidence · feedback}};
+    \node[box, fill=softgray, minimum width=2.7cm] (out) at (5.0,2.35)
+      {\textbf{Kết quả}\\[-1pt]{\scriptsize trả lời · trạng thái · trace}};
+    % Specialists
+    \node[agent] (res) at (-4.65,-1.2) {\textbf{Research}\\[-1pt]{\scriptsize evidence · handoff}};
+    \node[agent] (stg) at (-1.55,-1.2) {\textbf{Strategy}\\[-1pt]{\scriptsize proposal · allocation}};
+    \node[agent] (rc)  at ( 1.55,-1.2) {\textbf{Risk \& Cost}\\[-1pt]{\scriptsize phản biện độc lập}};
+    \node[agent] (cre) at ( 4.65,-1.2) {\textbf{Creative}\\[-1pt]{\scriptsize draft · unknowns}};
+    \begin{scope}[on background layer]
+      \node[draw=uitblue!50, dashed, rounded corners, fill=uitblue!3, inner sep=5pt,
+            fit=(res)(cre)] (spec) {};
+    \end{scope}
+    \node[font=\scriptsize, color=uitblue, anchor=south west] at (spec.north west) {chuyên gia — chỉ chạy khi được chọn, tuần tự};
+    % Providers
+    \node[box, minimum width=7.0cm] (prov) at (-2.6,-2.95)
+      {\textbf{Provider layer}: Mock · Groq · Gemini {\scriptsize(+ OpenAI)}};
+    \node[box, minimum width=3.6cm] (tools) at (4.5,-2.95)
+      {\textbf{Tools}: search · image {\scriptsize(khi được phép)}};
+    % Arrows
+    \draw[arr] (ui) -- node[lbl,above]{query} (coord);
+    \draw[arr] (coord) -- node[lbl,right]{tasks đã chọn} (eng);
+    \draw[arr] (pol) -- node[lbl,above]{giới hạn} (eng);
+    \draw[arr,{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}] (eng) -- node[lbl,above]{đọc / ghi} (st);
+    \draw[arr] (eng.north east) to[out=35,in=200] node[lbl,below right,pos=0.5]{finalize} (out.west);
+    \draw[arr] (eng.south) -- node[lbl,right]{lập lịch} (eng.south |- spec.north);
+    \draw[darr, color=accent] (rc.south west) to[out=-150,in=-30] node[lbl,below,font=\tiny]{NEED\_REVISION (tối đa 1)} (stg.south east);
+    \draw[arr, color=gray] (spec.south -| prov) -- node[lbl,right]{structured} (prov.north);
+    \draw[arr, color=gray] (prov) -- node[lbl,above]{allowlist} (tools);
+  \end{tikzpicture}
+  \src{docs/report/03\_SYSTEM\_ARCHITECTURE.md §3.2–3.4; marketing\_team/engine.py, providers.py}
+  \note{
+  Đây là kiến trúc ``Lightweight Supervisor-based Multi-Agent System with Bounded
+  Collaboration''. Ở trung tâm là Engine — Decision Model bằng Python, xác định, không
+  phải agent. Coordinator là agent LLM duy nhất quyết định \emph{chọn task nào} ở mức
+  ngữ nghĩa, trả về CoordinatorDecisionV2. Engine lập lịch bốn chuyên gia, chạy tuần tự
+  trong cùng process, trao đổi qua Shared State — không có chat tự do giữa các model.
+  Policy và ResourceLedger áp trần mọi bước. Provider layer dùng chung: Mock để demo,
+  Groq và Gemini cho live. Mũi tên đỏ: Risk \& Cost có thể yêu cầu Strategy sửa — tối đa
+  một lần.
+  }
+\end{frame}
+
+\begin{frame}{Năm vai trò và ranh giới trách nhiệm}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.02}
+  \begin{tabularx}{\textwidth}{@{}l X X X@{}}
+    \toprule
+    \textbf{Agent} & \textbf{Quyết định / công việc} & \textbf{Handoff} & \textbf{Guard phần mềm}\\
+    \midrule
+    Coordinator & Diễn giải mục tiêu, chọn task, facts/assumptions & \code{CoordinatorDecisionV2} $\rightarrow$ adapter & Compact contract; Python tạo canonical plan\\
+    Research & Lập kế hoạch truy vấn, chọn evidence, tổng hợp & \code{ResearchReport}, evidence IDs & Reference phải trỏ tới evidence có sẵn\\
+    Strategy & Sinh phương án, trade-off, chọn/trì hoãn, xin hỗ trợ & \code{StrategyReport}, proposal, chi phí & Option/proposal kiểm nhất quán với budget\\
+    Risk \& Cost & Phản biện rủi ro/chi phí, đề nghị sửa & \code{ReviewReport}, verdict, \code{NEED\_REVISION} & Tổng tiền do Python tính; unknown $\neq$ 0; gắn proposal identity\\
+    Creative & Brief, nội dung, image prompt & \code{CreativeReport}, placeholders, claims & Upstream IDs; ảnh chỉ khi task/policy cho phép\\
+    \bottomrule
+  \end{tabularx}
+  \smallskip
+
+  \small 8 Requirement Boxes $\neq$ 8 Agent: \code{content}+\code{image} $\rightarrow$ Creative;
+  \code{risk}+\code{cost} $\rightarrow$ Risk \& Cost; \code{clarification}, \code{direct\_response}
+  $\rightarrow$ Coordinator.
+  \src{docs/report/04\_AGENT\_DESIGN\_AND\_COLLABORATION.md §4.2}
+  \note{
+  Mỗi vai trò có một quyết định chuyên môn và một guard phần mềm tương ứng.
+  Điểm then chốt: Strategy \emph{phân bổ}, Risk \& Cost \emph{chỉ phản biện} — không phân
+  bổ thay. Tổng tiền luôn do Python tính, chi phí chưa biết giữ null.
+  Một caption đơn giản chỉ gọi Creative; kế hoạch có ngân sách kéo theo Strategy và
+  Risk \& Cost, có thể thêm Research. Không chạy cố định cả năm vai trò.
+  }
+\end{frame}
+
+\begin{frame}{Luồng điều phối một lượt và revision / re-review}
+  \centering
+  \begin{tikzpicture}[scale=0.84, transform shape, node distance=4mm and 5mm]
+    \node[box] (q) {Query +\\context};
+    \node[py, right=of q] (pol) {Redaction +\\advisory policy};
+    \node[agent, right=of pol, minimum width=2.2cm] (c) {Coordinator\\{\scriptsize chọn tasks}};
+    \node[py, right=of c] (ad) {Adapter +\\kiểm plan};
+    \node[core, right=of ad, minimum width=2.4cm] (sch) {Scheduler\\{\scriptsize task sẵn sàng}};
+    \node[agent, below=12mm of sch, minimum width=2.4cm] (sp) {Specialist\\{\scriptsize nhóm cùng role}};
+    \node[py, left=of sp] (val) {Validate: schema,\\evidence, review gate};
+    \node[box, left=of val, fill=softgray] (fin) {Finalize\\{\scriptsize Python tổng hợp số}};
+    \node[box, left=of fin, fill=softgray, minimum width=3.2cm] (res)
+      {\textbf{COMPLETE · PARTIAL}\\\textbf{WAITING · BLOCKED}};
+    \draw[arr] (q) -- (pol); \draw[arr] (pol) -- (c); \draw[arr] (c) -- (ad);
+    \draw[arr] (ad) -- (sch); \draw[arr] (sch) -- (sp); \draw[arr] (sp) -- (val);
+    \draw[arr] (val.north) to[out=70,in=205] node[lbl,left,pos=0.3]{còn task} (sch.south west);
+    \draw[arr] (val) -- node[lbl,above]{hết} (fin); \draw[arr] (fin) -- (res);
+    \draw[darr, color=accent] (pol.south) |- node[lbl,pos=0.3,left]{BLOCKED} (res.north);
+    \draw[darr, color=cWaiting] (ad.north) -- ++(0,0.45) node[lbl,above]{thiếu thông tin blocking $\Rightarrow$ \textbf{WAITING}};
+    \draw[darr, color=accent] ([xshift=5mm]sp.south) -- ++(0,-0.4) -| ([xshift=-5mm]sp.south);
+    \node[lbl, text=accent, anchor=north east] at ([xshift=12mm,yshift=-4.5mm]sp.south)
+      {\code{NEED\_REVISION}: Strategy sửa 1 lần + re-review};
+  \end{tikzpicture}
+  \medskip
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item Không phải pipeline cố định: chỉ chạy task được chọn
+        \item Dừng khi hết việc, cần hỏi lại, hoặc chạm giới hạn
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item Review gắn \textbf{proposal identity}: review cũ không áp cho proposal mới
+        \item Revision \alert{vô hiệu hóa} kết quả downstream cũ
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \src{docs/report/03\_SYSTEM\_ARCHITECTURE.md §3.4, §3.6; 04\_AGENT\_DESIGN §4.4, §4.5.2}
+  \note{
+  Vòng đời một lượt: đầu vào được redaction và kiểm phạm vi advisory-only (lexical guard,
+  không phải bộ phân loại an toàn tổng quát). Coordinator trả \code{CoordinatorDecisionV2}:
+  chỉ liệt kê task được chọn (task, objective, input\_source, needs\_evidence) — LLM không
+  sinh dependency graph. Adapter Python tạo canonical Analysis và quan hệ vai trò (Strategy →
+  Risk \& Cost khi có ngân sách). Lý do: ở SYS09 lịch sử, lỗi đầu tiên là model đặt sai thứ
+  tự review trong graph. Thiếu thông tin blocking ⇒ hỏi lại, WAITING.
+  Scheduler (Research → Strategy → Risk → Cost → Content → Image) chọn task sẵn sàng, gọi
+  specialist, validate rồi lặp. Finalize: số tiền do Python tổng hợp, không để LLM viết lại
+  số. Outcome toàn lượt chỉ có bốn giá trị; FAILED chỉ là trạng thái của box.\\
+  Revision: Risk \& Cost có thể trả NEED\_REVISION; Engine lưu proposal cũ và feedback, cho
+  Strategy sửa \emph{một lần}, Risk \& Cost review lại bản mới. Sequence này đã kiểm bằng stub
+  offline (test\_actual\_proposal\_revision\_and\_rereview\_once), chưa có live trace hoàn tất
+  vòng sửa.\\
+  Ranh giới: LLM quyết định intent, task, truy vấn, phương án, rủi ro, nội dung, yêu cầu
+  support/revision; Python kiểm schema, IDs, ownership, số học ngân sách, policy, caps.
+  Validation đạt = nhất quán phần mềm, không phải bằng chứng đúng ngữ nghĩa (§3.9).
+  }
+\end{frame}
+

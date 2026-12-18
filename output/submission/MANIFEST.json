@@ -400,8 +400,8 @@
     {
       "path": ".gitignore",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 683,
-      "sha256": "ecc65b71601dc2650bd4a650b0733e1f5cc9fe238fd80560054d81d933aea97c"
+      "size_bytes": 1091,
+      "sha256": "a293e19edafa7f30ff7961dfd853bf331696f9e99a75c307f27cd640300bd6d2"
     },
     {
       "path": "README.md",

@@ -1,0 +1,40 @@
+% ---------------------------------------------------------------------
+\section{Giới hạn}
+
+\begin{frame}{Giới hạn}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{alertblock}{1. SYS09 live chưa chạy lại}
+        \footnotesize \code{4e9be3b} chỉ sửa thông báo lỗi; nguyên nhân HTTP 400 \textbf{UNKNOWN}.
+      \end{alertblock}
+      \begin{alertblock}{2. Điểm người chấm: không xếp hạng}
+        \footnotesize 391/393 điểm ở mức tối đa (99,5\%), kể cả 3 output chỉ báo lỗi.
+      \end{alertblock}
+      \begin{alertblock}{3. Lượt 3 vẫn sinh ảnh (Mock)}
+        \footnotesize Mock router kế thừa ``tạo poster'' của lượt 2; budget và review vẫn đúng.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Threats to validity}
+        \footnotesize
+        \begin{itemize}
+          \item 6 ca × 3 cấu hình, \textbf{mỗi tổ hợp 1 lần}, thứ tự cố định
+          \item Cùng model; ca đã biết trước, ``held-out'' không blind
+          \item Fixture viết để kích hoạt cơ chế; evidence cục bộ mô phỏng
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \src{KNOWN\_ISSUES.md; SYS09\_SCHEMA\_FAILURE\_NOTE.md §4; human-audit-summary.json; docs/report/06 §6.10, 07 §7.1, §7.4}
+  \note{
+  Ba giới hạn cụ thể cần nói thẳng. Một: SYS09 live chưa chạy lại; bản sửa chỉ đổi thông
+  báo, nguyên nhân HTTP 400 chưa biết; Supervisor-v2 chưa được kiểm trên SYS09 với model thật. Hai: điểm của người tập trung ở mức tối đa, kể cả với
+  ba phản hồi báo lỗi, nên không xếp hạng được — cần calibration và chấm lại độc lập. Ba: trong Mock, lượt ``Đổi ngân sách còn 2 triệu…'' vẫn sinh
+  ảnh do Mock router lịch sử kế thừa ``tạo poster'' của lượt 2 — budget 2M / 1,6M và review mới
+  vẫn đúng; chưa sửa.
+  Ngoài ra: cỡ mẫu nhỏ, mỗi tổ hợp một lần, thứ tự cố định, cùng model; raw archive chưa có
+  trong repo nên không phân tích nguyên nhân gốc từng lỗi; không có split token in/out và chi phí
+  tiền thật. Chi tiết human eval: 2 người × 18 phản hồi × 11 tiêu chí = 396 ô; 391/2/0 và 3
+  N/A; 193/195 cặp trùng (99,0\%), lệch TB 0,010; 3 phản hồi chỉ báo lỗi R08, R16, R17.
+  }
+\end{frame}

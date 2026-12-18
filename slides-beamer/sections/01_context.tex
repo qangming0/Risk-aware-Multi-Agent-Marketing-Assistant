@@ -1,0 +1,48 @@
+% ---------------------------------------------------------------------
+\section{Bối cảnh và bài toán}
+
+\begin{frame}{Bối cảnh và bài toán: marketing cho quán cà phê nhỏ}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      Chủ quán gõ \alert{yêu cầu ngắn bằng tiếng Việt}, mức rủi ro khác nhau:
+      \begin{itemize}
+        \item ``Viết caption giới thiệu cà phê muối''
+        \item ``Lập kế hoạch marketing ngân sách 5 triệu''
+        \item ``Có nên giảm giá cho sinh viên không?''
+      \end{itemize}
+      \begin{alertblock}{Rủi ro khi gọi thẳng một LLM}
+        \small Bịa giá/địa chỉ · coi chi phí chưa biết là 0 · không biết khi nào cần hỏi lại
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Đầu vào $\rightarrow$ đầu ra}
+        \footnotesize Yêu cầu, lịch sử ngắn, facts, ngân sách, evidence $\rightarrow$
+        câu trả lời + trạng thái \code{COMPLETE / PARTIAL / WAITING / BLOCKED} + trace
+      \end{block}
+      \begin{exampleblock}{Yêu cầu kỹ thuật}
+        \footnotesize Chọn đúng việc (không ép đủ 5 vai trò) · kiểm tiền bằng
+        \textbf{tính toán xác định} · sửa phương án nhưng \textbf{dừng trong giới hạn}
+      \end{exampleblock}
+      \begin{alertblock}{Ngoài phạm vi (advisory-only)}
+        \footnotesize Không đăng bài, chạy quảng cáo hay thanh toán.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \src{docs/report/01\_INTRODUCTION.md §1.1–1.2; 03\_SYSTEM\_ARCHITECTURE.md §3.1}
+  \note{
+  \textbf{Bối cảnh.} Chủ quán không viết brief chuyên nghiệp; họ gõ một câu ngắn. Ba ví dụ
+  có độ rủi ro tăng dần: caption sai thì sửa lại; kế hoạch chi tiền sai thì mất tiền thật;
+  quyết định giảm giá cần giá vốn, biên lợi nhuận, điều kiện áp dụng. LLM viết trôi chảy
+  nhưng có thể bịa địa chỉ, giờ mở cửa, giá, hiệu quả doanh thu.\\
+  \textbf{Bài toán.} Input: query, lịch sử hội thoại giới hạn, facts, constraints, ngân sách
+  tùy chọn, evidence. Output: câu trả lời/bản nháp, trạng thái, giả định và unknowns,
+  execution trace. COMPLETE chỉ nghĩa là đạt điều kiện runtime, không phải phê duyệt chiến
+  dịch. Câu ``Tự động thanh toán và chi tiền'' trả BLOCKED.\\
+  \textbf{Vì sao nhiều Agent?} Kế hoạch có ngân sách cần evidence → phương án → phản biện →
+  nội dung; tách vai trò giúp quan sát quyết định, tách người đề xuất (Strategy) khỏi người
+  duyệt (Risk \& Cost). Câu hỏi thật: lợi ích của thêm vai trò có bù được token và lỗi
+  nhiều bước không — không đặt trước kết luận Multi-Agent thắng; vì vậy so sánh Single ·
+  Static · Agentic trên cùng model, facts, evidence và trần tài nguyên
+  (PRESENTATION\_SCRIPT Slide 02; 05\_METHODOLOGY §5.2).
+  }
+\end{frame}

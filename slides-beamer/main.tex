@@ -1,0 +1,125 @@
+% =====================================================================
+%  CS311 — Bảo vệ đồ án: Risk-aware Multi-Agent Marketing Assistant
+%  Biên dịch: XeLaTeX (hoặc LuaLaTeX) — xem README.md
+%  Mọi con số lấy từ evidence đã commit tại 550ac5b (xem README.md,
+%  mục "Nguồn số liệu").
+% =====================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+
+% ---- Speaker notes ---------------------------------------------------
+% Mặc định: ẩn notes (PDF trình chiếu). Đổi sang một trong hai dòng dưới
+% để xuất notes:
+%   \setbeameroption{show notes on second screen=right} % PDF 2 màn hình
+%   \setbeameroption{show only notes}                   % chỉ trang notes
+\setbeameroption{hide notes}
+
+% ---- Theme -----------------------------------------------------------
+\usetheme[progressbar=frametitle,numbering=fraction,block=fill,
+          sectionpage=none]{metropolis}
+
+% ---- Fonts (tiếng Việt) ------------------------------------------------
+% TeX Gyre Heros/Cursor có sẵn trong TeX Live (máy cục bộ và Overleaf),
+% đủ dấu tiếng Việt. Gọi theo tên file để không phụ thuộc font hệ thống.
+\usepackage{fontspec}
+\setsansfont{texgyreheros}[
+  Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmainfont{texgyreheros}[
+  Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[
+  Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.95]
+\tracinglostchars=2  % báo lỗi nếu font thiếu glyph
+
+% ---- Packages ----------------------------------------------------------
+\usepackage{appendixnumberbeamer}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds,calc,shadows}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+
+\graphicspath{{figures/}}
+
+% ---- Colours -----------------------------------------------------------
+\definecolor{uitblue}{HTML}{1F4E79}
+\definecolor{accent}{HTML}{C0504D}
+\definecolor{okgreen}{HTML}{2E7D32}
+\definecolor{warnorange}{HTML}{E08E0B}
+\definecolor{softgray}{HTML}{F2F4F7}
+\definecolor{cSingle}{HTML}{8C8C8C}
+\definecolor{cStatic}{HTML}{4F81BD}
+\definecolor{cAgentic}{HTML}{C0504D}
+\definecolor{cComplete}{HTML}{2E7D32}
+\definecolor{cPartial}{HTML}{E08E0B}
+\definecolor{cWaiting}{HTML}{4F81BD}
+\definecolor{cBlocked}{HTML}{7F7F7F}
+
+% Đánh số mục: số mục trong mục lục và trước tiêu đề từng slide ("3. …")
+\setbeamertemplate{section in toc}[ball]
+\setbeamercolor{section number projected}{bg=uitblue,fg=white}
+\setbeamercolor{section in toc}{fg=uitblue}
+\setbeamerfont{section in toc}{size=\normalsize}
+\makeatletter
+\newcommand{\secnumprefix}{\ifnum\value{section}>0 \thesection.~\fi}
+\patchcmd{\beamer@@tmpl@frametitle}{\insertframetitle}{\secnumprefix\insertframetitle}{}{%
+  \PackageWarning{main}{Không chèn được số mục vào frametitle}}
+\makeatother
+\setbeamercolor{frametitle}{bg=uitblue,fg=white}
+\setbeamercolor{progress bar}{fg=accent,bg=uitblue!25}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{block title}{bg=uitblue!15,fg=uitblue}
+\setbeamercolor{block body}{bg=softgray}
+\setbeamercolor{block title alerted}{bg=accent!20,fg=accent!80!black}
+\setbeamercolor{block body alerted}{bg=accent!5}
+\setbeamercolor{block title example}{bg=okgreen!18,fg=okgreen!80!black}
+\setbeamercolor{block body example}{bg=okgreen!5}
+
+% ---- Helpers -----------------------------------------------------------
+\newcommand{\src}[1]{\par\vfill{\scriptsize\color{gray}Nguồn: #1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ok}{\textcolor{okgreen}{$\checkmark$}}
+\tikzset{
+  box/.style={draw=uitblue,thick,rounded corners=3pt,fill=white,
+              align=center,font=\footnotesize,inner sep=4pt},
+  agent/.style={box,fill=uitblue!10,minimum width=2.4cm,minimum height=0.9cm},
+  core/.style={box,fill=accent!15,draw=accent,very thick,minimum width=3.2cm,minimum height=1.1cm},
+  py/.style={box,fill=okgreen!10,draw=okgreen},
+  bad/.style={box,fill=warnorange!15,draw=warnorange},
+  arr/.style={-{Stealth[length=2.2mm]},thick,color=uitblue!80!black},
+  darr/.style={arr,dashed},
+  lbl/.style={font=\scriptsize,color=black!70,fill=white,inner sep=1pt},
+}
+
+% ---- Metadata ----------------------------------------------------------
+\title{Risk-aware Multi-Agent Marketing Assistant}
+\subtitle{Điều phối AI Agent có giới hạn cho tư vấn marketing quán cà phê}
+\author{Nguyễn Hoàng Minh (24521065) · Nguyễn Quang Minh (24521072)\\Huỳnh Nguyễn Duy Linh (24520955)}
+\institute{Bảo vệ đồ án CS311.R11 · Nhóm 8 · Trường ĐH Công nghệ Thông tin – ĐHQG-HCM · GVHD: Đặng Văn Thìn}
+\date{Tháng 12, 2026}
+
+\begin{document}
+
+\input{sections/00_title}
+\input{sections/01_context}
+\input{sections/02_objectives}
+\input{sections/03_architecture}
+\input{sections/04_budget}
+\input{sections/05_risk_review}
+\input{sections/06_provider_errors}
+\input{sections/07_results}
+\input{sections/08_demo}
+\input{sections/09_limitations}
+\input{sections/10_conclusion}
+
+
+\end{document}

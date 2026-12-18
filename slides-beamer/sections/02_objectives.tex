@@ -1,0 +1,38 @@
+% ---------------------------------------------------------------------
+\section{Mục tiêu học thuật}
+
+\begin{frame}{Mục tiêu và câu hỏi nghiên cứu}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \textbf{Mục tiêu:} 5 logical agents với điều phối có giới hạn, typed state,
+      risk-aware review; đánh giá trung thực.
+      \medskip
+      \begin{description}[RQ1]
+        \item[RQ1] Agentic có khác Single/Static về chất lượng quyết định, grounding,
+              tuân thủ ràng buộc?
+        \item[RQ2] Vai trò của \emph{support} và \emph{revision} (qua ablation)?
+        \item[RQ3] Trade-off chất lượng với requests, tokens, latency, lỗi?
+      \end{description}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Ba lớp bằng chứng (không trộn lẫn)}
+        \small
+        \begin{enumerate}
+          \item \textbf{Regression tests} — đúng phần mềm
+          \item \textbf{System matrix} — hành vi cơ chế (offline)
+          \item \textbf{Live + human review} — đầu ra model thật
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \src{docs/report/01\_INTRODUCTION.md §1.3; 05\_METHODOLOGY.md §5.1}
+  \note{
+  Năm agent: Coordinator, Research, Strategy, Risk \& Cost, Creative. RQ1 hỏi về chất
+  lượng, RQ2 về cơ chế cộng tác, RQ3 về tài nguyên, đặt trong cùng trần tài nguyên.
+  Lưu ý: số test không trả lời được cả ba. Fixture tests chỉ hỗ trợ RQ2 ở mức cơ chế; RQ1
+  và RQ3 cần output live và chấm của người. Khi human evidence thiếu độ phân biệt, nhóm giữ
+  kết luận mở.
+  Decision Model là logic Python điều phối, không phải agent thứ sáu. Năm agent là năm vai
+  trò logic, có thể chung một model; tách vai trò không bảo đảm lỗi độc lập.
+  }
+\end{frame}

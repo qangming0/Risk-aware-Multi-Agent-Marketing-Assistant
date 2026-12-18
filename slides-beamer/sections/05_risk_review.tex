@@ -1,0 +1,58 @@
+% ---------------------------------------------------------------------
+\section{Quản lý rủi ro, phản biện và revision}
+
+\begin{frame}{Rủi ro, phản biện và tự đánh giá}
+  \centering
+  \begin{tikzpicture}[scale=0.72, transform shape]
+    \node[agent] (s) at (0,0) {\textbf{Strategy}\\{\scriptsize / Risk / Creative}};
+    \node[core, minimum width=2.6cm] (e) at (4.2,0) {\textbf{Engine}};
+    \node[agent] (r) at (8.4,0) {\textbf{Research}};
+    \node[agent] (rc) at (4.2,-2.3) {\textbf{Risk \& Cost}};
+    \draw[arr] (s.north east) to[out=25,in=155] node[lbl,above]{\code{NEED\_SUPPORT}} (e.north west);
+    \draw[arr] (e.north east) to[out=25,in=155] node[lbl,above]{validate target} (r.north west);
+    \draw[arr] (r.south west) to[out=-155,in=-25] node[lbl,below]{evidence} (e.south east);
+    \draw[arr] (e.south west) to[out=-155,in=-25] node[lbl,below,pos=0.55]{support context} (s.south east);
+    \draw[arr, color=accent] (rc.west) -| node[lbl,pos=0.25,below]{\code{NEED\_REVISION}} (s.south);
+    \draw[arr, color=accent] (s.south) ++(0.4,0) |- node[lbl,pos=0.75,above]{proposal V2} (rc.north west);
+  \end{tikzpicture}\\[2pt]
+  {\footnotesize Mỗi vòng tối đa \textbf{1} lần; hết trần $\Rightarrow$ PARTIAL / WAITING}
+  \smallskip
+
+  \raggedright
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Phản biện độc lập:} Risk \& Cost tách khỏi Strategy, bắt buộc khi có
+              rủi ro tài chính
+        \item \textbf{Grounding:} evidence IDs; claim chưa có nguồn $\rightarrow$ placeholder
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Tự đánh giá:} refine Strategy 2 · Creative 1 · Risk \& Cost 0
+        \item Refine lỗi $\Rightarrow$ giữ \textbf{bản nháp hợp lệ cuối}, PARTIAL
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  {\footnotesize\alert{Giới hạn:} ID hợp lệ không chứng minh nguồn hỗ trợ claim; cùng model nên
+  lỗi có thể tương quan.}
+  \src{docs/report/03\_SYSTEM\_ARCHITECTURE.md §3.4, Bảng 3.3; 04\_AGENT\_DESIGN §4.5.1–4.5.3, §4.7}
+  \note{
+  \textbf{Support:} một specialist có thể xin Research bổ sung với mục tiêu và lý do cụ thể;
+  Engine kiểm target và graph ứng viên rồi mới chạy Research, sau đó chuyển evidence, report,
+  limitations vào payload. Tối đa một round, không recursive delegation.\\
+  \textbf{Revision:} Risk \& Cost nhận đúng proposal hiện tại cùng financial context do Python
+  dựng, trả verdict + issues + correction hoặc NEED\_REVISION(Strategy). Strategy sửa một lần,
+  review lại. Review gắn proposal identity (hash). Không cố tình làm sai proposal để kích hoạt
+  sửa. Hết trần mà chưa đủ căn cứ thì trả PARTIAL/WAITING — không thể có vòng lặp vô hạn.\\
+  \textbf{Tự đánh giá:} Strategy refine tối đa 2, Creative 1, Risk \& Cost 0 (reviewer không tự
+  sửa chính mình). Creative trả self-assessment, placeholders, declared claims; ảnh lỗi thì giữ
+  text. Refinement không phải tự học.\\
+  \textbf{Grounding:} typed contracts, evidence IDs, provenance/context guards, chặn reference
+  ID không tồn tại, giữ UNKNOWN. Nhưng nguồn tồn tại không có nghĩa nguồn hỗ trợ claim — ví dụ
+  SYS11 live: E1 chỉ nói quán có trang mạng xã hội nhưng bị gắn với đề xuất quảng cáo chi phí
+  thấp. Role separation không tạo độc lập thống kê.
+  }
+\end{frame}

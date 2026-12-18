@@ -1,0 +1,96 @@
+% ---------------------------------------------------------------------
+\section{Kiểm soát ngân sách và budget guard}
+
+\begin{frame}{Kiểm soát ngân sách và giới hạn thực thi}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{1. Tài nguyên thực thi (mỗi lượt)}
+        \small
+        \begin{itemize}
+          \item \textbf{32} logical calls · \textbf{48} provider requests · \textbf{8} agent invocations
+          \item Tối đa \textbf{1} support · \textbf{1} revision + re-review · \textbf{1} repair / call
+          \item Deadline \textbf{180 s} · HTTP timeout 45 s
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{2. Ngân sách chiến dịch (VND)}
+        \small
+        \begin{itemize}
+          \item Strategy đề xuất allocation; \textbf{Python} tính tổng
+          \item \alert{Chi phí chưa biết = \code{null}, không thành 0}; ngân sách 0 vẫn hợp lệ
+          \item Vượt cap $\Rightarrow$ \code{NEED\_REVISION} về Strategy
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \src{docs/report/03\_SYSTEM\_ARCHITECTURE.md §3.4, §3.5, §3.8 (Bảng 3.3); 04\_AGENT\_DESIGN §4.5}
+  \note{
+  Có hai loại ngân sách. Thứ nhất là tài nguyên thực thi: mỗi lượt có trần 32 logical calls,
+  48 provider requests, 8 agent invocations. Bảng 3.3 còn có 3 support updates, 2
+  cross-agent revisions, 3 review invocations; search 5, image 2, tool retry 1; payload
+  48.000 ký tự, completion 4.000 tokens. Ở mức supervisor: tối đa 1
+  Research support round, 1 revision + 1 re-review, 1 structured repair mỗi logical call
+  (03 §3.4; 04 §4.5). Logical call khác physical request vì repair và lỗi transport.\\
+  Thứ hai là ngân sách chiến dịch bằng VND trong proposal: chỉ là dữ liệu tư vấn. Chi phí có
+  nguồn USER\_STATED / ESTIMATE / UNKNOWN. Nguyên tắc cứng: chi phí chưa biết giữ null, không
+  coi bằng 0 để kết luận ``đủ tiền''. Ngân sách 0 là giá trị hợp lệ. Chi phí chiến dịch khác
+  chi phí API; đúng phép cộng không có nghĩa đúng giá thị trường.
+  }
+\end{frame}
+
+\begin{frame}{Ví dụ budget guard: 5M $\rightarrow$ 2M $\rightarrow$ 0}
+  \centering
+  \begin{tikzpicture}[scale=0.7, transform shape,
+      turn/.style={box,minimum width=2.55cm,minimum height=1.55cm,text width=2.4cm},
+      ]
+    \node[turn] (t2) at (0,0) {\textbf{Lượt 2}\\{\scriptsize ``ngân sách 5 triệu + poster''}\\[2pt]
+      cap \textbf{5M}\\alloc \textbf{4M}\\{\scriptsize review \code{96af8f…}}};
+    \node[turn] (t3) at (3.05,0) {\textbf{Lượt 3}\\{\scriptsize ``Đổi … còn 2 triệu''}\\[2pt]
+      cap \textbf{2M}\\alloc \textbf{1,6M}\\{\scriptsize review \code{2e629e…}}};
+    \node[turn, fill=okgreen!10, draw=okgreen] (t4) at (6.1,0) {\textbf{Lượt 4}\\{\scriptsize ``ngân sách 0 đồng''}\\[2pt]
+      cap \textbf{0}\\alloc \textbf{0}\\{\scriptsize review \code{b5bd2e…}}};
+    \node[turn, fill=warnorange!12, draw=warnorange] (t5) at (9.15,0) {\textbf{Lượt 5}\\{\scriptsize ``2 hoặc 3 triệu''}\\[2pt]
+      \textbf{PARTIAL}\\{\scriptsize hỏi một mức duy nhất}};
+    \node[turn] (t6) at (12.2,0) {\textbf{Lượt 6}\\{\scriptsize ``giảm xuống còn 3 triệu đồng''}\\[2pt]
+      cap \textbf{3M}\\alloc \textbf{2,4M}};
+    \foreach \a/\b in {t2/t3,t3/t4,t4/t5,t5/t6} \draw[arr] (\a) -- (\b);
+  \end{tikzpicture}
+  \medskip
+
+  \begin{columns}[T]
+    \begin{column}{0.33\textwidth}
+      \centering
+      \includegraphics[height=3.0cm]{browser-followup-2M.png}\\[-1pt]
+      {\scriptsize Lượt 2M: ``Chấp nhận có điều kiện''}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \centering
+      \includegraphics[height=3.0cm]{browser-zero.png}\\[-1pt]
+      {\scriptsize Lượt 0 đồng: cap 0}
+    \end{column}
+    \begin{column}{0.30\textwidth}
+      \small
+      \begin{itemize}
+        \item Đổi cap $\Rightarrow$ \textbf{proposal + review mới}
+        \item \code{0} $\neq$ \code{None}
+        \item Nhiều mức $\Rightarrow$ PARTIAL, \alert{không chọn ngầm}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \src{evidence-final/finalization-20261217/phase1-l5-apptest-summary.json; evidence-final/bugfix-closure/*.png (Mock)}
+  \note{
+  Chuỗi AppTest Mock 8 lượt (sau lượt 1 là caption). Lượt 2: cap 5M, Strategy đề xuất 4M,
+  có review. Lượt 3 đổi còn 2M: allocation 1,6M và review id \emph{khác} — approval cũ không
+  được dùng lại. Lượt 4: 0 đồng ⇒ cap 0, allocation 0. Lượt 5 nói ``2 hoặc 3 triệu'': hệ thống
+  không đoán, trả PARTIAL và yêu cầu nêu một mức. Lượt 6 dùng cú pháp ``giảm xuống còn 3
+  triệu đồng'' (commit 7486671): 3M / 2,4M. Sau đó reset xóa sạch lịch sử và budget.
+  Chỉ hỗ trợ literal rõ ràng; không phải parser tài chính tiếng Việt tổng quát.\\
+  Hai ảnh là Chrome headless thật trên app\_supervisor.py ở chế độ Mock (bugfix closure):
+  trái là lượt 2 triệu, Risk \& Cost chấp nhận có điều kiện vì thiếu giá vốn; phải là lượt 0
+  đồng sau sửa. Đây là automated browser acceptance, chưa phải human acceptance. Lỗi 0 đồng
+  trước khi sửa (0ba602f): ``0 đồng'' sau chuỗi 5M → 2M trả budget\_vnd=5000000 và COMPLETE, vì
+  regex Mock chỉ nhận ``triệu/tr''. Gate lúc sửa (số lịch sử): 48 targeted tests, 984 tests + 4
+  subtests, 22/22; gate hiện hành 1014 + 4.
+  }
+\end{frame}

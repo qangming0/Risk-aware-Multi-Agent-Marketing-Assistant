@@ -1,0 +1,45 @@
+% ---------------------------------------------------------------------
+% Trang bìa: khung tiêu đề bo góc, tên nhóm, danh sách thành viên, ngày,
+% thanh chân trang ba phần (vẽ bằng TikZ, chỉ áp dụng cho trang này).
+\begin{frame}[plain,noframenumbering]
+  \begin{tikzpicture}[remember picture,overlay]
+    % Khung tiêu đề
+    \node[fill=uitblue, rounded corners=6pt, drop shadow={opacity=0.35},
+          text=white, align=center, text width=0.90\paperwidth, inner sep=9pt,
+          anchor=north] (tt) at ([yshift=-0.55cm]current page.north)
+      {{\Large\inserttitle}\\[5pt]{\normalsize\insertsubtitle}};
+    % Nhóm + thành viên + ngày
+    \node[align=center, anchor=north, font=\normalsize] at ([yshift=-0.75cm]tt.south)
+      {\textbf{Nhóm 8}\\[10pt]
+       Nguyễn Hoàng Minh – 24521065\\
+       Nguyễn Quang Minh – 24521072\\
+       Huỳnh Nguyễn Duy Linh – 24520955\\[6pt]
+       {\small GVHD: Đặng Văn Thìn}\\[18pt]
+       \insertdate};
+    % Thanh chân trang
+    \coordinate (bl) at (current page.south west);
+    \fill[uitblue!85!black] (bl) rectangle ++(0.3333\paperwidth,0.34cm)
+      node[midway, text=white, font=\tiny] {Nhóm 8};
+    \fill[uitblue] ([xshift=0.3333\paperwidth]bl) rectangle ++(0.3334\paperwidth,0.34cm)
+      node[midway, text=white, font=\tiny] {Risk-aware Multi-Agent Marketing Assistant};
+    \fill[uitblue!85!black] ([xshift=0.6667\paperwidth]bl) rectangle ++(0.3333\paperwidth,0.34cm)
+      node[midway, text=white, font=\tiny] {\insertdate};
+  \end{tikzpicture}
+  \note{
+  \textbf{Mở đầu (≈30 giây).} Chào thầy và các bạn. Nhóm 8 trình bày đề tài
+  Risk-aware Multi-Agent Marketing Assistant. Miền ứng dụng là marketing cho quán
+  cà phê/F\&B nhỏ, nhưng trọng tâm học thuật là \emph{điều phối và ra quyết định
+  của AI Agent} — không đo hiệu quả kinh doanh.\\
+  Nhấn mạnh ngay: mọi số liệu trong deck lấy từ evidence đã commit; chỗ nào là
+  Mock/offline, chỗ nào là live, chỗ nào là chấm của người sẽ được tách rõ.
+  }
+\end{frame}
+
+\begin{frame}{Mục lục}
+  \tableofcontents
+  \note{
+  Giới thiệu nhanh cấu trúc: đi từ bài toán và mục tiêu → kiến trúc → hai cơ chế kiểm soát
+  (ngân sách, rủi ro) → cách hệ thống xử lý lỗi trung thực → thực nghiệm và kết quả → demo →
+  giới hạn → kết luận. Thời lượng mục tiêu 12–15 phút cộng demo.
+  }
+\end{frame}

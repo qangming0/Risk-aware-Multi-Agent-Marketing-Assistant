@@ -1,0 +1,4 @@
+# Biên dịch bằng XeLaTeX (cần cho fontspec / tiếng Việt).
+# Overleaf cũng đọc file này nên sẽ tự dùng XeLaTeX.
+$pdf_mode = 5;
+$postscript_mode = $dvi_mode = 0;
