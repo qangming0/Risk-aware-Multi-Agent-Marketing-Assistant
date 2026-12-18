@@ -1,5 +1,7 @@
 # Final live validation proposal — NOT AUTHORIZED / NOT EXECUTED
 
+> **Cập nhật 18/12/2026 — pin bên dưới đã cũ.** Proposal này ghim runtime `d67f905`. Sau đó runtime đã đổi ở `7486671` (cập nhật ngân sách marketing nhiều lượt) và `4e9be3b` (thông báo lỗi Coordinator trung thực, regression SYS09). Live **chưa chạy lại** trên runtime hiện hành; budget và giới hạn bên dưới được tính cho `d67f905`. Muốn thực thi phải ghim lại source hiện hành (`4e9be3b` hoặc mới hơn), kiểm lại budget và xin phê duyệt riêng. Nội dung bên dưới giữ nguyên.
+
 Exact proposed execution source: `d67f90514097a0fd1c25430be13339601ccc1a30`. This is the immutable local consolidation runtime checkpoint;the final documentation/package commit may be newer but must have identical runtime/prompt/evaluation objects. Execute only this pinned checkpoint in a clean isolated checkout after separate explicit approval. No remaining Phase6C authorization is reused.
 
 Provider:Groq;model:`openai/gpt-oss-120b`;interface:`supervisor-v2`;temperature0.0;seedNone;completion4096. Groq preset:`shared-best-effort` for the established specialist boundary;Coordinator strict schema,all local structural/semantic/context validators retained. No transport retries,fallback,external search or image generation.

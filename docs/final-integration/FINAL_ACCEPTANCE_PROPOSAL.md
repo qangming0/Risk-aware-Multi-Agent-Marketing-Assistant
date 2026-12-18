@@ -1,5 +1,7 @@
 # Final human acceptance proposal
 
+> Trạng thái mới hơn (finalization 17/12/2026, runtime `4e9be3b`): 1014 tests + 4 subtests, 22/22 matrix jobs, 0 external network, 0 live API call; deck đã render bằng LibreOffice Impress 24.2.7, PowerPoint chưa kiểm; report PDF 48 trang. Xem [MASTER_TASK_TRACKER.md](MASTER_TASK_TRACKER.md) và [KNOWN_ISSUES.md](KNOWN_ISSUES.md). Banner bugfix bên dưới là lịch sử; bảng readiness đã cập nhật 18/12/2026.
+
 **Bugfix closure supersession:** the Mock zero-budget failure below is preserved historical evidence at0ba602f. It is now corrected and verified by48targeted tests,984tests+4subtests/22jobs and realbrowser5M→2M→0 withnewreviewIDs. DIRECTprovisionalstatusisnowPARTIAL,notFAILED;truefailuresremainFAILED. No critical engineering blocker remains in the verified scope. Rawarchives,humanre-evaluation and OFFICE_RENDERING_PENDING remain;humanacceptance/mainmerge not executed. See BUGFIX_RELEASE_CLOSURE.md for exact tested identity and remaining limits.
 
 
@@ -9,10 +11,10 @@ Accept the completed documentation/evidence-analysis package for conservative ac
 
 | Area | Actual readiness |
 |---|---|
-| Engineering | Accepted971tests+4/22jobs reused;runtime/tests unchanged. Real browser uncovered zero-budget Mock history failure;correction decision pending. |
+| Engineering | Gate hiện hành tại runtime `4e9be3b`: 1014 tests + 4 subtests, 22/22 jobs, 0 external network (trước đó: 971 tại `7d4d2b3`, 984 tại bugfix closure). Lỗi Mock ngân sách 0 đồng mà browser phát hiện đã được sửa và xác minh ở bugfix closure (`0ba602f`, xem BUGFIX_RELEASE_CLOSURE.md); không còn chờ quyết định. |
 | Demonstration | Caption,5Mplan,2Mfollowup,trace/PNG round-trip verified through realChromeMock. Disclose zero-budget failure;clarification and DIRECT unknown-cost remain stub-only for those exact paths. |
-| Report |44-pagePDF built,all pages rendered/visually inspected by assistant;technical checks pass. Human/instructor acceptance pending. |
-| Presentation |16-slideeditablePPTX plus source-layoutPDF preview and speaking script. Actual Office render unverified because Impress absent;must open/review/export in Office before submission. |
+| Report | PDF 48 trang (số trang và hash: `output/pdf/build-validation.json`), mọi trang đã render và assistant kiểm bằng mắt; technical checks pass. Human/instructor acceptance pending. |
+| Presentation | PPTX 16 slide chỉnh sửa được, kèm PDF source-layout preview và speaking script. Đã render bằng LibreOffice Impress 24.2.7 (16/16 slide, không vỡ layout); PowerPoint chưa kiểm, nếu trình chiếu bằng PowerPoint thì mở thử trước. |
 | Research evidence |C totals and categories verified;source9061450distinct from final. Raw archiveNOT_AVAILABLE,transfermanifest prepared. No superiority claim. |
 | Human evaluation |Original391/393maximum scores preserved;response-only form/calibration/adjudication instructions prepared;genuine re-evaluationHUMAN_REQUIRED. |
 | Submission |Checksum-manifestZIP prepared as a review package,not certification against unknown university rules. |

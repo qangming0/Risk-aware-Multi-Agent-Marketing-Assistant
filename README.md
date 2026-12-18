@@ -71,7 +71,7 @@ Single giữ SingleDecision;Static và Agentic có thể dùng cùng compact int
 | `output/submission/` | Review ZIP,per-file checksum manifest và archive verification |
 | `scripts/` | Validation/report/figure/presentation/package tooling |
 | `docs/releases/`, `docs/development/`, historical handovers | Dated evidence;không phải hướng dẫn product hiện hành |
-| `.agents/`, `.taste-skill/`, `.hallmark/`, npm files | Developer/vendor design tooling;không cần cho app,không xóa asset aliases chỉ vì production không import |
+| `.agents/`, `.taste-skill/`, `.hallmark/`, `skills-lock.json` | Vendor design tooling, không cần cho app; từ 18/12/2026 không còn track (bản lưu local ngoài repo). `package.json`/`package-lock.json` vẫn track vì `scripts/capture-ui.mjs` cần Playwright |
 | `artifacts/` | Phần lớn local ignored evidence/ledger/build logs;vài tracked files là historical research evidence,không phải cache để xóa |
 
 [Demo/defense guide](docs/final-integration/FINAL_DEMO_GUIDE.md),[28Q&A](docs/final-integration/DEFENSE_QA.md),[build reproducibility](docs/final-integration/BUILD_REPRODUCIBILITY.md). Optional builds dùng `requirements-deliverables.txt` riêng;Task C có pin lịch sử trong `requirements-task-c.txt`,không thay pin đó bằng version mới.

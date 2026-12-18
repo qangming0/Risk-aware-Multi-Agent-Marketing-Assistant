@@ -10,6 +10,7 @@ Source kiểm: runtime `4e9be3b` (`7486671` + `4e9be3b`); gate chạy lại ở 
 | SYS09 live vẫn PARTIAL trong lịch sử | `4e9be3b` chỉ sửa thông báo lỗi trung thực theo category; nguyên nhân HTTP 400 `json_validate_failed` chưa xác định; không chạy lại live | B01, xem [SYS09_SCHEMA_FAILURE_NOTE.md](SYS09_SCHEMA_FAILURE_NOTE.md) |
 | Budget literal guard | `7486671` thêm cú pháp “ngân sách marketing [của tôi] giảm xuống còn …” và “triệu đồng”; vẫn là bounded literal syntax, không phải financial parsing tổng quát | Giữ PARTIAL cho input mơ hồ |
 | Report PDF / deck | Deck đã render bằng LibreOffice Impress 24.2.7, PowerPoint chưa kiểm. 16/16 slide không vỡ layout khi xuất PDF bằng Impress | Nếu nộp hoặc trình chiếu bằng PowerPoint, mở thử và kiểm 16 slide trước |
+| ZIP nộp bài không đủ file cho full test suite | `output/submission/CS311_Final_Submission.zip` không chứa các file tracked mà test đọc: 7 file `artifacts/live-*` (6 `usage-final-0001.jsonl` và `live-system-sys02-02/units/f8aaff27….attempt-0001.json`), `docs/development/v0.5.0-live-baseline.json`, `docs/development/v0.5.0-offline-manifest.json` và 171 file trong `evaluation/results/v050-master-offline-20261208{,-02}/`. Giải nén ZIP rồi chạy pytest sẽ có test lỗi; fresh clone của repo thì đủ | Ghi nhận 18/12/2026, chưa sửa. Muốn chạy full test thì dùng repo (clone), không dùng ZIP |
 
 Các mục bên dưới là snapshot lịch sử, giữ nguyên.
 

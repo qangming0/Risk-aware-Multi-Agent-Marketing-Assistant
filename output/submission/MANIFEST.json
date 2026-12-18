@@ -377,22 +377,12 @@
     "Literal budget guard supports bounded explicit syntax,not general financial parsing",
     "C original raw archives unavailable",
     "Human re-evaluation required",
-    "OFFICE_RENDERING_PENDING;PDF is source-layout preview",
+    "Deck rendered with LibreOffice Impress 24.2.7 (16/16 slides,no broken layout);PowerPoint NOT_TESTED;bundled PDF is source-layout preview",
     "Unknown university submission rules not certified"
   ],
   "excluded_sensitive_or_unneeded": [
-    "evaluation/task_c/ablation-cross_agent_feedback.log",
-    "evaluation/task_c/ablation-dynamic_support.log",
-    "evaluation/task_c/ablation-research_refinement.log",
     "evaluation/task_c/gemini-v1/review/reviewer-A.jsonl",
-    "evaluation/task_c/gemini-v1/review/reviewer-B.jsonl",
-    "evaluation/task_c/matched-agentic.log",
-    "evaluation/task_c/matched-single.log",
-    "evaluation/task_c/matched-static.log",
-    "evaluation/task_c/natural-agentic.log",
-    "evaluation/task_c/natural-single.log",
-    "evaluation/task_c/natural-static.log",
-    "evaluation/task_c/regression.log"
+    "evaluation/task_c/gemini-v1/review/reviewer-B.jsonl"
   ],
   "files": [
     {
@@ -410,14 +400,14 @@
     {
       "path": ".gitignore",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 260,
-      "sha256": "aabb6de9741294c29acaeeca54e5354099105a5053aa30b7fa22ae670bae76d0"
+      "size_bytes": 683,
+      "sha256": "ecc65b71601dc2650bd4a650b0733e1f5cc9fe238fd80560054d81d933aea97c"
     },
     {
       "path": "README.md",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 9349,
-      "sha256": "7796695cf880376f83a35a886a3bc26bc650b74b51e881368c39652b92414bef"
+      "size_bytes": 9448,
+      "sha256": "3fb0175cab62f034b2364a9462d797b48b51ecc3e2894eaf154ad3d9e9bf6917"
     },
     {
       "path": "app.py",
@@ -446,8 +436,8 @@
     {
       "path": "docs/final-integration/BUGFIX_RELEASE_CLOSURE.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 5157,
-      "sha256": "78bd943bfc1f0821aea709576ee3188c6a981abbbe61fd638ecbc78208854d10"
+      "size_bytes": 5542,
+      "sha256": "564c5fba6386de1696ea4faf10ac700ad93722790499125c5324ed8457f21245"
     },
     {
       "path": "docs/final-integration/BUILD_REPRODUCIBILITY.md",
@@ -476,14 +466,14 @@
     {
       "path": "docs/final-integration/FINAL_ACCEPTANCE_PROPOSAL.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 4674,
-      "sha256": "83e5108e22caf645e4bddcb7e606aaa8c21223ef3d1970370337d9d7c82c1ad8"
+      "size_bytes": 5467,
+      "sha256": "92064ba668f94df36242431fa3e8ea6078dbecd4fd766b9a891d72ce574f249e"
     },
     {
       "path": "docs/final-integration/FINAL_AGENT_TECHNICAL_REVIEW.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 5387,
-      "sha256": "4588e496fd66dcebafef24bfdee213017e24a6be7088ecd8c9c653467a41442f"
+      "size_bytes": 5772,
+      "sha256": "e073bcdba6d3c223293695cf6f964befaeb60ff993ac8ffddf379f45702446e7"
     },
     {
       "path": "docs/final-integration/FINAL_DEMO_GUIDE.md",
@@ -500,8 +490,8 @@
     {
       "path": "docs/final-integration/FINAL_LIVE_VALIDATION_PROPOSAL.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 5271,
-      "sha256": "f5107c728b895d504d68ad338dff27d3e6ef0960cda52f103e87c2a9dd516141"
+      "size_bytes": 5843,
+      "sha256": "00e46425c997c76cc99654068abc78c4a23dec2173d41a884ca8a32a8f0b975b"
     },
     {
       "path": "docs/final-integration/HUMAN_EVALUATION_AUDIT.md",
@@ -512,8 +502,8 @@
     {
       "path": "docs/final-integration/KNOWN_ISSUES.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 9388,
-      "sha256": "6604a9824f71e4dac4b8b9863e67e07134da4011a7f407e0571c8f88b740b8c3"
+      "size_bytes": 10028,
+      "sha256": "67ecfa3735efaeb61c90448cd4bc8352b5feffa27f58cc2f450fc8abb3ad7bbe"
     },
     {
       "path": "docs/final-integration/MASTER_TASK_TRACKER.md",
@@ -614,8 +604,8 @@
     {
       "path": "docs/final-integration/PRESENTATION_SCRIPT.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 7101,
-      "sha256": "3cd7560526eae2ad8a117bad4e6557eea19dfd9ca48d694fb67b444f967eb10d"
+      "size_bytes": 7197,
+      "sha256": "a4ab98669c2d5de9e6416e1dc9e93b3a3871a3ed420e784b3130d955d5e8ac6c"
     },
     {
       "path": "docs/final-integration/README.md",
@@ -626,14 +616,14 @@
     {
       "path": "docs/final-integration/RELEASE_CANDIDATE_ACCEPTANCE.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 5077,
-      "sha256": "004e4edaed21ff919bfdda9a4dd0b8de8771a4a1da52c7773eabcc8198a41c8c"
+      "size_bytes": 5462,
+      "sha256": "f6023272a438b01486921798bda806bdee9a3d1fc4e8f8148d5ceef9c46c15a1"
     },
     {
       "path": "docs/final-integration/RELEASE_CANDIDATE_HANDOVER.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 11543,
-      "sha256": "183f4dde0a24ec11ccc55b3ccdd46bddab4a14f68fd024c57f01effe0d2e37a1"
+      "size_bytes": 11947,
+      "sha256": "c866d13ab96f97967492e02ef21985f459ef7f3faa652e619b85e046791d9faf"
     },
     {
       "path": "docs/final-integration/SYS09_SCHEMA_FAILURE_NOTE.md",
@@ -2690,8 +2680,8 @@
     {
       "path": "scripts/package_final_submission.py",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 4975,
-      "sha256": "b33a57faaf11d2283e77a43e3b0ecc2cad8c3aa83b9a147eebd523d3e88090f4"
+      "size_bytes": 5633,
+      "sha256": "532c4c481f6b23e7ec6f659ef66a74052b2ef2ebef5b57783dc1824b19adddd4"
     },
     {
       "path": "scripts/render_final_presentation_preview.py",

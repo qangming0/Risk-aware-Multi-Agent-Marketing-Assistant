@@ -14,3 +14,16 @@ logs/
 /reviewer-A*.jsonl
 /reviewer-B*.jsonl
 /CS311-?-backup*.json
+# Personal machine only: knowledge graph and vendored agent/design tooling.
+# Archived copies: ../local-archive-20261218/ (see its INDEX.md).
+graphify-out/
+.agents/
+.taste-skill/
+.hallmark/
+skills-lock.json
+# Local UI review screenshots; the in-ZIP PNGs stay tracked.
+docs/ui-review/before/
+docs/ui-review/after/
+docs/ui-review/refinement/
+# Task C console logs (excluded from the submission ZIP).
+/evaluation/task_c/*.log

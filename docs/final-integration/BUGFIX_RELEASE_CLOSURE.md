@@ -1,5 +1,7 @@
 # Final budget bugfix and release closure
 
+> Trạng thái mới hơn (finalization 17/12/2026, runtime `4e9be3b`): 1014 tests + 4 subtests, 22/22 matrix jobs, 0 external network, 0 live API call; deck đã render bằng LibreOffice Impress 24.2.7, PowerPoint chưa kiểm; report PDF 48 trang. Xem [MASTER_TASK_TRACKER.md](MASTER_TASK_TRACKER.md) và [KNOWN_ISSUES.md](KNOWN_ISSUES.md). Nội dung bên dưới giữ nguyên.
+
 Starting checkpoint: `0ba602fc2125c039084dcb3cb723a4858e7e1507`. Architecture remains frozen; no prompts or historical protected assets changed. No live API calls or new experiments.
 
 ## Confirmed root cause

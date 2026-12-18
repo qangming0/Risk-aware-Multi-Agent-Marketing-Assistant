@@ -1,25 +1,24 @@
 {
   "archive": "output/submission/CS311_Final_Submission.zip",
-  "sha256": "226d68946575bb7679c75ffe5f025bd0b54d2d0b88a53ec9f4d2c1ffe439166f",
-  "size_bytes": 9159351,
+  "sha256": "523c129078c728ff06f7993a64f936b1623aaaae5f6e8bc68a48a43c85511f39",
+  "size_bytes": 9162196,
   "file_count": 458,
   "internal_manifest": "CS311/MANIFEST.json",
   "all_file_hashes_verified": true,
   "excluded_private": [
-    "evaluation/task_c/ablation-cross_agent_feedback.log",
-    "evaluation/task_c/ablation-dynamic_support.log",
-    "evaluation/task_c/ablation-research_refinement.log",
     "evaluation/task_c/gemini-v1/review/reviewer-A.jsonl",
-    "evaluation/task_c/gemini-v1/review/reviewer-B.jsonl",
-    "evaluation/task_c/matched-agentic.log",
-    "evaluation/task_c/matched-single.log",
-    "evaluation/task_c/matched-static.log",
-    "evaluation/task_c/natural-agentic.log",
-    "evaluation/task_c/natural-single.log",
-    "evaluation/task_c/natural-static.log",
-    "evaluation/task_c/regression.log"
+    "evaluation/task_c/gemini-v1/review/reviewer-B.jsonl"
   ],
   "runtime_matches_tested_snapshot": true,
   "runtime_changed_from_previous_release": true,
-  "tested_source": "d50a186729b25f1c1d12e71806a37f952a626c63"
+  "tested_source": "d50a186729b25f1c1d12e71806a37f952a626c63",
+  "post_gate_tooling_delta": {
+    "scope": "Packaging tooling only (not imported by the app or tests); every other gated source object is unchanged.",
+    "paths": {
+      "scripts/package_final_submission.py": {
+        "tested_blob": "f0457f78dff7b5f356bf5ee74ee4452a9662c70e",
+        "current_blob": "be36e01187b2c9f81412d5ea75587fbf19f1e2a3"
+      }
+    }
+  }
 }

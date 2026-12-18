@@ -1,5 +1,7 @@
 # Release candidate team handover — 16 December 2026
 
+> Trạng thái mới hơn (finalization 17/12/2026, runtime `4e9be3b`): 1014 tests + 4 subtests, 22/22 matrix jobs, 0 external network, 0 live API call; deck đã render bằng LibreOffice Impress 24.2.7, PowerPoint chưa kiểm; report PDF 48 trang. Xem [MASTER_TASK_TRACKER.md](MASTER_TASK_TRACKER.md) và [KNOWN_ISSUES.md](KNOWN_ISSUES.md). Nội dung bên dưới giữ nguyên.
+
 **Bugfix closure supersession:** the Mock zero-budget failure below is preserved historical evidence at0ba602f. It is now corrected and verified by48targeted tests,984tests+4subtests/22jobs and realbrowser5M→2M→0 withnewreviewIDs. DIRECTprovisionalstatusisnowPARTIAL,notFAILED;truefailuresremainFAILED. No critical engineering blocker remains in the verified scope. Rawarchives,humanre-evaluation and OFFICE_RENDERING_PENDING remain;humanacceptance/mainmerge not executed. See BUGFIX_RELEASE_CLOSURE.md for exact tested identity and remaining limits.
 
 
@@ -34,10 +36,10 @@ python3 -m venv .venv
 
 For interactive CLI, enter the 5M planning request, then `Đổi ngân sách còn 2 triệu và lập kế hoạch`, then `exit`. In Streamlit retain **Mock (không API)**. API keys and `--live` are unnecessary for this demonstration. Dependency installation commands above are future setup instructions, not actions performed during this session.
 
-The exact existing verified local environment can also launch the UI without installation:
+On the original machine, the verified local venv (not tracked; it lives in `artifacts/` next to the repository folder) can also launch the UI without installation:
 
 ```bash
-/home/minhnq/School/CS311/CS311_MultiAgent_Baseline_v0.1/artifacts/final-integration/manual-qa/run-kbuwyv/venv/bin/python -m streamlit run app_supervisor.py
+../artifacts/final-integration/manual-qa/run-kbuwyv/venv/bin/python -m streamlit run app_supervisor.py
 ```
 
 Historical `app.py`, bare `Engine()` and historical evaluation defaults remain distinct from the supervisor product entrypoint. Explicitly select supervisor-v2 in a directly constructed provider/Engine or system evaluation configuration.
