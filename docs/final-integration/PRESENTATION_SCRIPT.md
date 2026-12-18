@@ -70,7 +70,7 @@ Nhấn mạnh: 6scenarios ×3configurations · Gemini3.1Flash-Lite · localevide
 
 ## Slide 12 — Offline verification: đúng phạm vi
 
-Gate hiện hành tại 4e9be3b (Python 3.14.7): 1014 tests + 4 subtests và 22 jobs kiểm implementation, zero external network. Hai thay đổi runtime sau consolidation: budget guard nhận “giảm xuống còn …”, và thông báo lỗi Coordinator nêu đúng loại lỗi thay vì luôn đổ cho cấu hình API (SYS09 live chưa chạy lại). Lượt “Đổi ngân sách còn 2 triệu” vẫn sinh ảnh do Mock router kế thừa poster; nói rõ đây là known issue. Bugfix đã thay runtime nên chạy một matrix mới;natural-language regression và browser cùng kiểm đường input từng bỏ sót. Không dùng số test làm quality score.
+Gate lịch sử tại 4e9be3b (Python 3.14.7): 1014 tests + 4 subtests và 22 jobs kiểm implementation, zero external network. Hai thay đổi runtime sau consolidation: budget guard nhận “giảm xuống còn …”, và thông báo lỗi Coordinator nêu đúng loại lỗi thay vì luôn đổ cho cấu hình API (SYS09 live chưa chạy lại). Gate này ghi nhận lượt “Đổi ngân sách còn 2 triệu” sinh ảnh do Mock router kế thừa poster; Supervisor Mock cập nhật 19/12 đã sửa trường hợp này qua regression/AppTest, không phải browser hay Live mới. Không dùng số test làm quality score.
 
 Nhấn mạnh: Gate hiện hành 1014 tests + 4 subtests/22 jobs, 0 live API call; protected assets nguyên vẹn. Số 984 là gate consolidation trước đó.
 

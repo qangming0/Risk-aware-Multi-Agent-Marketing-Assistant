@@ -26,6 +26,8 @@ def test_supervisor_ui_review_artifact_trace_and_followup():
     new=app.session_state['state']
     assert new.supervisor_mode and new.analysis.budget_vnd==2000000
     assert new.results[Box.STRATEGY].costs[0].amount_vnd==1600000
+    assert Box.IMAGE not in new.results
+    assert 'Tải hình ảnh' not in {b.proto.label for b in app.get('download_button')}
 
 
 def test_caption_ui_uses_only_selected_creative():

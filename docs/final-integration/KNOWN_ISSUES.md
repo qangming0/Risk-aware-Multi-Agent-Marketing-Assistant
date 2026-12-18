@@ -1,12 +1,18 @@
 # Known issues and deferred work
 
+## Mock follow-up update — 19/12/2026
+
+Supervisor Mock đã sửa đường tạo ảnh ở lượt tiếp theo: yêu cầu đổi ngân sách và lập kế hoạch không tự tạo lại poster; yêu cầu ảnh mới hoặc cụm “giữ nguyên các yêu cầu” giữ tác vụ ảnh, trừ khi ảnh bị yêu cầu bỏ. Đây là quy tắc nhận diện literal cho Mock, không phải hiểu ngôn ngữ tổng quát hay bằng chứng live. Kết quả browser và gate 17/12 bên dưới là lịch sử trước sửa.
+
+Kiểm thử source hiện tại bằng `scripts/offline_validate.py pytest -q`: 1022 tests và 4 subtests đạt, 0 kết nối mạng ngoài, protected assets được kiểm tra. Đây không phải kết quả 22 jobs hay xác minh browser/live mới.
+
 ## Finalization 17/12/2026 — current open items
 
 Source kiểm: runtime `4e9be3b` (`7486671` + `4e9be3b`); gate chạy lại ở phase 5 trên `b9e7f3f` + thay đổi `default_timeout=30` trong `tests/test_supervisor_ui.py`. Môi trường: **Python 3.14.7**, venv `manual-qa/run-kbuwyv/venv` (cùng venv với evidence của `7486671`). Gate offline: 1014 tests + 4 subtests, 22/22 jobs, 0 external network, 0 live API call. Record: [current-source-verification.json](evidence-final/current-source-verification.json).
 
 | Issue | Evidence/state | Follow-up |
 |---|---|---|
-| **Lượt 3 (“Đổi ngân sách còn 2 triệu và lập kế hoạch”) vẫn sinh ảnh** | Browser và AppTest Mock: lượt 3 chạy Creative, `image=true`, artifact PNG mới, dù lượt 3 không yêu cầu poster. Nguyên nhân quan sát được: Mock `mock_analysis` (agents.py, historical, không sửa) nối query lượt trước khi câu bắt đầu bằng “đổi/giảm/tăng/…”, nên lượt 3 kế thừa “tạo poster” của lượt 2. Lượt 6 (“Ngân sách marketing … giảm xuống còn 3 triệu”) không có ảnh. Budget/allocation/review identity của lượt 3 vẫn đúng (2M/1.6M/review mới). Chỉ là hành vi routing của Mock fixture; chưa kiểm với model live. | Chưa sửa (không đổi runtime trong finalization). Khi demo: nói rõ ảnh ở lượt 3 là do Mock routing kế thừa yêu cầu poster, không phải yêu cầu mới. [phase1-l5-apptest-summary.json](evidence-final/finalization-20261217/phase1-l5-apptest-summary.json) |
+| **Lượt 3 (“Đổi ngân sách còn 2 triệu và lập kế hoạch”) từng sinh ảnh** | Browser và AppTest Mock ngày 17/12 ghi nhận artifact PNG mới do classifier lịch sử kế thừa yêu cầu poster. Budget/allocation/review identity vẫn đúng (2M/1.6M/review mới). | Đã sửa đường Supervisor Mock ngày 19/12; giữ nguyên [bằng chứng lịch sử](evidence-final/finalization-20261217/phase1-l5-apptest-summary.json). Không suy ra hành vi Live. |
 | SYS09 live vẫn PARTIAL trong lịch sử | `4e9be3b` chỉ sửa thông báo lỗi trung thực theo category; nguyên nhân HTTP 400 `json_validate_failed` chưa xác định; không chạy lại live | B01, xem [SYS09_SCHEMA_FAILURE_NOTE.md](SYS09_SCHEMA_FAILURE_NOTE.md) |
 | Budget literal guard | `7486671` thêm cú pháp “ngân sách marketing [của tôi] giảm xuống còn …” và “triệu đồng”; vẫn là bounded literal syntax, không phải financial parsing tổng quát | Giữ PARTIAL cho input mơ hồ |
 | Report PDF / deck | Deck đã render bằng LibreOffice Impress 24.2.7, PowerPoint chưa kiểm. 16/16 slide không vỡ layout khi xuất PDF bằng Impress | Nếu nộp hoặc trình chiếu bằng PowerPoint, mở thử và kiểm 16 slide trước |

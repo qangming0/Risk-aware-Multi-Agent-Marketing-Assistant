@@ -37,7 +37,7 @@ CLI dự phòng (Windows thay `.venv/bin/python` bằng `.venv\Scripts\python.ex
 |---|---|---|
 |1|Viết caption giới thiệu cà phê|Coordinator và Creative; “không bắt mọi yêu cầu qua đủ năm vai trò”|
 |2|Lập kế hoạch marketing ngân sách 5 triệu và tạo poster|Strategy tạo khoản4M trong fixture;Risk & Cost review,Creative tạo draft;“allocation do proposer,review độc lập và phép tính do runtime”|
-|3|Đổi ngân sách còn 2 triệu và lập kế hoạch|Budget2M,allocation1.6M;“review identity mới,không carry approval cũ”. Lượt này vẫn sinh ảnh: Mock router kế thừa yêu cầu poster của lượt 2 (known issue), nói rõ khi demo|
+|3|Đổi ngân sách còn 2 triệu và lập kế hoạch|Budget2M,allocation1.6M;“review identity mới,không carry approval cũ”. Bản Mock đã sửa không tạo lại ảnh khi lượt này không yêu cầu ảnh.|
 |4|Lập kế hoạch marketing ngân sách 0 đồng|Sau correction:budget0,allocation0,reviewidentitymới;chỉ làMockfixture,không chứng nhận kinh doanh|
 |4b|Hiện chi tiết,Agent Trace|Phân biệt raw compact decision/canonical plan/ROLE_POLICY/HANDOFF/review;event không phải intelligence score|
 |5|Tải execution trace JSON;Tải hình ảnh khi có|Mở JSON/PNG sau tải;không chỉ chỉ vào nút|
@@ -52,6 +52,8 @@ Research handoff và revision là bằng chứng authored stub hiện có, khôn
 Trước sửa tại0ba602f,sau5M→2M,query0đồngtrả5M/COMPLETE. Historicaltrace tại evidence-final/browser/04-zero* được giữ nguyên. Sau correction, evidence-final/bugfix-closure/03-zero* xác nhận cap0,allocation0 và review identity khác. Guard chỉ đọc literal budget rõ ràng,không chọn ngầm giữa alternatives;ambiguous input giữ PARTIAL thay approve theo cap cũ. Lỗi DIRECT provisional PARTIAL/FAILED cũng đã sửa thành PARTIAL/PARTIAL;true call failure vẫnFAILED.
 
 Finalization 17/12/2026 (source `4e9be3b`, Mock, Python 3.14.7): có thể thêm câu “Ngân sách marketing của tôi giảm xuống còn 3 triệu đồng, lập kế hoạch” → budget 3M, allocation 2.4M, review mới, không ảnh. Khi Coordinator không phân tích được, thông báo nay nêu đúng loại lỗi (ví dụ mô hình không tạo được output đúng cấu trúc) thay vì luôn bảo kiểm tra cấu hình API; outcome vẫn PARTIAL. Demo Mock không tái hiện lỗi này; nếu được hỏi, dùng [SYS09_SCHEMA_FAILURE_NOTE.md](SYS09_SCHEMA_FAILURE_NOTE.md) và test `tests/test_sys09_schema_failure_regression.py`.
+
+Thay đổi Mock 19/12/2026 được kiểm bằng regression/AppTest, không phải browser live: poster chỉ được tạo lại khi lượt mới yêu cầu ảnh hoặc giữ nguyên yêu cầu trước, trừ khi yêu cầu bỏ ảnh. Nhận diện literal không bao phủ mọi cách diễn đạt.
 
 Không có claim live intelligence mới hoặc full natural-language financial parsing. Human acceptance vẫn pending. Deck đã render bằng LibreOffice Impress 24.2.7; PowerPoint chưa kiểm.
 

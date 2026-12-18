@@ -1,5 +1,9 @@
 # Master task tracker — 19 original tasks
 
+## Mock follow-up update — 19/12/2026
+
+Supervisor Mock không còn tự tạo lại poster khi lượt mới chỉ đổi ngân sách và lập kế hoạch. Lượt mới có yêu cầu ảnh hoặc nói “giữ nguyên các yêu cầu” có thể giữ tác vụ ảnh; yêu cầu bỏ ảnh được ưu tiên. Quy tắc này giới hạn ở các mẫu literal được kiểm thử, không thay đổi Live hay classifier lịch sử. Gate và browser 17/12 bên dưới là bằng chứng trước thay đổi.
+
 ## Finalization 17/12/2026 — current engineering status
 
 Starting checkpoint `0d41805` (consolidation package). Two runtime commits after it, both offline-verified:

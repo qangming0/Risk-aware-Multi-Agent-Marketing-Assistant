@@ -31,7 +31,7 @@ Tính đến 17/12/2026, runtime của candidate là `4e9be3b`. So với bản d
 
 Các điểm còn mở:
 
-- Lượt “Đổi ngân sách còn 2 triệu và lập kế hoạch” trong Mock vẫn sinh ảnh, vì router Mock lịch sử kế thừa yêu cầu poster của lượt trước. Ngân sách 2 triệu, phân bổ 1,6 triệu và review mới vẫn đúng. Lỗi này được ghi trong KNOWN_ISSUES, chưa sửa.
+- Gate Mock 17/12 ghi nhận lượt “Đổi ngân sách còn 2 triệu và lập kế hoạch” sinh ảnh do kế thừa yêu cầu poster; ngân sách 2 triệu, phân bổ 1,6 triệu và review mới vẫn đúng. Supervisor Mock cập nhật 19/12 đã sửa trường hợp này với regression/AppTest; nhận diện literal còn giới hạn và không chứng minh hành vi Live.
 - SYS09 chưa chạy lại live. Nguyên nhân lỗi HTTP 400 ở bước repair chưa xác định; bản sửa chỉ làm thông báo trung thực hơn, outcome vẫn PARTIAL.
 - Cần chấm lại bởi người: 391/393 điểm ở mức tối đa, nên thang điểm hiện tại chưa phân biệt được chất lượng.
 - Raw experiment archive gốc của Task C không có trong repository (NOT_AVAILABLE); nhóm không dựng artifacts thay thế.

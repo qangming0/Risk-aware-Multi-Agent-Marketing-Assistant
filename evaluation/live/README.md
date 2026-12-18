@@ -1,6 +1,6 @@
 # Stage 3 — Gated live evaluation infrastructure
 
-Examples below are historical harness usage,not spending authorization. Current exact proposed workload: [FINAL_LIVE_VALIDATION_PROPOSAL.md](../../docs/final-integration/FINAL_LIVE_VALIDATION_PROPOSAL.md),requires separate approval. Do not resume stopped Phase6C or rerun incomplete outputs without a new decision.
+Examples below are historical harness usage, not spending authorization. [FINAL_LIVE_VALIDATION_PROPOSAL.md](../../docs/final-integration/FINAL_LIVE_VALIDATION_PROPOSAL.md) is a historical Groq proposal; it does not authorize Gemini or changed source. Any new workload requires a separate proposal and approval. Do not resume stopped Phase6C or rerun incomplete outputs without a new decision.
 
 
 Preparation implemented; no real API execution was authorized or performed. Mock is the default.
@@ -20,7 +20,7 @@ budget/output paths when calling through `scripts/offline_validate.py`. Dry-run 
 live provider or opens a usage ledger, and needs no credentials. Missing budget/model prevents live
 execution. A proposed budget file is not approval. Live requires ALL of:
 
-- explicit `--provider groq|openai`, `--model`, complete `--budget`;
+- explicit `--provider groq|openai|gemini`, `--model`, complete `--budget`;
 - `--authorize-live`, a public `--authorization-id`, and exact normalized `--approval-budget-sha256`
   printed by dry-run;
 - locally configured credentials for that selected provider; no other provider/key substitution;

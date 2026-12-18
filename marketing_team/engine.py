@@ -345,7 +345,7 @@ class Engine:
                 if s.mode == 'mock':
                     from .supervisor import mock_supervisor
                     self.ledger.logical_call(payload)
-                    decision = mock_supervisor(permitted, history)
+                    decision = mock_supervisor(permitted, history, previous.analysis if previous else None)
                 else:
                     decision = self.structured(self.coordinator_instructions, payload, CoordinatorDecisionV2)
                 plan = adapt_supervisor(decision, payload)

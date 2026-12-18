@@ -239,14 +239,27 @@ def adapt_supervisor(decision, payload):
                           review_target, deferred, policies)
 
 
-def mock_supervisor(query, history):
+def mock_supervisor(query, history, previous_analysis=None):
     """Labelled product demo fixture; never evidence of semantic reliability."""
     from .agents import mock_analysis
     old = mock_analysis(query, history)
     # Historical classifier supplies only demo task selection, never the cap.
     budget = explicit_budget(query)
     selected = {r.box for r in old.boxes if r.necessity == Need.REQUIRED}
-    tasks = [SupervisorTaskV2(task=b.value, objective=next(r.objective for r in old.boxes if r.box==b),
+    if history:
+        current = mock_analysis(query, [])
+        current_selected = {r.box for r in current.boxes if r.necessity == Need.REQUIRED}
+        normalized_query = re.sub(r'\s+', ' ', query)
+        retain = bool(re.search(r'(?<!không )giữ nguyên (?:(?:các|tất cả|toàn bộ) )?yêu cầu', normalized_query, re.IGNORECASE))
+        prior = previous_analysis if previous_analysis is not None else mock_analysis(history[-1]['query'], history[:-1])
+        prior_selected = {r.box for r in prior.boxes if r.necessity == Need.REQUIRED}
+        if retain:
+            selected.update(prior_selected)
+        excluded_image = re.search(r'không\s+(?:cần|muốn|tạo|làm)\s+(?:tạo\s+)?(?:poster|hình\s+ảnh|ảnh)', query, re.IGNORECASE)
+        selected.discard(Box.IMAGE)
+        if not excluded_image and (Box.IMAGE in current_selected or (retain and Box.IMAGE in prior_selected)):
+            selected.add(Box.IMAGE)
+    tasks = [SupervisorTaskV2(task=b.value, objective=next((r.objective for r in old.boxes if r.box==b and r.objective), query),
         input_source='strategy_proposal' if b in (Box.CONTENT,Box.IMAGE) and Box.STRATEGY in selected else 'user_brief',
         needs_evidence=b==Box.RESEARCH) for b in (Box.RESEARCH,Box.STRATEGY,Box.CONTENT,Box.IMAGE) if b in selected]
     if not tasks and selected.intersection({Box.RISK,Box.COST}):

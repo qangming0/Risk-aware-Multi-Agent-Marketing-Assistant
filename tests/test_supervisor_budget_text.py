@@ -28,6 +28,40 @@ def test_natural_budget_5m_2m_zero_review_identity():
     assert len(set(ids))==3
 
 
+@pytest.mark.parametrize('followup,expect_image', [
+    ('Đổi ngân sách còn 2 triệu và lập kế hoạch', False),
+    ('Đổi ngân sách còn 2 triệu và tạo poster mới', True),
+    ('Đổi ngân sách còn 2 triệu, giữ nguyên các yêu cầu trước', True),
+    ('Đổi ngân sách còn 2 triệu, không  giữ nguyên các yêu cầu trước', False),
+    ('Đổi ngân sách còn 2 triệu, không cần poster, giữ nguyên các yêu cầu khác', False),
+    ('Đổi ngân sách còn 2 triệu, không tạo poster, giữ nguyên các yêu cầu khác', False),
+])
+def test_followup_only_generates_requested_or_explicitly_retained_image(followup, expect_image, tmp_path):
+    engine=Engine(MockProvider(),coordinator_prompt='supervisor-v2',artifact_dir=tmp_path)
+    first=turn(engine,'Lập kế hoạch marketing ngân sách 5 triệu và tạo poster')
+    assert Box.IMAGE in first.results
+    second=turn(engine,followup,first)
+    assert (Box.IMAGE in second.results)==expect_image
+    assert ('image' in [task['task'] for task in second.coordinator_decision['tasks']])==expect_image
+
+
+def test_retaining_previous_request_keeps_image_across_followups(tmp_path):
+    engine=Engine(MockProvider(),coordinator_prompt='supervisor-v2',artifact_dir=tmp_path)
+    first=turn(engine,'Lập kế hoạch marketing ngân sách 5 triệu và tạo poster')
+    second=turn(engine,'Đổi ngân sách còn 2 triệu, giữ nguyên các yêu cầu trước',first)
+    third=turn(engine,'Giữ nguyên các yêu cầu trước',second)
+    assert Box.IMAGE in second.results and Box.IMAGE in third.results
+    assert Box.STRATEGY in third.results
+
+
+def test_retaining_after_image_was_removed_does_not_restore_it(tmp_path):
+    engine=Engine(MockProvider(),coordinator_prompt='supervisor-v2',artifact_dir=tmp_path)
+    first=turn(engine,'Lập kế hoạch marketing ngân sách 5 triệu và tạo poster')
+    second=turn(engine,'Đổi ngân sách còn 2 triệu và lập kế hoạch',first)
+    third=turn(engine,'Giữ nguyên các yêu cầu trước',second)
+    assert Box.IMAGE not in second.results and Box.IMAGE not in third.results
+
+
 @pytest.mark.parametrize('text,cap',[('Lập kế hoạch ngân sách 0 triệu',0),
     ('Lập kế hoạch ngân sách 2.000.000 đồng',2000000)])
 def test_explicit_budget_formats(text,cap):
