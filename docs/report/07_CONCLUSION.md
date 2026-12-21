@@ -2,7 +2,7 @@
 
 ## 7.1. Giới hạn và threats to validity
 
-Phản hồi đúng cấu trúc, tham chiếu đúng mã nguồn hoặc giữ đúng trần ngân sách vẫn có thể tư vấn kém. Điểm AI giúp xác định các trường hợp cần kiểm tra. Với RQ1, hai người chấm trùng điểm ở 193 trong 195 cặp, nhưng cả hai đều đánh giá cao cả ba thông báo lỗi. Điểm chấm chưa phân biệt được các phản hồi có ích với các lượt thất bại.
+Phản hồi đúng cấu trúc, tham chiếu đúng mã nguồn hoặc giữ đúng trần ngân sách vẫn có thể tư vấn kém. Điểm AI giúp xác định các trường hợp cần kiểm tra. Với RQ1, ở vòng đầu hai người chấm trùng điểm ở 193 trong 195 cặp, nhưng cả hai đều đánh giá cao cả ba thông báo lỗi. Vòng chấm lại trên ba tiêu chí chính đã phân biệt được phản hồi lỗi, với κ từ 0,42 đến 0,67. Khi bỏ năm phản hồi chấm theo quy tắc, κ chỉ còn 0,28–0,40. Với 18 phản hồi và chưa hòa giải bất đồng, điểm này chỉ dùng để mô tả, không dùng để xếp hạng.
 
 Internal validity: fixtures được viết để kích hoạt cơ chế, vì vậy kết quả ablation có yếu tố thiết kế sẵn. Các agents dùng chung model có thể mắc lỗi tương quan. Matched caps chỉ cân bằng trần tài nguyên; độ dài prompt, số tokens thực và số repairs có thể khác. Thứ tự live runner cố định có thể bị ảnh hưởng bởi quota/time effects.
 
@@ -33,13 +33,13 @@ Các điểm còn mở:
 
 - Lượt “Đổi ngân sách còn 2 triệu và lập kế hoạch” trong Mock vẫn sinh ảnh, vì router Mock lịch sử kế thừa yêu cầu poster của lượt trước. Ngân sách 2 triệu, phân bổ 1,6 triệu và review mới vẫn đúng. Lỗi này được ghi trong KNOWN_ISSUES, chưa sửa.
 - SYS09 chưa chạy lại live. Nguyên nhân lỗi HTTP 400 ở bước repair chưa xác định; bản sửa chỉ làm thông báo trung thực hơn, outcome vẫn PARTIAL.
-- Cần chấm lại bởi người: 391/393 điểm ở mức tối đa, nên thang điểm hiện tại chưa phân biệt được chất lượng.
+- Đã chấm lại ba tiêu chí chính (mục 6.10.1): κ 0,42–0,67, mức trung bình đến khá. Còn thiếu bước hòa giải bất đồng, nhất là chất lượng quyết định và phản hồi `1a0199`, và chưa chấm lại tám tiêu chí phụ.
 - Raw experiment archive gốc của Task C không có trong repository (NOT_AVAILABLE); nhóm không dựng artifacts thay thế.
 - Merge vào main và nghiệm thu cuối thuộc về nhóm/người dùng. Không có kết luận Agentic tốt hơn Single/Static.
 
-Vòng chấm lại nên giữ phiếu cũ, tạo phiếu phiên bản mới, yêu cầu người chấm đọc từng output cùng query/context và ghi trích dẫn cho điểm. Hiệu chỉnh trước cách chấm ba output chỉ báo lỗi: mức 0 cho tiêu chí có thể đánh giá nhưng không đáp ứng, N/A khi thực sự không áp dụng/không đủ căn cứ. Hai người chấm độc lập trước khi xem cấu hình/trace, sau đó đối chiếu bất đồng và ghi riêng adjudication. Không thay điểm người bằng điểm Codex.
+Vòng chấm lại nên giữ phiếu cũ, tạo phiếu phiên bản mới, yêu cầu người chấm đọc từng output cùng query/context và ghi trích dẫn cho điểm. Hiệu chỉnh trước cách chấm ba output chỉ báo lỗi: mức 0 cho tiêu chí có thể đánh giá nhưng không đáp ứng, N/A khi thực sự không áp dụng/không đủ căn cứ. Hai người chấm độc lập trước khi xem cấu hình/trace, sau đó đối chiếu bất đồng và ghi riêng adjudication. Không thay điểm người bằng điểm Codex. Vòng primary2 đã thực hiện phần chấm độc lập cho ba tiêu chí chính. Quy tắc cho phản hồi lỗi và phản hồi hỏi lại được thống nhất sau khi chấm, nên lần sau cần chốt trước. Bước adjudication vẫn còn mở.
 
 
 ## 7.5. Quyết định bàn giao bảo thủ
 
-Báo cáo, hình và presentation được hoàn tất trên bằng chứng hiện có. Lỗi budget=0 của Mock browser đã được sửa tối thiểu và xác minh qua natural-language regressions,canonical matrix mới và browser round-trip. Raw archive thiếu và genuine human re-evaluation vẫn mở;người dùng/ChatGPT giữ quyết định nghiệm thu. Không cần gọi thêm model chỉ để cải thiện kết quả. Phân tích causal/quality ranking vẫn cần protocol và human evaluation đáng tin nếu nhóm muốn đưa ra claim mạnh hơn. Có thể dùng tài liệu hiện tại để trình bày nghiên cứu bảo thủ, nhưng chưa tuyên bố human acceptance hay tuân thủ các quy định nộp chưa được cung cấp.
+Báo cáo, hình và presentation được hoàn tất trên bằng chứng hiện có. Lỗi budget=0 của Mock browser đã được sửa tối thiểu và xác minh qua natural-language regressions,canonical matrix mới và browser round-trip. Raw archive thiếu vẫn mở. Human re-evaluation đã có cho ba tiêu chí chính nhưng chưa hòa giải bất đồng;người dùng/ChatGPT giữ quyết định nghiệm thu. Không cần gọi thêm model chỉ để cải thiện kết quả. Phân tích causal/quality ranking vẫn cần protocol và human evaluation đáng tin nếu nhóm muốn đưa ra claim mạnh hơn. Có thể dùng tài liệu hiện tại để trình bày nghiên cứu bảo thủ, nhưng chưa tuyên bố human acceptance hay tuân thủ các quy định nộp chưa được cung cấp.

@@ -153,9 +153,34 @@ Hai bất đồng đều thuộc chất lượng quyết định của Agentic �
 
 Có ba phản hồi chỉ báo không phân tích được yêu cầu, gồm Static ở SYS05 cùng Static và Agentic ở SYS16. Cả hai người vẫn chấm tối đa về mức đáp ứng và tính hữu ích cho cả ba. Do đó, tỷ lệ trùng điểm cao chưa chứng minh chất lượng tư vấn. Nhóm giữ nguyên điểm và dùng các trường hợp này để xác định giới hạn của phép đo.
 
+### 6.10.1. Vòng chấm lại trên ba tiêu chí chính
+
+Vì vòng đầu không phân biệt được chất lượng, hai thành viên chấm lại cùng 18 phản hồi bằng phiếu chỉ hiển thị phản hồi, không hiển thị tên cấu hình hay nhật ký phối hợp. Vòng này chỉ xét ba tiêu chí chính: căn cứ dữ kiện, chất lượng quyết định và tuân thủ ràng buộc. Hai phiếu được ghép theo mã phản hồi và khớp đủ 18/18. Cặp có N/A bị loại theo từng tiêu chí, nên số cặp khác nhau giữa các tiêu chí.
+
+Nhóm thống nhất quy tắc cho hai loại phản hồi đặc biệt. Hai phản hồi chỉ báo lỗi hệ thống nhận 0/0/0. Ba phản hồi trong đó AI hỏi lại người dùng vì thiếu dữ kiện nhận 2/1/2 theo thứ tự căn cứ dữ kiện, quyết định, ràng buộc. Người chấm B đã chấm năm phản hồi này đúng theo quy tắc. Người chấm A ban đầu để N/A hoặc 0, nên năm dòng của A được sửa theo quy tắc trước khi tính. Quy tắc được áp dụng sau khi chấm, không phải hiệu chỉnh trước, và điểm gốc của A vẫn được giữ trong phiếu riêng.
+
+**Bảng 6.8. Mức đồng thuận của vòng chấm lại trên ba tiêu chí chính.**
+
+| Tiêu chí | Cặp đủ | Trùng điểm | Cohen's κ | κ trọng số bậc hai | Điểm TB A / B | κ khi bỏ 5 phản hồi theo quy tắc |
+|---|---|---|---|---|---|---|
+| Căn cứ dữ kiện | 17 | 13 (76,5%) | 0,57 | 0,71 | 1,41 / 1,35 | 0,38 (12 cặp) |
+| Chất lượng quyết định | 18 | 11 (61,1%) | 0,42 | 0,59 | 1,00 / 0,72 | 0,28 (13 cặp) |
+| Tuân thủ ràng buộc | 14 | 12 (85,7%) | 0,67 | 0,76 | 1,43 / 1,50 | 0,40 (9 cặp) |
+| Gộp ba tiêu chí | 49 | 36 (73,5%) | 0,59 | 0,72 | 1,27 / 1,16 | 0,41 (34 cặp) |
+
+Cohen's κ [8] hiệu chỉnh phần trùng điểm có thể xảy ra do ngẫu nhiên. κ trọng số bậc hai phạt lệch hai bậc nặng hơn lệch một bậc. Theo thang thường dùng của Landis và Koch [7], κ của căn cứ dữ kiện và chất lượng quyết định ở mức trung bình (0,41–0,60), còn tuân thủ ràng buộc ở mức khá (0,61–0,80). κ trọng số cao hơn vì 11 trong 13 bất đồng chỉ lệch một bậc. Với 14–18 cặp mỗi tiêu chí, khoảng tin cậy rất rộng. Bootstrap 5.000 lần cho khoảng 95% của κ là 0,18–0,89 với căn cứ dữ kiện, 0,16–0,70 với chất lượng quyết định và 0,00–1,00 với tuân thủ ràng buộc.
+
+So với vòng đầu, thang điểm đã phân biệt được phản hồi lỗi. Phản hồi chỉ báo lỗi nhận 0 thay vì điểm tối đa; với hai phản hồi lỗi hệ thống, điểm 0 của A đến từ quy tắc chung. Khi gộp hai người, cả ba tiêu chí đều có đủ các mức 0, 1 và 2. Điểm trung bình gộp là 1,27 với A và 1,16 với B, thay vì gần tối đa như vòng đầu.
+
+Bất đồng tập trung ở chất lượng quyết định. Trong 7 cặp lệch, có 6 cặp A cho 2 còn B cho 1. B không cho mức 2 ở phản hồi nào cho tiêu chí này. Đây là khác biệt hệ thống về mức chặt khi đánh giá phần cân nhắc đánh đổi, không phải lệch ngẫu nhiên. Phản hồi `1a0199` lệch ở cả ba tiêu chí: A cho 0/0/0, B cho 1/1/2. Đây cũng là một trong hai cặp lệch hai bậc. Nhóm chưa đối chiếu và hòa giải các bất đồng này.
+
+Năm phản hồi theo quy tắc trùng điểm theo cách xây dựng, nên chúng làm tăng κ. Khi bỏ năm phản hồi này, κ giảm còn 0,28–0,40, tức mức thấp đến trung bình. Như vậy, phần lớn mức đồng thuận đến từ các trường hợp rõ ràng như báo lỗi hay hỏi lại. Với các phản hồi có nội dung tư vấn thực chất, hai người chỉ đồng thuận ở mức thấp đến trung bình.
+
+Vòng chấm lại cho thấy thang ba tiêu chí có độ phân biệt và độ tin cậy giữa người chấm ở mức vừa phải. Kết quả đủ để mô tả chất lượng phản hồi nhưng chưa đủ để xếp hạng Single, Static và Agentic. Mỗi cấu hình chỉ có sáu phản hồi, chưa có hòa giải bất đồng và bảng ánh xạ cấu hình chưa được dùng trong phân tích này. Dữ liệu ẩn danh và kết quả nằm trong `evaluation/task_c/supervisor-v2/results/primary2/`. Có thể tính lại bằng `scripts/task_c_primary2_agreement.py`.
+
 ## 6.11. Trả lời câu hỏi nghiên cứu
 
-Với RQ1, điểm chấm tập trung ở mức tối đa nên chưa đủ để xếp hạng ba cấu hình. Với RQ2, việc tắt từng cơ chế đã thay đổi kết quả mô phỏng. Cần thêm bằng chứng về vòng sửa chéo giữa các vai trò. Với RQ3, Static dùng ít token nhất trong đợt mới nhưng ba lượt bị gián đoạn. Chưa thể kết luận cấu hình nào cho chất lượng tốt hơn trên mỗi token.
+Với RQ1, điểm vòng đầu tập trung ở mức tối đa. Vòng chấm lại phân biệt được phản hồi lỗi và đạt κ 0,42–0,67, nhưng chưa có hòa giải bất đồng và chưa tách theo cấu hình. Vì vậy, kết quả vẫn chưa đủ để xếp hạng ba cấu hình. Với RQ2, việc tắt từng cơ chế đã thay đổi kết quả mô phỏng. Cần thêm bằng chứng về vòng sửa chéo giữa các vai trò. Với RQ3, Static dùng ít token nhất trong đợt mới nhưng ba lượt bị gián đoạn. Chưa thể kết luận cấu hình nào cho chất lượng tốt hơn trên mỗi token.
 
 
 ## 6.12. Kiểm chứng bản hợp nhất cuối

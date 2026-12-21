@@ -6,6 +6,8 @@ Ngày 16/12/2026, cả 18 lượt dùng giao diện điều phối `supervisor-v
 
 Ngày 16/12/2026, [hai phiếu đã được tổng hợp](results/human-summary.json). Có 193/195 cặp trùng điểm và 391/393 điểm hợp lệ ở mức tối đa. Ba phản hồi số 8, 16 và 17 chỉ báo lỗi nhưng đều nhận điểm tối đa. Giữ nguyên dữ liệu ban đầu và không dùng điểm để xếp hạng cấu hình. Xem mục 6.10 trong [chương kết quả](../../../docs/report/06_RESULTS_DISCUSSION.md).
 
+Vòng chấm lại primary2 (ba tiêu chí chính) nằm trong [results/primary2](results/primary2/agreement.json), gồm điểm đã ẩn danh và kết quả κ. Tính lại bằng `python -X utf8 scripts/task_c_primary2_agreement.py reviewer-A-primary2.jsonl reviewer-B.jsonl --output evaluation/task_c/supervisor-v2/results/primary2/agreement.json --scores-out evaluation/task_c/supervisor-v2/results/primary2/scores-anonymized.jsonl`. Xem mục 6.10.1.
+
 **[Tải phiếu trắc nghiệm tiếng Việt](cham-trac-nghiem.html)** và mở bằng trình duyệt. Bản này lưu riêng với [phiếu điểm cũ](cham-diem.html). Trên máy chủ cục bộ, mở lại trang hoặc nhấn Ctrl+F5 để dùng trắc nghiệm.
 
 Chọn một nhận định cho mỗi câu hỏi. Mỗi lựa chọn ghi điểm và chuyển sang tiêu chí chưa chấm tiếp theo. Có hai lý do cho N/A, gồm không áp dụng và thiếu dữ kiện. Cả hai đều để trống điểm. Bấm số tiêu chí để đổi lựa chọn. Mở **Nhận xét từ lựa chọn** để xem các câu đã chọn. Có thể ghi thêm ví dụ hoặc trích dẫn nếu muốn.

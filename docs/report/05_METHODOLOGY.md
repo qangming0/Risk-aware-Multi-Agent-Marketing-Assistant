@@ -36,6 +36,8 @@ Hai thành viên chấm riêng cùng 18 phản hồi. Mỗi người chọn nh�
 
 Một cặp điểm gồm hai đánh giá cho cùng phản hồi và tiêu chí. Nhóm loại cặp có N/A khi tính tỷ lệ trùng điểm và độ lệch tuyệt đối trung bình. Khi so sánh ba cấu hình, nhóm chỉ lấy tình huống có đủ điểm từ cả hai người cho cả ba cấu hình theo từng tiêu chí. Hai điểm gốc được giữ riêng khi có bất đồng.
 
+Vòng chấm lại (primary2) dùng phiếu chỉ hiển thị phản hồi và chỉ xét ba tiêu chí chính. Ngoài tỷ lệ trùng điểm, nhóm tính Cohen's κ và κ trọng số bậc hai trên ba mức 0, 1, 2, loại cặp có N/A theo từng tiêu chí. Phản hồi chỉ báo lỗi được chấm 0/0/0. Phản hồi hỏi lại người dùng vì thiếu dữ kiện được chấm 2/1/2. Nhóm báo cáo thêm κ khi bỏ các phản hồi áp dụng quy tắc này để thấy mức ảnh hưởng của chúng.
+
 ## 5.5. Tái lập và xử lý thất bại
 
 Mỗi job xuất run_config.json, cases.jsonl, metrics.json và report.md. Task C bổ sung summary.csv, summary.json, execution.json và protocol lock. Lệnh tái lập dùng Python UTF-8 trên Windows để đọc fixtures tiếng Việt. Không sửa frozen hashes để làm đẹp kết quả. Các lỗi schema, transport, quota, timeout, not-started được giữ và phân loại; không tự fallback model hoặc mock khi live lỗi.

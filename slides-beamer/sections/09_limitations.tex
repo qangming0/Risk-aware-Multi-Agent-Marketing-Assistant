@@ -8,7 +8,7 @@
         \footnotesize \code{4e9be3b} chỉ sửa thông báo lỗi; nguyên nhân HTTP 400 \textbf{UNKNOWN}.
       \end{alertblock}
       \begin{alertblock}{2. Điểm người chấm: không xếp hạng}
-        \footnotesize 391/393 điểm ở mức tối đa (99,5\%), kể cả 3 output chỉ báo lỗi.
+        \footnotesize Vòng đầu 391/393 điểm tối đa. Chấm lại 3 tiêu chí: $\kappa$ 0,42--0,67; bỏ 5 output theo quy tắc còn 0,28--0,40.
       \end{alertblock}
       \begin{alertblock}{3. Lượt 3 vẫn sinh ảnh (Mock)}
         \footnotesize Mock router kế thừa ``tạo poster'' của lượt 2; budget và review vẫn đúng.
@@ -25,7 +25,7 @@
       \end{block}
     \end{column}
   \end{columns}
-  \src{KNOWN\_ISSUES.md; SYS09\_SCHEMA\_FAILURE\_NOTE.md §4; human-audit-summary.json; docs/report/06 §6.10, 07 §7.1, §7.4}
+  \src{KNOWN\_ISSUES.md; SYS09\_SCHEMA\_FAILURE\_NOTE.md §4; human-audit-summary.json; docs/report/06 §6.10--6.10.1, 07 §7.1, §7.4}
   \note{
   Ba giới hạn cụ thể cần nói thẳng. Một: SYS09 live chưa chạy lại; bản sửa chỉ đổi thông
   báo, nguyên nhân HTTP 400 chưa biết; Supervisor-v2 chưa được kiểm trên SYS09 với model thật. Hai: điểm của người tập trung ở mức tối đa, kể cả với
@@ -35,6 +35,6 @@
   Ngoài ra: cỡ mẫu nhỏ, mỗi tổ hợp một lần, thứ tự cố định, cùng model; raw archive chưa có
   trong repo nên không phân tích nguyên nhân gốc từng lỗi; không có split token in/out và chi phí
   tiền thật. Chi tiết human eval: 2 người × 18 phản hồi × 11 tiêu chí = 396 ô; 391/2/0 và 3
-  N/A; 193/195 cặp trùng (99,0\%), lệch TB 0,010; 3 phản hồi chỉ báo lỗi R08, R16, R17.
+  N/A; 193/195 cặp trùng (99,0\%), lệch TB 0,010; 3 phản hồi chỉ báo lỗi R08, R16, R17. Vòng chấm lại primary2 (3 tiêu chí chính, response-only): factual\_grounding $\kappa$=0,57 (17 cặp), decision\_quality 0,42 (18), constraint\_compliance 0,67 (14); weighted 0,71/0,59/0,76. Lệch chủ yếu ở decision\_quality (A cho 2, B cho 1); output 1a0199 lệch cả 3 tiêu chí; chưa adjudication.
   }
 \end{frame}

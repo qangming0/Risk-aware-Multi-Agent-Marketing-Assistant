@@ -24,3 +24,5 @@ Không áp dụng/không đủ dữ kiện: null kèm lý do, không gán 0. M�
 Tập giao nhau của hai reviewer: ít nhất 25% units, phân tầng case/configuration. Tính tỷ lệ điểm bằng nhau và trung bình |A-B| trên từng dimension; báo n, missing và disagreements. Không giải quyết bất đồng bằng cách xóa điểm thấp. Bản hòa giải giữ rationale và cả hai điểm ban đầu.
 
 Ngày 16/12/2026, hai thành viên đã chấm riêng 18 phản hồi Supervisor v2. Xem [kết quả tổng hợp](../../evaluation/task_c/supervisor-v2/results/human-summary.json) và mục 6.10 của báo cáo. Ba phản hồi chỉ báo lỗi vẫn nhận điểm tối đa, nên chưa thể dùng điểm này để xếp hạng.
+
+Vòng chấm lại primary2 dùng phiếu response-only và chỉ xét ba tiêu chí chính. Kết quả: căn cứ dữ kiện κ = 0,57 (17 cặp), chất lượng quyết định κ = 0,42 (18 cặp), tuân thủ ràng buộc κ = 0,67 (14 cặp). Phản hồi lỗi hệ thống được chấm 0/0/0, phản hồi hỏi lại người dùng được chấm 2/1/2. Hai quy tắc này được áp dụng cho phiếu A sau khi chấm. Bỏ năm phản hồi đó, κ còn 0,28–0,40. Xem mục 6.10.1 và [kết quả](../../evaluation/task_c/supervisor-v2/results/primary2/agreement.json). Bước hòa giải bất đồng chưa thực hiện.

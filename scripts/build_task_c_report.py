@@ -164,7 +164,8 @@ def main():
               'Bảng 6.4 - Tổng số token theo từng tình huống',
               'Bảng 6.5 - Điểm đánh giá bổ sung bằng AI',
               'Bảng 6.6 - Tài nguyên và mức hoàn tất của đợt Supervisor v2',
-              'Bảng 6.7 - Mức đồng thuận và điểm trung bình theo cấu hình']
+              'Bảng 6.7 - Mức đồng thuận và điểm trung bình theo cấu hình',
+              'Bảng 6.8 - Mức đồng thuận của vòng chấm lại trên ba tiêu chí chính']
     for caption in tables:
         story.append(Paragraph(escape(caption), listing))
 
