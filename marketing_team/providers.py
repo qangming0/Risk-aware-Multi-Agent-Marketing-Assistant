@@ -567,6 +567,10 @@ ROLE_REPAIR_CHECKS = {
 }
 
 
+PRODUCT_ADDENDA = {'strategy': 'product_strategy_v1.txt', 'risk_cost': 'product_risk_cost_v1.txt',
+                   'creative': 'product_creative_v1.txt'}
+
+
 class LiveProvider:
     mode='live'
     require_specialist_reports = True
@@ -589,7 +593,7 @@ class LiveProvider:
         self.base_url, default_model = endpoints[self.name]
         self.key = os.getenv(self.name.upper() + '_API_KEY', '')
         self.model = os.getenv(self.name.upper() + '_MODEL', default_model)
-        self.image_model=os.getenv('OPENAI_IMAGE_MODEL','gpt-image-1')
+        self.image_model=os.getenv('OPENAI_IMAGE_MODEL','gpt-image-2.6-flare')  # gpt-image-1 shut down 2026-10-23
         self.search_key=os.getenv('TAVILY_API_KEY','')
         # Set false for an explicitly selected legacy model without schema support.
         self.schema_enforcement = self.name != 'openai' or os.getenv('OPENAI_SCHEMA_ENFORCEMENT','true').lower() != 'false'
@@ -604,6 +608,10 @@ class LiveProvider:
         self.stopped = None
         self.min_request_interval_seconds = min_request_interval_seconds
         self._last_request_start = None
+        # App Live turns only (marketing_team.live_config); None keeps historical behaviour.
+        self.pacer = None
+        self.product_rules = False
+        self._last_response_at = None
 
     def _completion(self, payload, attempt, schema_name):
         if self.stopped is not None:
@@ -622,11 +630,24 @@ class LiveProvider:
                 time.sleep(remaining)
                 pacing_wait_ms += (time.monotonic() - wait_start) * 1000
                 remaining = self.min_request_interval_seconds - (time.monotonic() - self._last_request_start)
+        pacer_tokens = None
+        if self.pacer is not None:
+            headers = self.call_records[-1].get('rate_limit_headers') if self.call_records else None
+            try:
+                pacer_tokens, waited = self.pacer.before(payload, self.max_completion_tokens,
+                                                         headers, self._last_response_at)
+            except ProviderError as exc:
+                # Not sent. Later calls in this turn would face the same limit.
+                self.stopped = exc
+                raise
+            pacing_wait_ms += waited * 1000
         record = {'attempt':attempt + 1, 'schema':schema_name, 'outcome':'provider_error',
                   'provider':self.name, 'model':clean(self.model),
                   'phase':'initial' if attempt == 0 else 'repair', 'response_received':False,
                   'pacing_wait_ms':round(pacing_wait_ms, 3), 'rate_limit_headers':{},
                   'latency_ms':None, 'usage':None}
+        if pacer_tokens is not None:
+            record['pacing_tokens_counted'] = pacer_tokens
         wire = payload.get('response_format', {}).get('json_schema', {}).get('schema')
         if wire is not None:
             record['schema_mode'] = ('strict' if payload['response_format']['json_schema']['strict'] else 'best-effort')
@@ -645,10 +666,15 @@ class LiveProvider:
                 observed = {name:usage.get(name) for name in ('prompt_tokens','completion_tokens','total_tokens')}
                 if all(isinstance(n, int) and not isinstance(n, bool) and n >= 0 for n in observed.values()):
                     record['usage'] = observed
+            if self.pacer is not None:
+                self._last_response_at = self.pacer.clock()
+                self.pacer.after(record['usage'])
             return data, record
         except ProviderError as exc:
             record['diagnostic'] = exc.diagnostic()
             record['rate_limit_headers'] = exc.rate_limit_headers
+            if self.pacer is not None:
+                self._last_response_at = self.pacer.clock()
             if exc.category in ('authentication', 'quota', 'rate_limit', 'unsupported_model', 'schema', 'cloudflare_1010'):
                 # No automatic retry, sleep, or provider fallback. In particular, a 429
                 # stops this instance even after Retry-After, avoiding daily-quota loops.
@@ -674,6 +700,10 @@ class LiveProvider:
         if role:
             schema = ROLE_SCHEMAS[role]
             instructions = (Path(__file__).with_name('prompts') / (role + '_decision_v1.txt')).read_text()
+        product_role = (role or legacy_role) if self.product_rules else None
+        if product_role in PRODUCT_ADDENDA:
+            # Versioned product addendum, appended only when the app enables product rules.
+            instructions += '\n' + (Path(__file__).with_name('prompts') / PRODUCT_ADDENDA[product_role]).read_text()
         adapted = (groq_specialist_schema(schema, payload)
                    if self.name == 'groq' and self.schema_enforcement else None)
         if adapted is None and self.name == 'groq' and self.schema_enforcement:

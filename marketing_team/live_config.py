@@ -1,0 +1,207 @@
+"""Settings for app Live turns only. The CLI, evaluation and defaults outside the app stay unchanged."""
+import json
+import math
+import os
+import re
+import time
+
+from .providers import ProviderError, create_provider
+from .images import create_image_adapter, resolve_image_provider
+
+# Same schema modes as the "shared-best-effort" preset recorded in evaluation/live/models.py
+# for supervisor-v2: Coordinator strict, specialists best-effort. Local validators and the
+# single repair are unchanged. Defined here so the app never imports evaluation/.
+GROQ_APP_SCHEMA_MODES = {
+    'Analysis': 'strict',
+    'CoordinatorDecisionV2': 'strict',
+    'ResearchPlan': 'best-effort',
+    'ResearchReport': 'strict',
+    'AgentResult': 'best-effort',
+    'StrategyDecisionV1': 'best-effort',
+    'RiskDecisionV1': 'best-effort',
+    'CreativeDecisionV1': 'best-effort',
+}
+
+GROQ_DEFAULT_TPM = 8000
+WAIT_MESSAGE = 'Đang chờ hạn mức Groq, còn khoảng {seconds} giây'
+
+APP_LIVE_CONTROLS = {'max_provider_requests': 12, 'max_completion_tokens': 4000}
+APP_LIVE_LIMITS = {'image': 1}
+GROQ_APP_DEADLINE_SECONDS = 600
+DEFAULT_SESSION_LIMIT_VND = 50000
+
+STOP_MESSAGES = {
+    'provider_request_budget': 'Đã dùng hết 12 lượt gọi AI cho lượt này nên dừng lại; kết quả còn dang dở.',
+    'deadline': 'Hết thời gian cho phép của lượt này nên dừng lại; kết quả còn dang dở.',
+    'image_budget': 'Đã dùng hết số ảnh cho phép trong lượt này.',
+    'search_budget': 'Đã dùng hết số lần tìm kiếm cho phép trong lượt này.',
+    'pacing_limit': 'Một yêu cầu vượt hạn mức token mỗi phút của Groq nên không được gửi.',
+    'rate_limit': 'Groq báo vượt hạn mức (429). Hệ thống không tự thử lại; hãy đợi khoảng một phút rồi gửi lại.',
+    'quota': 'Đã hết hạn mức trong ngày của nhà cung cấp AI. Hãy thử lại sau.',
+    'authentication': 'Key không hợp lệ hoặc chưa được nhận. Hãy kiểm tra file .env.',
+}
+
+
+def _duration_seconds(value):
+    """Parse Groq reset values such as '7.66s', '2m59.56s', '120ms' or '3'."""
+    if isinstance(value, (int, float)):
+        return float(value)
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    if re.fullmatch(r'\d+(?:\.\d+)?', value):
+        return float(value)
+    total = 0.0
+    parts = re.findall(r'(\d+(?:\.\d+)?)(ms|s|m|h|d)', value)
+    if not parts or ''.join(a + b for a, b in parts) != value:
+        return None
+    for number, unit in parts:
+        total += float(number) * {'ms': 0.001, 's': 1, 'm': 60, 'h': 3600, 'd': 86400}[unit]
+    return total
+
+
+class PacingStop(ProviderError):
+    """A request was not sent because it cannot fit the token limit or the turn deadline."""
+
+
+class GroqPacer:
+    """Rolling 60-second token window for app Live turns on Groq.
+
+    Groq's docs do not say whether max_completion_tokens is reserved against tokens per
+    minute, so the next request counts its prompt estimate plus the full completion cap.
+    Never retries; a 429 still stops the provider.
+    """
+    window = 60.0
+
+    def __init__(self, tpm=GROQ_DEFAULT_TPM, *, clock=time.monotonic, sleep=time.sleep, on_wait=None):
+        if isinstance(tpm, bool) or not isinstance(tpm, int) or tpm <= 0:
+            raise ValueError('Tokens per minute must be a positive integer')
+        self.tpm = tpm
+        self.clock = clock
+        self.sleep = sleep
+        self.on_wait = on_wait
+        self.deadline = None
+        self.history = []  # (monotonic start time, tokens counted)
+        self.waits = []
+
+    @staticmethod
+    def estimate(request, max_completion_tokens):
+        text = json.dumps(request, ensure_ascii=False, default=str)
+        return math.ceil(len(text) / 3) + 100 + int(max_completion_tokens or 0)
+
+    def _used(self, now):
+        return sum(tokens for start, tokens in self.history if start > now - self.window)
+
+    def wait_needed(self, need, now, headers=None, received_at=None):
+        limit = self.tpm
+        headers = headers or {}
+        if isinstance(headers.get('x-ratelimit-limit-tokens'), int):
+            limit = min(limit, headers['x-ratelimit-limit-tokens'])
+        if need > limit:
+            raise PacingStop('Một yêu cầu ước tính ' + str(need) + ' token, vượt hạn mức ' + str(limit)
+                             + ' token mỗi phút của Groq; không gửi.', category='pacing_limit')
+        wait = 0.0
+        recent = sorted((s, t) for s, t in self.history if s > now - self.window)
+        used = sum(t for _, t in recent)
+        while recent and used + need > limit:
+            start, tokens = recent.pop(0)
+            used -= tokens
+            wait = max(wait, start + self.window - now)
+        remaining = headers.get('x-ratelimit-remaining-tokens')
+        reset = _duration_seconds(headers.get('x-ratelimit-reset-tokens'))
+        if isinstance(remaining, int) and remaining < need and reset is not None and received_at is not None:
+            wait = max(wait, received_at + reset - now)
+        return max(0.0, wait)
+
+    def before(self, request, max_completion_tokens, headers=None, received_at=None):
+        """Block until the next request fits; return (tokens counted, seconds waited)."""
+        need = self.estimate(request, max_completion_tokens)
+        start = self.clock()
+        wait = self.wait_needed(need, start, headers, received_at)
+        if wait > 0 and self.deadline is not None and start + wait >= self.deadline:
+            raise PacingStop('Không đủ thời gian chờ hạn mức Groq trong giới hạn của lượt này.', category='deadline')
+        while wait > 0:
+            if self.on_wait:
+                self.on_wait(math.ceil(wait))
+            self.sleep(min(1.0, wait))
+            now = self.clock()
+            wait = self.wait_needed(need, now, headers, received_at)
+        waited = self.clock() - start
+        if waited:
+            self.waits.append(round(waited, 3))
+        self.history.append((self.clock(), need))
+        return need, waited
+
+    def after(self, usage):
+        """Replace the last reservation with the reported total when it is larger (conservative)."""
+        if not self.history:
+            return
+        start, counted = self.history[-1]
+        total = usage.get('total_tokens') if isinstance(usage, dict) else None
+        if isinstance(total, int) and total > counted:
+            self.history[-1] = (start, total)
+
+
+def text_provider_name(env=None):
+    env = os.environ if env is None else env
+    return (env.get('LLM_PROVIDER') or 'openai').strip().lower()
+
+
+def readiness(env=None):
+    """Which Live parts have a key. Never returns key values."""
+    env = os.environ if env is None else env
+    name = text_provider_name(env)
+    image = resolve_image_provider(name, env)
+    def has(variable):
+        return bool((env.get(variable) or '').strip())
+    return {
+        'text_provider': name,
+        'text_ready': name in ('openai', 'groq', 'gemini') and has(name.upper() + '_API_KEY'),
+        'search_ready': has('TAVILY_API_KEY'),
+        'image_provider': image,
+        'image_ready': image != 'none' and has({'gemini': 'GEMINI_API_KEY', 'openai': 'OPENAI_API_KEY'}[image]),
+    }
+
+
+def session_limit_vnd(env=None):
+    env = os.environ if env is None else env
+    raw = (env.get('CAFECREW_SESSION_LIMIT_VND') or '').strip()
+    if not raw:
+        return DEFAULT_SESSION_LIMIT_VND
+    if not re.fullmatch(r'\d+', raw):
+        raise ValueError('CAFECREW_SESSION_LIMIT_VND must be a whole number of VND')
+    return int(raw)
+
+
+def groq_tpm(env=None):
+    env = os.environ if env is None else env
+    raw = (env.get('GROQ_TPM') or '').strip()
+    return int(raw) if re.fullmatch(r'[1-9]\d*', raw) else GROQ_DEFAULT_TPM
+
+
+def app_live_setup(env=None, *, on_wait=None, clock=time.monotonic, sleep=time.sleep):
+    """Provider, image adapter and Engine kwargs for one app Live turn."""
+    env = os.environ if env is None else env
+    provider = create_provider()
+    controls = dict(APP_LIVE_CONTROLS)
+    if provider.name == 'groq':
+        provider.schema_modes = dict(GROQ_APP_SCHEMA_MODES)
+        provider.pacer = GroqPacer(groq_tpm(env), clock=clock, sleep=sleep, on_wait=on_wait)
+        controls['deadline_seconds'] = GROQ_APP_DEADLINE_SECONDS
+    image_name = resolve_image_provider(provider.name, env)
+    image = create_image_adapter(image_name, env)
+    return provider, image, {'controls': controls, 'limits': dict(APP_LIVE_LIMITS),
+                             'product_rules': True, 'image_provider': image}
+
+
+def stop_message(state):
+    """Readable Vietnamese reason when a cap or provider failure stopped the turn."""
+    reason = (state.termination_reason or '') if state else ''
+    for key, text in STOP_MESSAGES.items():
+        if key in reason:
+            return text
+    for record in (state.telemetry or {}).get('provider_records', []) if state else []:
+        category = (record.get('diagnostic') or {}).get('category')
+        if category in STOP_MESSAGES:
+            return STOP_MESSAGES[category]
+    return ''
