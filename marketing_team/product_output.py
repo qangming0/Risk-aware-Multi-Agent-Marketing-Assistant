@@ -14,7 +14,7 @@ import re
 
 from . import plan_numbers
 from .grounding import monetary_value, normalized
-from .product import fold
+from .product import already_answered, fold, open_questions, stated_core
 
 _NUMBER = re.compile(r'(\d{1,2})\s*(?:h|:)\s*(\d{2})(?!\d)'
                      r'|(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(%|trieu\b|tr\b|nghin\b|ngan\b|k\b|million\b|thousand\b)?')
@@ -194,7 +194,15 @@ def bind_user_facts(output, payload, *, last_attempt):
     return changes
 
 
-def _tasks_and_mode(output, payload):
+_ANSWERED = ('The user already stated the unit cost, selling price or customer count you ask for. Read it in the message and the information '
+             'list, use it, and finish the work instead of asking again.')
+
+
+def _known_core(payload):
+    return set(plan_numbers.shop_numbers(payload)) & {'unit_cost', 'price', 'customers'}
+
+
+def _tasks_and_mode(output, payload, last_attempt=False):
     """Tasks and mode must agree. The selected work decides; nothing is selected here that the Coordinator did not select."""
     tasks, missing, changes = output.get('tasks'), output.get('missing_information'), []
     if not isinstance(tasks, list) or not isinstance(missing, list) or any(not isinstance(i, dict) for i in missing):
@@ -206,6 +214,16 @@ def _tasks_and_mode(output, payload):
     if tasks and output.get('mode') in ('DIRECT', 'CLARIFY') and output.get('scope') != 'OUT_OF_SCOPE':
         output['mode'] = 'DELEGATE'
         changes.append('Mode set to DELEGATE because tasks were selected')
+    known = stated_core('\n'.join([payload.get('query') or '', *(h.get('query', '') for h in payload.get('history') or [])]))
+    if any(already_answered(str(i.get('item')), known) for i in missing):
+        missing[:] = [i for i in missing if not already_answered(str(i.get('item')), known)]
+        changes.append('Gap about a figure the user already gave dropped')
+    question = str(output.get('question') or '')
+    if open_questions(question, known) != question:
+        output['question'] = open_questions(question, known)
+        changes.append('Question about a figure the user already gave dropped')
+        if output.get('mode') == 'CLARIFY' and not output['question'] and not last_attempt:
+            raise OutputRuleError([(['question'], 'already_answered', _ANSWERED)])
     blocking = [i for i in missing if i.get('impact') == 'BLOCKING']
     if tasks and output.get('mode') == 'DELEGATE' and blocking:
         # The app shows a draft and asks its own questions, so an open point does not cancel the selected work.
@@ -457,6 +475,13 @@ def _strategy(output, payload, last_attempt=False):
         changes.append('Repeated research request kept as an open gap')
     elif output['research_support']:
         output['message'] = ''
+    known = _known_core(payload)
+    output['plan']['unknowns'] = [u for u in output['plan']['unknowns'] if not already_answered(u, known)]
+    if output['intent'] == 'ASK_USER' and open_questions(output['message'], known) != output['message']:
+        output['message'] = open_questions(output['message'], known)
+        if not output['message'] and not last_attempt:
+            raise OutputRuleError([(['intent'], 'already_answered', _ANSWERED)])
+        changes.append('Question about a figure the user already gave dropped')
     if output['intent'] in ('ASK_USER', 'REASSESS') and not output['message'].strip():
         output['intent'] = 'PARTIAL'
         changes.append('Question without text lowered to PARTIAL')
@@ -562,6 +587,16 @@ def _risk(output, payload, last_attempt=False):
     if _estimate_unproven_costs(extra, lambda c: (c['item'], c['amount_vnd']) in stated):
         changes.append('USER_STATED reviewer cost without a user statement lowered to ESTIMATE')
     changes += _checked_figures(output, payload)
+    known, action = _known_core(payload), output['incomplete_action']
+    repeated = [m for m in output['missing_information'] if already_answered(m, known)]
+    asked = action['message'] if action and action['kind'] == 'ASK_USER' else ''
+    if repeated or open_questions(asked, known) != asked:
+        if not last_attempt and len(repeated) == len(output['missing_information']) and not open_questions(asked, known):
+            raise OutputRuleError([(['missing_information'], 'already_answered', _ANSWERED)])
+        output['missing_information'] = [m for m in output['missing_information'] if m not in repeated]
+        if asked:
+            action['message'] = open_questions(asked, known)
+        changes.append('Question about a figure the user already gave dropped')
     changes += _review_action(output, payload)
 
     accepted = output['verdict'] in ('ACCEPTABLE', 'ACCEPTABLE_WITH_CONDITIONS')
@@ -648,8 +683,73 @@ def _span(claim, draft):
     return match.group() if match else None
 
 
+# Words that belong in the plan, never in a post for customers.
+_SECRET = re.compile(r'\bgia von\b|\blai gop\b|\bloi nhuan\b|\bhoa von\b|\bsuc phuc vu\b|\bngan sach (?:marketing|chien dich|toi da|quang cao)\b')
+_META = re.compile(r'\b(?:draft|constraints?|user facts?|according to|as requested|caption (?:is|was|prepared))\b', re.IGNORECASE)
+
+
+def _for_customers(text, shop, cap):
+    """The post without clauses that show unit cost, campaign budget or current customer counts, and without notes in English."""
+    private = {Decimal(v) for v in (shop.get('unit_cost'), cap) if v} - {Decimal(shop.get('price') or 0)}
+    counts = {str(shop[k]) for k in ('customers', 'capacity') if shop.get(k)}
+
+    def shown(clause):
+        folded = fold(clause)
+        return (_SECRET.search(folded) or private & {n for unit, n in numbers(clause) if unit == ''}
+                or any(n in counts for n in re.findall(r'\b(\d+)\s*(?:luot )?khach\b', folded)))
+    lines = []
+    for line in text.split('\n'):
+        kept = []
+        for sentence in re.split(r'(?<=[.!?…])\s+', line):
+            if sentence.isascii() and _META.search(sentence) and len(sentence.split()) >= 4:
+                continue
+            if shown(sentence):
+                clauses = [c for c in re.split(r'(?:[,;]|\s[-–—])\s+', sentence) if not shown(c)]
+                rest = ', '.join(clauses).strip()
+                if len(rest.split()) < 4:
+                    continue
+                sentence = rest[0].upper() + rest[1:] + ('' if rest[-1] in '.!?…' else sentence.rstrip()[-1] if sentence.rstrip()[-1] in '.!?…' else '.')
+            kept.append(sentence)
+        if kept or not line.strip():
+            lines.append(' '.join(kept))
+    return '\n'.join(lines).strip()
+
+
+def _customer_text(output, payload, last_attempt):
+    changes, draft = [], output['draft']
+    shop, cap = plan_numbers.shop_numbers(payload), payload.get('budget_vnd')
+    for key in ('text', 'image_prompt'):
+        before, after = draft[key], _for_customers(draft[key], shop, cap)
+        if not before or after == before.strip():
+            continue
+        if len(after.split()) < 8 and key == 'text' and not last_attempt:
+            raise OutputRuleError([(['draft', 'text'], 'internal_numbers',
+                'The post is for customers. Remove the unit cost, profit, campaign budget and current customer counts, and write in Vietnamese only.')])
+        draft[key] = after
+        draft['claims'] = [c for c in draft['claims'] if c['text'] not in before or c['text'] in draft['text'] or c['text'] in draft['image_prompt']]
+        draft['placeholders'] = [p for p in draft['placeholders'] if p not in before or p in draft['text'] or p in draft['image_prompt']]
+        changes.append('Internal figures or notes removed from the ' + ('post' if key == 'text' else 'image prompt'))
+    if output['action']['kind'] == 'DELIVER' and output['action']['message'].isascii():
+        output['action']['message'] = ''  # A finished post needs no English note next to it.
+    if draft['text'] == '' and changes and output['action']['kind'] == 'DELIVER':
+        output['action']['kind'] = 'PARTIAL'
+    return changes
+
+
+def _plan_owns_costs(output, payload):
+    """The plan is the only list of expenses. A line that Creative repeats under another name would be counted twice."""
+    plan = (payload.get('prior_results') or {}).get('strategy')
+    if not isinstance(plan, dict) or not output['costs']:
+        return []
+    planned = {c.get('amount_vnd') for c in plan.get('costs') or []} | {0}
+    extra = [c['item'] for c in output['costs'] if c['amount_vnd'] not in planned]
+    output['unknowns'] += ['Khoản chi ngoài kế hoạch mà phần nội dung nêu thêm, chưa tính vào tổng: ' + item for item in extra]
+    output['costs'] = []
+    return ['Creative cost lines dropped: the reviewed plan holds the expenses']
+
+
 def _creative(output, payload, last_attempt=False):
-    changes = []
+    changes = _plan_owns_costs(output, payload) + _customer_text(output, payload, last_attempt)
     draft = output['draft']
     action, evidence = output['action'], payload.get('evidence') or {}
     if action['kind'] in ('SUPPORT', 'REASSESS') or action['kind'] == 'ASK_USER' and not action['message'].strip():
@@ -743,7 +843,7 @@ def prepare_output(schema_name, output, payload, *, last_attempt=False):
     if not isinstance(output, dict):
         return []
     if schema_name == 'CoordinatorDecisionV2':
-        return bind_user_facts(output, payload, last_attempt=last_attempt) + _tasks_and_mode(output, payload) + _plan_uses_research(output) + _question_only_when_clarifying(output)
+        return bind_user_facts(output, payload, last_attempt=last_attempt) + _tasks_and_mode(output, payload, last_attempt) + _plan_uses_research(output) + _question_only_when_clarifying(output)
     changes = ['MEDIUM/MODERATE spelling matched to the schema'] if _synonyms(output) else []
     handler = _HANDLERS.get(schema_name)
     if handler:
