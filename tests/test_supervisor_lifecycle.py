@@ -63,6 +63,13 @@ class Wire:
                 costs=[Cost(item='Khoản chưa có báo giá')] if self.direct_cost else [])
         else:raise AssertionError(name)
         if hasattr(output,'model_dump'):output=output.model_dump(mode='json')
+        wire=body['response_format']['json_schema']['schema'].get('$defs',{}).get('Cost',{}).get('properties',{})
+        if name=='StrategyDecisionV1' and 'calculation' in wire:
+            # App turns: the model states quantities and Python computes amounts.
+            for option in output['plan']['options']:
+                option['costs']=[dict(item=c['item'],necessity=c['necessity'],calculation=dict(quantity=1,unit='gói',
+                    unit_price_vnd=c['amount_vnd'],discount_percent=None,days=1)) for c in option['costs']]
+            output['target_customers_per_day']=None
         return {'model':'openai/gpt-oss-120b','choices':[{'finish_reason':'stop','message':{'content':json.dumps(output,ensure_ascii=False)}}],
                 'usage':{'prompt_tokens':100,'completion_tokens':100,'total_tokens':200}}
 

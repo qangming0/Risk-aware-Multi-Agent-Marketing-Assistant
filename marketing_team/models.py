@@ -617,6 +617,8 @@ class State(BaseModel):
     unreviewed_targets: list[str] = Field(default_factory=list)
     user_proposal: AgentResult | None = None
     support_previous: dict[Box, AgentResult] = Field(default_factory=dict)
+    # CaféCrew product rules only (Engine(product_rules=True)); empty otherwise.
+    product: dict = Field(default_factory=dict)
 
 
 class SpecialistContext(Contract):

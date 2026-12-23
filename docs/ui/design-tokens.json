@@ -1,0 +1,698 @@
+{
+  "$description": "CaféCrew design tokens, generated from ui/theme.py. Do not edit by hand.",
+  "color": {
+    "cream": {
+      "$type": "color",
+      "$value": "#FBF6EE"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "latte": {
+      "$type": "color",
+      "$value": "#F3E9DC"
+    },
+    "latte-2": {
+      "$type": "color",
+      "$value": "#EADBC8"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "#E8DCCB"
+    },
+    "border-strong": {
+      "$type": "color",
+      "$value": "#D9C3A8"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#2B1D16"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#6B5A4E"
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "#7D6A5C"
+    },
+    "caramel": {
+      "$type": "color",
+      "$value": "#C8743A"
+    },
+    "caramel-ink": {
+      "$type": "color",
+      "$value": "#A85E2B"
+    },
+    "caramel-deep": {
+      "$type": "color",
+      "$value": "#8F4E22"
+    },
+    "caramel-soft": {
+      "$type": "color",
+      "$value": "#F6E5D6"
+    },
+    "caramel-hover": {
+      "$type": "color",
+      "$value": "#D98848"
+    },
+    "green": {
+      "$type": "color",
+      "$value": "#2F5D50"
+    },
+    "green-soft": {
+      "$type": "color",
+      "$value": "#E3EEEA"
+    },
+    "espresso": {
+      "$type": "color",
+      "$value": "#2B1D16"
+    },
+    "espresso-2": {
+      "$type": "color",
+      "$value": "#3A2A21"
+    },
+    "espresso-line": {
+      "$type": "color",
+      "$value": "#4A382D"
+    },
+    "espresso-text": {
+      "$type": "color",
+      "$value": "#E9DCCB"
+    },
+    "espresso-muted": {
+      "$type": "color",
+      "$value": "#CDBBA7"
+    },
+    "espresso-accent": {
+      "$type": "color",
+      "$value": "#E0A577"
+    },
+    "ok": {
+      "$type": "color",
+      "$value": "#2A7047"
+    },
+    "ok-soft": {
+      "$type": "color",
+      "$value": "#E6F2EA"
+    },
+    "warn": {
+      "$type": "color",
+      "$value": "#B7791F"
+    },
+    "warn-ink": {
+      "$type": "color",
+      "$value": "#8A5A12"
+    },
+    "warn-soft": {
+      "$type": "color",
+      "$value": "#FCF3E3"
+    },
+    "wait": {
+      "$type": "color",
+      "$value": "#2B6CB0"
+    },
+    "wait-soft": {
+      "$type": "color",
+      "$value": "#E8F0FA"
+    },
+    "bad": {
+      "$type": "color",
+      "$value": "#C53030"
+    },
+    "bad-ink": {
+      "$type": "color",
+      "$value": "#A12828"
+    },
+    "bad-soft": {
+      "$type": "color",
+      "$value": "#FBEAEA"
+    },
+    "seg-1": {
+      "$type": "color",
+      "$value": "#C8743A"
+    },
+    "seg-2": {
+      "$type": "color",
+      "$value": "#8A3B12"
+    },
+    "seg-3": {
+      "$type": "color",
+      "$value": "#C99A1E"
+    },
+    "seg-4": {
+      "$type": "color",
+      "$value": "#A5361F"
+    },
+    "seg-other": {
+      "$type": "color",
+      "$value": "#B9A595"
+    },
+    "foam": {
+      "$type": "color",
+      "$value": "#FFF8EE"
+    },
+    "coffee": {
+      "$type": "color",
+      "$value": "#7B4B2A"
+    },
+    "blush": {
+      "$type": "color",
+      "$value": "#F2A7A0"
+    },
+    "leaf": {
+      "$type": "color",
+      "$value": "#5E8C5A"
+    },
+    "agent": {
+      "coordinator": {
+        "base": {
+          "$type": "color",
+          "$value": "#7B4B2A",
+          "$description": "Quản lý quán · Coordinator"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "#F1E6DD"
+        }
+      },
+      "research": {
+        "base": {
+          "$type": "color",
+          "$value": "#287383",
+          "$description": "Người khảo sát · Research"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "#EAF3F5"
+        }
+      },
+      "strategy": {
+        "base": {
+          "$type": "color",
+          "$value": "#3B7649",
+          "$description": "Người lên kế hoạch · Strategy"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "#EAF3EC"
+        }
+      },
+      "creative": {
+        "base": {
+          "$type": "color",
+          "$value": "#B83280",
+          "$description": "Nhà sáng tạo · Creative"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "#F8E3EF"
+        }
+      },
+      "risk_cost": {
+        "base": {
+          "$type": "color",
+          "$value": "#C2410C",
+          "$description": "Thủ quỹ · Risk & Cost"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "#FDF0E9"
+        }
+      },
+      "system": {
+        "base": {
+          "$type": "color",
+          "$value": "#6B5A4E",
+          "$description": "Hệ thống · System"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "#EFE7DE"
+        }
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"Be Vietnam Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "ui-monospace, \"SFMono-Regular\", \"Cascadia Mono\", Consolas, \"Liberation Mono\", monospace"
+      },
+      "icons": {
+        "$type": "fontFamily",
+        "$value": "\"Material Symbols Rounded\""
+      }
+    },
+    "fontWeight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700
+      }
+    },
+    "fontSize": {
+      "xs": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "base": {
+        "$type": "dimension",
+        "$value": {
+          "value": 15,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        }
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "3xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "4xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "5xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      }
+    },
+    "lineHeight": {
+      "tight": {
+        "$type": "number",
+        "$value": 1.2
+      },
+      "snug": {
+        "$type": "number",
+        "$value": 1.35
+      },
+      "normal": {
+        "$type": "number",
+        "$value": 1.5
+      },
+      "relaxed": {
+        "$type": "number",
+        "$value": 1.6
+      }
+    }
+  },
+  "spacing": {
+    "0": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "7": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      }
+    }
+  },
+  "shadow": {
+    "card": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "#2B1D160F",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "#2B1D160F",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "hover": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "#2B1D1614",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 4,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "#2B1D161A",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 12,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 28,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "raised": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "#2B1D161F",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ]
+    }
+  },
+  "breakpoint": {
+    "phone": {
+      "$type": "dimension",
+      "$value": {
+        "value": 480,
+        "unit": "px"
+      },
+      "$description": "max-width"
+    },
+    "tablet": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1024,
+        "unit": "px"
+      },
+      "$description": "max-width"
+    }
+  },
+  "motion": {
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.22,
+        1,
+        0.36,
+        1
+      ]
+    },
+    "duration-fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 160,
+        "unit": "ms"
+      }
+    },
+    "duration-enter": {
+      "$type": "duration",
+      "$value": {
+        "value": 420,
+        "unit": "ms"
+      }
+    }
+  },
+  "$extensions": {
+    "vn.cafecrew": {
+      "brand": {
+        "name": "CaféCrew",
+        "tagline": "Đội trợ lý marketing cho quán cà phê của bạn",
+        "page_title": "CaféCrew · Trợ lý marketing quán cà phê",
+        "footer": "CS311 · Risk-aware Multi-Agent Marketing Assistant"
+      },
+      "mode": {
+        "mock": {
+          "pill": "Chế độ thử",
+          "detail": "dữ liệu mô phỏng, không phải AI thật",
+          "option": "Chế độ thử (miễn phí, mô phỏng)"
+        },
+        "live": {
+          "pill": "AI thật",
+          "detail": "có thể phát sinh phí API",
+          "option": "AI thật (cần API, có thể tốn phí)"
+        }
+      },
+      "boundary": "Chỉ tư vấn và tạo bản nháp — không đăng bài, chạy quảng cáo hoặc chi tiền",
+      "minTouchTarget": 44,
+      "personas": [
+        {
+          "key": "coordinator",
+          "name": "Coordinator",
+          "title": "Quản lý quán",
+          "role": "Nhận yêu cầu, chia việc và tổng hợp kết quả",
+          "color": "{color.agent.coordinator.base}",
+          "avatar": "ui/assets/agents/coordinator.svg"
+        },
+        {
+          "key": "research",
+          "name": "Research",
+          "title": "Người khảo sát",
+          "role": "Tìm hiểu khách và thị trường quanh quán",
+          "color": "{color.agent.research.base}",
+          "avatar": "ui/assets/agents/research.svg"
+        },
+        {
+          "key": "strategy",
+          "name": "Strategy",
+          "title": "Người lên kế hoạch",
+          "role": "Lên kế hoạch và chia ngân sách",
+          "color": "{color.agent.strategy.base}",
+          "avatar": "ui/assets/agents/strategy.svg"
+        },
+        {
+          "key": "creative",
+          "name": "Creative",
+          "title": "Nhà sáng tạo",
+          "role": "Viết bài, làm poster nháp",
+          "color": "{color.agent.creative.base}",
+          "avatar": "ui/assets/agents/creative.svg"
+        },
+        {
+          "key": "risk_cost",
+          "name": "Risk & Cost",
+          "title": "Thủ quỹ",
+          "role": "Soát chi phí và rủi ro",
+          "color": "{color.agent.risk_cost.base}",
+          "avatar": "ui/assets/agents/risk_cost.svg"
+        }
+      ]
+    }
+  }
+}

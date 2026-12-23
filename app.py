@@ -1,28 +1,48 @@
 """Streamlit workspace. Agent execution remains owned by marketing_team.engine."""
 
+import os
 from pathlib import Path
 
 import streamlit as st
 
 from marketing_team.engine import Engine
-from marketing_team.providers import create_provider, MockProvider
 from ui.presentation import (
-    BOX_LABELS, agent_roster, display_text, empty_conversation, requirement_ledger, run_summary,
-    trace_timeline, workspace_header,
+    BOX_LABELS, agent_roster, brand_block, brand_footer, budget_brief, display_text, empty_conversation,
+    empty_tab, handoff_strip, inspector_explainer, mode_explainer, mode_label, mode_note,
+    requirement_ledger, run_summary, starter_card, trace_timeline, workspace_header,
 )
-from ui.response import render_response
+from ui.response import render_response, render_technical, turn_cost_html
+from ui.live import finish_live_turn, live_settings_html, live_turn_plan, next_turn_html
+from ui.theme import BRAND, PERSONA_BY_KEY, asset_path, css_variables
 
 st.set_page_config(
-    page_title="AI Marketing Team | Workspace", layout="wide",
+    page_title=BRAND["page_title"], page_icon=str(asset_path(BRAND["mascot"])), layout="wide",
     initial_sidebar_state="auto",
 )
 st.set_option("client.toolbarMode", "minimal")
+# Design tokens (ui/theme.py) as CSS custom properties, then the stylesheet that only uses var(--…).
+st.html("<style>" + css_variables() + "</style>")
 st.html(Path(__file__).parent / "ui" / "workspace.css")
+
+# (button key suffix — kept for tests and the demo guide, café scenario title, prompt sent, illustration, slug)
+PROMPTS = [
+    ("Viết nội dung", "Viết bài giới thiệu món mới", "Viết caption giới thiệu cà phê muối", "new-drink", "content"),
+    ("Lập kế hoạch", "Kế hoạch tăng khách, 5 triệu", "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster", "plan", "plan"),
+    ("Nghiên cứu thị trường", "Tìm hiểu khách quanh quán", "Nghiên cứu thị trường cà phê", "neighbourhood", "research"),
+]
+COORDINATOR_AVATAR = str(asset_path(PERSONA_BY_KEY["coordinator"]["avatar"]))
+COORDINATOR_INTERFACE = globals().get('COORDINATOR_INTERFACE', 'guided-v2')
+# Product rules and app Live settings apply only to the supervisor UI.
+PRODUCT_RULES = COORDINATOR_INTERFACE == 'supervisor-v2'
+MODES = ["Mock (không API)", "Live (API thật)"]
+DEFAULT_MODE = 1 if os.environ.get("CAFECREW_DEFAULT_MODE", "").strip().lower() == "live" else 0
 
 
 def new_session():
     st.session_state["state"] = None
     st.session_state["messages"] = []
+    # API spending is tracked for the whole browser session, across conversations.
+    st.session_state.setdefault("session_cost_vnd", 0)
     st.session_state.pop("pending_query", None)
 
 
@@ -33,34 +53,33 @@ def choose_prompt(query):
 @st.dialog("Bản nháp hình ảnh", width="large")
 def preview_image(path, mode):
     st.image(str(path), width="stretch")
-    st.caption("Ảnh minh họa từ Mock" if mode == "mock" else "Bản nháp từ Live")
+    st.caption("Ảnh minh họa của chế độ thử (Mock)" if mode == "mock" else "Bản nháp từ AI thật (Live)")
 
 
 with st.sidebar:
-    st.html('<div class="brand"><span class="brand-mark" aria-hidden="true">m</span>'
-            '<div>AI Marketing Team<span class="brand-sub">CS311 Workspace</span></div></div>')
-    st.button("Cuộc trò chuyện mới", icon=":material/add:",
+    st.html(brand_block())
+    st.button("Cuộc trò chuyện mới", icon=":material/add:", type="primary",
               on_click=new_session, width="stretch", key="new_session")
     st.html('<div class="sidebar-label">Cuộc trò chuyện hiện tại</div>')
     messages = st.session_state.get("messages", [])
-    if messages:
-        st.caption(messages[0]["text"][:100])
-    else:
-        st.caption("Chưa có yêu cầu")
-    st.html('<div class="sidebar-label">Đội ngũ của bạn</div>')
+    st.caption(messages[0]["text"][:100] if messages else "Chưa có yêu cầu")
+    st.html('<div class="sidebar-label">' + ("Đội ngũ trong lượt này" if st.session_state.get("state") else "Đội ngũ của quán") + '</div>')
     st.html(agent_roster(st.session_state.get("state")))
-    st.divider()
-    with st.expander("Cấu hình phiên", expanded=True, icon=":material/tune:"):
-        mode = st.radio("Chế độ", ["Mock (không API)", "Live (API thật)"],
-                        on_change=new_session)
-        recommend = st.checkbox("Thực thi nhu cầu bổ trợ", False,
-                                help="Thực thi cả nhu cầu bổ trợ, bên cạnh các nhu cầu bắt buộc.")
     st.html('<div class="sidebar-note"><strong>Chỉ tư vấn và tạo bản nháp</strong>'
             '<p>Không đăng bài, chạy quảng cáo hoặc chi tiền.</p></div>')
-    with st.expander("Thông tin chế độ", icon=":material/info:"):
-        st.caption("Mock: phân loại theo fixture/rule, nguồn và ảnh minh họa, "
-                   "không phải kết quả AI thực. Live: dùng OpenAI hoặc Groq đã cấu hình; "
-                   "Research cần Tavily. Groq không hỗ trợ tạo ảnh.")
+    with st.expander("Chế độ thử là gì?", icon=":material/info:"):
+        st.html(mode_explainer())
+    with st.expander("Cài đặt nâng cao", expanded=False, icon=":material/tune:"):
+        # Option VALUES stay "Mock (không API)" / "Live (API thật)"; only the displayed text is friendlier.
+        mode = st.radio("Chạy bằng", MODES, index=DEFAULT_MODE, format_func=mode_label,
+                        on_change=new_session)
+        recommend = st.checkbox("Làm thêm cả việc nên làm (không bắt buộc)", False,
+                                help="Ngoài những việc bắt buộc, đội ngũ làm thêm các việc được đánh giá là nên có. "
+                                     "Lượt xử lý sẽ lâu hơn một chút.")
+        if PRODUCT_RULES:
+            # Readiness and cost limits only; key values are never read into the page.
+            st.html(live_settings_html(st.session_state.get("session_cost_vnd", 0)))
+    st.html(brand_footer())
 
 if st.session_state.get("mode") != mode:
     new_session()
@@ -68,57 +87,73 @@ if st.session_state.get("mode") != mode:
 
 state = st.session_state.get("state")
 with st.container(key="workspace_top"):
-    title, view = st.columns([3, 1], gap="small", vertical_alignment="center")
+    title, view = st.columns([4, 1], gap="small", vertical_alignment="center")
     with title:
         st.html(workspace_header(mode, state))
     with view:
-        show_inspector = st.toggle("Hiện chi tiết", value=True, key="show_inspector")
+        show_inspector = st.toggle("Xem đội ngũ làm gì", value=False, key="show_inspector")
 
-if show_inspector:
-    conversation, inspector = st.columns([1.65, 1], gap="large")
-else:
-    conversation, inspector = st.container(), None
+# The technical panel is always rendered (tests read its tabs, image and table); when the
+# toggle is off CSS hides its column and the conversation takes the full width.
+conversation, inspector = st.columns([1.6, 1] if state else [2.2, 1], gap="large")
+if not show_inspector:
+    st.html("<style>div[data-testid='stColumn']:has(.st-key-inspector){display:none}"
+            "div[data-testid='stColumn']:has(.st-key-conversation){flex:1 1 100%;width:100%;max-width:100%}</style>")
 with conversation:
     with st.container(key="conversation"):
-        st.html('<div class="region-heading"><h2>Cuộc trò chuyện</h2>'
-                '<span>Marketing cho quán cà phê</span></div>')
         messages = st.session_state.get("messages", [])
-        with st.container(key="message_history", height=520, border=False):
-            if not messages:
+        if not messages:
+            # Empty state flows with the page: no fixed-height scroller, hero fully visible on load.
+            with st.container(key="welcome"):
                 st.html(empty_conversation())
-                prompts = [
-                    ("Viết nội dung", "Viết caption giới thiệu cà phê muối", ":material/edit_note:"),
-                    ("Lập kế hoạch", "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster", ":material/checklist:"),
-                    ("Nghiên cứu thị trường", "Nghiên cứu thị trường cà phê", ":material/search:"),
-                ]
-                for label, prompt, icon in prompts:
-                    st.button(label, icon=icon, help=prompt, on_click=choose_prompt,
-                              args=(prompt,), width="stretch", key="prompt_" + label)
-            for index, message in enumerate(messages):
-                is_user = message["role"] == "user"
-                with st.chat_message(message["role"], avatar=":material/person:" if is_user else ":material/hub:"):
-                    st.html('<div class="message-author">' + ("Bạn" if is_user else "Coordinator") + '</div>')
-                    if not is_user and message.get("result"):
-                        render_response(message["result"], str(index))
-                    else:
-                        st.write(message["text"] if is_user else display_text(message["text"]))
-        st.html('<div class="composer-label" id="composer-label">Mục tiêu marketing</div>')
-        query = st.chat_input("Mục tiêu marketing…", key="composer")
-        st.html('<div class="composer-note">'
-                + ("Chế độ Mock: phản hồi mô phỏng, nguồn và ảnh minh họa" if mode.startswith("Mock")
-                   else "Chế độ Live: sử dụng API thật, có thể phát sinh phí dịch vụ AI")
-                + '</div>')
+                for column, (key, title, prompt, art, slug) in zip(st.columns(3, gap="small"), PROMPTS):
+                    with column:
+                        with st.container(key="card_" + slug):
+                            st.html(starter_card(title, prompt, art))
+                            st.button("Thử ngay →", help=prompt, on_click=choose_prompt,
+                                      args=(prompt,), width="stretch", key="prompt_" + key)
+        else:
+            # Only a conversation scrolls; its height is set in CSS (calc on 100dvh) and Streamlit keeps it at the newest turn.
+            with st.container(key="message_history", height=520, border=False):
+                for index, message in enumerate(messages):
+                    is_user = message["role"] == "user"
+                    with st.chat_message(message["role"], avatar=":material/person:" if is_user else COORDINATOR_AVATAR):
+                        st.html('<div class="message-author">' + ("Bạn" if is_user else "Quản lý quán tổng hợp") + '</div>')
+                        if not is_user and message.get("result"):
+                            render_response(message["result"], str(index))
+                            if message.get("cost") is not None:
+                                st.html(turn_cost_html(message["cost"], message.get("session_cost_vnd")))
+                        elif not is_user and message.get("notice"):
+                            st.warning(message["text"])
+                        else:
+                            st.write(message["text"] if is_user else display_text(message["text"]))
+        st.html('<div class="composer-label" id="composer-label">Bạn cần đội ngũ làm gì?</div>')
+        query = st.chat_input("Ví dụ: Lập kế hoạch tăng khách buổi chiều, ngân sách 5 triệu…", key="composer")
+        st.html(mode_note(mode))
+        if PRODUCT_RULES and mode.startswith("Live"):
+            st.html(next_turn_html())
 
 if inspector is not None:
     with inspector, st.container(key="inspector"):
-        st.html('<div class="region-heading"><h2>Chi tiết lượt xử lý</h2></div>')
-        st.html(run_summary(state))
+        st.html('<div class="region-heading"><h2>Đội ngũ đã làm gì</h2></div>')
+        if state:
+            st.html(run_summary(state))
+            overview = handoff_strip(state) + budget_brief(state)
+            if overview:
+                st.html(overview)
+            render_technical(state)
+        else:
+            st.html(inspector_explainer())
         requirements, activity, artifacts = st.tabs(["Yêu cầu", "Tiến trình", "Sản phẩm"])
         with requirements:
-            st.html(requirement_ledger(state))
             if state and state.analysis:
-                with st.expander("Phân tích & giả định", icon=":material/data_object:"):
+                st.html(requirement_ledger(state))
+                with st.expander("Xem dữ liệu kỹ thuật · phân tích & giả định", icon=":material/data_object:"):
                     st.json(state.analysis.model_dump(mode="json"), expanded=False)
+            elif state:
+                st.html(empty_tab("Yêu cầu dừng trước bước phân tích, nên chưa có việc nào được giao."))
+            else:
+                st.html(empty_tab("Các việc đội ngũ cần làm sẽ hiện ở đây."))
         with activity:
             if state and state.events:
                 st.html(trace_timeline(state))
@@ -126,7 +161,7 @@ if inspector is not None:
                     st.dataframe([event.model_dump() for event in state.events],
                                  width="stretch", hide_index=True)
             else:
-                st.info("Các bước điều phối, gọi công cụ và phản hồi agent sẽ xuất hiện sau khi gửi yêu cầu.")
+                st.html(empty_tab("Từng bước bàn giao giữa các trợ lý sẽ hiện ở đây."))
         with artifacts:
             shown = set()
             if state:
@@ -135,7 +170,7 @@ if inspector is not None:
                         path = Path(result.artifact_path)
                         st.markdown("### Bản nháp hình ảnh")
                         st.image(str(path), width="stretch")
-                        st.caption("Ảnh minh họa từ Mock" if state.mode == "mock" else "Bản nháp từ Live")
+                        st.caption("Ảnh minh họa của chế độ thử (Mock)" if state.mode == "mock" else "Bản nháp từ AI thật (Live)")
                         st.button("Phóng to hình ảnh", icon=":material/open_in_full:",
                                   on_click=preview_image, args=(path, state.mode),
                                   key="preview_" + str(len(shown)), width="stretch")
@@ -149,7 +184,7 @@ if inspector is not None:
                         with st.expander("Kết quả: " + BOX_LABELS[box]):
                             st.write(display_text(result.text))
             if not shown:
-                st.info("Chưa có tệp hình ảnh. Yêu cầu tạo poster để nhận bản nháp tại đây.")
+                st.html(empty_tab("Poster và file tải về sẽ hiện ở đây khi bạn yêu cầu tạo poster."))
         if state:
             st.download_button("Tải execution trace JSON", state.model_dump_json(indent=2),
                                "execution.json", "application/json", icon=":material/download:",
@@ -157,14 +192,25 @@ if inspector is not None:
 
 query = query or st.session_state.pop("pending_query", None)
 if query:
-    engine = Engine(create_provider() if mode.startswith("Live") else MockProvider(),
-                    include_recommended=recommend, coordinator_prompt=globals().get('COORDINATOR_INTERFACE','guided-v2'))
+    live = mode.startswith("Live")
+    plan = live_turn_plan(live, PRODUCT_RULES, st.session_state.get("session_cost_vnd", 0))
+    if plan.get("blocked"):
+        # Not sent: missing key or the session spending limit would be exceeded.
+        st.session_state["messages"] += [{"role": "user", "text": query},
+                                         {"role": "assistant", "text": plan["blocked"], "notice": True}]
+        st.rerun()
     with conversation:
+        wait_box = st.empty()
+        provider, extra = plan["setup"](lambda seconds: wait_box.info(plan["wait_message"].format(seconds=seconds)))
+        engine = Engine(provider, include_recommended=recommend, coordinator_prompt=COORDINATOR_INTERFACE, **extra)
         with st.spinner("Đội ngũ đang xử lý yêu cầu…"):
             result = engine.run(query, st.session_state.get("state"))
+        wait_box.empty()
+    cost, session_total = finish_live_turn(result, extra.get("image_provider"), st.session_state.get("session_cost_vnd", 0), plan)
+    st.session_state["session_cost_vnd"] = session_total
     st.session_state["state"] = result
     st.session_state["messages"] += [
         {"role": "user", "text": result.query},
-        {"role": "assistant", "text": result.response, "result": result},
+        {"role": "assistant", "text": result.response, "result": result, "cost": cost, "session_cost_vnd": session_total},
     ]
     st.rerun()

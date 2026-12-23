@@ -1,10 +1,51 @@
+[server]
+# Serves ./static (bundled Be Vietnam Pro, OFL) at app/static/; no CDN at runtime.
+enableStaticServing = true
+
+# Colours mirror ui/theme.py (streamlit_theme()); tests/test_design_tokens.py fails if they drift.
 [theme]
 base = "light"
-primaryColor = "#a34f35"
-backgroundColor = "#fcfbf9"
-secondaryBackgroundColor = "#f3f2ef"
-textColor = "#292724"
-font = "sans serif"
+primaryColor = "#A85E2B"
+backgroundColor = "#FBF6EE"
+secondaryBackgroundColor = "#F3E9DC"
+textColor = "#2B1D16"
+linkColor = "#A85E2B"
+borderColor = "#E8DCCB"
+baseRadius = "12px"
+baseFontSize = 16
+font = "Be Vietnam Pro, sans-serif"
+headingFont = "Be Vietnam Pro, sans-serif"
+
+[[theme.fontFaces]]
+family = "Be Vietnam Pro"
+url = "app/static/fonts/BeVietnamPro-Regular.ttf"
+weight = "400"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Be Vietnam Pro"
+url = "app/static/fonts/BeVietnamPro-Medium.ttf"
+weight = "500"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Be Vietnam Pro"
+url = "app/static/fonts/BeVietnamPro-SemiBold.ttf"
+weight = "600"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Be Vietnam Pro"
+url = "app/static/fonts/BeVietnamPro-Bold.ttf"
+weight = "700"
+style = "normal"
+
+[theme.sidebar]
+backgroundColor = "#2B1D16"
+secondaryBackgroundColor = "#3A2A21"
+textColor = "#FBF6EE"
+borderColor = "#4A382D"
+primaryColor = "#C8743A"
 
 [browser]
 gatherUsageStats = false

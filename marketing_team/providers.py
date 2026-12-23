@@ -269,12 +269,14 @@ def post(url, key, payload):
         # Inspect a bounded body only for classification; never retain it or server messages.
         body = b''
         try:
-            body = exc.read(16384)
+            body = exc.read(262144)  # A failed generation is echoed in full, so a short read would lose the error code.
             error = json.loads(body).get('error', {})
+            failed = error.get('failed_generation')
             code = str(error.get('code', '')).lower()
             message = str(error.get('message', '')).lower()
         except Exception:
             code = message = ''
+            failed = None
         status = exc.code
         if status == 403 and re.search(rb'\berror(?:\s+code)?\s*:?\s*1010\b', body, re.IGNORECASE):
             category = 'cloudflare_1010'
@@ -290,10 +292,16 @@ def post(url, key, payload):
         elif status >= 500: category = 'server'
         else: category = 'request'
         retry_after = retry_after_seconds(exc.headers.get('Retry-After')) if exc.headers else None
-        raise ProviderError('External API failed: ' + category, category=category,
+        problem = ProviderError('External API failed: ' + category, category=category,
                             status=status, retry_after=retry_after,
                             rate_limit_headers=safe_rate_limit_headers(exc.headers),
-                            schema_details=safe_schema_error_details(code, message) if category == 'schema' else None) from None
+                            schema_details=safe_schema_error_details(code, message) if category == 'schema' else None)
+        if code == 'json_validate_failed':
+            # Facts that tell a cut-off answer from a malformed one, without keeping any of its text.
+            # Recorded for app turns only; the evaluation diagnostics keep their audited fields.
+            problem.generation_failure = {'output_limit_mentioned': 'max completion tokens' in message,
+                                          'failed_chars': len(failed) if isinstance(failed, str) else None}
+        raise problem from None
     except (urllib.error.URLError, TimeoutError, OSError):
         raise ProviderError('External API failed: network', category='network') from None
     except Exception:
@@ -567,6 +575,11 @@ ROLE_REPAIR_CHECKS = {
 }
 
 
+PRODUCT_ADDENDA = {'strategy': 'product_strategy_v1.txt', 'risk_cost': 'product_risk_cost_v1.txt',
+                   'creative': 'product_creative_v1.txt', 'coordinator': 'product_coordinator_v1.txt',
+                   'research': 'product_research_v1.txt'}
+
+
 class LiveProvider:
     mode='live'
     require_specialist_reports = True
@@ -589,7 +602,7 @@ class LiveProvider:
         self.base_url, default_model = endpoints[self.name]
         self.key = os.getenv(self.name.upper() + '_API_KEY', '')
         self.model = os.getenv(self.name.upper() + '_MODEL', default_model)
-        self.image_model=os.getenv('OPENAI_IMAGE_MODEL','gpt-image-1')
+        self.image_model=os.getenv('OPENAI_IMAGE_MODEL','gpt-image-2.6-flare')  # gpt-image-1 shut down 2026-10-23
         self.search_key=os.getenv('TAVILY_API_KEY','')
         # Set false for an explicitly selected legacy model without schema support.
         self.schema_enforcement = self.name != 'openai' or os.getenv('OPENAI_SCHEMA_ENFORCEMENT','true').lower() != 'false'
@@ -604,6 +617,13 @@ class LiveProvider:
         self.stopped = None
         self.min_request_interval_seconds = min_request_interval_seconds
         self._last_request_start = None
+        # App Live turns only (marketing_team.live_config); None keeps historical behaviour.
+        self.pacer = None
+        self.compact_payload = None
+        self.research_limits = None
+        self.search_options = {}
+        self.product_rules = False
+        self._last_response_at = None
 
     def _completion(self, payload, attempt, schema_name):
         if self.stopped is not None:
@@ -622,11 +642,29 @@ class LiveProvider:
                 time.sleep(remaining)
                 pacing_wait_ms += (time.monotonic() - wait_start) * 1000
                 remaining = self.min_request_interval_seconds - (time.monotonic() - self._last_request_start)
+        pacer_tokens = None
+        if self.pacer is not None:
+            headers = self.call_records[-1].get('rate_limit_headers') if self.call_records else None
+            try:
+                key = 'max_tokens' if 'max_tokens' in payload else 'max_completion_tokens'
+                fitted = self.pacer.fit_completion(payload, payload.get(key, self.max_completion_tokens), headers)
+                if fitted is not None and key in payload and fitted != payload[key]:
+                    # Lower this request's completion cap so it fits the per-minute token limit.
+                    payload[key] = fitted
+                pacer_tokens, waited = self.pacer.before(payload, fitted, headers, self._last_response_at)
+            except ProviderError as exc:
+                # Not sent. Later calls in this turn would face the same limit.
+                self.stopped = exc
+                raise
+            pacing_wait_ms += waited * 1000
         record = {'attempt':attempt + 1, 'schema':schema_name, 'outcome':'provider_error',
                   'provider':self.name, 'model':clean(self.model),
                   'phase':'initial' if attempt == 0 else 'repair', 'response_received':False,
                   'pacing_wait_ms':round(pacing_wait_ms, 3), 'rate_limit_headers':{},
                   'latency_ms':None, 'usage':None}
+        if pacer_tokens is not None:
+            record['pacing_tokens_counted'] = pacer_tokens
+            record['completion_cap'] = payload.get('max_completion_tokens', payload.get('max_tokens'))
         wire = payload.get('response_format', {}).get('json_schema', {}).get('schema')
         if wire is not None:
             record['schema_mode'] = ('strict' if payload['response_format']['json_schema']['strict'] else 'best-effort')
@@ -645,17 +683,37 @@ class LiveProvider:
                 observed = {name:usage.get(name) for name in ('prompt_tokens','completion_tokens','total_tokens')}
                 if all(isinstance(n, int) and not isinstance(n, bool) and n >= 0 for n in observed.values()):
                     record['usage'] = observed
+            if self.pacer is not None:
+                self._last_response_at = self.pacer.clock()
+                self.pacer.after(record['usage'])
             return data, record
         except ProviderError as exc:
             record['diagnostic'] = exc.diagnostic()
+            if self.product_rules and getattr(exc, 'generation_failure', None):
+                record['generation_failure'] = exc.generation_failure
             record['rate_limit_headers'] = exc.rate_limit_headers
-            if exc.category in ('authentication', 'quota', 'rate_limit', 'unsupported_model', 'schema', 'cloudflare_1010'):
+            if self.pacer is not None:
+                self._last_response_at = self.pacer.clock()
+            if (exc.category in ('authentication', 'quota', 'rate_limit', 'unsupported_model', 'schema', 'cloudflare_1010')
+                    and not self._failed_generation(exc)):
                 # No automatic retry, sleep, or provider fallback. In particular, a 429
                 # stops this instance even after Retry-After, avoiding daily-quota loops.
                 self.stopped = exc
             raise
         finally:
             record['latency_ms'] = round((time.perf_counter() - start) * 1000, 3)
+
+    def _failed_generation(self, exc):
+        """App turns only: Groq could not finish one JSON answer. The key, model and schema still work,
+        so this call may use its single repair and the other agents may continue."""
+        return (self.product_rules and self.name == 'groq' and exc.category == 'schema'
+                and (exc.schema_details or {}).get('schema_failure_kind') == 'constrained_generation_failure')
+
+    def _may_resend(self, exc):
+        """App turns only: no usable answer arrived, for a reason that one more request can fix."""
+        return self._failed_generation(exc) or (self.product_rules and not isinstance(exc, ProviderStopped)
+                                                and exc.category in ('server', 'network', 'response'))
+
     def structured_bound(self, instructions, payload, schema, *, state, group):
         """Bind a snapshot outside the model payload; restore it even on quota failure."""
         previous = self._decision_binding
@@ -668,17 +726,30 @@ class LiveProvider:
     def structured(self, instructions, payload, schema):
         from .decisions import ROLE_SCHEMAS, INTERFACE_VERSION, ADAPTER_VERSION, specialist_role, adapt_decision
         from .supervisor import CoordinatorDecisionV2, adapt_supervisor, REPAIR as SUPERVISOR_REPAIR
+        from .product_output import OutputRuleError, explain
         role = specialist_role(schema, payload) if self.interface_version in (INTERFACE_VERSION, 'supervisor-v2') else None
         canonical_schema = schema
         legacy_role = specialist_role(schema, payload) if not role and self._decision_binding else None
         if role:
             schema = ROLE_SCHEMAS[role]
             instructions = (Path(__file__).with_name('prompts') / (role + '_decision_v1.txt')).read_text()
+        product_role = (role or legacy_role) if self.product_rules else None
+        if self.product_rules and schema in (CoordinatorDecisionV2, ResearchPlan, ResearchReport):
+            product_role = 'coordinator' if schema is CoordinatorDecisionV2 else 'research'
+        if product_role in PRODUCT_ADDENDA:
+            # Versioned product addendum, appended only when the app enables product rules.
+            instructions += '\n' + (Path(__file__).with_name('prompts') / PRODUCT_ADDENDA[product_role]).read_text()
         adapted = (groq_specialist_schema(schema, payload)
                    if self.name == 'groq' and self.schema_enforcement else None)
         if adapted is None and self.name == 'groq' and self.schema_enforcement:
             adapted = groq_coordinator_schema(schema,payload)
         wire_schema = adapted if adapted is not None else strict_schema(schema)
+        if product_role == 'strategy' and role:
+            # The model states quantities and unit prices; product_output computes every amount.
+            from .plan_numbers import hint, with_calculation
+            wire_schema = with_calculation(wire_schema)
+            instructions += '\n' + hint(payload)
+        owners = None
         if role == 'risk_cost' and self._decision_binding and self._decision_binding[0] is not None:
             from .decisions import revision_owners
             owners = sorted(b.value for b in revision_owners(self._decision_binding[0]))
@@ -705,14 +776,39 @@ class LiveProvider:
         schema_instruction = (' Return only a JSON object matching the response_format schema, including every field.'
             if (adapted is not None or role) and self.name != 'gemini' else
             ' Return only a JSON object matching this schema, including all fields: ' + json.dumps(wire_schema,ensure_ascii=False))
+        # App Live turns on Groq may send a smaller copy; validators below keep the full payload.
+        wire_payload = self.compact_payload(payload) if role and self.compact_payload else payload
         messages = [{'role':'system','content':instructions + schema_instruction},
-                    {'role':'user','content':json.dumps(clean(payload),ensure_ascii=False)}]
-        for attempt in range(2):
-            # Transport/auth failures and refusals are not repaired or retried here.
+                    {'role':'user','content':json.dumps(clean(wire_payload),ensure_ascii=False)}]
+        # One semantic repair as before. App turns may also resend once when no finished answer arrived,
+        # so one call uses at most three requests.
+        attempt, sent, resent = 0, 0, False
+        prepared = {**payload, 'proposal_owners': owners} if owners is not None else payload
+        resend_note = ('The previous attempt did not produce a finished JSON object. Return one complete valid JSON object '
+                       'that matches the schema. Keep every text field short and do not repeat the input. '
+                       'Do not invent missing information.')
+        def relax():
+            # Constrained decoding may fail; the local validators check the complete contract in either mode.
+            if response_format['type'] != 'json_schema':
+                return response_format
+            return {**response_format, 'json_schema': {**response_format['json_schema'], 'strict': False}}
+        while True:
+            # Authentication, quota, rate-limit failures and refusals are not repaired or retried here.
             request = {'model':self.model,'response_format':response_format,'messages':messages}
             if self.max_completion_tokens is not None:
                 request['max_tokens' if self.name == 'gemini' else 'max_completion_tokens'] = self.max_completion_tokens
-            data, record = self._completion(request, attempt, schema.__name__)
+            try:
+                data, record = self._completion(request, sent, schema.__name__)
+                sent += 1
+            except ProviderError as exc:
+                sent += 1
+                if resent or not self._may_resend(exc):
+                    raise
+                resent = True
+                if self._failed_generation(exc):
+                    response_format = relax()
+                    messages.append({'role': 'user', 'content': resend_note})
+                continue
             if self.name == 'gemini':
                 record['schema_mode'] = 'json-object-local-validation'
                 record['schema_sha256'] = hashlib.sha256(json.dumps(
@@ -744,6 +840,8 @@ class LiveProvider:
                 if not isinstance(content, str) or not content.strip():
                     failure_category = 'empty_response'
                     raise ValueError('Missing model content')
+                if self.product_rules:
+                    content = self._prepared_content(schema.__name__, content, prepared, record, attempt, wire_schema)
                 result = schema.model_validate_json(content, context={'llm':True})
                 if schema is CoordinatorDecisionV2:
                     record['raw_coordinator_decision'] = clean(json.loads(content))
@@ -788,7 +886,11 @@ class LiveProvider:
                 return result
             except (ValidationError, ValueError, KeyError, IndexError, TypeError) as exc:
                 record['outcome'] = 'invalid_output'
-                if schema is Analysis and type(exc) is ValueError and str(exc) == 'Budget review dependency cycle':
+                unfinished = failure_category in ('completion_truncated', 'completion_incomplete', 'empty_response') or (
+                    isinstance(exc, ValidationError) and exc.errors(include_url=False, include_input=False)[0]['type'] == 'json_invalid')
+                if isinstance(exc, OutputRuleError):
+                    record['validation'] = exc.validation()
+                elif schema is Analysis and type(exc) is ValueError and str(exc) == 'Budget review dependency cycle':
                     record['validation'] = {'outcome':'invalid', 'category':failure_category, 'errors':[
                         {'code':'value_error', 'path':['boxes'], 'category':failure_category,
                          'constraint':'budget_review_order', 'repair_instruction':BUDGET_ORDER}]}
@@ -803,6 +905,8 @@ class LiveProvider:
                          'constraint':'supervisor_context', 'repair_instruction':SUPERVISOR_REPAIR[str(exc)]}]}
                 elif (role or legacy_role or schema is ResearchReport) and failure_category in ('adapter_validation','contextual_validation'):
                     record['validation'] = role_guard_diagnostic(exc, failure_category)
+                    if self.product_rules:
+                        explain(exc, record['validation'])
                     if failure_category == 'contextual_validation':
                         record['contextual_validation'] = {'outcome':'invalid','category':failure_category,'role':role}
                         # Unknown runtime/integrity failures remain fail-closed; do not
@@ -812,12 +916,21 @@ class LiveProvider:
                 else:
                     record['validation'] = validation_diagnostic(exc, wire_schema) if isinstance(exc, ValidationError) else {
                         'outcome':'invalid','category':failure_category,'errors':[]}
+                if self.product_rules:
+                    explain(exc, record['validation'])
+                if self.product_rules and self.name == 'groq':
+                    response_format = relax()
+                    if unfinished and not resent:
+                        # Nothing to repair in a cut-off answer: ask again and keep the semantic repair.
+                        resent = True
+                        messages.append({'role': 'user', 'content': resend_note})
+                        continue
                 if attempt:
                     raise ProviderError('Invalid structured output after one repair', category='structured_output') from None
                 contract_feedback = ' '.join(dict.fromkeys(
                     error['repair_instruction'] for error in record['validation']['errors']
                     if error.get('repair_instruction')))
-                if schema is CoordinatorDecisionV2:
+                if schema is CoordinatorDecisionV2 or self.product_rules:
                     contract_feedback = role_repair_feedback(record['validation'])
                 if role:
                     feedback = role_repair_feedback(record['validation'])
@@ -839,12 +952,35 @@ class LiveProvider:
                     + 'Do not invent missing information. This is the only repair attempt.'
                     ' Preserve supported decisions where possible; correct contract violations and return the complete object.'
                     + (' ' + contract_feedback if contract_feedback else '')})
+                attempt = 1
+    @staticmethod
+    def _prepared_content(schema_name, content, payload, record, attempt, wire_schema):
+        """Product rules only: see product_output. The original output stays in the call record."""
+        from .answer_shape import fit_shape, parse
+        from .product_output import prepare_output
+        try:
+            original = parse(content)
+        except ValueError:
+            return content
+        # Kept for every answer, also a rejected one, so a real run can be replayed offline.
+        record['model_output'] = clean(original)
+        # Packaging first, then content rules, which stay as strict as before.
+        output, changes = fit_shape(json.loads(json.dumps(original)), wire_schema)
+        record['output_changes'] = clean(changes)
+        changes = changes + prepare_output(schema_name, output, payload, last_attempt=bool(attempt))
+        record['output_changes'] = clean(changes)
+        if not changes:
+            del record['output_changes']
+        if output == original:
+            return json.dumps(original, ensure_ascii=False)
+        return json.dumps(output, ensure_ascii=False)
+
     def search(self, query):
         return self.search_limited(query, 4)
 
     def search_limited(self, query, max_results):
         from .external_tools import TavilySearch
-        return TavilySearch(self.search_key).search_limited(query, max_results)
+        return TavilySearch(self.search_key, self.search_options).search_limited(query, max_results)
     def image(self,prompt,folder):
         if self.name != 'openai':
             raise ProviderError(self.name.title() + ' image generation is unavailable', category='unsupported_capability')

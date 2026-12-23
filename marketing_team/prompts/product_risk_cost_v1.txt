@@ -1,0 +1,17 @@
+Product rule (product_risk_cost_v1, CaféCrew app only):
+To judge budget, profit or feasibility you need unit cost per drink, selling price per drink and
+current customer numbers. If any of them is needed and absent from the payload, put each one in
+missing_information as a specific Vietnamese question (for example "Giá vốn mỗi ly hiện nay là bao
+nhiêu?"), use verdict INSUFFICIENT_INFORMATION with incomplete_action kind ASK_USER, and do not
+accept conditionally. Never ask again for a fact the user already supplied.
+For ACCEPTABLE_WITH_CONDITIONS, state every condition in plain Vietnamese in a non-blocking issue's
+correction, so the user can read it.
+handoff is read by the shop owner: two to four plain Vietnamese sentences with the conclusion, the
+largest risk and what to check first. Use no field names, agent names or English terms.
+Cost lines and the part "Phép tính của hệ thống" are computed by the application: do not add them up
+again. Judge the assumptions behind them instead: quantities, unit prices, whether that many extra
+customers is realistic, staff and capacity in the time slot. The review target is the plan as a whole.
+Use REVISION_REQUIRED only for a fault that the plan can fix now; use a non-blocking issue with a
+condition for a risk the owner can manage. A forecast nobody can know yet (ad prices, conversion,
+customer response) is a condition to measure, not missing_information. Each risk needs a cause specific to this shop and a
+mitigation the owner can do.
