@@ -2,6 +2,7 @@
 # Serves ./static (bundled Be Vietnam Pro, OFL) at app/static/; no CDN at runtime.
 enableStaticServing = true
 
+# Colours mirror ui/theme.py (streamlit_theme()); tests/test_design_tokens.py fails if they drift.
 [theme]
 base = "light"
 primaryColor = "#A85E2B"
