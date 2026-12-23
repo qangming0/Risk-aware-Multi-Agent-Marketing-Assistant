@@ -90,7 +90,7 @@ def test_unfinished_json_is_retried_once_in_best_effort_mode(monkeypatch, tmp_pa
     state, _ = turn(monkeypatch, tmp_path, wire)
     rows = [r for r in state.telemetry['provider_records'] if r['schema'] == 'ResearchReport']
     assert [(r['outcome'], r['schema_mode'], r['phase']) for r in rows] == [
-        ('provider_error', 'strict', 'initial'), ('valid', 'best-effort', 'repair')]
+        ('provider_error', 'best-effort', 'initial'), ('valid', 'best-effort', 'repair')]
     assert state.outcome == 'COMPLETE' and wire.names[-1] == 'CreativeDecisionV1'
 
 

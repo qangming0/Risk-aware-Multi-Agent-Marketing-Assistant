@@ -709,6 +709,11 @@ class LiveProvider:
         return (self.product_rules and self.name == 'groq' and exc.category == 'schema'
                 and (exc.schema_details or {}).get('schema_failure_kind') == 'constrained_generation_failure')
 
+    def _may_resend(self, exc):
+        """App turns only: no usable answer arrived, for a reason that one more request can fix."""
+        return self._failed_generation(exc) or (self.product_rules and not isinstance(exc, ProviderStopped)
+                                                and exc.category in ('server', 'network', 'response'))
+
     def structured_bound(self, instructions, payload, schema, *, state, group):
         """Bind a snapshot outside the model payload; restore it even on quota failure."""
         previous = self._decision_binding
@@ -721,7 +726,7 @@ class LiveProvider:
     def structured(self, instructions, payload, schema):
         from .decisions import ROLE_SCHEMAS, INTERFACE_VERSION, ADAPTER_VERSION, specialist_role, adapt_decision
         from .supervisor import CoordinatorDecisionV2, adapt_supervisor, REPAIR as SUPERVISOR_REPAIR
-        from .product_output import FactBindingError, explain
+        from .product_output import OutputRuleError, explain
         role = specialist_role(schema, payload) if self.interface_version in (INTERFACE_VERSION, 'supervisor-v2') else None
         canonical_schema = schema
         legacy_role = specialist_role(schema, payload) if not role and self._decision_binding else None
@@ -739,6 +744,12 @@ class LiveProvider:
         if adapted is None and self.name == 'groq' and self.schema_enforcement:
             adapted = groq_coordinator_schema(schema,payload)
         wire_schema = adapted if adapted is not None else strict_schema(schema)
+        if product_role == 'strategy' and role:
+            # The model states quantities and unit prices; product_output computes every amount.
+            from .plan_numbers import hint, with_calculation
+            wire_schema = with_calculation(wire_schema)
+            instructions += '\n' + hint(payload)
+        owners = None
         if role == 'risk_cost' and self._decision_binding and self._decision_binding[0] is not None:
             from .decisions import revision_owners
             owners = sorted(b.value for b in revision_owners(self._decision_binding[0]))
@@ -769,23 +780,34 @@ class LiveProvider:
         wire_payload = self.compact_payload(payload) if role and self.compact_payload else payload
         messages = [{'role':'system','content':instructions + schema_instruction},
                     {'role':'user','content':json.dumps(clean(wire_payload),ensure_ascii=False)}]
-        for attempt in range(2):
-            # Transport/auth failures and refusals are not repaired or retried here.
+        # One semantic repair as before. App turns may also resend once when no finished answer arrived,
+        # so one call uses at most three requests.
+        attempt, sent, resent = 0, 0, False
+        prepared = {**payload, 'proposal_owners': owners} if owners is not None else payload
+        resend_note = ('The previous attempt did not produce a finished JSON object. Return one complete valid JSON object '
+                       'that matches the schema. Keep every text field short and do not repeat the input. '
+                       'Do not invent missing information.')
+        def relax():
+            # Constrained decoding may fail; the local validators check the complete contract in either mode.
+            if response_format['type'] != 'json_schema':
+                return response_format
+            return {**response_format, 'json_schema': {**response_format['json_schema'], 'strict': False}}
+        while True:
+            # Authentication, quota, rate-limit failures and refusals are not repaired or retried here.
             request = {'model':self.model,'response_format':response_format,'messages':messages}
             if self.max_completion_tokens is not None:
                 request['max_tokens' if self.name == 'gemini' else 'max_completion_tokens'] = self.max_completion_tokens
             try:
-                data, record = self._completion(request, attempt, schema.__name__)
+                data, record = self._completion(request, sent, schema.__name__)
+                sent += 1
             except ProviderError as exc:
-                if attempt or isinstance(exc, ProviderStopped) or not self._failed_generation(exc):
+                sent += 1
+                if resent or not self._may_resend(exc):
                     raise
-                # The second and last attempt uses best-effort mode: constrained decoding just failed for this
-                # request, and the local validators below check the complete contract in either mode.
-                response_format = {**response_format, 'json_schema': {**response_format['json_schema'], 'strict': False}}
-                messages.append({'role': 'user', 'content':
-                    'The previous attempt did not produce a finished JSON object. Return one complete valid JSON object '
-                    'that matches the schema. Keep every text field short and do not repeat the input. '
-                    'Do not invent missing information.'})
+                resent = True
+                if self._failed_generation(exc):
+                    response_format = relax()
+                    messages.append({'role': 'user', 'content': resend_note})
                 continue
             if self.name == 'gemini':
                 record['schema_mode'] = 'json-object-local-validation'
@@ -819,7 +841,7 @@ class LiveProvider:
                     failure_category = 'empty_response'
                     raise ValueError('Missing model content')
                 if self.product_rules:
-                    content = self._prepared_content(schema.__name__, content, payload, record, attempt)
+                    content = self._prepared_content(schema.__name__, content, prepared, record, attempt)
                 result = schema.model_validate_json(content, context={'llm':True})
                 if schema is CoordinatorDecisionV2:
                     record['raw_coordinator_decision'] = clean(json.loads(content))
@@ -864,7 +886,9 @@ class LiveProvider:
                 return result
             except (ValidationError, ValueError, KeyError, IndexError, TypeError) as exc:
                 record['outcome'] = 'invalid_output'
-                if isinstance(exc, FactBindingError):
+                unfinished = failure_category in ('completion_truncated', 'completion_incomplete', 'empty_response') or (
+                    isinstance(exc, ValidationError) and exc.errors(include_url=False, include_input=False)[0]['type'] == 'json_invalid')
+                if isinstance(exc, OutputRuleError):
                     record['validation'] = exc.validation()
                 elif schema is Analysis and type(exc) is ValueError and str(exc) == 'Budget review dependency cycle':
                     record['validation'] = {'outcome':'invalid', 'category':failure_category, 'errors':[
@@ -894,6 +918,13 @@ class LiveProvider:
                         'outcome':'invalid','category':failure_category,'errors':[]}
                 if self.product_rules:
                     explain(exc, record['validation'])
+                if self.product_rules and self.name == 'groq':
+                    response_format = relax()
+                    if unfinished and not resent:
+                        # Nothing to repair in a cut-off answer: ask again and keep the semantic repair.
+                        resent = True
+                        messages.append({'role': 'user', 'content': resend_note})
+                        continue
                 if attempt:
                     raise ProviderError('Invalid structured output after one repair', category='structured_output') from None
                 contract_feedback = ' '.join(dict.fromkeys(
@@ -921,24 +952,22 @@ class LiveProvider:
                     + 'Do not invent missing information. This is the only repair attempt.'
                     ' Preserve supported decisions where possible; correct contract violations and return the complete object.'
                     + (' ' + contract_feedback if contract_feedback else '')})
+                attempt = 1
     @staticmethod
     def _prepared_content(schema_name, content, payload, record, attempt):
         """Product rules only: see product_output. The original output stays in the call record."""
-        from .product_output import FactBindingError, prepare_output
+        from .product_output import prepare_output
         try:
             output = json.loads(content)
         except ValueError:
             return content
         original = json.loads(content)
-        try:
-            changes = prepare_output(schema_name, output, payload, last_attempt=bool(attempt))
-        except FactBindingError:
-            record['model_output'] = clean(original)
-            raise
-        if not changes:
+        # Kept for every answer, also a rejected one, so a real run can be replayed offline.
+        record['model_output'] = clean(original)
+        changes = prepare_output(schema_name, output, payload, last_attempt=bool(attempt))
+        if output == original:
             return content
         record['output_changes'] = clean(changes)
-        record['model_output'] = clean(original)
         return json.dumps(output, ensure_ascii=False)
 
     def search(self, query):

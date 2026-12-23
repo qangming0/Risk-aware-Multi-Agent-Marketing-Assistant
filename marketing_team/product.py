@@ -28,6 +28,10 @@ CORE_FACTS = [
      'Hiện nay mỗi buổi chiều quán có khoảng bao nhiêu khách?'),
 ]
 UNSTATED_CONDITIONS = 'Điều kiện để chấp nhận phương án chưa được nêu rõ'
+# Nobody can know these before the trial, so the owner is not asked; they are listed as things to measure.
+FORECAST = re.compile(r'\b(?:cpc|cpm|cpa|ctr)\b|chuyen doi|phan hoi|ty le (?:click|tuong tac|quay lai)|toi uu|'
+                      r'hieu qua (?:thuc te|cua)|du bao|doi thu|canh tranh|xu huong|'
+                      r'(?:gia|chi phi)(?: \w+){0,4} (?:quang cao|kenh|kol)\b', re.IGNORECASE)
 _GAP_PREFIX = re.compile(r'^(?:rủi ro chưa xác định:\s*)?(?:hiện\s+)?(?:chưa|không)\s+(?:rõ|biết|có|xác định(?: được)?)\s+'
                          r'(?:thông tin|dữ liệu|số liệu)?\s*(?:về\s+)?|^thiếu\s+(?:thông tin|dữ liệu|số liệu)?\s*(?:về\s+)?', re.IGNORECASE)
 CORE_LABELS = {'unit_cost': 'giá vốn mỗi ly', 'price': 'giá bán mỗi ly', 'customers': 'số khách buổi chiều hiện nay'}
@@ -89,6 +93,10 @@ def collect_gaps(engine, state, review_result):
     return list(dict.fromkeys(g.strip() for g in material if g and g.strip()))
 
 
+def is_forecast(gap):
+    return bool(FORECAST.search(fold(gap))) and not re.search(r'gia von|gia ban', fold(gap))
+
+
 def questions_for(core_keys, gaps):
     questions = [q for key, _, q in CORE_FACTS if key in core_keys]
     if questions:
@@ -107,6 +115,11 @@ def questions_for(core_keys, gaps):
         if question not in questions:
             questions.append(question)
     return questions[:MAX_QUESTIONS]
+
+
+def measure_text(state):
+    items = state.product.get('measure') or []
+    return 'Cần đo trong lúc chạy thử, vì chưa ai biết trước:\n' + '\n'.join('- ' + i for i in items) if items else ''
 
 
 def reserve_vnd(state):

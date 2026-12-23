@@ -110,6 +110,8 @@ def research_missing(state):
 
 def owner_sources(state):
     """Only the sources that a finding, plan, review or draft actually cites."""
+    if research_missing(state):
+        return {}  # Raw search results that nobody assessed do not support the plan.
     used = {ref for result in state.results.values() for ref in result.evidence_refs}
     return {ref: row for ref, row in state.evidence.items() if ref in used}
 
@@ -144,7 +146,7 @@ def _money(amount):
 
 
 def owner_answer(state, direct=''):
-    from .product import conditions_text, reserve_vnd
+    from .product import conditions_text, measure_text, reserve_vnd
     parts = []
     status = owner_status(state)
     if state.outcome == 'PARTIAL':
@@ -183,8 +185,12 @@ def owner_answer(state, direct=''):
         parts.append('\n'.join(lines))
     if conditions_text(state):
         parts.append(conditions_text(state))
+    if measure_text(state):
+        parts.append(measure_text(state))
     if state.product.get('unconfirmed'):
         parts.append('Đang dùng giả định; các điểm sau chưa được xác nhận: ' + '; '.join(state.product['unconfirmed']))
+    if state.evidence and research_missing(state):
+        parts.append(f'AI đã tìm được {len(state.evidence)} nguồn nhưng chưa tổng hợp được, nên kế hoạch không dựa vào các nguồn này.')
     sources = owner_sources(state)
     if sources:
         parts.append('Nguồn:\n' + '\n'.join(f'- [{ref}] {row["title"]}: {row["url"]}' for ref, row in sources.items()))

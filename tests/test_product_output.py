@@ -163,12 +163,11 @@ def test_revision_sent_to_the_reviewer_itself_goes_to_strategy(monkeypatch, tmp_
 
 def test_every_failed_rule_has_an_instruction(monkeypatch, tmp_path):
     def strategy(o):
-        costs = o['plan']['options'][0]['costs']
-        costs[1]['item'] = costs[0]['item']
+        o['risks'] = [dict(level='LOW', issue='-', mitigation='')]
     wire = GroqLikeWire(StrategyDecisionV1=strategy)
     state = run(monkeypatch, tmp_path, wire)
     bad = [r for r in state.telemetry['provider_records'] if r['schema'] == 'StrategyDecisionV1'][0]
-    assert 'distinct names' in bad['validation']['errors'][0]['repair_instruction']
+    assert 'meaningful issue' in bad['validation']['errors'][0]['repair_instruction']
 
 
 def test_failure_message_does_not_ask_for_what_the_user_gave(monkeypatch, tmp_path):

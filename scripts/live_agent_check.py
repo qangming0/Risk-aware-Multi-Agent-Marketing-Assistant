@@ -4,6 +4,8 @@
   agents  One agent request at a time is real; every other agent answers from the fixed fixtures below.
           A failure does not stop the next check, so one run shows all remaining failures.
   full    One real turn with all five agents, plus one follow-up turn if the app asks a question.
+          --runs N repeats it in separate folders and reports how many runs finished all five agents.
+  replay  Real answers recorded in earlier result folders (--from) go through the current code. 0 đ, no network.
 
 Each request goes through the same Engine, prompts, schemas and validators as the app (app_live_setup).
 Real requests need --confirm-paid. Results are written to a new folder; key values are never written.
@@ -25,6 +27,8 @@ if str(ROOT) not in sys.path:
 
 from marketing_team import live_config, pricing, providers  # noqa: E402
 from marketing_team.engine import Engine  # noqa: E402
+from marketing_team.models import Box  # noqa: E402
+from marketing_team.owner_answer import research_missing  # noqa: E402
 from marketing_team.providers import ProviderError, TransportResponse  # noqa: E402
 
 MODEL = 'openai/gpt-oss-120b'
@@ -36,7 +40,11 @@ TARGETS = ['CoordinatorDecisionV2', 'ResearchPlan', 'ResearchReport', 'StrategyD
 # Per run: text requests, total tokens, searches and VND at list price.
 CAPS = {'dry': dict(requests=0, tokens=0, searches=0, vnd=0),
         'agents': dict(requests=12, tokens=130000, searches=3, vnd=2500),
-        'full': dict(requests=24, tokens=260000, searches=6, vnd=5000)}
+        'full': dict(requests=20, tokens=220000, searches=6, vnd=3500),
+        'replay': dict(requests=0, tokens=0, searches=0, vnd=0)}
+TOTAL_VND = 9000  # All runs of one `full` command together.
+RUN_VND = 2000  # A run starts only with this much left, so the total cap never cuts a normal run short.
+FIVE = ['Coordinator', 'Research', 'Strategy', 'Risk & Cost', 'Creative']
 HARD_STOPS = ('authentication', 'quota', 'rate_limit', 'unsupported_model', 'cloudflare_1010', 'test_cap')
 
 MESSAGE = """Quán cà phê của tôi ở Thủ Đức, TP.HCM, gần khu đại học, bán chủ lực cà phê muối.
@@ -123,21 +131,24 @@ def fixture_report(payload):
                 handoff='Có thể dùng ưu đãi giờ chiều và nội dung về chỗ học; hiệu quả cần thử tại quán.')
 
 
-COSTS = [('Ưu đãi giờ chiều - mục đích: mời sinh viên thử cà phê muối - cách ước tính: 200 ly x giảm 10.000 đồng', 2000000),
-         ('Quảng cáo Facebook quanh quán - mục đích: tiếp cận sinh viên trong 3 km - cách ước tính: 14 ngày x 100.000 đồng', 1400000),
-         ('In bảng ưu đãi và tờ rơi - mục đích: nhắc khách đi ngang quán - cách ước tính: 300 tờ x 2.000 đồng', 600000)]
+COSTS = [('Ưu đãi giờ chiều - mục đích: mời sinh viên thử cà phê muối', 200, 'ly', 10000, 1),
+         ('Quảng cáo Facebook quanh quán - mục đích: tiếp cận sinh viên trong 3 km', 1, 'ngày', 100000, 14),
+         ('In bảng ưu đãi và tờ rơi - mục đích: nhắc khách đi ngang quán', 300, 'tờ', 2000, 1)]
+
+
+def calculation(quantity, unit, price, days, percent=None):
+    return dict(quantity=quantity, unit=unit, unit_price_vnd=price, discount_percent=percent, days=days)
 
 
 def fixture_strategy(payload):
     ids = list(payload.get('evidence') or {})[:2]
     plan = ('Tuần 1 chạy ưu đãi giảm 10.000 đồng cho ly cà phê muối từ 14h đến 17h, tối đa 15 ly mỗi ngày, nhân viên đăng một bài lúc 11h. '
-            'Tuần 2 giữ cách có nhiều khách hơn. Mỗi ngày ghi số khách buổi chiều và số ly ưu đãi; dừng quảng cáo nếu sau 5 ngày không có thêm khách. '
-            'Mỗi ly bán giá thường lãi gộp 23.000 đồng, nên cần khoảng 174 ly bán thêm để bù 4.000.000 đồng, tức khoảng 13 ly mỗi ngày.')
-    return dict(intent='DELIVER', message='', research_support=None, handoff=plan,
+            'Tuần 2 giữ cách có nhiều khách hơn. Mỗi ngày ghi số khách buổi chiều và số ly ưu đãi.')
+    return dict(target_customers_per_day=60, intent='DELIVER', message='', research_support=None, handoff=plan,
                 plan=dict(objective='Tăng khách buổi chiều trong 2 tuần', constraints=['Tổng chi không vượt 5 triệu đồng'], unknowns=[],
                           options=[dict(id='O1', approach='Ưu đãi ngắn giờ chiều cho sinh viên, kết hợp bài đăng hằng ngày và quảng cáo nhỏ quanh quán',
                                         tradeoffs=['Giảm lãi trên các ly ưu đãi'], requirements=['Nhân viên ghi số khách mỗi ngày'],
-                                        costs=[dict(item=i, amount_vnd=a, basis='ESTIMATE', necessity='RECOMMENDED') for i, a in COSTS],
+                                        costs=[dict(item=row[0], necessity='RECOMMENDED', calculation=calculation(*row[1:])) for row in COSTS],
                                         evidence_refs=ids, feasibility='FEASIBLE', limitations=['Hiệu quả chưa được kiểm chứng tại quán'])]),
                 decision=dict(selected_option_id='O1', rationale='Dễ làm với một nhân viên và nằm trong ngân sách', affected_decision='Cách tăng khách buổi chiều'),
                 assessment=dict(sufficiency='SUFFICIENT', confidence='LOW', issues=[], refinement_justified=False, refinement_reason='',
@@ -242,6 +253,75 @@ class Transport:
         return data
 
 
+class Replay:
+    """Replaces providers.post: recorded real answers in order, then fixtures. Never sends anything."""
+
+    def __init__(self, trace):
+        self.answers, self.rows, self.log, self.pacer = {}, {}, [], None
+        self.query = trace['query']
+        records = (trace.get('telemetry') or {}).get('provider_records', [])
+        for record in records:
+            if record.get('response_model') in (None, 'fixture') or record['schema'] not in FIXTURES:
+                continue
+            raw = record.get('model_output') or record.get('raw_decision') or record.get('raw_coordinator_decision')
+            if raw is None and record['outcome'] == 'valid' and record['schema'] == 'ResearchPlan':
+                raw = (trace.get('research_plans') or [None])[-1]
+            if raw is None and record['outcome'] == 'valid' and record['schema'] == 'ResearchReport':
+                raw = next((r['research'] for r in (trace.get('results') or {}).values() if r.get('research')), None)
+            if raw is None:
+                self.log.append({'schema': record['schema'], 'before': record['outcome'], 'now': 'không lưu câu trả lời gốc', 'why': ''})
+            else:
+                self.answers.setdefault(record['schema'], []).append((record['outcome'], raw))
+        for row in (trace.get('research_evidence') or {}).values():
+            self.rows.setdefault(row.get('query') or '', []).append(
+                {'title': row['title'], 'url': row['url'], 'content': row['excerpt']})
+        self.sent, self.searches = [], 0
+
+    def __call__(self, url, key, payload):
+        if 'tavily' in url:
+            self.searches += 1
+            rows = self.rows.get(payload['query'])
+            return {'results': rows} if rows else fixture_search(self.searches)
+        name = payload['response_format']['json_schema']['name']
+        if self.pacer is not None and self.pacer.history:
+            self.pacer.history.pop()  # Nothing is sent, so nothing counts against the key's limit.
+        queue = self.answers.get(name) or []
+        before, output = queue.pop(0) if queue else (None, FIXTURES[name](json.loads(payload['messages'][1]['content'])))
+        self.sent.append((name, before))
+        return TransportResponse({'model': 'replay' if before else 'fixture', 'choices': [
+            {'finish_reason': 'stop', 'message': {'content': json.dumps(output, ensure_ascii=False)}}]}, None)
+
+
+def check_replay(folders, folder):
+    """Each recorded turn runs through the Engine; every real answer reports its verdict then and now."""
+    replays = []
+    for source in folders:
+        for path in sorted(Path(source).expanduser().rglob('trace-*.json')):
+            trace = json.loads(path.read_text(encoding='utf-8'))
+            if trace.get('history'):
+                continue  # A follow-up turn needs its first turn.
+            transport = providers.post = Replay(trace)
+            if not transport.answers:
+                continue
+            for number in range(1, 7):
+                state = run_turn(transport, folder, query=transport.query)
+                rows = [r for r in state.telemetry['provider_records'] if r['schema'] in FIXTURES]
+                for (name, before), row in zip(transport.sent, rows):
+                    if before:
+                        errors = (row.get('validation') or {}).get('errors') or []
+                        transport.log.append({'schema': name, 'before': before, 'now': row['outcome'],
+                                              'why': '; '.join(e.get('repair_instruction') or str(e.get('path')) for e in errors),
+                                              'changes': row.get('output_changes') or []})
+                transport.sent = []
+                (folder / f'trace-replay-{len(replays) + 1}-{number}.json').write_text(state.model_dump_json(indent=1), encoding='utf-8')
+                if not any(transport.answers.values()):
+                    break  # Every recorded answer has been used.
+            replays.append({'source': path.parent.name + '/' + path.name, 'outcome': state.outcome, 'agent_failed': failed_agents(state),
+                            'answers': transport.log})
+            print(f"{replays[-1]['source']}: {len(transport.log)} câu trả lời thật · {state.outcome}")
+    return replays
+
+
 def load_env(path):
     """KEY=VALUE lines, never executed; a variable that is already set wins (same as run_live.sh)."""
     for line in Path(path).expanduser().read_text(encoding='utf-8').splitlines():
@@ -298,6 +378,15 @@ def failed_agents(state):
     return [e.agent for e in state.events if e.kind in ('AGENT_FAILED', 'ANALYSIS_FAILED')]
 
 
+def finished_agents(state):
+    """Agents whose own work reached the answer; a plan without research findings does not count as Research."""
+    risk = state.results.get(Box.RISK) or state.results.get(Box.COST)
+    strategy, creative = state.results.get(Box.STRATEGY), state.results.get(Box.CONTENT)
+    done = [bool(state.coordinator_decision), Box.RESEARCH in state.results and not research_missing(state),
+            bool(strategy and strategy.costs), bool(risk and risk.review), bool(creative and creative.text)]
+    return [name for name, ok in zip(FIVE, done) if ok]
+
+
 def check_agents(transport, folder, real):
     checks = []
     owner = {'CoordinatorDecisionV2': 'coordinator', 'ResearchPlan': 'research', 'ResearchReport': 'research',
@@ -322,7 +411,7 @@ def check_agents(transport, folder, real):
     return checks
 
 
-def check_full(transport, folder, real):
+def check_full(transport, folder, real, run=1):
     transport.real = ({*TARGETS, 'AgentResult', 'search'}) if real else set()
     turns, state = [], None
     for query in (MESSAGE, FOLLOW_UP):
@@ -331,14 +420,26 @@ def check_full(transport, folder, real):
         number = len(turns) + 1
         (folder / f'trace-turn-{number}.json').write_text(state.model_dump_json(indent=1), encoding='utf-8')
         rows = request_rows(state)
-        turns.append({'query': query, 'outcome': state.outcome, 'answer': state.response, 'seconds': round(time.monotonic() - started, 1),
+        turns.append({'run': run, 'query': query, 'outcome': state.outcome, 'answer': state.response, 'seconds': round(time.monotonic() - started, 1),
                       'requests': rows, 'agent_failed': failed_agents(state),
-                      'finished': sorted({r['agent'] for r in rows if r['outcome'] == 'valid'}),
+                      'finished': finished_agents(state), 'vnd': sum(r['cost_vnd'] or 0 for r in rows),
+                      'verdict': next((r.assessment for r in state.results.values() if r.review), ''),
                       'outputs': {n: accepted_output(state, n) for n in TARGETS}, 'evidence': state.evidence})
         print(f'Lượt {number}: {state.outcome} · {len(rows)} request')
         if state.outcome != 'WAITING' or transport.stop:
             break
     return turns
+
+
+def run_summary(turns):
+    """One row per full run, judged by its last turn."""
+    rows = []
+    for number in sorted({t['run'] for t in turns}):
+        own = [t for t in turns if t['run'] == number]
+        rows.append({'run': number, 'five': own[-1]['finished'] == FIVE, 'finished': own[-1]['finished'], 'outcome': own[-1]['outcome'],
+                     'verdict': own[-1]['verdict'], 'turns': len(own), 'requests': sum(len(t['requests']) for t in own),
+                     'seconds': round(sum(t['seconds'] for t in own), 1), 'text_vnd': round(sum(t['vnd'] for t in own))})
+    return rows
 
 
 def cell(value):
@@ -365,6 +466,15 @@ def report(result):
              f"khoảng {round(result['vnd'])} đ theo giá niêm yết. Request lỗi được tính ở mức cao nhất vì không biết có bị trừ tiền không.", '']
     if result['stop']:
         lines += ['Dừng sớm: ' + str(result['stop']), '']
+    if result.get('runs'):
+        lines += [f"Đủ 5 agent: {sum(r['five'] for r in result['runs'])}/{result['runs_asked']} lượt chạy", '',
+                  '| Lượt chạy | Đủ 5 agent | Kết quả | Kết luận rủi ro | Request | Giây | Tiền chữ (đ) | Agent xong |', '|---|---|---|---|---|---|---|---|']
+        lines += [f"| {r['run']} | {'CÓ' if r['five'] else 'KHÔNG'} | {r['outcome']} | {r['verdict'] or '-'} | {r['requests']} | {r['seconds']} | "
+                  f"{r['text_vnd']} | {', '.join(r['finished']) or '-'} |" for r in result['runs']] + ['']
+    for replay in result.get('replays', []):
+        lines += [f"## {replay['source']}: {replay['outcome']}", '', '| Bước | Lúc chạy thật | Bây giờ | Lý do |', '|---|---|---|---|']
+        lines += [f"| {a['schema']} | {a['before']} | {a['now']} | {a['why'] or '-'} |" for a in replay['answers']] + ['']
+        lines += [f"- {a['schema']} đã chỉnh: " + '; '.join(a['changes']) for a in replay['answers'] if a.get('changes')] + ['']
     for check in result.get('checks', []):
         lines += [f"## {AGENT_OF[check['target']]} · {check['target']}: {'ĐẠT' if check['ok'] else 'KHÔNG ĐẠT'}", '']
         if check['reason']:
@@ -375,7 +485,7 @@ def report(result):
         lines += [f"JSON dở dang ({r['phase']}): " + json.dumps(r['generation_failure']) for r in check['requests'] if r['generation_failure']]
         lines += ['', *as_json(check['output']), ''] if check['output'] else ['']
     for number, turn in enumerate(result.get('turns', []), 1):
-        lines += [f"## Lượt {number}: {turn['outcome']} · {turn['seconds']} giây", '',
+        lines += [f"## Lần chạy {turn['run']} · Lượt {number}: {turn['outcome']} · {turn['seconds']} giây", '',
                   'Agent có kết quả được nhận: ' + (', '.join(turn['finished']) or 'không có'), '',
                   *table(turn['requests']), '', '### Câu trả lời người dùng thấy', '', turn['answer'], '']
         for name, output in turn['outputs'].items():
@@ -396,9 +506,13 @@ def main(argv=None, real_post=None):
     parser.add_argument('mode', choices=list(CAPS))
     parser.add_argument('--output', required=True, help='new folder for the results')
     parser.add_argument('--env-file')
+    parser.add_argument('--runs', type=int, choices=range(1, 6), default=1, help='number of full runs')
+    parser.add_argument('--from', dest='sources', nargs='+', default=[], help='earlier result folders for replay')
     parser.add_argument('--confirm-paid', action='store_true', help='required for modes that call the real APIs')
     args = parser.parse_args(argv)
-    real = args.mode != 'dry'
+    real = args.mode not in ('dry', 'replay')
+    if (args.mode == 'replay') != bool(args.sources) or args.runs > 1 and args.mode != 'full':
+        parser.error('--from chỉ dùng với replay, --runs chỉ dùng với full')
     folder = Path(args.output).resolve()
     if folder.exists():
         parser.error('Thư mục kết quả đã tồn tại')
@@ -418,26 +532,47 @@ def main(argv=None, real_post=None):
     folder.mkdir(parents=True)
     original = providers.post
     transport = Transport(CAPS[args.mode], real_post or original)
-    result = {'mode': args.mode, 'caps': CAPS[args.mode]}
+    result = {'mode': args.mode, 'caps': CAPS[args.mode], 'runs_asked': args.runs}
+    spent = [transport]
     providers.post = transport
     try:
-        if args.mode != 'full':
+        if args.mode == 'replay':
+            result['replays'] = check_replay(args.sources, folder)
+        if args.mode in ('dry', 'agents'):
             result['checks'] = check_agents(transport, folder, real)
-        if args.mode != 'agents':
-            result['turns'] = check_full(transport, folder, real)
+        if args.mode in ('dry', 'full'):
+            result['turns'] = []
+            for number in range(1, args.runs + 1):
+                if number > 1:
+                    # A failed run does not cancel the next one, unless the key itself has a problem.
+                    left = TOTAL_VND - sum(t.vnd for t in spent)
+                    if transport.stop in HARD_STOPS or left < RUN_VND:
+                        print(f'Không chạy lượt {number}: ' + (transport.stop if transport.stop in HARD_STOPS else 'sắp hết trần chi phí'))
+                        break
+                    transport = providers.post = Transport({**CAPS['full'], 'vnd': min(CAPS['full']['vnd'], left)}, real_post or original)
+                    spent.append(transport)
+                target = folder / f'run-{number}' if args.runs > 1 else folder
+                target.mkdir(exist_ok=True)
+                result['turns'] += check_full(transport, target, real, number)
+            result['runs'] = run_summary(result['turns'])
     finally:
         providers.post = original
-        result.update(requests=transport.requests, tokens=transport.tokens, searches=transport.searches,
-                      vnd=round(transport.vnd, 1), stop=transport.stop, search_log=transport.search_log)
+        result.update({k: sum(getattr(t, k) for t in spent) for k in ('requests', 'tokens', 'searches')},
+                      vnd=round(sum(t.vnd for t in spent), 1), stop='; '.join(dict.fromkeys(t.stop for t in spent if t.stop)),
+                      search_log=[row for t in spent for row in t.search_log])
         (folder / 'results.json').write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding='utf-8')
         (folder / 'REPORT_DATA.md').write_text(report(result), encoding='utf-8')
     keys = [v for k, v in os.environ.items() if k.endswith('_API_KEY') and len(v) >= 8] if real else []
     leaked = any(k in p.read_text(encoding='utf-8', errors='ignore') for p in folder.rglob('*') if p.is_file() for k in keys)
     print('Quét key trong kết quả: ' + ('NOT CLEAN' if leaked else 'CLEAN'))
-    print(f"Tổng: {transport.requests} request, {transport.tokens} token, {transport.searches} lượt tìm, khoảng {round(transport.vnd)} đ")
+    print(f"Tổng: {result['requests']} request, {result['tokens']} token, {result['searches']} lượt tìm, khoảng {round(result['vnd'])} đ")
+    if result.get('runs'):
+        print(f"Đủ 5 agent: {sum(r['five'] for r in result['runs'])}/{args.runs} lượt chạy")
     print('Kết quả: ' + str(folder / 'REPORT_DATA.md'))
-    good = (all(c['ok'] for c in result.get('checks', [])) and all(s['ok'] for s in transport.search_log)
-            and all(not t['agent_failed'] for t in result.get('turns', [])) and not transport.stop and not leaked)
+    good = (all(c['ok'] for c in result.get('checks', [])) and all(s['ok'] for s in result['search_log'])
+            and all(not t['agent_failed'] for t in result.get('turns', [])) and not result['stop'] and not leaked
+            and all(r['five'] for r in result.get('runs', [])) and len(result.get('runs', [0] * args.runs)) == args.runs
+            and (args.mode != 'replay' or bool(result['replays']) and all(not r['agent_failed'] for r in result['replays'])))
     return 0 if good else 1
 
 

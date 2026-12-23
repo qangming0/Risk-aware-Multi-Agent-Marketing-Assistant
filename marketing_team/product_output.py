@@ -11,6 +11,7 @@ With product rules off nothing here is called, so recorded experiments stay repr
 from decimal import Decimal
 import re
 
+from . import plan_numbers
 from .grounding import monetary_value, normalized
 from .product import fold
 
@@ -20,20 +21,27 @@ _SCALE = {'trieu': 1000000, 'tr': 1000000, 'million': 1000000, 'nghin': 1000, 'n
 _STOPWORDS = frozenset('va cua o tai la co cho mot cac nhung the and of a at in on is per'.split())
 
 
-class FactBindingError(ValueError):
-    """Facts at these positions do not match the user's message."""
-    def __init__(self, indexes):
-        super().__init__('Supervisor fact differs from the user message')
-        self.indexes = list(indexes)
+class OutputRuleError(ValueError):
+    """A product rule broken in a way the model can repair: rows of (path, constraint, instruction)."""
+    def __init__(self, rows):
+        super().__init__('Product rule broken')
+        self.rows = list(rows)
 
     def validation(self):
         return {'outcome': 'invalid', 'category': 'semantic_validation', 'errors': [
-            {'code': 'value_error', 'path': ['facts', index, 'value'], 'category': 'semantic_validation',
-             'constraint': 'user_fact_binding', 'repair_instruction':
+            {'code': 'value_error', 'path': path, 'category': 'semantic_validation', 'constraint': constraint,
+             'repair_instruction': instruction} for path, constraint, instruction in self.rows]}
+
+
+class FactBindingError(OutputRuleError):
+    """Facts at these positions do not match the user's message."""
+    def __init__(self, indexes):
+        super().__init__([
+            (['facts', index, 'value'], 'user_fact_binding',
                  f'facts[{index}].value does not match what the user wrote for that item. Copy the value '
                  "character by character from the user's message: same digits, separators, unit and language. "
-                 'Do not translate, convert or reformat it. If the user did not state it, remove the fact.'}
-            for index in self.indexes]}
+                 'Do not translate, convert or reformat it. If the user did not state it, remove the fact.')
+            for index in indexes])
 
 
 def numbers(text):
@@ -212,20 +220,65 @@ def _estimate_unproven_costs(costs, supplied):
     return changed
 
 
+def _unique_ids(rows):
+    """Second and later rows with the same id get a new one."""
+    seen, changed = set(), 0
+    for row in rows:
+        base, number = row['id'], 2
+        while row['id'] in seen:
+            row['id'], number, changed = f'{base}-{number}', number + 1, changed + 1
+        seen.add(row['id'])
+    return changed
+
+
 def _research_report(output, payload):
     changes = []
-    if output['next_queries'] and not output['additional_research_justified']:
-        output['next_queries'] = []
+    evidence = [e['id'] for e in payload.get('evidence') or []]
+    plan_needs = (payload.get('plan') or {}).get('needs') or []
+    need_ids = {n['id'] for n in plan_needs}
+    # One assessment per selected source. A source the agent skipped counts as weak, never as support.
+    assessed = {}
+    for row in output['evidence_assessments']:
+        if row['evidence_id'] in evidence:
+            assessed.setdefault(row['evidence_id'], row)
+    skipped = [ref for ref in evidence if ref not in assessed]
+    rows = [assessed.get(ref) or {'evidence_id': ref, 'relevance': 'WEAK', 'reason': 'Chưa được đánh giá trong báo cáo này',
+                                  'limitations': []} for ref in evidence]
+    if rows != output['evidence_assessments']:
+        output['evidence_assessments'] = rows
+        changes.append('One assessment kept per source' + ('; not assessed, set to WEAK: ' + ', '.join(skipped) if skipped else ''))
+    usable = {r['evidence_id'] for r in rows if r['relevance'] != 'IRRELEVANT'}
+    findings = []
+    for finding in output['findings']:
+        refs = [r for r in dict.fromkeys(finding['evidence_refs']) if r in usable]
+        if refs != finding['evidence_refs']:
+            finding['evidence_refs'] = refs
+            changes.append('Citation of an unavailable or irrelevant source removed')
+        if finding['kind'] == 'EXTERNAL' and not refs:
+            finding['kind'] = 'HYPOTHESIS'
+            changes.append('External finding without a usable source lowered to HYPOTHESIS')
+        finding['need_ids'] = [n for n in finding['need_ids'] if n in need_ids]
+        if finding['need_ids']:
+            findings.append(finding)
+        else:
+            output['unsupported_claims'].append(finding['claim'])
+            changes.append('Finding for no planned need moved to unsupported_claims')
+    output['findings'] = findings
+    queries = [q for q in output['next_queries'] if q['need_id'] in need_ids]
+    if queries != output['next_queries'] or queries and not output['additional_research_justified']:
+        output['next_queries'] = queries if output['additional_research_justified'] else []
         changes.append('Unjustified next_queries dropped')
+    if output['completion'] == 'BLOCKED' and output['downstream_may_proceed']:
+        output['downstream_may_proceed'] = False
+        changes.append('Blocked research does not authorize the plan')
     if output['completion'] == 'COMPLETE':
-        needs = (payload.get('plan') or {}).get('needs') or []
         relevant = {a['evidence_id'] for a in output['evidence_assessments'] if a['relevance'] == 'RELEVANT'}
         external = [f for f in output['findings'] if f['kind'] == 'EXTERNAL']
         covered = {n for f in output['findings'] for n in f['need_ids']}
         grounded = {n for f in external for n in f['need_ids']}
         if (output['unknowns'] or output['unsupported_claims'] or not output['findings']
-                or not {n['id'] for n in needs} <= covered
-                or not {n['id'] for n in needs if n['external_required']} <= grounded
+                or not need_ids <= covered
+                or not {n['id'] for n in plan_needs if n['external_required']} <= grounded
                 or any(not relevant & set(f['evidence_refs']) for f in external)):
             output['completion'] = 'PARTIAL'
             changes.append('completion COMPLETE lowered to PARTIAL: gaps remain')
@@ -235,10 +288,77 @@ def _research_report(output, payload):
     return changes
 
 
-def _strategy(output, payload):
-    changes = []
-    facts = _user_facts(payload)
+def _plan_numbers(output, payload, last_attempt):
+    """Python computes amounts and figures; contradictions use the single repair, then stay visible."""
+    shop, cap, changes = plan_numbers.shop_numbers(payload), payload.get('budget_vnd'), []
+    target = output.pop('target_customers_per_day', None)
+    target = target if isinstance(target, int) and not isinstance(target, bool) else None
+    selected = next((o for o in output['plan']['options'] if o['id'] == output['decision']['selected_option_id']), None)
     for option in output['plan']['options']:
+        rows, missing = plan_numbers.compute_costs(option, shop)
+        changes += rows
+        if missing and option is selected:
+            if not last_attempt:
+                raise OutputRuleError([(['plan', 'options'], 'plan_calculation',
+                    'Every cost line needs calculation with quantity, unit, unit_price_vnd, discount_percent and days.')])
+            changes.append('Cost lines without a calculation set to unknown: ' + str(len(missing)))
+        over = cap is not None and plan_numbers.total_of(option) > cap
+        if over and option is not selected:
+            option['feasibility'] = 'INFEASIBLE'
+            changes.append('Unselected option over the budget marked INFEASIBLE')
+        elif over and option['feasibility'] == 'FEASIBLE':
+            option['feasibility'] = 'CONDITIONAL'
+    if selected:
+        known = 'cups' in plan_numbers.plan_figures(selected, shop, target)
+        handoff, removed = plan_numbers.without_owned_numbers(output['handoff'], known)
+        approach, more = plan_numbers.without_owned_numbers(selected['approach'], known)
+        selected['approach'], removed = approach or selected['approach'], removed + more
+        found = plan_numbers.problems(selected, shop, target, cap, handoff)
+        if found and not last_attempt:
+            raise OutputRuleError([(['plan'], 'plan_numbers', text) for text in found])
+        if removed:
+            changes.append(f'{removed} sentence(s) with the model\'s own totals, profit or stop rule replaced by Python figures')
+        lines = plan_numbers.figure_lines(selected, shop, target)
+        late = plan_numbers.outside_window(handoff + ' ' + selected['approach'], shop.get('window'))
+        if late:
+            note = (f"Kế hoạch nhắc khung giờ {', '.join(late)}, ngoài khung mục tiêu {shop['window'][0]}h-{shop['window'][1]}h; "
+                    'nên chỉ đăng bài và chạy quảng cáo trước hoặc trong khung mục tiêu.')
+            lines.append(note)
+            output['assessment']['issues'].append(note)
+        output['handoff'] = (handoff or selected['approach']) + ('\n\nPhép tính của hệ thống:\n' + '\n'.join('- ' + x for x in lines) if lines else '')
+    for option in output['plan']['options']:
+        option.pop('_discounts', None)
+    return changes
+
+
+def _strategy(output, payload, last_attempt=False):
+    changes = []
+    options = output['plan']['options']
+    chosen = output['decision']['selected_option_id']
+    if len(options) > 4:
+        output['plan']['options'] = options = sorted(options, key=lambda o: o['id'] != chosen)[:4]
+        changes.append('Options beyond four dropped')
+    evidence = payload.get('evidence') or {}
+    for option in options:
+        refs = [r for r in dict.fromkeys(option['evidence_refs']) if r in evidence]
+        if refs != option['evidence_refs']:
+            option['evidence_refs'] = refs
+            changes.append('Citation of an unavailable source removed')
+    if output['research_support'] and ('research' in (payload.get('prior_results') or {}) or output['intent'] != 'RESEARCH_SUPPORT'):
+        # Research already ran in this turn; its gap stays visible instead of being requested again.
+        output['plan']['unknowns'].append(output['research_support']['required_information'])
+        output['research_support'] = None
+        if output['intent'] == 'RESEARCH_SUPPORT':
+            output['intent'], output['message'] = 'PARTIAL', ''
+        changes.append('Repeated research request kept as an open gap')
+    elif output['research_support']:
+        output['message'] = ''
+    if output['intent'] in ('ASK_USER', 'REASSESS') and not output['message'].strip():
+        output['intent'] = 'PARTIAL'
+        changes.append('Question without text lowered to PARTIAL')
+    changes += _plan_numbers(output, payload, last_attempt)
+    facts = _user_facts(payload)
+    for option in options:
         if _estimate_unproven_costs(option['costs'], lambda cost: any(
                 normalized(cost['item']) == normalized(f['name']) and cost['amount_vnd'] == monetary_value(f['value'])
                 for f in facts)):
@@ -251,33 +371,133 @@ def _strategy(output, payload):
     if assessment['sufficiency'] == 'SUFFICIENT' and (output['plan']['unknowns'] or assessment['issues']):
         assessment['sufficiency'] = 'CONDITIONAL'
         changes.append('SUFFICIENT with open gaps lowered to CONDITIONAL')
+    if assessment['sufficiency'] == 'BLOCKING' and output['intent'] == 'DELIVER':
+        output['intent'] = 'PARTIAL'
+        changes.append('DELIVER with a blocking gap lowered to PARTIAL')
     return changes
 
 
-def _risk(output, payload):
+def _incomplete(output, reason=None):
+    """The review cannot conclude: keep every finding and say so."""
+    if reason:
+        output['missing_information'].append(reason)
+    output['verdict'], output['revision'] = 'INSUFFICIENT_INFORMATION', None
+    output['incomplete_action'] = output['incomplete_action'] or {'kind': 'PARTIAL', 'message': '', 'requests': []}
+
+
+def _review_action(output, payload):
+    """A review that cannot conclude is PARTIAL or asks one question; other shapes are reduced to these."""
+    action = output['incomplete_action']
+    if not action:
+        return []
+    before = dict(action)
+    if action['kind'] in ('SUPPORT', 'REASSESS', 'DELIVER'):
+        output['missing_information'] += [r['reason'] for r in action['requests'] if r.get('reason')]
+        action.update(kind='PARTIAL', requests=[])
+    if action['kind'] == 'ASK_USER' and not action['message'].strip():
+        action.update(kind='ASK_USER', message=output['missing_information'][0]) if output['missing_information'] else action.update(kind='PARTIAL')
+    action['requests'] = []
+    return [] if action == before else ['Incomplete review action reduced to ' + action['kind']]
+
+
+def _risk(output, payload, last_attempt=False):
+    """The runtime knows which proposal is under review, so it binds owner, issue IDs and consequences itself.
+
+    The reviewer's findings, severities and corrections stay. A verdict is only made stricter.
+    """
     changes = []
-    prior = payload.get('prior_results') or {}
-    stated = {(c['item'], c['amount_vnd']) for r in prior.values() for c in r.get('costs') or [] if c['basis'] == 'USER_STATED'}
-    if _estimate_unproven_costs(output['new_cost_items'], lambda c: (c['item'], c['amount_vnd']) in stated):
+    prior, issues = payload.get('prior_results') or {}, output['issues']
+    financial = payload.get('financial_context') or {}
+    owners = payload.get('proposal_owners')
+    owners = (['strategy'] if 'strategy' in prior else []) if owners is None else owners
+    if _unique_ids(issues):
+        changes.append('Duplicate issue IDs renumbered')
+    if owners:
+        revision = output['revision']
+        owner = revision['target'] if revision and revision.get('target') in owners else owners[0]
+        if any(i['affected_agent'] != owner for i in issues) or revision and revision['target'] != owner:
+            changes.append('Issues and revision bound to the reviewed proposal: ' + owner)
+        for issue in issues:
+            issue['affected_agent'] = owner
+        if revision:
+            revision['target'] = owner
+    evidence = payload.get('evidence') or {}
+    for issue in issues:
+        if not set(issue['evidence_refs']) <= set(evidence):
+            issue['evidence_refs'] = [r for r in issue['evidence_refs'] if r in evidence]
+            changes.append('Citation of an unavailable source removed')
+    planned = {c['item'].casefold() for r in prior.values() if isinstance(r, dict) for c in r.get('costs') or []}
+    extra = [c for c in output['new_cost_items'] if c['item'].casefold() not in planned]
+    if len(extra) != len(output['new_cost_items']):
+        output['new_cost_items'] = extra
+        changes.append('Plan cost lines repeated as new costs dropped')
+    stated = {(c['item'], c['amount_vnd']) for r in prior.values() if isinstance(r, dict) for c in r.get('costs') or [] if c['basis'] == 'USER_STATED'}
+    if _estimate_unproven_costs(extra, lambda c: (c['item'], c['amount_vnd']) in stated):
         changes.append('USER_STATED reviewer cost without a user statement lowered to ESTIMATE')
-    if output['verdict'] in ('ACCEPTABLE', 'ACCEPTABLE_WITH_CONDITIONS') and (
-            output['missing_information'] or output['unsupported_claims']):
-        output['verdict'] = 'INSUFFICIENT_INFORMATION'
-        output['incomplete_action'] = output['incomplete_action'] or {'kind': 'PARTIAL', 'message': '', 'requests': []}
-        changes.append('Acceptance with open gaps lowered to INSUFFICIENT_INFORMATION')
-    revision = output['revision']
-    if revision and revision['target'] in ('risk', 'cost') and 'strategy' in prior:
-        # The reviewer cannot revise itself; the reviewed plan has one owner.
-        for issue in output['issues']:
-            if issue['id'] in revision['issue_ids']:
-                issue['affected_agent'] = 'strategy'
-        revision['target'] = 'strategy'
-        changes.append('Revision sent to the owner of the reviewed plan')
+    changes += _review_action(output, payload)
+
+    accepted = output['verdict'] in ('ACCEPTABLE', 'ACCEPTABLE_WITH_CONDITIONS')
+    cap, total = payload.get('budget_vnd'), (financial.get('known_total_vnd') or 0) + sum(c['amount_vnd'] or 0 for c in extra)
+    if owners and cap is not None and total > cap and output['verdict'] != 'REVISION_REQUIRED':
+        text = f'Tổng chi {plan_numbers.money(total)} vượt ngân sách {plan_numbers.money(cap)}; cần giảm khoản chi.'
+        issues.append({'id': 'BUDGET', 'category': 'FINANCIAL', 'severity': 'HIGH', 'likelihood': 'HIGH', 'impact': text,
+                       'affected_agent': owners[0], 'proposal_element': 'costs', 'supporting_facts': [], 'evidence_refs': [],
+                       'correction': text, 'constraints': [], 'blocking': True})
+        _unique_ids(issues)
+        output.update(verdict='REVISION_REQUIRED', revision=None)
+        changes.append('Plan over the budget: revision required')
+    elif accepted:
+        unknown = [c['item'] for c in extra if c['amount_vnd'] is None] + list(financial.get('unknown_items') or [])
+        if owners and (output['revision'] or any(i['blocking'] for i in issues)):
+            output['verdict'] = 'REVISION_REQUIRED'
+            changes.append('Acceptance with a blocking issue lowered to REVISION_REQUIRED')
+        elif any(i['blocking'] for i in issues) or any(c['status'] == 'FAIL' for c in output['constraints']) or unknown:
+            _incomplete(output, 'Chi phí chưa rõ: ' + '; '.join(unknown) if unknown else None)
+            changes.append('Acceptance with an open failure lowered to INSUFFICIENT_INFORMATION')
+        elif output['missing_information'] or output['unsupported_claims']:
+            _incomplete(output)
+            changes.append('Acceptance with open gaps lowered to INSUFFICIENT_INFORMATION')
+        elif output['verdict'] == 'ACCEPTABLE' and (cap is None or issues):
+            output['verdict'] = 'ACCEPTABLE_WITH_CONDITIONS'
+            changes.append('ACCEPTABLE with stated issues lowered to ACCEPTABLE_WITH_CONDITIONS')
+    if output['verdict'] == 'REVISION_REQUIRED':
+        if not owners or not issues:
+            _incomplete(output)
+            changes.append('Revision without an owner or an issue lowered to INSUFFICIENT_INFORMATION')
+        else:
+            revision = output['revision'] or {}
+            material = [i for i in issues if i['blocking'] or i['severity'] != 'LOW']
+            ids = [i for i in dict.fromkeys(revision.get('issue_ids') or []) if any(i == row['id'] for row in issues)]
+            if not any(row['id'] in ids for row in material):
+                ids = list(dict.fromkeys(ids + [row['id'] for row in material or issues]))
+            bound = [row for row in issues if row['id'] in ids]
+            if all(row['severity'] == 'LOW' for row in bound):
+                bound[0]['severity'] = 'MEDIUM'  # The reviewer asked for a revision because of it.
+            new = {'target': revision.get('target') or owners[0], 'issue_ids': ids,
+                   'required_correction': (revision.get('required_correction') or '').strip() or '; '.join(r['correction'] for r in bound)}
+            if new != output['revision']:
+                changes.append('Revision linked to its existing issues')
+            output.update(revision=new, incomplete_action=None)
+    elif output['revision']:
+        output['revision'] = None
+        changes.append('Revision without a revision verdict dropped')
+    if output['verdict'] == 'INSUFFICIENT_INFORMATION':
+        _incomplete(output)
+    elif output['incomplete_action']:
+        output['incomplete_action'] = None
+        changes.append('Incomplete action without an incomplete verdict dropped')
+
     earlier = {i['id'] for record in payload.get('revision_context') or [] for i in (record.get('review') or {}).get('issues', [])}
-    if not set(output['addressed_issue_ids']) <= earlier:
-        output['addressed_issue_ids'] = [i for i in output['addressed_issue_ids'] if i in earlier]
+    still_open = {i['id'] for i in issues if i['blocking']}
+    addressed = [i for i in dict.fromkeys(output['addressed_issue_ids']) if i in earlier - still_open]
+    if addressed != output['addressed_issue_ids']:
+        output['addressed_issue_ids'] = addressed
         changes.append('addressed_issue_ids without an earlier review dropped')
     return changes
+
+
+_BLANK = re.compile(r'\b(?:chua co|thieu|can bo sung|can dien|can xac nhan|chua xac nhan|chua biet|chua ro|bo trong)\b'
+                    r'.*\b(?:ten quan|dia chi|uu dai|so dien thoai|hotline|gio mo cua)\b')
 
 
 def _span(claim, draft):
@@ -289,9 +509,23 @@ def _span(claim, draft):
     return match.group() if match else None
 
 
-def _creative(output, payload):
+def _creative(output, payload, last_attempt=False):
     changes = []
     draft = output['draft']
+    action, evidence = output['action'], payload.get('evidence') or {}
+    if action['kind'] in ('SUPPORT', 'REASSESS') or action['kind'] == 'ASK_USER' and not action['message'].strip():
+        # The draft comes last in the turn: what it still needs is listed, not requested from another agent.
+        output['unknowns'] += [r['reason'] for r in action['requests'] if r.get('reason')]
+        action.update(kind='PARTIAL')
+        changes.append('Creative request lowered to PARTIAL with its open points listed')
+    action['requests'] = []
+    for claim in draft['claims']:
+        if not set(claim['evidence_refs']) <= set(evidence):
+            claim['evidence_refs'] = [r for r in claim['evidence_refs'] if r in evidence]
+            changes.append('Citation of an unavailable source removed')
+        if claim['kind'] == 'EXTERNAL' and not claim['evidence_refs'] or claim['kind'] == 'USER_FACT' and not claim['fact_name']:
+            claim['kind'] = 'HYPOTHESIS'
+            changes.append('Claim without its source lowered to HYPOTHESIS')
     tasks = {t['box'] for t in payload.get('tasks') or []}
     if draft['image_prompt'] and 'image' not in tasks:
         draft['image_prompt'] = ''
@@ -330,6 +564,12 @@ def _creative(output, payload):
         claims.append(claim)
     draft['claims'] = claims
     assessment = output['assessment']
+    # Blanks the shop fills in before posting are open points of the draft, not faults in it.
+    blanks = [i for i in assessment['issues'] if draft['placeholders'] and _BLANK.search(fold(i)) and not numbers(i)]
+    if blanks:
+        assessment['issues'] = [i for i in assessment['issues'] if i not in blanks]
+        output['unknowns'] = list(dict.fromkeys([*output['unknowns'], *blanks]))
+        changes.append('Blanks for the shop to fill moved from issues to unknowns')
     if output['action']['kind'] == 'DELIVER' and (
             not assessment['aligned'] or assessment['issues'] or assessment['unsupported_claims']):
         output['action'] = {'kind': 'PARTIAL', 'message': output['action']['message'], 'requests': []}
@@ -337,7 +577,11 @@ def _creative(output, payload):
     return changes
 
 
-_HANDLERS = {'ResearchReport': _research_report, 'StrategyDecisionV1': _strategy,
+def _report(output, payload, last_attempt):
+    return _research_report(output, payload)
+
+
+_HANDLERS = {'ResearchReport': _report, 'StrategyDecisionV1': _strategy,
              'RiskDecisionV1': _risk, 'CreativeDecisionV1': _creative}
 
 
@@ -354,9 +598,9 @@ def prepare_output(schema_name, output, payload, *, last_attempt=False):
     handler = _HANDLERS.get(schema_name)
     if handler:
         try:
-            changes += handler(output, payload)
-        except (KeyError, TypeError, AttributeError):
-            pass
+            changes += handler(output, payload, last_attempt)
+        except (KeyError, TypeError, AttributeError, IndexError):
+            pass  # Incomplete object: the schema validator names what is missing.
     return changes
 
 

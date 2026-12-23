@@ -5,6 +5,8 @@ for the shop name and address. Do not write any price, offer amount, shop name, 
 number or opening hours into the image; leave those areas blank. Keep lettering minimal.
 Write a caption the shop can post after filling the blanks: a specific opening line for the target
 customer, the product, the time slot and one clear invitation. Use details the user supplied.
+Do not call the product new unless the user said so. Shop name, address and offer left as blanks belong
+in placeholders and unknowns, not in assessment.issues.
 Never reveal internal numbers such as unit cost, profit, budget or current customer counts.
 Write a proposed offer as a blank, for example "[ưu đãi cần quán xác nhận]", not as a real promotion.
 Do not praise taste, space, service or menu variety; those are unverified claims.

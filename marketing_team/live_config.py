@@ -10,12 +10,12 @@ from .images import create_image_adapter, resolve_image_provider
 
 # Same schema modes as the "shared-best-effort" preset recorded in evaluation/live/models.py
 # for supervisor-v2: Coordinator strict, specialists best-effort. Local validators and the
-# single repair are unchanged. Defined here so the app never imports evaluation/.
+# single repair are unchanged. ResearchReport differs from that preset, for the app only. Defined here so the app never imports evaluation/.
 GROQ_APP_SCHEMA_MODES = {
     'Analysis': 'strict',
     'CoordinatorDecisionV2': 'strict',
     'ResearchPlan': 'best-effort',
-    'ResearchReport': 'strict',
+    'ResearchReport': 'best-effort',  # Strict mode failed with HTTP 400 in 2 of 4 real app requests.
     'AgentResult': 'best-effort',
     'StrategyDecisionV1': 'best-effort',
     'RiskDecisionV1': 'best-effort',

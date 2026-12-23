@@ -507,8 +507,8 @@ class LongWire(Wire):
             output['queries'] = [{**query, 'query': query['query'] + f' góc nhìn {i}'} for i in range(3)]
         elif name == 'StrategyDecisionV1':
             option = output['plan']['options'][0]
-            option['costs'] = [{**option['costs'][0], 'amount_vnd': 1000000,
-                                'item': f'Khoản {i} - mục đích: thử nghiệm - cách ước tính: 100 ly x 10.000 đ'} for i in range(4)]
+            option['costs'] = [{**option['costs'][0], 'item': f'Khoản {i} - mục đích: thử nghiệm', 'calculation': dict(
+                quantity=100, unit='ly', unit_price_vnd=10000, discount_percent=None, days=1)} for i in range(4)]
             output['plan']['unknowns'] = self.unknowns
             output['handoff'] += ' Kế hoạch hai tuần gồm ưu đãi giờ thấp điểm và bài đăng.' * 20
         elif name == 'RiskDecisionV1':

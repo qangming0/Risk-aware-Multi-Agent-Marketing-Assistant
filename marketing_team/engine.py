@@ -522,9 +522,11 @@ class Engine:
                     s.statuses[b], s.results[b] = Status.WAITING, result
                 if self.product_rules and self.product_wait(s, result, ask=True):
                     return s
-                s.outcome, s.response = 'WAITING', result.feedback
-                self.event(s, 'ASK_USER', 'coordinator')
-                return s
+                from .product import is_forecast
+                if not (self.product_rules and s.product.get('measure') and is_forecast(result.feedback)):
+                    s.outcome, s.response = 'WAITING', result.feedback
+                    self.event(s, 'ASK_USER', 'coordinator')
+                    return s
             status = (Status.COMPLETED if result.status == Feedback.COMPLETED else
                       Status.BLOCKED if result.status == Feedback.BLOCKED else
                       Status.FAILED if result.status == Feedback.FAILED else Status.PARTIAL)
@@ -653,12 +655,20 @@ class Engine:
 
     def product_wait(self, s, review_result, ask=False):
         """Stop as WAITING when material gaps remain on a budget plan (product rules only)."""
-        from .product import collect_gaps, missing_core, questions_for, waiting_response, CORE_LABELS
+        from .product import collect_gaps, is_forecast, missing_core, questions_for, waiting_response, CORE_LABELS
         effective = self._effective_query(s)
         core = missing_core(s, effective)
         gaps = collect_gaps(self, s, review_result)
         if ask and review_result.review:
             gaps = list(dict.fromkeys([*review_result.review.missing_information, *gaps]))
+        strategy = s.results.get(Box.STRATEGY)
+        costs = {c.item for r in (strategy, review_result) if r for c in r.costs}
+        measure = [g for g in gaps if g not in costs and is_forecast(g)]
+        if measure:
+            # Market forecasts are measured during the trial; asking the owner for them cannot help.
+            s.product['measure'] = list(dict.fromkeys([*s.product.get('measure', []), *measure]))
+            gaps = [g for g in gaps if g not in measure]
+            ask = ask and (bool(gaps) or not is_forecast(review_result.feedback))
         if s.product.get('no_data'):
             # The user has no data: continue once with explicit assumptions; never COMPLETE.
             covered = {'Chưa có ' + CORE_LABELS[k] for k in core}
@@ -743,9 +753,12 @@ class Engine:
                     or bool(result) and s.statuses.get(dependency) == Status.BLOCKED)
         if s.statuses.get(dependency) != Status.PARTIAL or not result:
             return False
-        # After the one question round, Creative may draft from a plan whose review still lists gaps.
-        return bool(dependency in (Box.RISK, Box.COST) and result.review and s.product.get('answer_to')
-                    and result.assessment == 'INSUFFICIENT_INFORMATION'
+        if dependency == Box.STRATEGY:
+            # An unfinished plan with a chosen option still deserves its review.
+            return bool(result.strategy and result.strategy.decision.selected_option_id)
+        # Creative may draft from a plan whose review still lists gaps or corrections, once no question is open.
+        return bool(dependency in (Box.RISK, Box.COST) and result.review
+                    and result.assessment in ('INSUFFICIENT_INFORMATION', 'REVISION_REQUIRED')
                     and result.review.costs.feasibility != 'OVER_CAP')
 
     def product_without_research(self, s):
