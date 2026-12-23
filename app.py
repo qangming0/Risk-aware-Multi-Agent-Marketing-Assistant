@@ -13,6 +13,8 @@ from ui.presentation import (
 )
 from ui.response import render_response, render_technical, turn_cost_html
 from ui.live import finish_live_turn, live_settings_html, live_turn_plan, next_turn_html
+from ui.recordings import list_recordings, load_recording, recording_banner
+from ui.scroll import scroll_to_answer
 from ui.theme import BRAND, PERSONA_BY_KEY, asset_path, css_variables
 
 st.set_page_config(
@@ -43,7 +45,19 @@ def new_session():
     st.session_state["messages"] = []
     # API spending is tracked for the whole browser session, across conversations.
     st.session_state.setdefault("session_cost_vnd", 0)
-    st.session_state.pop("pending_query", None)
+    for key in ("pending_query", "scroll_to", "recording"):
+        st.session_state.pop(key, None)
+
+
+def show_recording(path):
+    """A saved Live turn as its own conversation. Nothing is sent."""
+    recorded = load_recording(path)
+    if recorded is None:
+        return
+    new_session()
+    st.session_state.update(state=recorded, recording=str(path), scroll_to=1, messages=[
+        {"role": "user", "text": recorded.query},
+        {"role": "assistant", "text": recorded.response, "result": recorded, "recording": str(path)}])
 
 
 def choose_prompt(query):
@@ -112,13 +126,22 @@ with conversation:
                             st.html(starter_card(title, prompt, art))
                             st.button("Thử ngay →", help=prompt, on_click=choose_prompt,
                                       args=(prompt,), width="stretch", key="prompt_" + key)
+                if PRODUCT_RULES:
+                    recorded_turns = list_recordings()
+                    if recorded_turns:
+                        with st.expander("Xem bản ghi các lượt chạy AI thật (không gọi API)", icon=":material/history:"):
+                            for number, (title, path) in enumerate(recorded_turns):
+                                st.button(title, on_click=show_recording, args=(path,), key=f"recording_{number}", width="stretch")
         else:
             # Only a conversation scrolls; its height is set in CSS (calc on 100dvh) and Streamlit keeps it at the newest turn.
             with st.container(key="message_history", height=520, border=False):
                 for index, message in enumerate(messages):
                     is_user = message["role"] == "user"
-                    with st.chat_message(message["role"], avatar=":material/person:" if is_user else COORDINATOR_AVATAR):
+                    with st.container(key=f"answer_{index}"), st.chat_message(
+                            message["role"], avatar=":material/person:" if is_user else COORDINATOR_AVATAR):
                         st.html('<div class="message-author">' + ("Bạn" if is_user else "Quản lý quán tổng hợp") + '</div>')
+                        if message.get("recording"):
+                            st.html(recording_banner(message["recording"]))
                         if not is_user and message.get("result"):
                             render_response(message["result"], str(index))
                             if message.get("cost") is not None:
@@ -127,6 +150,9 @@ with conversation:
                             st.warning(message["text"])
                         else:
                             st.write(message["text"] if is_user else display_text(message["text"]))
+            newest = st.session_state.pop("scroll_to", None)
+            if newest is not None:
+                scroll_to_answer(newest)
         st.html('<div class="composer-label" id="composer-label">Bạn cần đội ngũ làm gì?</div>')
         query = st.chat_input("Ví dụ: Lập kế hoạch tăng khách buổi chiều, ngân sách 5 triệu…", key="composer")
         st.html(mode_note(mode))
@@ -192,12 +218,15 @@ if inspector is not None:
 
 query = query or st.session_state.pop("pending_query", None)
 if query:
+    if st.session_state.get("recording"):
+        new_session()  # A new request never continues a recorded conversation.
     live = mode.startswith("Live")
     plan = live_turn_plan(live, PRODUCT_RULES, st.session_state.get("session_cost_vnd", 0))
     if plan.get("blocked"):
         # Not sent: missing key or the session spending limit would be exceeded.
         st.session_state["messages"] += [{"role": "user", "text": query},
                                          {"role": "assistant", "text": plan["blocked"], "notice": True}]
+        st.session_state["scroll_to"] = len(st.session_state["messages"]) - 1
         st.rerun()
     with conversation:
         wait_box = st.empty()
@@ -213,4 +242,5 @@ if query:
         {"role": "user", "text": result.query},
         {"role": "assistant", "text": result.response, "result": result, "cost": cost, "session_cost_vnd": session_total},
     ]
+    st.session_state["scroll_to"] = len(st.session_state["messages"]) - 1
     st.rerun()

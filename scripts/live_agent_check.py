@@ -7,6 +7,8 @@
           --runs N repeats it in separate folders and reports how many runs finished all five agents.
   tail    Strategy, Risk & Cost and Creative are real in one turn; Coordinator, Research and the search results come
           from a turn recorded earlier (--from). Cheap check of the second half before a full run.
+  queries Five clearly different requests, one real conversation each (QUERIES below), to see whether the answer follows
+          the request. Also compares the cost lines before and after a budget change. Judge the texts by reading them.
   replay  Real answers recorded in earlier result folders (--from) go through the current code. 0 đ, no network.
 
 Each request goes through the same Engine, prompts, schemas and validators as the app (app_live_setup).
@@ -33,7 +35,9 @@ from marketing_team.models import Box  # noqa: E402
 from marketing_team.owner_answer import research_missing  # noqa: E402
 from marketing_team.providers import ProviderError, TransportResponse  # noqa: E402
 
-MODEL = 'openai/gpt-oss-120b'
+MODEL = 'openai/gpt-oss-120b'  # Changed by --model.
+# Models this check may call with the Groq key, and how much larger the money and token caps are than for the default.
+MODELS = {'openai/gpt-oss-120b': dict(vnd=1, tokens=1), 'qwen/qwen3.8-27b': dict(vnd=4, tokens=2)}
 AGENT_OF = {'CoordinatorDecisionV2': 'Coordinator', 'AgentResult': 'Coordinator', 'ResearchPlan': 'Research',
             'ResearchReport': 'Research', 'StrategyDecisionV1': 'Strategy', 'RiskDecisionV1': 'Risk & Cost',
             'CreativeDecisionV1': 'Creative'}
@@ -44,10 +48,12 @@ CAPS = {'dry': dict(requests=0, tokens=0, searches=0, vnd=0),
         'agents': dict(requests=12, tokens=130000, searches=3, vnd=2500),
         'full': dict(requests=20, tokens=220000, searches=6, vnd=3500),
         'tail': dict(requests=12, tokens=160000, searches=0, vnd=1500),
+        'queries': dict(requests=20, tokens=220000, searches=6, vnd=3500),
         'replay': dict(requests=0, tokens=0, searches=0, vnd=0)}
 TOTAL_VND = 9000  # All runs of one `full` command together.
 RUN_VND = 2000  # A run starts only with this much left, so the total cap never cuts a normal run short.
-LEDGER_VND = 10000  # All commands that share one --ledger file.
+LEDGER_VND = 10000  # All commands that share one --ledger file; --ledger-max raises it.
+LEDGER_MAX_VND = 50000
 LEDGER_TAILS = 4
 TAIL = ('StrategyDecisionV1', 'RiskDecisionV1', 'CreativeDecisionV1')
 FIVE = ['Coordinator', 'Research', 'Strategy', 'Risk & Cost', 'Creative']
@@ -70,6 +76,26 @@ Hãy làm đủ các việc sau:
 4. Viết một caption giới thiệu cà phê muối theo kế hoạch đã được đánh giá."""
 FOLLOW_UP = 'Tôi chưa có số liệu này, hãy làm bản sơ bộ và ghi rõ giả định.'
 
+# name, messages of one conversation, agents the request needs, budget after each message, words the plan must not spend on.
+QUERIES = [
+    dict(name='chỉ viết caption', needs=['Coordinator', 'Creative'], budgets=[None], mentions=r'trà đào', messages=[
+        'Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1. Không nhắc giá, không cần kế hoạch.']),
+    dict(name='ngân sách 0 đồng', needs=['Coordinator', 'Strategy', 'Risk & Cost'], budgets=[0], mentions=r'sáng', messages=[
+        'Quán cà phê của tôi ở Đà Lạt muốn tăng khách buổi sáng từ 7h đến 9h trong 3 tuần. Ngân sách marketing 0 đồng, chỉ có tôi và một '
+        'nhân viên. Giá vốn mỗi ly 10.000 đồng, giá bán 28.000 đồng, hiện có khoảng 25 khách mỗi buổi sáng, phục vụ tối đa 60 khách. '
+        'Hãy lập kế hoạch và đánh giá rủi ro.']),
+    dict(name='trà sữa mang đi, đổi ngân sách', needs=FIVE, budgets=[12000000, 4000000], mentions=r'trà sữa', avoid=r'giảm giá|giảm \d+ ?%|voucher|facebook', messages=[
+        'Quán trà sữa của tôi ở Cần Thơ muốn tăng đơn mang đi buổi tối từ 18h đến 21h trong 1 tháng. Ngân sách marketing tối đa 12 triệu đồng. '
+        'Giá vốn mỗi ly 15.000 đồng, giá bán 45.000 đồng, hiện có khoảng 60 khách mỗi tối, phục vụ tối đa 150 khách. Không giảm giá và không '
+        'chạy quảng cáo Facebook. Hãy nghiên cứu, lập kế hoạch chia ngân sách từng khoản, đánh giá rủi ro và viết caption.',
+        'Đổi ngân sách còn 4 triệu đồng, giữ các yêu cầu khác và lập lại kế hoạch.']),
+    dict(name='đánh giá phương án có sẵn', needs=['Coordinator', 'Risk & Cost'], budgets=[5000000], mentions=r'KOL', messages=[
+        'Ngân sách marketing của tôi tối đa 5 triệu đồng. Tôi định thuê một KOL giá 8 triệu đồng để quảng bá cà phê trứng trong 1 tuần. Giá vốn '
+        'mỗi ly 18.000 đồng, giá bán 50.000 đồng, hiện có khoảng 30 khách mỗi ngày. Chỉ đánh giá rủi ro và chi phí của phương án này.']),
+    dict(name='thiếu số liệu', needs=['Coordinator'], budgets=[5000000], waits=True, messages=[
+        'Lập kế hoạch marketing ngân sách 5 triệu đồng cho quán cà phê của tôi.']),
+]
+
 
 # Fixed inputs. They only feed the agent under test; they are never reported as AI output.
 
@@ -90,7 +116,7 @@ def fixture_coordinator(_):
                        task('content', 'strategy_proposal', False, 'Viết một caption giới thiệu cà phê muối theo kế hoạch')])
 
 
-QUERIES = [('N1', 'quán cà phê khuyến mãi giờ thấp điểm cho sinh viên'),
+SEARCHES = [('N1', 'quán cà phê khuyến mãi giờ thấp điểm cho sinh viên'),
            ('N2', 'sinh viên chọn quán cà phê để học bài vì điều gì'),
            ('N3', 'chi phí quảng cáo Facebook cho quán cà phê nhỏ')]
 
@@ -102,7 +128,7 @@ def fixture_plan(_):
                 relevant_context=[], constraints=['Ngân sách tối đa 5 triệu đồng'], unknowns=['Ưu đãi của các quán lân cận'],
                 deliverables=['Phát hiện có nguồn cho kế hoạch'], search_needed=True, search_reason='Cần ví dụ công khai có nguồn',
                 needs=[dict(id=i, description=d, priority='HIGH', external_required=True) for i, d in needs],
-                queries=[dict(need_id=i, query=q, reason='Tìm ví dụ cho nhu cầu ' + i) for i, q in QUERIES], limitations=[])
+                queries=[dict(need_id=i, query=q, reason='Tìm ví dụ cho nhu cầu ' + i) for i, q in SEARCHES], limitations=[])
 
 
 SNIPPETS = [
@@ -457,6 +483,62 @@ def check_full(transport, folder, real, run=1):
     return turns
 
 
+def plan_lines(state):
+    result = state.results.get(Box.STRATEGY)
+    return [(c.item, c.amount_vnd) for c in result.costs] if result else []
+
+
+def same_shares(before, after):
+    """True when a new budget only rescaled the old lines (same count, each share within one point)."""
+    amounts = [[a or 0 for _, a in rows] for rows in (before, after)]
+    if not all(sum(a) for a in amounts) or len(before) != len(after):
+        return False
+    old, new = ([x * 100 / sum(a) for x in a] for a in amounts)
+    return all(abs(x - y) <= 1 for x, y in zip(old, new))
+
+
+def check_query(transport, folder, case, real, run):
+    """One conversation. The checks are facts about the answer; whether it is a good answer is for a reader."""
+    transport.real = {*TARGETS, 'AgentResult', 'search'} if real else set()
+    turns, state, plans, checks = [], None, [], []
+    for query, budget in zip(case['messages'], case['budgets']):
+        for attempt, text in enumerate((query, FOLLOW_UP)):
+            started = time.monotonic()
+            state = run_turn(transport, folder, state, text)
+            (folder / f'trace-turn-{len(turns) + 1}.json').write_text(state.model_dump_json(indent=1), encoding='utf-8')
+            rows = request_rows(state)
+            turns.append({'run': run, 'turn': len(turns) + 1, 'query': text, 'outcome': state.outcome, 'answer': state.response,
+                          'seconds': round(time.monotonic() - started, 1), 'requests': rows, 'agent_failed': failed_agents(state),
+                          'finished': finished_agents(state), 'vnd': sum(r['cost_vnd'] or 0 for r in rows),
+                          'verdict': next((r.assessment for r in state.results.values() if r.review), ''),
+                          'outputs': {n: accepted_output(state, n) for n in TARGETS}, 'evidence': state.evidence})
+            print(f"{case['name']} · Lượt {len(turns)}: {state.outcome} · {len(rows)} request")
+            if state.outcome != 'WAITING' or case.get('waits') or transport.stop:
+                break
+        lines, done = plan_lines(state), turns[-1]['finished']
+        plans.append(lines)
+        cap, total = state.analysis.budget_vnd if state.analysis else None, sum(a or 0 for _, a in lines)
+        label = f"Tin nhắn {len(plans)}: "
+        checks += [(label + 'có đủ agent mà yêu cầu cần: ' + ', '.join(case['needs']), set(case['needs']) <= set(done)),
+                   (label + f'hiểu đúng ngân sách ({budget})', cap == budget)]
+        if case['needs'] == ['Coordinator', 'Creative']:
+            checks.append((label + 'không gọi thừa agent', not {'Strategy', 'Risk & Cost', 'Research'} & set(done)))
+        if budget is not None and lines:
+            checks.append((label + f'tổng {total} không vượt ngân sách', total <= budget))
+        if case.get('mentions'):
+            checks.append((label + 'nhắc đúng chi tiết riêng của yêu cầu', bool(re.search(case['mentions'], state.response, re.IGNORECASE))))
+        if case.get('avoid'):
+            banned = [item for item, _ in lines if re.search(case['avoid'], item, re.IGNORECASE)]
+            checks.append((label + 'không chi vào thứ người dùng cấm' + (': ' + '; '.join(banned) if banned else ''), bool(lines) and not banned))
+        if case.get('waits'):
+            checks.append((label + 'dừng lại hỏi số liệu còn thiếu', state.outcome == 'WAITING'))
+        if transport.stop:
+            break
+    if len(plans) == 2:
+        checks.append(('Đổi ngân sách không chỉ nhân lại cùng tỉ lệ', bool(plans[0] and plans[1]) and not same_shares(*plans)))
+    return turns, {'name': case['name'], 'checks': checks, 'plans': plans, 'stopped': transport.stop or len(plans) < len(case['messages'])}
+
+
 def run_summary(turns):
     """One row per full run, judged by its last turn."""
     rows = []
@@ -487,7 +569,7 @@ def as_json(value):
 
 
 def report(result):
-    lines = [f"# Kết quả {result['mode']}", '',
+    lines = [f"# Kết quả {result['mode']}", '', 'Mô hình: ' + result.get('model', MODEL), '',
              f"Tổng: {result['requests']} request chữ, {result['tokens']} token, {result['searches']} lượt tìm, "
              f"khoảng {round(result['vnd'])} đ theo giá niêm yết. Request lỗi được tính ở mức cao nhất vì không biết có bị trừ tiền không.", '']
     if result['stop']:
@@ -497,6 +579,13 @@ def report(result):
                   '| Lượt chạy | Đủ 5 agent | Kết quả | Kết luận rủi ro | Request | Giây | Tiền chữ (đ) | Agent xong |', '|---|---|---|---|---|---|---|---|']
         lines += [f"| {r['run']} | {'CÓ' if r['five'] else 'KHÔNG'} | {r['outcome']} | {r['verdict'] or '-'} | {r['requests']} | {r['seconds']} | "
                   f"{r['text_vnd']} | {', '.join(r['finished']) or '-'} |" for r in result['runs']] + ['']
+    for query in result.get('queries', []):
+        lines += [f"## Yêu cầu: {query['name']}", '', '| Kiểm tra | Kết quả |', '|---|---|']
+        lines += [f"| {text} | {'ĐẠT' if ok else 'KHÔNG ĐẠT'} |" for text, ok in query['checks']] + ['']
+        for number, plan in enumerate(query['plans'], 1):
+            total = sum(a or 0 for _, a in plan)
+            lines += [f'Khoản chi sau tin nhắn {number}:'] + [
+                f"- {item}: {'chưa rõ' if a is None else a} đ" + (f' ({a * 100 / total:.0f}%)' if a and total else '') for item, a in plan] + [''] if plan else []
     for replay in result.get('replays', []):
         lines += [f"## {replay['source']}: {replay['outcome']}", '', 'Agent xong: ' + ', '.join(replay['finished'])
                   + '. Agent lỗi: ' + (', '.join(replay['agent_failed']) or 'không có') + '.', '', '| Bước | Lúc chạy thật | Bây giờ | Lý do |', '|---|---|---|---|']
@@ -513,6 +602,7 @@ def report(result):
         lines += ['', *as_json(check['output']), ''] if check['output'] else ['']
     for turn in result.get('turns', []):
         lines += [f"## Lần chạy {turn['run']} · Lượt {turn['turn']}: {turn['outcome']} · {turn['seconds']} giây", '',
+                  'Người dùng: ' + ' '.join(turn['query'].split()), '',
                   'Agent có kết quả được nhận: ' + (', '.join(turn['finished']) or 'không có'), '',
                   *table(turn['requests']), '', '### Câu trả lời người dùng thấy', '', turn['answer'], '']
         for name, output in turn['outputs'].items():
@@ -529,26 +619,39 @@ def report(result):
 
 
 def main(argv=None, real_post=None):
+    global MODEL
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('mode', choices=list(CAPS))
     parser.add_argument('--output', required=True, help='new folder for the results')
     parser.add_argument('--env-file')
     parser.add_argument('--runs', type=int, choices=range(1, 6), default=1, help='number of full or tail runs')
     parser.add_argument('--from', dest='sources', nargs='+', default=[], help='earlier result folders for replay and tail')
+    parser.add_argument('--model', choices=list(MODELS), default=MODEL, help='Groq model for this command')
+    parser.add_argument('--only', type=int, nargs='+', choices=range(1, len(QUERIES) + 1), default=[], help='queries: run only these requests')
+    parser.add_argument('--ledger-max', type=int, default=LEDGER_VND, help=f'cost cap in VND of the ledger file, at most {LEDGER_MAX_VND}')
     parser.add_argument('--ledger', help='file that adds up the cost of several paid commands')
     parser.add_argument('--confirm-paid', action='store_true', help='required for modes that call the real APIs')
     args = parser.parse_args(argv)
     real = args.mode not in ('dry', 'replay')
     if (args.mode in ('replay', 'tail')) != bool(args.sources) or args.runs > 1 and args.mode not in ('full', 'tail'):
         parser.error('--from chỉ dùng với replay và tail, --runs chỉ dùng với full và tail')
+    if args.only and args.mode != 'queries' or not 0 < args.ledger_max <= LEDGER_MAX_VND:
+        parser.error(f'--only chỉ dùng với queries, --ledger-max tối đa {LEDGER_MAX_VND}')
+    MODEL = args.model
+    scale = MODELS[MODEL]
+    caps = {**CAPS[args.mode], 'vnd': CAPS[args.mode]['vnd'] * scale['vnd'], 'tokens': CAPS[args.mode]['tokens'] * scale['tokens']}
+    run_vnd = RUN_VND * scale['vnd']
+    cases = [(n, c) for n, c in enumerate(QUERIES, 1) if not args.only or n in args.only]
     folder = Path(args.output).resolve()
     if folder.exists():
         parser.error('Thư mục kết quả đã tồn tại')
     if real and not args.confirm_paid:
         parser.error('Chế độ này gọi API có tính phí; thêm --confirm-paid')
     ledger = json.loads(Path(args.ledger).read_text(encoding='utf-8')) if args.ledger and Path(args.ledger).exists() else []
-    budget = min(TOTAL_VND, LEDGER_VND - sum(e['vnd'] for e in ledger)) if args.ledger else TOTAL_VND
-    if real and args.ledger and (budget < min(RUN_VND, CAPS[args.mode]['vnd'])
+    budget = TOTAL_VND * scale['vnd']
+    if args.ledger:
+        budget = min(budget, args.ledger_max - sum(e['vnd'] for e in ledger))
+    if real and args.ledger and (budget < min(run_vnd, caps['vnd'])
                                  or args.mode == 'tail' and sum(e['mode'] == 'tail' for e in ledger) >= LEDGER_TAILS):
         print('Không chạy: sổ chi phí đã hết trần tiền hoặc hết số lần thử')
         return 2
@@ -569,11 +672,11 @@ def main(argv=None, real_post=None):
     folder.mkdir(parents=True)
     original = providers.post
     def new_transport(number, left):
-        made = Transport({**CAPS[args.mode], 'vnd': min(CAPS[args.mode]['vnd'], left)}, real_post or original)
+        made = Transport({**caps, 'vnd': min(caps['vnd'], left)}, real_post or original)
         made.recorded = Replay(sources[(number - 1) % len(sources)][1]) if sources else None
         return made
     transport = new_transport(1, budget)
-    result = {'mode': args.mode, 'caps': CAPS[args.mode], 'runs_asked': args.runs}
+    result = {'mode': args.mode, 'model': MODEL, 'caps': caps, 'runs_asked': args.runs}
     spent = [transport]
     providers.post = transport
     try:
@@ -587,7 +690,7 @@ def main(argv=None, real_post=None):
                 if number > 1:
                     # A failed run does not cancel the next one, unless the key itself has a problem.
                     left = budget - sum(t.vnd for t in spent)
-                    if transport.stop in HARD_STOPS or left < min(RUN_VND, CAPS[args.mode]['vnd']):
+                    if transport.stop in HARD_STOPS or left < min(run_vnd, caps['vnd']):
                         print(f'Không chạy lượt {number}: ' + (transport.stop if transport.stop in HARD_STOPS else 'sắp hết trần chi phí'))
                         break
                     transport = providers.post = new_transport(number, left)
@@ -596,13 +699,28 @@ def main(argv=None, real_post=None):
                 target.mkdir(exist_ok=True)
                 result['turns'] += check_full(transport, target, real, number)
             result['runs'] = run_summary(result['turns'])
+        if args.mode == 'queries':
+            result['turns'], result['queries'] = [], []
+            for number, case in cases:
+                if number != cases[0][0]:
+                    left = budget - sum(t.vnd for t in spent)
+                    if transport.stop in HARD_STOPS or left < run_vnd:
+                        print(f"Không chạy '{case['name']}': " + (transport.stop if transport.stop in HARD_STOPS else 'sắp hết trần chi phí'))
+                        break
+                    transport = providers.post = new_transport(number, left)
+                    spent.append(transport)
+                target = folder / f'query-{number}'
+                target.mkdir()
+                turns, checked = check_query(transport, target, case, real, number)
+                result['turns'] += turns
+                result['queries'].append(checked)
     finally:
         providers.post = original
         result.update({k: sum(getattr(t, k) for t in spent) for k in ('requests', 'tokens', 'searches')},
                       vnd=round(sum(t.vnd for t in spent), 1), stop='; '.join(dict.fromkeys(t.stop for t in spent if t.stop)),
                       search_log=[row for t in spent for row in t.search_log])
         if args.ledger and real:
-            ledger.append({'mode': args.mode, 'output': folder.name, 'requests': result['requests'], 'vnd': result['vnd']})
+            ledger.append({'mode': args.mode, 'model': MODEL, 'output': folder.name, 'requests': result['requests'], 'vnd': result['vnd']})
             Path(args.ledger).write_text(json.dumps(ledger, ensure_ascii=False, indent=1), encoding='utf-8')
             result['ledger_vnd'] = round(sum(e['vnd'] for e in ledger), 1)
         (folder / 'results.json').write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding='utf-8')
@@ -612,13 +730,17 @@ def main(argv=None, real_post=None):
     print('Quét key trong kết quả: ' + ('NOT CLEAN' if leaked else 'CLEAN'))
     print(f"Tổng: {result['requests']} request, {result['tokens']} token, {result['searches']} lượt tìm, khoảng {round(result['vnd'])} đ")
     if 'ledger_vnd' in result:
-        print(f"Sổ chi phí: {round(result['ledger_vnd'])}/{LEDGER_VND} đ")
+        print(f"Sổ chi phí: {round(result['ledger_vnd'])}/{args.ledger_max} đ")
     if result.get('runs'):
         print(f"Đủ 5 agent: {sum(r['five'] for r in result['runs'])}/{args.runs} lượt chạy")
+    if 'queries' in result:
+        print(f"Đạt mọi kiểm tra: {sum(all(ok for _, ok in q['checks']) and not q['stopped'] for q in result['queries'])}/{len(cases)} yêu cầu")
     print('Kết quả: ' + str(folder / 'REPORT_DATA.md'))
     good = (all(c['ok'] for c in result.get('checks', [])) and all(s['ok'] for s in result['search_log'])
             and all(not t['agent_failed'] for t in result.get('turns', [])) and not result['stop'] and not leaked
             and all(r['five'] for r in result.get('runs', [])) and len(result.get('runs', [0] * args.runs)) == args.runs
+            and (args.mode != 'queries' or len(result['queries']) == len(cases)
+                 and all(ok and not q['stopped'] for q in result['queries'] for _, ok in q['checks']))
             and (args.mode != 'replay' or bool(result['replays']) and all(not r['agent_failed'] for r in result['replays'])))
     return 0 if good else 1
 

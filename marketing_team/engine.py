@@ -850,6 +850,10 @@ class Engine:
                         # Generic Mock fixture once core facts exist: a stated condition, no UNKNOWN risk.
                         result.risks = [Risk(level='MEDIUM', issue='[Mock] Hiệu quả thực tế chưa được kiểm chứng',
                                              mitigation='Chạy thử 2 tuần và theo dõi số ly bán thêm mỗi ngày trước khi tăng chi')]
+                        from .mock_demo import review_plan
+                        reviewed = review_plan(s, self._effective_query(s))
+                        if reviewed:
+                            result.text, result.risks = reviewed
                 result = mock_review(self, result, s)
             if agent == 'creative':
                 from .creative import mock_creative

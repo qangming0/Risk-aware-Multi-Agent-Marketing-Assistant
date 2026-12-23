@@ -198,6 +198,8 @@ def problems(option, shop, target, cap, handoff):
 def hint(payload):
     """Python's own figures for the plan, given to the model before it chooses quantities."""
     shop, cap, rows = shop_numbers(payload), payload.get('budget_vnd'), []
+    if cap == 0:
+        rows.append('the budget is 0, so every cost line is free work by the shop with unit_price_vnd 0; no ads, printing, gifts or discounts')
     if cap:
         rows.append(f'the sum of quantity x unit price x days over all cost lines must be at most {cap * 9 // 10} VND')
     if shop.get('unit_cost') is not None and shop.get('price'):

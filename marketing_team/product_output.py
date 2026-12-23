@@ -628,6 +628,17 @@ def _creative(output, payload, last_attempt=False):
                                  qualification='Không thấy trong thông tin người dùng đã cung cấp; cần xác nhận')
                     output['assessment']['unsupported_claims'].append(claim['text'])
                     changes.append('USER_FACT without a supplied fact reported as unsupported')
+                elif last_attempt:
+                    # Same report when it holds a figure; the draft text itself still goes through the business-claim screen.
+                    claim.update(kind='HYPOTHESIS', fact_name=None,
+                                 qualification='Con số không khớp thông tin người dùng đã cung cấp; cần xác nhận')
+                    output['assessment']['unsupported_claims'].append(claim['text'])
+                    changes.append('USER_FACT with an unmatched figure reported as unsupported')
+        if last_attempt and claim['text'] not in draft['text'] and claim['text'] not in draft['image_prompt']:
+            # The claim list describes the draft. An entry about words the draft does not contain covers nothing in it.
+            output['assessment']['issues'].append('Một ghi chú kiểm chứng không khớp câu chữ trong bài nên đã bỏ; cần đọc lại bài trước khi đăng.')
+            changes.append('Claim that is not in the draft dropped after the repair: ' + claim['text'])
+            continue
         claims.append(claim)
     draft['claims'] = claims
     assessment = output['assessment']

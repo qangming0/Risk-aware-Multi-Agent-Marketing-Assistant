@@ -17,6 +17,10 @@ TEXT_PRICES = {
     ('groq', 'openai/gpt-oss-120b'): {
         'input': Decimal('0.33'), 'output': Decimal('0.71'),
         'source': 'https://console.groq.com/docs/model/openai/gpt-oss-120b', 'checked': CHECKED},
+    # Preview model on Groq; reasoning tokens are part of the output.
+    ('groq', 'qwen/qwen3.8-27b'): {
+        'input': Decimal('0.80'), 'output': Decimal('4.00'), 'typical_output_tokens': 4000,
+        'source': 'https://console.groq.com/docs/model/qwen/qwen3.8-27b', 'checked': CHECKED},
     ('gemini', 'gemini-3.1-flash-lite'): {
         'input': Decimal('0.25'), 'output': Decimal('1.50'),
         'source': 'https://aistudio.google.com/docs/pricing', 'checked': CHECKED},
@@ -121,7 +125,7 @@ def turn_estimate(provider, model, *, max_requests, max_output_tokens, max_searc
                   image_provider=None, image_model=None):
     """Expected and maximum cost of one Live turn under the configured caps (VND or None)."""
     typical = text_cost_usd(provider, model, TYPICAL_REQUESTS * TYPICAL_INPUT_TOKENS,
-                            TYPICAL_REQUESTS * TYPICAL_OUTPUT_TOKENS)
+                            TYPICAL_REQUESTS * TEXT_PRICES.get((provider, model), {}).get('typical_output_tokens', TYPICAL_OUTPUT_TOKENS))
     worst = text_cost_usd(provider, model, max_requests * MAX_INPUT_TOKENS_PER_REQUEST,
                           max_requests * max_output_tokens)
     image_unit = image_cost_usd(image_provider, image_model, 1) if image_provider and max_images else Decimal(0)

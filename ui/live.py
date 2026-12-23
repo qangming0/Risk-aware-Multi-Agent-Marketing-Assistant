@@ -2,7 +2,7 @@
 from html import escape
 
 from marketing_team import pricing
-from marketing_team.live_config import (APP_LIVE_CONTROLS, APP_LIVE_LIMITS, WAIT_MESSAGE, app_live_setup,
+from marketing_team.live_config import (APP_LIVE_LIMITS, WAIT_MESSAGE, app_live_controls, app_live_setup,
                                         readiness, session_limit_vnd)
 from marketing_team.providers import LiveProvider, MockProvider, create_provider
 from marketing_team.policy import LIMITS
@@ -23,9 +23,11 @@ def live_estimate():
     ready = readiness()
     name = ready['text_provider']
     image = create_image_adapter(ready['image_provider']) if ready['image_ready'] else None
+    model = _model(name)
+    controls = app_live_controls(name, model)
     return ready, pricing.turn_estimate(
-        name, _model(name), max_requests=APP_LIVE_CONTROLS['max_provider_requests'],
-        max_output_tokens=APP_LIVE_CONTROLS['max_completion_tokens'], max_searches=LIMITS['search'] if ready['search_ready'] else 0,
+        name, model, max_requests=controls['max_provider_requests'],
+        max_output_tokens=controls['max_completion_tokens'], max_searches=LIMITS['search'] if ready['search_ready'] else 0,
         max_images=APP_LIVE_LIMITS['image'] if image else 0,
         image_provider=image.provider if image else None, image_model=image.model if image else None)
 
@@ -42,6 +44,7 @@ def live_settings_html(spent_vnd):
         return '<div class="live-settings"><p>' + escape(str(exc)) + '</p></div>'
     rows = [
         ('Chữ (' + TEXT_LABELS.get(ready['text_provider'], ready['text_provider']) + ')', _yes(ready['text_ready'])),
+        ('Mô hình', (_model(ready['text_provider']) or 'chưa rõ').split('/')[-1]),
         ('Tìm kiếm (Tavily)', _yes(ready['search_ready'])),
         ('Ảnh (' + IMAGE_LABELS.get(ready['image_provider'], ready['image_provider']) + ')',
          'Không tạo ảnh' if ready['image_provider'] == 'none' else _yes(ready['image_ready'])),

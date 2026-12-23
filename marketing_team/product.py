@@ -170,6 +170,9 @@ def mock_cost_lines(cap):
     """Generic Mock fixture: three itemised lines adding up to 80% of the cap; 20% stays reserve."""
     if cap is None:
         return [Cost(item='Ngân sách thử nghiệm (chưa có mức trần)', amount_vnd=None, basis='UNKNOWN')]
+    if cap == 0:
+        from .mock_demo import zero_budget_lines
+        return zero_budget_lines()
     allocated = cap * 4 // 5
     first, second = allocated * 2 // 5, allocated * 7 // 20
     third = allocated - first - second
@@ -184,8 +187,10 @@ def mock_cost_lines(cap):
 
 
 def mock_strategy_text(cap):
+    if cap == 0:
+        return '[Mock] Kế hoạch không dùng tiền: chỉ gồm việc quán tự làm. Đây là câu mẫu, chưa xác minh hiệu quả.'
     reserve = '' if cap is None else ' Dự phòng chưa phân bổ: ' + f'{cap - cap * 4 // 5:,}'.replace(',', '.') + ' đ (20%).'
-    return '[Mock] Phương án thử nghiệm có điều kiện, chia thành ba khoản; chưa xác minh hiệu quả.' + reserve
+    return '[Mock] Phương án thử nghiệm có điều kiện, chia thành ba khoản theo tỉ lệ mẫu cố định, không phải AI chọn; chưa xác minh hiệu quả.' + reserve
 
 
 def mock_poster(folder):

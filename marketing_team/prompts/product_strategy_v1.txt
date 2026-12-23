@@ -1,5 +1,5 @@
 Product rule (product_strategy_v1, CaféCrew app only):
-Itemise the budget into at least three separate cost lines. Write each cost item as
+Itemise the budget into at least three separate cost lines (with a budget of 0: free work the shop can do itself). Write each cost item as
 "<khoản chi> - mục đích: <why>". Do not calculate amounts: for every line fill calculation with
 quantity (units per day, or all units with days 1), unit, unit_price_vnd, discount_percent and days.
 For a percentage discount give discount_percent, the number of discounted cups per day and the days,

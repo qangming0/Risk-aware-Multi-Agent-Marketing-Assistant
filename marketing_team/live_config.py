@@ -28,6 +28,10 @@ WAIT_MESSAGE = 'Đang chờ hạn mức Groq, còn khoảng {seconds} giây'
 
 APP_LIVE_CONTROLS = {'max_provider_requests': 14, 'max_completion_tokens': 8000}
 APP_LIVE_LIMITS = {'image': 1}
+# Groq models that need other request settings than the default openai/gpt-oss-120b. Reasoning tokens count as
+# output, so the completion cap is higher; with JSON output Groq accepts only a parsed or hidden reasoning format.
+GROQ_MODEL_SETTINGS = {'qwen/qwen3.8-27b': {
+    'request': {'reasoning_effort': 'medium', 'reasoning_format': 'hidden'}, 'max_completion_tokens': 12000}}
 # Groq app turns only. Three sources for each of the three searches when the key's limit allows it; fewer and
 # shorter excerpts on a low limit. The shared LIMITS used by the experiment stay unchanged.
 GROQ_APP_RESEARCH_LIMITS = {'research_evidence': 9, 'research_evidence_chars': 9000, 'research_excerpt_chars': 1000}
@@ -314,14 +318,23 @@ def groq_tpm(env=None):
     return int(raw) if re.fullmatch(r'[1-9]\d*', raw) else GROQ_DEFAULT_TPM
 
 
+def app_live_controls(provider, model):
+    """Per-turn caps for this model; also used for the maximum cost shown before a turn."""
+    controls = dict(APP_LIVE_CONTROLS)
+    if provider == 'groq' and model in GROQ_MODEL_SETTINGS:
+        controls['max_completion_tokens'] = GROQ_MODEL_SETTINGS[model]['max_completion_tokens']
+    return controls
+
+
 def app_live_setup(env=None, *, on_wait=None, clock=time.monotonic, sleep=time.sleep):
     """Provider, image adapter and Engine kwargs for one app Live turn."""
     env = os.environ if env is None else env
     provider = create_provider()
-    controls = dict(APP_LIVE_CONTROLS)
+    controls = app_live_controls(provider.name, provider.model)
     limits = dict(APP_LIVE_LIMITS)
     if provider.name == 'groq':
         provider.schema_modes = dict(GROQ_APP_SCHEMA_MODES)
+        provider.request_options = dict(GROQ_MODEL_SETTINGS.get(provider.model, {}).get('request', {}))
         pacer = provider.pacer = GroqPacer(groq_tpm(env), clock=clock, sleep=sleep, on_wait=on_wait)
         pacer.assumed = not (env.get('GROQ_TPM') or '').strip()
         if clock is time.monotonic:

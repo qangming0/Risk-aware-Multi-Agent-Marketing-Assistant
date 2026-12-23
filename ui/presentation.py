@@ -361,6 +361,7 @@ def brand_footer():
 
 def mode_explainer():
     return ('<p class="mode-explainer">Chế độ thử dùng dữ liệu, nguồn và ảnh minh họa có sẵn để bạn xem cách đội ngũ làm việc; '
+            'câu chữ là mẫu cố định nên không trả lời riêng cho yêu cầu của bạn; '
             'đây không phải kết quả AI thật và không tốn phí. Khi chọn AI thật, ứng dụng gọi OpenAI, Groq hoặc Gemini '
             'đã cấu hình (khảo sát cần Tavily, chỉ OpenAI tạo được ảnh) và có thể phát sinh phí.</p>')
 

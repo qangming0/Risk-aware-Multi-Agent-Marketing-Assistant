@@ -620,6 +620,7 @@ class LiveProvider:
         # App Live turns only (marketing_team.live_config); None keeps historical behaviour.
         self.pacer = None
         self.compact_payload = None
+        self.request_options = {}
         self.research_limits = None
         self.search_options = {}
         self.product_rules = False
@@ -794,7 +795,7 @@ class LiveProvider:
             return {**response_format, 'json_schema': {**response_format['json_schema'], 'strict': False}}
         while True:
             # Authentication, quota, rate-limit failures and refusals are not repaired or retried here.
-            request = {'model':self.model,'response_format':response_format,'messages':messages}
+            request = {'model':self.model,'response_format':response_format,'messages':messages, **self.request_options}
             if self.max_completion_tokens is not None:
                 request['max_tokens' if self.name == 'gemini' else 'max_completion_tokens'] = self.max_completion_tokens
             try:
