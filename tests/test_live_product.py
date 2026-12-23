@@ -516,6 +516,7 @@ class LongWire(Wire):
                                      impact='Hiệu quả chưa kiểm chứng', affected_agent='strategy', proposal_element='costs',
                                      correction='Chạy thử 3 ngày rồi mới tăng chi', blocking=False,
                                      constraints=[], evidence_refs=[], supporting_facts=[])]
+            output['missing_information'] = self.unknowns  # The reviewer raises them too, so the turn stops to ask.
         data['choices'][0]['message']['content'] = json.dumps(output, ensure_ascii=False)
         return data
 

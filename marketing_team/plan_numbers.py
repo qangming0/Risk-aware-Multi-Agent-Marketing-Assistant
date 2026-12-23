@@ -23,6 +23,22 @@ _OWNED = re.compile(r'\b(?:tong (?:chi|cong|ngan sach)|lai gop|loi nhuan gop|hoa
 # With accents, because "dùng quảng cáo" (use ads) is not "dừng quảng cáo" (stop ads).
 _STOP = re.compile(r'\b(?:dừng|ngừng|ngưng)\b')
 
+# A price cut or a free drink costs the shop money; a post or a leaflet about it is another line.
+_OFFER = re.compile(r'\bgiam (?:gia\b|\d)|\b(?:voucher|coupon|phieu giam|mua \d+ tang|tang (?:kem|them|\d+ ly|mot ly))\b')
+_ABOUT_OFFER = re.compile(r'^(?:dang|bai|viet|noi dung|in|thiet ke|quang cao|truyen thong|poster|banner|bang)\b')
+_PRICE_CUT = re.compile(r'\bgiam (?:gia )?(?:ngay )?(\d{1,2})\s*%(?=[^.;\n]*\b(?:ly|ca phe|mon|do uong|hoa don|gia|khach|sinh vien)\b)')
+_NOT_THIS_FIGURE = re.compile(
+    r'\bkhach moi\b(?! ngay| buoi| chieu| gio| tuan| ca\b)|\b(?:tang them|sau khi|du kien|ty le|chuyen doi|tung|theo gio|buoi sang|buoi toi|'
+    r'cuoi tuan|quay lai|doi thu|topping|uu dai|giam|khac|co cau|phan loai|sinh vien|van phong|nhan vien|nhan su|doanh thu|giay phep|mat bang)\b')
+_ASKED = (('unit_cost', re.compile(r'\bgia von\b')), ('price', re.compile(r'\bgia ban\b')),
+          ('capacity', re.compile(r'\b(?:suc phuc vu|suc chua|phuc vu toi da)\b')),
+          ('customers', re.compile(r'\b(?:so|luong|bao nhieu)(?: luong| luot)? khach\b')))
+_PER_CLICK = re.compile(r'(\d+(?:[.,]\d+)?)\s*khach\s*(?:/|tren|moi|cho)\s*(?:moi |mot |1 )?(?:luot )?(?:click|nhap|bam)\b')
+_LOW_RATE = re.compile(r'\bty le\b[^.;\n]{0,60}?(?:<|≤|>=|≥|duoi|it nhat|toi thieu)\s*(0[.,]\d+)(?!\s*%)')
+_EVERY_CUP = re.compile(r'\b(?:tất cả(?: các)?|mọi) (?:các )?ly\b')
+_REACH = re.compile(r'(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(?:lan|luot|nguoi)?\s*(?:hien thi|tiep can|xem|impressions?)\b')
+_RATE = re.compile(r'(\d+(?:[.,]\d+)?)\s*%')
+
 
 def money(amount):
     return f'{amount:,}'.replace(',', '.') + ' đ'
@@ -78,6 +94,35 @@ def shop_numbers(payload):
     return found
 
 
+def already_supplied(gap, shop):
+    """True when a gap asks for a figure the user stated, not for a finer or a different one."""
+    text = fold(gap)
+    asked = [key for key, pattern in _ASKED if pattern.search(text)]
+    return bool(asked) and all(key in shop for key in asked) and not _NOT_THIS_FIGURE.search(text)
+
+
+def unrealistic(text, shop, views=None):
+    """A note for a forecast that cannot hold for this shop; '' when nothing is wrong. The forecast itself stays."""
+    text = fold(text)
+    ratio = _PER_CLICK.search(text) or 'khach' in text and _LOW_RATE.search(text)
+    if ratio and float(ratio[1].replace(',', '.')) >= 0.1:
+        return (f"Hệ thống lưu ý: mức này nghĩa là cứ 100 lượt bấm có {round(float(ratio[1].replace(',', '.')) * 100)} khách tới quán, "
+                'quá lạc quan; cần đo thật trước khi dựa vào.')
+    capacity = shop.get('capacity')
+    for sentence in re.split(r'[;\n]|\.(?!\d)', text):
+        reach, rate = _REACH.search(sentence), _RATE.search(sentence)
+        if rate and not reach and views and 'hien thi' in sentence:
+            sentence, reach = sentence + ' moi ngay', re.match(r'(\d+)', str(views))  # The plan's own ad line.
+        if not (capacity and reach and rate and re.search(r'chuyen doi|den quan|toi quan|ghe quan|thanh khach', sentence)):
+            continue
+        days = 1 if re.search(r'(?:moi|/|mot|1) ?ngay', sentence) else 7 if re.search(r'(?:moi|/|mot|1) ?tuan', sentence) else shop.get('days', 14)
+        daily = round(int(re.sub(r'[.,]', '', reach[1])) * float(rate[1].replace(',', '.')) / 100 / days)
+        if daily > capacity:
+            return (f'Hệ thống lưu ý: giả định này tương đương khoảng {daily} khách mỗi ngày, vượt sức phục vụ {capacity} khách, '
+                    'nên không dùng làm căn cứ.')
+    return ''
+
+
 def _whole(value):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or value != value or value < 0:
         return None
@@ -103,6 +148,18 @@ def compute_costs(option, shop):
         quantity, days = _whole(calculation.get('quantity')), _whole(calculation.get('days'))
         unit, price, percent = str(calculation.get('unit') or 'lần'), _whole(calculation.get('unit_price_vnd')), _whole(
             calculation.get('discount_percent'))
+        name = fold(cost['item']).split(' - muc dich')[0].strip()
+        offer_line = bool(_OFFER.search(name)) and not _ABOUT_OFFER.search(name)
+        if offer_line and not percent and not price and quantity:
+            # "Giảm 20% ... 0 đ": the shop gives that money up. Count it when the line says how many drinks, else ask.
+            stated = re.search(r'\bgiam (?:gia )?(\d{1,2})\s*%', name)
+            if stated and fold(unit).strip() in ('ly', 'coc', 'suat', 'voucher', 'phieu') and shop.get('price'):
+                percent = int(stated[1])
+                changes.append(f'Discount line priced from its own {percent}% instead of 0')
+            else:
+                missing.append(cost['item'])
+                cost.update(amount_vnd=None, basis='UNKNOWN')
+                continue
         if percent and shop.get('price'):
             price = shop['price'] * percent // 100
         item = re.sub(r'\s*[-(,;:]?\s*cách (?:ước )?tính\s*:?.*$', '', cost['item'], flags=re.IGNORECASE | re.DOTALL).strip() or cost['item']
@@ -115,6 +172,11 @@ def compute_costs(option, shop):
         parts = count + money(price) + (f' x {days} ngày' if days > 1 else '')
         label = f'{item} (giảm {percent}%: {parts})' if percent else f'{item} ({parts})'
         cost.update(item=label, amount_vnd=amount, basis='ESTIMATE')
+        if amount and (percent or offer_line or re.search(r'uu dai|khuyen mai', name) and not _ABOUT_OFFER.search(name)):
+            option['_offer_costed'] = True
+        kind = 'views' if re.search(r'hien thi', fold(unit)) else 'clicks' if re.search(r'click|nhap|bam', fold(unit)) else None
+        if kind:
+            option.setdefault('_reach', {})[kind] = (quantity, days)
         offer = percent or re.search(r'giam|uu dai|khuyen mai', fold(item)) and price < shop.get('price', 0)
         if offer and days > 1:
             option.setdefault('_discounts', []).append((f'{percent}%' if percent else money(price), price, quantity))
@@ -171,6 +233,15 @@ def plan_figures(option, shop, target):
     return figures
 
 
+def uncosted_discount(option, text):
+    """The percentage of a price cut promised in the plan text while no cost line counts it."""
+    if option.get('_discounts') or option.get('_offer_costed') or any(
+            _OFFER.search(fold(c.get('item'))) and c.get('amount_vnd') is None for c in option.get('costs') or []):
+        return None
+    match = _PRICE_CUT.search(fold(text))
+    return int(match[1]) if match else None
+
+
 def problems(option, shop, target, cap, handoff):
     """Numeric contradictions worth the single repair, as instructions with Python's own figures."""
     figures, found = plan_figures(option, shop, target), []
@@ -188,6 +259,14 @@ def problems(option, shop, target, cap, handoff):
             found.append(f'target_customers_per_day {target} does not pay back the spending; it needs at least {needed}, or spend less.')
         elif current is not None and target <= current:
             found.append(f'target_customers_per_day {target} is not above the current {current}.')
+    if current and (percents := option.get('_discounts')) and _EVERY_CUP.search(
+            unicodedata.normalize('NFC', handoff + '\n' + (option.get('approach') or '')).casefold()):
+        found.append(f'The plan text gives the discount to every cup, so the {current} current customers get it too, but only {percents[0][2]} cups '
+                     'are counted. State the maximum number of discounted cups per day in the plan and use the same number in the cost line.')
+    percent = uncosted_discount(option, handoff + '\n' + (option.get('approach') or ''))
+    if percent:
+        found.append(f'The plan gives a {percent}% discount but no cost line counts it. Add a cost line with discount_percent {percent}, '
+                     'the maximum number of discounted cups per day and the days, and state that maximum in the plan.')
     late = outside_window(handoff + ' ' + (option.get('approach') or ''), shop.get('window'))
     if late:
         start, end = shop['window']
@@ -213,6 +292,33 @@ def hint(payload):
     return 'Figures computed by the application: ' + '; '.join(rows) + '.' if rows else ''
 
 
+def ad_line(option, shop, assumptions):
+    """What the plan's own conversion assumption brings per day, next to what the plan needs."""
+    needed = plan_figures(option, shop, None).get('cups_per_day')
+    for text in assumptions:
+        folded = fold(text)
+        rate = _RATE.search(folded) if 'chuyen doi' in folded else None
+        kind = 'clicks' if re.search(r'click|nhap|bam', folded) else 'views' if 'hien thi' in folded else None
+        reach = (option.get('_reach') or {}).get(kind)
+        if not (needed and rate and reach):
+            continue
+        daily = reach[0] if reach[1] > 1 else reach[0] / shop['days']
+        brought = round(daily * float(rate[1].replace(',', '.')) / 100)
+        if brought < needed:
+            return (f'Theo giả định chuyển đổi {rate[1]}%, quảng cáo chỉ mang về khoảng {brought} khách mỗi ngày, ít hơn {needed} ly cần bán thêm '
+                    'mỗi ngày; phần còn lại phải đến từ các cách khác.')
+    return ''
+
+
+def supplied_hint(payload):
+    """The figures the reviewer must not ask for again."""
+    shop = shop_numbers(payload)
+    names = (('unit_cost', 'giá vốn mỗi ly', ' đồng'), ('price', 'giá bán mỗi ly', ' đồng'), ('customers', 'số khách hiện nay', ' khách mỗi ngày'),
+             ('capacity', 'sức phục vụ', ' khách mỗi ngày'))
+    rows = [f'{label} {shop[key]}{unit}' for key, label, unit in names if key in shop]
+    return 'The user already stated: ' + '; '.join(rows) + '. Never list these as missing and never ask for them.' if rows else ''
+
+
 def figure_lines(option, shop, target):
     figures, lines = plan_figures(option, shop, target), []
     if figures.get('profit'):
@@ -222,6 +328,9 @@ def figure_lines(option, shop, target):
         if figures.get('profit'):
             text += f"; mỗi ly ưu đãi còn lãi gộp {money(figures['profit'] - reduction)}"
         lines.append(text + '.')
+        if shop.get('customers') and quantity >= shop['customers']:
+            lines.append(f"Số ly ưu đãi mỗi ngày không ít hơn {shop['customers']} khách hiện nay, nên phần lớn ưu đãi có thể rơi vào khách cũ; "
+                         'nên dành ưu đãi cho khách mới.')
     if figures.get('cups'):
         text = f"Để bù khoản chi {money(figures['total'])} cần bán thêm khoảng {figures['cups']} ly"
         if figures.get('cups_per_day'):

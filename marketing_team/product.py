@@ -27,10 +27,12 @@ CORE_FACTS = [
     ('customers', re.compile(r'\d[\d.,]*\s*(?:khach|luot khach|nguoi)\b|\d+\s*customers?'),
      'Hiện nay mỗi buổi chiều quán có khoảng bao nhiêu khách?'),
 ]
+MEASURE = 'Cần đo khi chạy thử: '
 UNSTATED_CONDITIONS = 'Điều kiện để chấp nhận phương án chưa được nêu rõ'
 # Nobody can know these before the trial, so the owner is not asked; they are listed as things to measure.
 FORECAST = re.compile(r'\b(?:cpc|cpm|cpa|ctr)\b|chuyen doi|phan hoi|ty le (?:click|tuong tac|quay lai)|toi uu|'
-                      r'hieu qua (?:thuc te|cua)|du bao|doi thu|canh tranh|xu huong|'
+                      r'hieu qua (?:thuc te|cua)|hap dan|huong ung|muc do quan tam|moi (?:click|luot (?:click|nhap|bam))|'
+                      r'(?:se|ty le|so nguoi|luong khach) (?:thuc te )?(?:se )?(?:dung|su dung) (?:ma|voucher|uu dai)|khach thuc te se|du bao|doi thu|canh tranh|xu huong|'
                       r'(?:gia|chi phi)(?: \w+){0,4} (?:quang cao|kenh|kol)\b', re.IGNORECASE)
 _GAP_PREFIX = re.compile(r'^(?:rủi ro chưa xác định:\s*)?(?:hiện\s+)?(?:chưa|không)\s+(?:rõ|biết|có|xác định(?: được)?)\s+'
                          r'(?:thông tin|dữ liệu|số liệu)?\s*(?:về\s+)?|^thiếu\s+(?:thông tin|dữ liệu|số liệu)?\s*(?:về\s+)?', re.IGNORECASE)
@@ -64,6 +66,36 @@ def missing_core(state, effective_query):
     return [key for key, pattern, _ in CORE_FACTS if not pattern.search(text)]
 
 
+SYSTEM_NOTE = ' Hệ thống lưu ý:'
+
+
+def _same_advice(a, b, *, part=False):
+    """Two wordings of one piece of advice: the same figures and mostly the same words.
+
+    With `part`, `b` may say more than `a`: a short mitigation next to the full condition.
+    """
+    from .product_output import numbers
+    a, b = (t.split(SYSTEM_NOTE)[0] for t in (a, b))
+    if part:
+        a_words, b_words = (set(re.findall(r'[a-z]+', fold(t))) for t in (a, b))
+        return bool(a_words) and numbers(a) <= numbers(b) and len(a_words & b_words) >= 0.6 * len(a_words)
+    a_words, b_words = (set(re.findall(r'[a-z]+', fold(t))) for t in (a, b))
+    small = min(len(a_words), len(b_words))
+    return numbers(a) == numbers(b) and bool(small) and len(a_words & b_words) >= 0.75 * small
+
+
+def shown_conditions(state, review_result):
+    """Conditions to print, each once: the reviewer's corrections, or the mitigations when there are none."""
+    report = review_result.review if review_result else None
+    rows = [i.correction for i in (report.issues if report else []) if not i.blocking and i.correction]
+    kept = []
+    for row in rows or stated_conditions(state, review_result):
+        if row.strip() and not any(_same_advice(row, k) for k in kept):
+            text, _, note = row.strip().partition(SYSTEM_NOTE)
+            kept.append(text if note and any(note in k for k in kept) else row.strip())  # One note is enough.
+    return kept
+
+
 def stated_conditions(state, review_result):
     report = review_result.review if review_result else None
     conditions = [i.correction for i in (report.issues if report else []) if not i.blocking and i.correction]
@@ -93,11 +125,20 @@ def collect_gaps(engine, state, review_result):
     return list(dict.fromkeys(g.strip() for g in material if g and g.strip()))
 
 
+def review_gaps(review_result, gaps):
+    """The gaps that the independent review itself raised."""
+    report = review_result.review if review_result else None
+    raised = {g.strip() for g in (report.missing_information if report else [])}
+    raised |= {'Rủi ro chưa xác định: ' + r.issue for r in review_result.risks if r.level == 'UNKNOWN'} if review_result else set()
+    return [g for g in gaps if g in raised or g.strip() in raised]
+
+
 def is_forecast(gap):
     return bool(FORECAST.search(fold(gap))) and not re.search(r'gia von|gia ban', fold(gap))
 
 
 def questions_for(core_keys, gaps):
+    from .owner_answer import plain_words
     questions = [q for key, _, q in CORE_FACTS if key in core_keys]
     if questions:
         # Other profit gaps follow from these facts; ask only the specific core questions.
@@ -107,7 +148,7 @@ def questions_for(core_keys, gaps):
             break
         if gap == UNSTATED_CONDITIONS:
             continue  # The reviewer owes this, not the user; it stays listed as unconfirmed.
-        text = gap.strip().rstrip(' .')
+        text = plain_words(gap).strip().rstrip(' .')
         if not text.endswith('?'):
             text = _GAP_PREFIX.sub('', text).strip() or text
             text = 'Bạn có thông tin về ' + text[0].lower() + text[1:] + ' không?'
@@ -119,7 +160,13 @@ def questions_for(core_keys, gaps):
 
 def measure_text(state):
     items = state.product.get('measure') or []
-    return 'Cần đo trong lúc chạy thử, vì chưa ai biết trước:\n' + '\n'.join('- ' + i for i in items) if items else ''
+    return 'Cần đo trong lúc chạy thử, vì chưa ai biết trước:\n' + '\n'.join('- ' + i for i in measure_items(state)) if items else ''
+
+
+def measure_items(state):
+    from .owner_answer import plain_words
+    rows = (plain_words(i).removeprefix(MEASURE).removeprefix('Chưa xác minh ').strip() for i in state.product.get('measure') or [])
+    return list(dict.fromkeys(r[0].upper() + r[1:] for r in rows if r))
 
 
 def reserve_vnd(state):
@@ -137,7 +184,8 @@ def draft_lines(state):
     lines = [NOT_APPROVED + ':']
     if strategy.text:
         from .owner_answer import owner_view
-        lines.append(owner_view(strategy).text)
+        strategy = owner_view(strategy)
+        lines.append(strategy.text)
     for cost in strategy.costs:
         amount = f'{cost.amount_vnd:,}'.replace(',', '.') + ' đ' if cost.amount_vnd is not None else 'chưa rõ'
         lines.append(f'- {cost.item}: {amount} ({"ước tính" if cost.basis == "ESTIMATE" else "bạn cung cấp" if cost.basis == "USER_STATED" else "chưa rõ căn cứ"})')
@@ -160,10 +208,11 @@ def conditions_text(state):
     review = state.results.get(Box.RISK) or state.results.get(Box.COST)
     if not review or review.assessment != 'ACCEPTABLE_WITH_CONDITIONS':
         return ''
-    conditions = stated_conditions(state, review)
+    from .owner_answer import plain_words
+    conditions = shown_conditions(state, review)
     if not conditions:
         return ''
-    return 'Điều kiện để chấp nhận phương án:\n' + '\n'.join('- ' + c for c in conditions)
+    return 'Điều kiện để chấp nhận phương án:\n' + '\n'.join('- ' + plain_words(c) for c in conditions)
 
 
 def mock_cost_lines(cap):

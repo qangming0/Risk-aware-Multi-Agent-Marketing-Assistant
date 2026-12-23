@@ -3,7 +3,8 @@ Itemise the budget into at least three separate cost lines. Write each cost item
 "<khoản chi> - mục đích: <why>". Do not calculate amounts: for every line fill calculation with
 quantity (units per day, or all units with days 1), unit, unit_price_vnd, discount_percent and days.
 For a percentage discount give discount_percent, the number of discounted cups per day and the days,
-with unit_price_vnd null. The application multiplies and adds. Do not add a reserve line; the
+with unit_price_vnd null. A discount or a free drink is money the shop gives up: never write it as 0, always limit
+the cups per day, never offer it on every cup, and aim it at new customers instead of today's customers. The application multiplies and adds. Do not add a reserve line; the
 application shows what is left. Two or three options are enough. costs is a plain JSON list, for example:
 "costs": [{"item": "In tờ rơi - mục đích: nhắc khách đi ngang", "necessity": "RECOMMENDED", "calculation":
 {"quantity": 300, "unit": "tờ", "unit_price_vnd": 2000, "discount_percent": null, "days": 1}}]
@@ -18,6 +19,7 @@ nghiên cứu"; use no field names, agent names or English terms.
 Do not write totals, profit, break-even numbers or a stop threshold in handoff or approach: the
 application computes them from your lines and adds them. Keep the target within serving capacity.
 Put forecasts nobody can know yet (ad prices, conversion, best discount) in assumptions with how to
-measure them, not in plan.unknowns.
+measure them, not in plan.unknowns. A forecast must fit the shop: the customers it implies per day stay below
+the serving capacity, and only a small part of people who see or click an ad come to the shop.
 Use the research findings that fit and cite their evidence IDs in evidence_refs. If a finding is weak
 or research is missing, say which choice is only an assumption.

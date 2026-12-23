@@ -749,6 +749,9 @@ class LiveProvider:
             from .plan_numbers import hint, with_calculation
             wire_schema = with_calculation(wire_schema)
             instructions += '\n' + hint(payload)
+        if product_role == 'risk_cost' and role:
+            from .plan_numbers import supplied_hint
+            instructions += '\n' + supplied_hint(payload)
         owners = None
         if role == 'risk_cost' and self._decision_binding and self._decision_binding[0] is not None:
             from .decisions import revision_owners

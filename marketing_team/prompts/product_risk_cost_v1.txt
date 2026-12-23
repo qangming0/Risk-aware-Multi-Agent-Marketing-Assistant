@@ -10,7 +10,8 @@ handoff is read by the shop owner: two to four plain Vietnamese sentences with t
 largest risk and what to check first. Use no field names, agent names or English terms.
 Cost lines and the part "Phép tính của hệ thống" are computed by the application: do not add them up
 again. Judge the assumptions behind them instead: quantities, unit prices, whether that many extra
-customers is realistic, staff and capacity in the time slot. The review target is the plan as a whole.
+customers is realistic, staff and capacity in the time slot. Only a small part of people who see or click an ad
+come to the shop, so never base a condition on one customer per one or two clicks. Do not state a condition twice. The review target is the plan as a whole.
 Use REVISION_REQUIRED only for a fault that the plan can fix now; use a non-blocking issue with a
 condition for a risk the owner can manage. A forecast nobody can know yet (ad prices, conversion,
 customer response) is a condition to measure, not missing_information. Each risk needs a cause specific to this shop and a

@@ -655,15 +655,19 @@ class Engine:
 
     def product_wait(self, s, review_result, ask=False):
         """Stop as WAITING when material gaps remain on a budget plan (product rules only)."""
-        from .product import collect_gaps, is_forecast, missing_core, questions_for, waiting_response, CORE_LABELS
+        from .plan_numbers import already_supplied, shop_numbers
+        from .product import collect_gaps, is_forecast, missing_core, questions_for, review_gaps, waiting_response, CORE_LABELS, MEASURE
         effective = self._effective_query(s)
         core = missing_core(s, effective)
         gaps = collect_gaps(self, s, review_result)
         if ask and review_result.review:
             gaps = list(dict.fromkeys([*review_result.review.missing_information, *gaps]))
+        shop = shop_numbers({'information': [i.model_dump(mode='json') for i in s.analysis.information]})
+        gaps = [g for g in gaps if not already_supplied(g, shop)]
         strategy = s.results.get(Box.STRATEGY)
         costs = {c.item for r in (strategy, review_result) if r for c in r.costs}
         measure = [g for g in gaps if g not in costs and is_forecast(g)]
+        measure += [m for m in (review_result.review.limitations if review_result.review else []) if m.startswith(MEASURE)]
         if measure:
             # Market forecasts are measured during the trial; asking the owner for them cannot help.
             s.product['measure'] = list(dict.fromkeys([*s.product.get('measure', []), *measure]))
@@ -682,7 +686,12 @@ class Engine:
             # One question round per request: remaining gaps stay visible as unconfirmed.
             s.product['unconfirmed'] = list(dict.fromkeys([*s.product.get('unconfirmed', []), *gaps]))
             return False
-        questions = questions_for(core, gaps)
+        raised = review_gaps(review_result, gaps)
+        if not core and not ask and not raised:
+            # The review could judge the plan without these; the owner sees them listed instead of being stopped.
+            s.product['unconfirmed'] = list(dict.fromkeys([*s.product.get('unconfirmed', []), *gaps]))
+            return False
+        questions = questions_for(core, raised or gaps)
         if not questions:
             s.product['unconfirmed'] = list(dict.fromkeys([*s.product.get('unconfirmed', []), *gaps]))
             return False
@@ -1009,6 +1018,9 @@ class Engine:
         incomplete.extend(s.conditional_reasons)
         if s.supervisor_mode:
             incomplete.extend('Chưa review đối tượng: '+t for t in dict.fromkeys(s.unreviewed_targets))
+        if self.product_rules and s.product.get('unconfirmed'):
+            from .owner_answer import plain_words
+            s.product['unconfirmed'] = list(dict.fromkeys(plain_words(i) for i in s.product['unconfirmed']))
         s.financial = self.financial_assessment(s)
         if s.financial:
             if s.financial.feasibility == 'OVER_CAP':
