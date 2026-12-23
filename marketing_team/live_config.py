@@ -27,6 +27,10 @@ WAIT_MESSAGE = 'Đang chờ hạn mức Groq, còn khoảng {seconds} giây'
 
 APP_LIVE_CONTROLS = {'max_provider_requests': 12, 'max_completion_tokens': 4000}
 APP_LIVE_LIMITS = {'image': 1}
+# Groq app turns only: fewer and shorter evidence excerpts, so the Risk & Cost and Creative requests still
+# fit the per-minute token limit. The shared LIMITS used by the experiment stay unchanged.
+GROQ_APP_RESEARCH_LIMITS = {'research_evidence': 4, 'research_evidence_chars': 2000, 'research_excerpt_chars': 500}
+GROQ_APP_WIRE_EVIDENCE_CHARS = 1600  # All excerpts together in one specialist request.
 GROQ_APP_DEADLINE_SECONDS = 600
 DEFAULT_SESSION_LIMIT_VND = 50000
 
@@ -88,7 +92,7 @@ class GroqPacer:
     def estimate(request, max_completion_tokens):
         body = {k: v for k, v in request.items() if k not in ('max_completion_tokens', 'max_tokens')}
         text = json.dumps(body, ensure_ascii=False, default=str)
-        return math.ceil(len(text) / 3) + 100 + int(max_completion_tokens or 0)
+        return math.ceil(len(text) / 3.5) + 100 + int(max_completion_tokens or 0)
 
     def _used(self, now):
         return sum(tokens for start, tokens in self.history if start > now - self.window)
@@ -159,6 +163,68 @@ class GroqPacer:
             self.history[-1] = (start, total)
 
 
+def _without_empty(value):
+    if isinstance(value, dict):
+        cleaned = {k: _without_empty(v) for k, v in value.items()}
+        return {k: v for k, v in cleaned.items() if v is not None and v != '' and v != [] and v != {}}
+    if isinstance(value, list):
+        return [_without_empty(v) for v in value]
+    return value
+
+
+def _compact_result(result):
+    """One prior agent result without empty fields or text it already states elsewhere."""
+    result = dict(result)
+    if result.get('research'):
+        # The prose repeats the findings and the handoff.
+        result.pop('text', None)
+        result['research'] = {k: v for k, v in result['research'].items()
+                              if k not in ('evidence_assessments', 'objective', 'next_queries')}
+    if result.get('strategy'):
+        strategy = dict(result['strategy'])
+        plan = dict(strategy.get('plan') or {})
+        plan['options'] = [{k: v for k, v in option.items() if k != 'costs' or v != result.get('costs')}
+                           for option in plan.get('options') or []]
+        strategy['plan'] = plan
+        result['strategy'] = strategy
+    return _without_empty(result)
+
+
+def compact_specialist_payload(payload, evidence_chars=GROQ_APP_WIRE_EVIDENCE_CHARS):
+    """Smaller wire copy of a Strategy, Risk & Cost or Creative payload for Groq app turns.
+
+    Removes empty fields, repeated text and long excerpts. Findings, amounts, conditions, revision
+    feedback and every evidence ID stay. The Engine state, the trace and all local validators keep
+    using the full payload.
+    """
+    compact = dict(payload)
+    prior = {box: _compact_result(result) for box, result in (payload.get('prior_results') or {}).items()}
+    if 'risk' in prior and prior.get('cost') == prior['risk']:
+        # One Risk & Cost call fills both boxes with the same review.
+        prior['cost'] = 'Same review as risk'
+    if 'prior_results' in payload:
+        compact['prior_results'] = prior
+    revisions = []
+    for record in payload.get('revision_context') or []:
+        record = dict(record)
+        if payload.get('proposal_id'):
+            # The reviewer judges the current proposal in prior_results, not the replaced one.
+            record.pop('previous_result', None)
+        elif record.get('previous_result'):
+            record['previous_result'] = _compact_result(record['previous_result'])
+        revisions.append(_without_empty(record))
+    if 'revision_context' in payload:
+        compact['revision_context'] = revisions
+    if payload.get('previous_result'):
+        compact['previous_result'] = _compact_result(payload['previous_result'])
+    evidence = payload.get('evidence')
+    if evidence:
+        room = max(120, evidence_chars // len(evidence))
+        compact['evidence'] = {ref: {**row, 'snippet': (row.get('snippet') or '')[:room]}
+                               for ref, row in evidence.items()}
+    return compact
+
+
 def text_provider_name(env=None):
     env = os.environ if env is None else env
     return (env.get('LLM_PROVIDER') or 'openai').strip().lower()
@@ -201,13 +267,16 @@ def app_live_setup(env=None, *, on_wait=None, clock=time.monotonic, sleep=time.s
     env = os.environ if env is None else env
     provider = create_provider()
     controls = dict(APP_LIVE_CONTROLS)
+    limits = dict(APP_LIVE_LIMITS)
     if provider.name == 'groq':
         provider.schema_modes = dict(GROQ_APP_SCHEMA_MODES)
+        provider.compact_payload = compact_specialist_payload
         provider.pacer = GroqPacer(groq_tpm(env), clock=clock, sleep=sleep, on_wait=on_wait)
         controls['deadline_seconds'] = GROQ_APP_DEADLINE_SECONDS
+        limits.update(GROQ_APP_RESEARCH_LIMITS)
     image_name = resolve_image_provider(provider.name, env)
     image = create_image_adapter(image_name, env)
-    return provider, image, {'controls': controls, 'limits': dict(APP_LIVE_LIMITS),
+    return provider, image, {'controls': controls, 'limits': limits,
                              'product_rules': True, 'image_provider': image}
 
 

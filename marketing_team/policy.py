@@ -12,16 +12,15 @@ PATTERNS = [
 _SHA256 = re.compile(r'(?<![0-9A-Za-z_-])([0-9a-f]{64})(?![0-9A-Za-z_-])')
 
 
-def _redact_segment(text):
-    for p in PATTERNS: text = p.sub('[REDACTED]', text)
-    return text
-
-
 def redact(text: str) -> str:
+    # Keys, assignments and emails are always masked, whatever the value looks like.
+    for p in PATTERNS[:3]: text = p.sub('[REDACTED]', text)
     # Internal SHA-256 identities (proposal/review IDs) are not personal numbers; a digit
     # run inside one used to be redacted, which made a valid review look stale.
     parts = _SHA256.split(text)
-    return ''.join(part if index % 2 else _redact_segment(part) for index, part in enumerate(parts))
+    for index in range(0, len(parts), 2):
+        for p in PATTERNS[3:]: parts[index] = p.sub('[REDACTED]', parts[index])
+    return ''.join(parts)
 
 def clean(value):
     if isinstance(value,str): return redact(value)

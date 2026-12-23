@@ -16,7 +16,7 @@ from marketing_team.images import (GeminiImage, OpenAIImage, ImageUnavailable, N
 from marketing_team.live_config import (GROQ_APP_SCHEMA_MODES, GroqPacer, PacingStop, app_live_setup,
                                         readiness, session_limit_vnd, stop_message)
 from marketing_team.models import Box
-from marketing_team.policy import assess_request
+from marketing_team.policy import LIMITS, assess_request
 from marketing_team.providers import GroqProvider, MockProvider, ProviderError, create_provider
 from marketing_team.supervisor import explicit_budget
 from test_supervisor_lifecycle import Wire
@@ -142,7 +142,8 @@ def test_groq_app_uses_shared_best_effort_modes_only_in_the_app(monkeypatch):
     assert provider.schema_modes['CoordinatorDecisionV2'] == 'strict'
     assert {provider.schema_modes[n] for n in ('StrategyDecisionV1', 'RiskDecisionV1', 'CreativeDecisionV1')} == {'best-effort'}
     assert isinstance(provider.pacer, GroqPacer) and kwargs['controls']['deadline_seconds'] == 600
-    assert kwargs['controls']['max_provider_requests'] == 12 and kwargs['limits'] == {'image': 1}
+    assert kwargs['controls']['max_provider_requests'] == 12 and kwargs['limits']['image'] == 1
+    assert kwargs['limits']['research_evidence_chars'] == 2000 and LIMITS['research_evidence_chars'] == 6000
     assert kwargs['product_rules'] is True and image is None
     assert create_provider('groq').schema_modes == {} and create_provider('groq').pacer is None
 
@@ -201,12 +202,12 @@ def test_pacer_stops_a_request_that_cannot_fit_or_breaks_the_deadline():
 
 def test_pacer_lowers_the_completion_cap_so_one_request_fits():
     pacer = GroqPacer(8000)
-    request = {'messages': 'x' * 13000, 'max_completion_tokens': 4000}
+    request = {'messages': 'x' * 16000, 'max_completion_tokens': 4000}
     fitted = pacer.fit_completion(request, 4000)
-    assert 2000 <= fitted < 4000 and GroqPacer.estimate({'messages': 'x' * 13000}, fitted) <= 8000
+    assert 2000 <= fitted < 4000 and GroqPacer.estimate({'messages': 'x' * 16000}, fitted) <= 8000
     assert pacer.fit_completion({'messages': 'x' * 300}, 4000) == 4000
     with pytest.raises(PacingStop):
-        pacer.fit_completion({'messages': 'x' * 20000}, 4000)
+        pacer.fit_completion({'messages': 'x' * 22000}, 4000)
 
 
 def test_groq_app_turn_records_fitted_caps_and_never_exceeds_tpm(monkeypatch, tmp_path):
@@ -479,3 +480,93 @@ def test_env_file_is_gitignored():
                  'CAFECREW_SESSION_LIMIT_VND', 'GROQ_TPM'):
         assert name + '=' in example
     assert all(line.split('=', 1)[1] == '' for line in example.splitlines() if line.split('=')[0].endswith('_API_KEY'))
+
+
+# Groq app turns must fit the per-minute token limit for every agent
+
+FACTS = [dict(name='Dữ kiện ' + str(i), value='Khoảng 40 khách mỗi buổi chiều') for i in range(9)]
+
+
+class LongWire(Wire):
+    """Realistic sizes: three searches, long snippets, a long proposal and nine user facts."""
+    def __init__(self, unknowns=()):
+        super().__init__(decision([task('research'), task('strategy', evidence=True), task('content', 'strategy_proposal')],
+                                  budget_vnd=5000000, facts=FACTS))
+        self.unknowns, self.searches = list(unknowns), 0
+
+    def __call__(self, url, key, body):
+        if 'tavily' in url:
+            self.searches += 1
+            return {'results': [{'title': f'Bài viết {self.searches}-{i}', 'url': f'https://example.com/{self.searches}/{i}',
+                                 'content': 'Quán cà phê gần trường thường có ưu đãi giờ thấp điểm. ' * 40} for i in range(4)]}
+        data = super().__call__(url, key, body)
+        output = json.loads(data['choices'][0]['message']['content'])
+        name = self.names[-1]
+        if name == 'ResearchPlan' and output['queries']:
+            query = output['queries'][0]
+            output['queries'] = [{**query, 'query': query['query'] + f' góc nhìn {i}'} for i in range(3)]
+        elif name == 'StrategyDecisionV1':
+            option = output['plan']['options'][0]
+            option['costs'] = [{**option['costs'][0], 'amount_vnd': 1000000,
+                                'item': f'Khoản {i} - mục đích: thử nghiệm - cách ước tính: 100 ly x 10.000 đ'} for i in range(4)]
+            output['plan']['unknowns'] = self.unknowns
+            output['handoff'] += ' Kế hoạch hai tuần gồm ưu đãi giờ thấp điểm và bài đăng.' * 20
+        elif name == 'RiskDecisionV1':
+            output['issues'] = [dict(id='R1', category='FINANCIAL', severity='MEDIUM', likelihood='MODERATE',
+                                     impact='Hiệu quả chưa kiểm chứng', affected_agent='strategy', proposal_element='costs',
+                                     correction='Chạy thử 3 ngày rồi mới tăng chi', blocking=False,
+                                     constraints=[], evidence_refs=[], supporting_facts=[])]
+        data['choices'][0]['message']['content'] = json.dumps(output, ensure_ascii=False)
+        return data
+
+
+def long_turn(monkeypatch, tmp_path, query, previous=None, unknowns=()):
+    for name, value in {'LLM_PROVIDER': 'groq', 'IMAGE_PROVIDER': 'none', 'GROQ_API_KEY': SECRET,
+                        'TAVILY_API_KEY': 'tvly-' + SECRET}.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.delenv('GROQ_TPM', raising=False)
+    wire, clock = LongWire(unknowns), Clock()
+    monkeypatch.setattr('marketing_team.providers.post', wire)
+    provider, _, kwargs = app_live_setup(clock=clock, sleep=clock.sleep)
+    state = Engine(provider, artifact_dir=tmp_path, coordinator_prompt='supervisor-v2', **kwargs).run(query, previous)
+    return state, wire, clock
+
+
+LONG_QUERY = ('Nghiên cứu, lập kế hoạch marketing ngân sách 5 triệu đồng và viết caption. Giá vốn 12.000 đồng mỗi ly, '
+              'giá bán 35.000 đồng, khoảng 40 khách mỗi buổi chiều.')
+
+
+def test_all_agents_fit_the_groq_token_limit_with_realistic_sizes(monkeypatch, tmp_path):
+    state, wire, clock = long_turn(monkeypatch, tmp_path, LONG_QUERY)
+    assert wire.names == ['CoordinatorDecisionV2', 'ResearchPlan', 'ResearchReport', 'StrategyDecisionV1',
+                          'RiskDecisionV1', 'CreativeDecisionV1']
+    assert state.outcome == 'COMPLETE' and clock.now < 600
+    assert all(r['pacing_tokens_counted'] <= 8000 for r in state.telemetry['provider_records'])
+
+
+def test_answer_turn_also_reaches_creative_within_the_limit(monkeypatch, tmp_path):
+    first, _, _ = long_turn(monkeypatch, tmp_path, LONG_QUERY, unknowns=['Chưa rõ doanh thu buổi tối'])
+    assert first.outcome == 'WAITING'
+    state, wire, clock = long_turn(monkeypatch, tmp_path, 'Tôi chưa có số liệu này.', first, ['Chưa rõ doanh thu buổi tối'])
+    assert wire.names[-1] == 'CreativeDecisionV1' and state.outcome == 'PARTIAL' and clock.now < 600
+
+
+def test_compact_copy_keeps_ids_amounts_and_the_full_trace(monkeypatch, tmp_path):
+    state, wire, _ = long_turn(monkeypatch, tmp_path, LONG_QUERY)
+    sent = json.loads(wire.requests[-1]['messages'][1]['content'])
+    assert set(sent['evidence']) == set(state.evidence)
+    assert [c['amount_vnd'] for c in sent['prior_results']['strategy']['costs']] == [1000000] * 4
+    assert sent['prior_results']['risk']['review']['issues'][0]['correction'] == 'Chạy thử 3 ngày rồi mới tăng chi'
+    assert sent['prior_results']['research']['research']['findings']
+    assert state.results[Box.RESEARCH].text and state.results[Box.STRATEGY].strategy.plan.options[0].costs
+
+
+def test_compaction_is_off_outside_the_app():
+    assert create_provider('groq').compact_payload is None
+
+
+def test_sha256_identity_is_kept_but_a_hex_secret_assignment_is_masked():
+    from marketing_team.policy import redact
+    digest = '1234567890123' + 'ab' * 25 + 'c'
+    assert len(digest) == 64 and redact('proposal ' + digest) == 'proposal ' + digest
+    assert digest not in redact('api_key=' + digest) and digest not in redact('token: ' + digest)

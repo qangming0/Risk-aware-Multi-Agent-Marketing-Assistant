@@ -610,6 +610,7 @@ class LiveProvider:
         self._last_request_start = None
         # App Live turns only (marketing_team.live_config); None keeps historical behaviour.
         self.pacer = None
+        self.compact_payload = None
         self.product_rules = False
         self._last_response_at = None
 
@@ -740,8 +741,10 @@ class LiveProvider:
         schema_instruction = (' Return only a JSON object matching the response_format schema, including every field.'
             if (adapted is not None or role) and self.name != 'gemini' else
             ' Return only a JSON object matching this schema, including all fields: ' + json.dumps(wire_schema,ensure_ascii=False))
+        # App Live turns on Groq may send a smaller copy; validators below keep the full payload.
+        wire_payload = self.compact_payload(payload) if role and self.compact_payload else payload
         messages = [{'role':'system','content':instructions + schema_instruction},
-                    {'role':'user','content':json.dumps(clean(payload),ensure_ascii=False)}]
+                    {'role':'user','content':json.dumps(clean(wire_payload),ensure_ascii=False)}]
         for attempt in range(2):
             # Transport/auth failures and refusals are not repaired or retried here.
             request = {'model':self.model,'response_format':response_format,'messages':messages}
