@@ -57,3 +57,17 @@ Các trả lời dưới đây bám evidence hiện có. Không thay human accep
 27. **Final candidate đã được con người chấp nhận chưa?** Chưa. Browser automation và assistant PDF review không thay human approval. Zero-budget đã sửa;archive,re-evaluation và Office rendering vẫn là giới hạn cụ thể.
 
 28. **Có thể nộp hoặc merge main chưa?** Tài liệu có thể trình bày nghiên cứu theo kết luận bảo thủ. Engineering bugfix đã qua gate;vẫn cần người dùng nghiệm thu; chưa được tự merge main hoặc tuyên bố tuân thủ quy định nộp chưa được cung cấp.
+
+## Bổ sung 23/12/2026: bản demo CaféCrew
+
+29. **Vì sao bản demo khác bản đã đo, và như vậy có trung thực không?** Bản demo là CaféCrew, runtime `303e64a`, có cây mã giống `19d5275`. Chương 6 đo trên `9061450` (thực nghiệm C) và `4e9be3b` (gate finalization). Nhóm nói rõ sự khác biệt này ở mọi nơi và không chuyển số liệu thực nghiệm sang bản demo. Bản demo thêm giao diện, product rules và đường chạy live Groq/Tavily, nên nó là một runtime khác, không phải bằng chứng cho Chương 6.
+
+30. **Vì sao số tiền do Python tính?** Model dễ cộng sai hoặc viết lại số. Model chỉ đưa số lượng, đơn vị, đơn giá, phần trăm giảm và số ngày; `plan_numbers` tính từng khoản, tổng, lãi gộp mỗi ly và số ly cần bán thêm. Kế hoạch vượt ngân sách bị trả lại để sửa một lần. Phép tính đúng chỉ chứng minh số học theo giả định, không chứng minh giá thị trường hay hiệu quả chiến dịch.
+
+31. **Product rules làm gì?** Đây là luật opt-in, chỉ bật cho `app_supervisor.py`. Khi thiếu giá vốn, giá bán hoặc số khách hiện nay, ứng dụng hỏi lại tối đa một lượt và hiện bản nháp kế hoạch chưa duyệt; poster chỉ được tạo sau khi người dùng trả lời. Các dự báo chưa ai biết trước được ghi thành việc cần đo khi chạy thử. CLI và các bộ đánh giá không bật luật này.
+
+32. **Live và Mock khác nhau thế nào, chi phí API được kiểm soát ra sao?** Mock dùng dữ liệu mô phỏng, miễn phí, không phải AI thật, và là mặc định. Live gọi Groq (chữ) và Tavily (tìm kiếm). Mỗi lượt Live hiện chi phí dự kiến và tối đa. Phiên có giới hạn chi tiêu API riêng (`CAFECREW_SESSION_LIMIT_VND`), tách khỏi ngân sách marketing; lượt nào có thể vượt giới hạn thì không được gửi. Key chỉ nằm trong `.env` trên máy, không bao giờ hiện trên màn hình hay vào ZIP.
+
+33. **"3/3 lượt đủ năm agent nhưng PARTIAL" nghĩa là gì, và không nghĩa là gì?** Trên bản demo đã chốt, ba lượt chạy thật trên cùng một kịch bản đều có đủ Coordinator, Research, Strategy, Risk & Cost và Creative. Cả ba kết thúc PARTIAL, chủ yếu vì phần nghiên cứu chỉ hoàn thành một phần, và hai lượt phải hỏi lại người dùng một lần. Câu này không nói hệ thống ổn định nói chung, không nói kế hoạch đã được duyệt, và không phải kết quả thực nghiệm. Ba lượt trên một kịch bản là quá ít để kết luận.
+
+34. **Vì sao biến thể `64aed4d` bị hoàn tác?** Nhóm đặt quy tắc trước khi chạy: chỉ giữ bản mới nếu cả ba lượt đầy đủ có đủ năm agent. Bản `64aed4d` sửa thêm nội dung (không hỏi lại số đã cho, tính tiền giảm giá, đánh dấu dự báo phi thực tế), nhưng chỉ đạt 2/3: ở một lượt, Creative bị bộ kiểm tra từ chối hai lần. Vì vậy nhóm hoàn tác bằng `303e64a`, đưa code về đúng `19d5275`, và ghi kết quả đó như một kết quả âm trong `evidence-final/live-cafecrew-20261223/README.md` (báo cáo đầy đủ nằm trong bản sao lưu ngoài repo).

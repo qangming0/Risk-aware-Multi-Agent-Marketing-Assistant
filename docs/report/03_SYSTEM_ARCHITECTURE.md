@@ -175,6 +175,19 @@ Các hình sau mô tả implementation Option B. Hình role inventory không ph�
 
 ![Hình 3.7 — Compact Coordinator đến canonical scheduler](figures/final/03-coordinator-flow.png)
 
+## 3.13. Phiên bản demo CaféCrew
+
+Bản dùng để trình diễn là CaféCrew, runtime `303e64a`. Commit này hoàn tác `64aed4d`, nên cây mã giống hệt `19d5275`. Đây không phải runtime đã đo ở Chương 6: thực nghiệm C chạy trên `9061450`, gate finalization chạy trên `4e9be3b`. Mọi số liệu thực nghiệm, bảng và điểm chấm của người vẫn thuộc các runtime đó.
+
+- **Giao diện:** CaféCrew chỉ đổi phần hiển thị (tên, màu, font Be Vietnam Pro, minh họa năm vai trò; xem `docs/ui/DESIGN_SYSTEM.md`). Vai trò, contract và cách điều phối của năm agent không đổi.
+- **Provider live:** chữ dùng Groq (`openai/gpt-oss-120b`), Research tìm kiếm qua Tavily. Ảnh poster đi theo `IMAGE_PROVIDER` trong `.env.example` (`none`, `gemini` hoặc `openai`), độc lập với provider chữ. Không có cơ chế tự chuyển provider khi lỗi.
+- **Product rules (opt-in):** chỉ bật cho `app_supervisor.py` (`Engine(product_rules=True)`); CLI và các bộ đánh giá vẫn chạy không có luật này. Luật này hỏi lại tối đa một lượt khi thiếu giá vốn, giá bán hoặc số khách hiện nay. Trong lúc chờ, ứng dụng hiện bản nháp kế hoạch chưa duyệt và chỉ tạo poster sau khi người dùng trả lời. Các dự báo chưa ai biết trước được ghi thành việc cần đo khi chạy thử.
+- **Số tiền:** model chỉ đưa số lượng, đơn vị, đơn giá, phần trăm giảm và số ngày; `plan_numbers` tính từng khoản, tổng, lãi gộp mỗi ly và số ly cần bán thêm bằng Python. Kế hoạch vượt ngân sách bị trả lại để sửa một lần.
+- **Chi phí API:** mỗi lượt Live hiện chi phí dự kiến, chi phí tối đa và chi phí đã dùng. Phiên có giới hạn chi tiêu API riêng (`CAFECREW_SESSION_LIMIT_VND`, mặc định 50.000 đ), tách khỏi ngân sách marketing của quán. Lượt nào có thể vượt giới hạn thì không được gửi.
+- **Mock:** vẫn là chế độ mặc định và là phương án dự phòng khi trình diễn. Mock dùng dữ liệu mô phỏng, không phải AI thật.
+
+Quan sát live ngày 23/12/2026 nằm ở `docs/final-integration/evidence-final/live-cafecrew-20261223/`. Đó là quan sát nhỏ trên một kịch bản, không thuộc kết quả thực nghiệm (mục 7.4).
+
 ## Ghi chú tích hợp dành cho Member 2 và Member 3
 
 Baseline source/packaging: **`431e525159e81fa58028674c3c359eeb856232f9`**, gồm implementation checkpoint `1196515d5a5bdcde1ef61fc134ed48cc546ba16a` và các frozen validator/test assets; application logic giống checkpoint implementation. A01 documentation/evidence commit cuối: `7fd7d2bcca27e15d7bca3db4fcf1042b8979c488` (initial curated evidence: `caf7214277c8aef09158fc88267fe41a224fa00a`). Source paths trong chương được đọc trực tiếp; báo cáo `docs/PROJECT_STATUS_REPORT.md`, release/development notes và execution artifacts chỉ bổ trợ lịch sử, không thay code làm nguồn chân thực. Đây là tài liệu nội bộ của dự án, không phải tài liệu tham khảo học thuật được bịa thêm.

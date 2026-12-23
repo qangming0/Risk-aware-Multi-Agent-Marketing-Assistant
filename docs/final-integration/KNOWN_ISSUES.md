@@ -1,5 +1,21 @@
 # Known issues and deferred work
 
+
+## 23/12/2026: bản demo CaféCrew (runtime `303e64a`, cây mã = `19d5275`)
+
+Nguồn: [quan sát live 23/12](evidence-final/live-cafecrew-20261223/README.md) và kiểm Mock offline. Đây là quan sát nhỏ trên một kịch bản, không phải benchmark.
+
+| Issue | Evidence/state | Follow-up |
+|---|---|---|
+| Research live thường chỉ hoàn thành một phần | Run 6: cả 3/3 lượt đầy đủ PARTIAL, chủ yếu do nghiên cứu PARTIAL | Không sửa trước buổi bảo vệ; nói rõ khi demo |
+| Creative bị bộ kiểm tra từ chối | Câu trả lời đầu của Creative thường sai `claim_span`; ở run 7 (bản đã hoàn tác), một lượt bị từ chối cả lần sửa (`user_fact_provenance`) nên thiếu Creative | Giữ validator; không nới lỏng |
+| Risk & Cost vẫn REVISION_REQUIRED sau một vòng sửa | Run 7, lượt 2 và 3 (bản đã hoàn tác); run 6 có verdict INSUFFICIENT_INFORMATION ở một lượt | Kết quả PARTIAL được giữ nguyên, không chạy lại |
+| Bản ghi dự phòng có điểm yếu nội dung | `best-live-trace-run6-run3.json`: kết quả PARTIAL; giảm giá cho 40 ly mỗi ngày, bằng số khách hiện nay; ngưỡng phi thực tế 0,5 khách mỗi lượt bấm | Luôn nói ba điểm này khi mở bản ghi |
+| Hỏi lại số liệu đã có, dự báo chưa ai biết, điều kiện lặp, giảm giá 20% ghi 0 đ | Run 6 (bản đã chốt). Bản sửa `64aed4d` nhắm vào các lỗi này nhưng đã bị hoàn tác | Ghi nhận, không sửa trong bản đã chốt |
+| Mock: trả lời "không có số liệu" làm các lượt ngân sách sau hỏi lại | Kiểm offline với `Engine(product_rules=True)`: sau "không có số liệu", lượt 2 triệu lại WAITING | Demo trả lời bằng số (FINAL_DEMO_GUIDE bước 2b) |
+| Lỗi cũ "lượt 2 triệu vẫn sinh ảnh" | Không xuất hiện trong giao diện `app_supervisor.py` (product rules chỉ tạo poster sau khi trả lời); vẫn còn trên CLI/Mock lịch sử | Mục 17/12 bên dưới giữ nguyên |
+| Slide ngân sách dùng ảnh giao diện cũ | Không có Playwright trên máy, nên không chụp lại `browser-followup-2M.png` và `browser-zero.png` | Chụp lại nếu có Playwright |
+
 ## Finalization 17/12/2026 — current open items
 
 Source kiểm: runtime `4e9be3b` (`7486671` + `4e9be3b`); gate chạy lại ở phase 5 trên `b9e7f3f` + thay đổi `default_timeout=30` trong `tests/test_supervisor_ui.py`. Môi trường: **Python 3.14.7**, venv `manual-qa/run-kbuwyv/venv` (cùng venv với evidence của `7486671`). Gate offline: 1014 tests + 4 subtests, 22/22 jobs, 0 external network, 0 live API call. Record: [current-source-verification.json](evidence-final/current-source-verification.json).

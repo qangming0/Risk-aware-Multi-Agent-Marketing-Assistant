@@ -1,5 +1,15 @@
 # Master task tracker — 19 original tasks
 
+
+## 23/12/2026: hợp nhất bản demo CaféCrew và kết quả chấm lại
+
+- `feature/final-integration` fast-forward tới `docs/human-reeval-agreement` (`4405707`: §6.10.1, Bảng 6.8), rồi merge bản demo CaféCrew `303e64a` (revert của `64aed4d`; cây mã giống `19d5275`) bằng merge commit. Không có xung đột.
+- Kappa kiểm lại từ `evaluation/task_c/supervisor-v2/results/primary2/scores-anonymized.jsonl`: factual_grounding 0.567, decision_quality 0.417, constraint_compliance 0.667 (khớp).
+- Bằng chứng live 23/12 được lưu ở [evidence-final/live-cafecrew-20261223/](evidence-final/live-cafecrew-20261223/README.md): bản ghi dự phòng run 6 run 3 và báo cáo run 6. Báo cáo run 7 chỉ có trong bản sao lưu ngoài repo.
+- `scripts/package_final_submission.py`: allow-list thêm `.streamlit/`, `static/`, `docs/ui/` và `slides-beamer/main.pdf`.
+- Báo cáo: §3.13 mới, §7.4 cập nhật, thêm một câu về giới hạn hiệu lực ở cuối Chương 6 (không đổi số liệu hay bảng). Cập nhật demo guide, Beamer, Q&A 29–34, README, KNOWN_ISSUES.
+- Gate offline: 258 test mục tiêu đạt; toàn bộ 1178 tests + 4 subtests đạt; ma trận 22/22 jobs đạt; 0 truy cập mạng ngoài; tài sản được bảo vệ khớp hash; Python 3.14.7. Record: [current-source-verification.json](evidence-final/current-source-verification.json).
+- Bản demo khác runtime đã đo ở Chương 6 (`9061450`, `4e9be3b`). Merge vào main vẫn chờ nhóm quyết định.
 ## Finalization 17/12/2026 — current engineering status
 
 Starting checkpoint `0d41805` (consolidation package). Two runtime commits after it, both offline-verified:

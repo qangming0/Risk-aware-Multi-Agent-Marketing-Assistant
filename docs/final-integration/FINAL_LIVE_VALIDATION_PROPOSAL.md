@@ -1,5 +1,7 @@
 # Final live validation proposal — NOT AUTHORIZED / NOT EXECUTED
 
+> **Cập nhật 23/12/2026: đề xuất này đã được thay thế** bởi các quan sát live ngày 23/12 trên bản demo CaféCrew, xem [evidence-final/live-cafecrew-20261223/](evidence-final/live-cafecrew-20261223/README.md). Trên bản đã chốt (`19d5275`, Groq `openai/gpt-oss-120b` + Tavily): 3/3 lượt đầy đủ có đủ năm agent, cả ba PARTIAL, ba lượt tốn 6.457,5 đ theo giá niêm yết. Biến thể `64aed4d`: 2/3 lượt đủ năm agent, đã hoàn tác. Đề xuất bên dưới (LC01–LC04, runtime `d67f905`) không được chạy và chỉ còn giá trị lịch sử.
+
 > **Cập nhật 18/12/2026 — pin bên dưới đã cũ.** Proposal này ghim runtime `d67f905`. Sau đó runtime đã đổi ở `7486671` (cập nhật ngân sách marketing nhiều lượt) và `4e9be3b` (thông báo lỗi Coordinator trung thực, regression SYS09). Live **chưa chạy lại** trên runtime hiện hành; budget và giới hạn bên dưới được tính cho `d67f905`. Muốn thực thi phải ghim lại source hiện hành (`4e9be3b` hoặc mới hơn), kiểm lại budget và xin phê duyệt riêng. Nội dung bên dưới giữ nguyên.
 
 Exact proposed execution source: `d67f90514097a0fd1c25430be13339601ccc1a30`. This is the immutable local consolidation runtime checkpoint;the final documentation/package commit may be newer but must have identical runtime/prompt/evaluation objects. Execute only this pinned checkpoint in a clean isolated checkout after separate explicit approval. No remaining Phase6C authorization is reused.

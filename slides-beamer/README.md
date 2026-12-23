@@ -2,6 +2,8 @@
 
 Bộ slide LaTeX Beamer tiếng Việt, khổ 16:9, theme metropolis. Có 18 slide (bìa, 16 slide nội dung, slide cảm ơn) cộng 1 trang mục lục ngay sau bìa, tổng 19 trang PDF; không có phụ lục. Mục được đánh số 1–10 bằng chấm tròn trong mục lục và có số trước tiêu đề từng slide. Slide nào cũng có speaker notes; phần chi tiết đã cắt khỏi slide được chuyển vào notes.
 
+Đây là slide dùng cho buổi bảo vệ. Deck PPTX cũ trong `output/presentation/` đã bị thay thế (superseded by slides-beamer/main.pdf for the defense) và không được dựng lại. Cập nhật 23/12/2026: slide Demo, Kiến trúc và Giới hạn mô tả bản demo CaféCrew (runtime `303e64a`, cây mã = `19d5275`, khác các runtime đã đo) và quan sát live nhỏ ngày 23/12. Hai ảnh trình duyệt ở slide ngân sách vẫn là ảnh Mock của giao diện trước CaféCrew, vì máy này không có Playwright để chụp lại.
+
 ## Dàn ý
 
 | # | Slide | File |

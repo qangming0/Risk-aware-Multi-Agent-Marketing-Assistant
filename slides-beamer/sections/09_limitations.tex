@@ -10,8 +10,8 @@
       \begin{alertblock}{2. Điểm người chấm: không xếp hạng}
         \footnotesize Vòng đầu 391/393 điểm tối đa. Chấm lại 3 tiêu chí: $\kappa$ 0,42--0,67; bỏ 5 output theo quy tắc còn 0,28--0,40.
       \end{alertblock}
-      \begin{alertblock}{3. Lượt 3 vẫn sinh ảnh (Mock)}
-        \footnotesize Mock router kế thừa ``tạo poster'' của lượt 2; budget và review vẫn đúng.
+      \begin{alertblock}{3. Bản demo $\neq$ runtime đã đo}
+        \footnotesize CaféCrew \code{303e64a} (cây mã = \code{19d5275}) khác \code{9061450}/\code{4e9be3b}. Live 23/12: nhỏ, một kịch bản, cả ba lượt \textbf{PARTIAL}.
       \end{alertblock}
     \end{column}
     \begin{column}{0.46\textwidth}
@@ -21,6 +21,7 @@
           \item 6 ca × 3 cấu hình, \textbf{mỗi tổ hợp 1 lần}, thứ tự cố định
           \item Cùng model; ca đã biết trước, ``held-out'' không blind
           \item Fixture viết để kích hoạt cơ chế; evidence cục bộ mô phỏng
+          \item Thực nghiệm không bao phủ product rules và đường live của bản demo
         \end{itemize}
       \end{block}
     \end{column}
@@ -29,9 +30,9 @@
   \note{
   Ba giới hạn cụ thể cần nói thẳng. Một: SYS09 live chưa chạy lại; bản sửa chỉ đổi thông
   báo, nguyên nhân HTTP 400 chưa biết; Supervisor-v2 chưa được kiểm trên SYS09 với model thật. Hai: điểm của người tập trung ở mức tối đa, kể cả với
-  ba phản hồi báo lỗi, nên không xếp hạng được — cần calibration và chấm lại độc lập. Ba: trong Mock, lượt ``Đổi ngân sách còn 2 triệu…'' vẫn sinh
-  ảnh do Mock router lịch sử kế thừa ``tạo poster'' của lượt 2 — budget 2M / 1,6M và review mới
-  vẫn đúng; chưa sửa.
+  ba phản hồi báo lỗi, nên không xếp hạng được — cần calibration và chấm lại độc lập. Ba: bản demo CaféCrew (303e64a, cây mã như 19d5275) khác các runtime đã đo; quan sát live 23/12 chỉ là
+  ba lượt trên một kịch bản, cả ba PARTIAL, không thuộc Chương 6. Lỗi Mock ``lượt 2 triệu vẫn sinh ảnh'' vẫn còn trên
+  đường CLI/Mock lịch sử, nhưng không xuất hiện trong giao diện app\_supervisor.py vì poster chỉ tạo sau khi trả lời.
   Ngoài ra: cỡ mẫu nhỏ, mỗi tổ hợp một lần, thứ tự cố định, cùng model; raw archive chưa có
   trong repo nên không phân tích nguyên nhân gốc từng lỗi; không có split token in/out và chi phí
   tiền thật. Chi tiết human eval: 2 người × 18 phản hồi × 11 tiêu chí = 396 ô; 391/2/0 và 3
