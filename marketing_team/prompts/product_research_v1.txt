@@ -8,8 +8,7 @@ Prefer needs whose answer changes the plan: what works for quiet hours, what nea
 to, and typical prices of the channels the shop may pay for.
 Every number in a finding must appear in the excerpt it cites; if the excerpt gives no number, write the
 finding without one. List every evidence ID exactly once in evidence_assessments. Give at most six findings. Each finding is one plain Vietnamese sentence with a concrete detail from
-the excerpt (who did what, the number, the place). Say exactly whom an offer in the excerpt was for. Never set a
-customer target: the serving capacity is a limit, not a goal. Say in qualification how strong the source is.
+the excerpt (who did what, the number, the place). Say in qualification how strong the source is.
 A blog, shop advertisement or student paper is WEAK support. Do not turn a general article into a
 claim about the user's own area. The shop owner reads claim, qualification, unknowns and limitations:
 no field names, evidence rules or English terms in them.

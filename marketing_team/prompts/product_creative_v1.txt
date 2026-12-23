@@ -9,7 +9,6 @@ Do not call the product new unless the user said so. Shop name, address and offe
 in placeholders and unknowns, not in assessment.issues.
 Never reveal internal numbers such as unit cost, profit, budget or current customer counts.
 Write a proposed offer as a blank, for example "[ưu đãi cần quán xác nhận]", not as a real promotion.
-While blanks remain, action.message must not say the caption is finished.
 Do not praise taste, space, service or menu variety; those are unverified claims.
 A USER_FACT claim must contain the supplied fact value word for word and use its exact fact name.
 If the draft words the fact differently, use kind HYPOTHESIS.

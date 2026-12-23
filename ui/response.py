@@ -11,7 +11,7 @@ import streamlit as st
 
 from marketing_team import pricing
 from marketing_team.live_config import stop_message
-from marketing_team.owner_answer import owner_headline, owner_order, owner_sources, owner_status, owner_view
+from marketing_team.owner_answer import owner_sources, owner_status, owner_view
 from ui.presentation import (
     budget_summary, display_text, poster_card, result_facts, result_heading, status_banner, unique_results,
 )
@@ -33,7 +33,7 @@ def _plain(items):
 def render_response(state, key):
     product = getattr(state, 'product', None) or {}
     if state.outcome != 'COMPLETE':
-        st.html(status_banner(state, owner_headline(state) if product.get('owner_view') else None))
+        st.html(status_banner(state))
     notice = stop_message(state)
     if notice:
         st.warning(notice)
@@ -65,14 +65,10 @@ def render_response(state, key):
     reserve = _reserve(state)
     if reserve:
         st.html('<p class="budget-reserve">Dự phòng chưa phân bổ: <b>' + escape(pricing.format_vnd(reserve)) + '</b></p>')
-    posters, notes_shown = [], False
-    groups = unique_results(state)
-    for index, (boxes, result) in enumerate(owner_order(groups) if owner else groups):
+    posters = []
+    for index, (boxes, result) in enumerate(unique_results(state)):
         if owner:
-            if result.research and not notes_shown:
-                _render_notes(state, product)  # Conditions and open points belong to the plan, before the research behind it.
-                notes_shown = True
-            result = owner_view(result, state)
+            result = owner_view(result)
         with st.container(key=f"result_{key}_{index}"):
             st.html(result_heading(boxes))
             if result.text:
@@ -82,8 +78,12 @@ def render_response(state, key):
                 st.html(facts)
         if result.artifact_path and result.artifact_path not in posters:
             posters.append(result.artifact_path)
-    if not notes_shown:
-        _render_notes(state, product)
+    conditions = _conditions(state)
+    if conditions:
+        st.html('<section class="product-conditions"><h4>Điều kiện để chấp nhận phương án</h4>' + _plain(conditions) + '</section>')
+    if product.get('unconfirmed'):
+        st.html('<section class="product-unconfirmed"><h4>Đang dùng giả định, chưa được xác nhận</h4>'
+                + _plain(product['unconfirmed']) + '</section>')
     for index, path in enumerate(posters):
         card = poster_card(path, state.mode)
         if card:
@@ -99,18 +99,6 @@ def render_response(state, key):
                 st.write(evidence.get("url", ""))
     if state.analysis and state.analysis.scope == "MIXED":
         st.info("Chỉ xử lý phần tư vấn được phép; không thực hiện hành động bên ngoài.")
-
-
-def _render_notes(state, product):
-    conditions = _conditions(state)
-    if conditions:
-        st.html('<section class="product-conditions"><h4>Điều kiện để chấp nhận phương án</h4>' + _plain(conditions) + '</section>')
-    if product.get('measure'):
-        from marketing_team.product import measure_items
-        st.html('<section class="product-conditions"><h4>Cần đo trong lúc chạy thử, vì chưa ai biết trước</h4>' + _plain(measure_items(state)) + '</section>')
-    if product.get('unconfirmed'):
-        st.html('<section class="product-unconfirmed"><h4>Đang dùng giả định, chưa được xác nhận</h4>'
-                + _plain(product['unconfirmed']) + '</section>')
 
 
 def _reserve(state):

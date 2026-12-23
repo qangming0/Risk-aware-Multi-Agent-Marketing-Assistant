@@ -28,18 +28,7 @@ TRANSLATED = (
 )
 _VIETNAMESE = re.compile(r'[À-ỹđĐ]')
 _INTERNAL = re.compile(r'\b[a-z]+(?:_[a-z0-9]+)+\b|\b(?:[A-Z][a-z]+)+(?:Error|Exceeded|Stopped|Stop)\b'
-                       r'|\b[A-Z]+(?:_[A-Z]+)+\b|\b(?:payload|schema|JSON|handoff|snippet|prompt|downstream)\b|\b[Tt]ruy vấn\b')
-
-
-_REFERENCE = re.compile(r'\s*[(\[](?:(?:nhu cầu|need|mã)\s+)?N\d+(?:\s*[,;]\s*N\d+)*[)\]]|\s+N\d{1,2}\b', re.IGNORECASE)
-_DONE = re.compile(r'\b(?:hoàn thành|hoàn thiện|hoàn tất|đã xong|đã viết xong|sẵn sàng)\b', re.IGNORECASE)
-_BLANK = re.compile(r'\[[^\]\n]{2,80}\]')
-FILL_BLANKS = 'Đây là bản nháp: quán điền các chỗ trong ngoặc vuông trước khi đăng.'
-
-
-def plain_words(text):
-    """Internal names replaced or removed: 'placeholder' and references to research needs such as (N4)."""
-    return re.sub(r'\bplaceholders?\b', 'chỗ trống', _REFERENCE.sub('', text or ''), flags=re.IGNORECASE)
+                       r'|\b[A-Z]+(?:_[A-Z]+)+\b|\b(?:payload|schema|JSON|handoff|snippet|prompt|downstream)\b')
 
 
 def _sentences(text):
@@ -50,7 +39,6 @@ def owner_notes(items):
     """Short notes for the owner: translated or original Vietnamese sentences, without internal terms."""
     notes = []
     for item in items:
-        item = plain_words(item)
         translated = next((words for start, words in TRANSLATED if (item or '').startswith(start)), None)
         if translated:
             notes.append(translated)
@@ -65,7 +53,7 @@ def owner_notes(items):
 def owner_prose(text):
     """Agent prose without the sentences that name internal fields or errors; line breaks are kept."""
     lines = []
-    for line in plain_words(text).splitlines():
+    for line in (text or '').splitlines():
         if _INTERNAL.search(line):
             line = ' '.join(s for s in _sentences(line) if not _INTERNAL.search(s))
             if not line:
@@ -91,46 +79,12 @@ def _research_text(report):
         lines += ['', 'Chưa tìm thấy:', *('- ' + g for g in gaps)]
     limits = owner_notes(report.limitations)
     if limits:
-        lines += ['', 'Lưu ý:', *('- ' + g for g in limits[:3])]  # The full list stays in the technical panel.
+        lines += ['', 'Lưu ý:', *('- ' + g for g in limits)]
     return '\n'.join(lines)
 
 
-# The owner reads the plan first; the research behind it comes last, next to its sources.
-_ORDER = ('coordinator', 'strategy', 'risk_cost', 'creative', 'research')
-
-
-def owner_order(groups):
-    """(boxes, result) groups in reading order."""
-    rank = lambda group: _ORDER.index(AGENTS[group[0][0]]) if AGENTS[group[0][0]] in _ORDER else 0
-    return sorted(groups, key=rank)
-
-
-def _review(state):
-    return state.results.get(Box.RISK) or state.results.get(Box.COST)
-
-
-def owner_headline(state):
-    """(title, sentence) for an unfinished answer that has an independent verdict; None when it has none."""
-    review, financial = _review(state), state.financial
-    if state.outcome != 'PARTIAL' or not review or not review.review or Box.STRATEGY not in state.results or state.unreviewed_targets:
-        return None
-    if financial and (financial.feasibility == 'OVER_CAP' or financial.unknown_items):
-        return None
-    if review.assessment in ('ACCEPTABLE', 'ACCEPTABLE_WITH_CONDITIONS'):
-        conditions = ' nếu giữ đúng các điều kiện' if review.assessment == 'ACCEPTABLE_WITH_CONDITIONS' else ''
-        return ('Kế hoạch chấp nhận được' + conditions,
-                'Đây là phương án tư vấn, chủ quán quyết định cuối cùng. Kết quả vẫn ghi là hoàn thành một phần, xem lý do bên dưới.')
-    if review.assessment == 'INSUFFICIENT_INFORMATION':
-        return ('Bản sơ bộ, chưa đủ thông tin để duyệt kế hoạch', 'Không xem phương án này là đã được duyệt.')
-    return None
-
-
-def owner_view(result, state=None):
-    """Copy of one agent result whose texts are fit for the owner. Amounts and verdict are untouched.
-
-    With `state`, what another section already says is not repeated: the plan's own risks when an independent
-    review lists risks, and the plan's assumptions under the caption.
-    """
+def owner_view(result):
+    """Copy of one agent result whose texts are fit for the owner. Amounts, risks and verdict are untouched."""
     if result.research:
         text = _research_text(result.research)
     elif result.creative:
@@ -142,25 +96,8 @@ def owner_view(result, state=None):
         approach = owner_prose(option.approach) if option else ''
         if approach and approach not in text:
             text = approach + ('\n\n' + text if text else '')
-    feedback = owner_prose(result.feedback)
-    if result.creative and result.text and (result.creative.draft.placeholders or _BLANK.search(result.text)):
-        # "Caption hoàn thành" beside blanks the shop must still fill would mislead the owner.
-        feedback = '\n'.join([FILL_BLANKS, *(s for s in _sentences(feedback) if not _DONE.search(s))])
-    risks = [r.model_copy(update={'issue': plain_words(r.issue), 'mitigation': plain_words(r.mitigation)}) for r in result.risks]
-    if result.review and result.assessment == 'ACCEPTABLE_WITH_CONDITIONS':
-        # Advice that is printed as a condition is not printed a second time under the risk.
-        from .product import _same_advice, shown_conditions
-        conditions = shown_conditions(None, result)
-        risks = [r.model_copy(update={'mitigation': ''}) if any(_same_advice(r.mitigation, c, part=True) for c in conditions) else r for r in risks]
-    assumptions = owner_notes(result.assumptions)
-    if state is not None:
-        review, strategy = _review(state), state.results.get(Box.STRATEGY)
-        if result.strategy and review and review.risks:
-            risks = []
-        if result.creative and strategy:
-            assumptions = [a for a in assumptions if a not in owner_notes(strategy.assumptions)]
-    return result.model_copy(update={'text': text, 'assumptions': assumptions, 'feedback': feedback, 'risks': risks,
-                                     'costs': [c.model_copy(update={'item': plain_words(c.item)}) for c in result.costs]})
+    return result.model_copy(update={'text': text, 'assumptions': owner_notes(result.assumptions),
+                                     'feedback': owner_prose(result.feedback)})
 
 
 def research_missing(state):
@@ -200,9 +137,7 @@ def owner_status(state):
         lines.append('Tổng chi đang vượt ngân sách.')
     if state.financial and state.financial.unknown_items:
         lines.append('Còn khoản chi chưa rõ số tiền: ' + '; '.join(state.financial.unknown_items) + '.')
-    from .product import measure_items
-    listed = {*measure_items(state), *(plain_words(u) for u in state.product.get('unconfirmed') or [])}
-    lines += [n for n in owner_notes(state.conditional_reasons) if n.removeprefix('Chưa xác minh ') not in listed and n not in listed]
+    lines += owner_notes(state.conditional_reasons)
     return '\n'.join(lines)
 
 
@@ -215,18 +150,15 @@ def owner_answer(state, direct=''):
     parts = []
     status = owner_status(state)
     if state.outcome == 'PARTIAL':
-        headline = owner_headline(state)
-        parts.append(('. '.join(headline) if headline else 'Kết quả chưa hoàn tất. Không xem phương án này là đã được duyệt.')
-                     + ('\n' + status if status else ''))
+        parts.append('Kết quả chưa hoàn tất. Không xem phương án này là đã được duyệt.' + ('\n' + status if status else ''))
     if direct:
         parts.append(direct)
     seen = []
     for box, result in state.results.items():
-        if not any(AGENTS[box] == AGENTS[boxes[0]] and result == other for boxes, other in seen):
-            seen.append(([box], result))
-    research = []
-    for (box, *_), result in owner_order(seen):
-        view = owner_view(result, state)
+        if any(AGENTS[box] == agent and result == other for agent, other in seen):
+            continue
+        seen.append((AGENTS[box], result))
+        view = owner_view(result)
         title = {'research': 'Nghiên cứu thị trường', 'strategy': 'Kế hoạch đề xuất', 'risk_cost': 'Đánh giá rủi ro và chi phí',
                  'creative': 'Bài viết đề xuất'}.get(AGENTS[box], 'Trả lời')
         lines = [title + ':', view.text] if view.text else [title + ':']
@@ -250,14 +182,13 @@ def owner_answer(state, direct=''):
             lines.append('Giả định: ' + '; '.join(view.assumptions))
         if view.feedback and view.feedback not in view.text:
             lines.append(view.feedback)
-        (research if AGENTS[box] == 'research' else parts).append('\n'.join(lines))
-        if AGENTS[box] == 'risk_cost' and conditions_text(state):
-            parts.append(conditions_text(state))
+        parts.append('\n'.join(lines))
+    if conditions_text(state):
+        parts.append(conditions_text(state))
     if measure_text(state):
         parts.append(measure_text(state))
     if state.product.get('unconfirmed'):
         parts.append('Đang dùng giả định; các điểm sau chưa được xác nhận: ' + '; '.join(state.product['unconfirmed']))
-    parts += research
     if state.evidence and research_missing(state):
         parts.append(f'AI đã tìm được {len(state.evidence)} nguồn nhưng chưa tổng hợp được, nên kế hoạch không dựa vào các nguồn này.')
     sources = owner_sources(state)

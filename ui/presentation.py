@@ -416,12 +416,12 @@ def empty_tab(text):
     return '<p class="empty-tab">' + glyph("hourglass_empty") + safe(text) + '</p>'
 
 
-def status_banner(state, message=None):
-    """Outcome banner for one turn: tone, label and counts all read from State; `message` replaces title and text."""
+def status_banner(state):
+    """Outcome banner for one turn: tone, label and counts all read from State."""
     if not state:
         return ""
     outcome = value(state.outcome)
-    title, text = message or BANNERS.get(outcome, (STATUS_LABELS.get(outcome, outcome), ""))
+    title, text = BANNERS.get(outcome, (STATUS_LABELS.get(outcome, outcome), ""))
     kind = tone(outcome)
     counts = ' · '.join(f"{count} {label}" for count, label in collaboration_counts(state))
     return ('<section class="status-banner banner-' + kind + '" role="status">' + glyph(TONE_GLYPHS[kind], "glyph banner-glyph")

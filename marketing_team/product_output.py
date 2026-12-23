@@ -14,7 +14,7 @@ import re
 
 from . import plan_numbers
 from .grounding import monetary_value, normalized
-from .product import MEASURE, fold, is_forecast
+from .product import fold
 
 _NUMBER = re.compile(r'(\d{1,2})\s*(?:h|:)\s*(\d{2})(?!\d)'
                      r'|(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(%|trieu\b|tr\b|nghin\b|ngan\b|k\b|million\b|thousand\b)?')
@@ -354,8 +354,7 @@ def _plan_numbers(output, payload, last_attempt):
         if missing and option is selected:
             if not last_attempt:
                 raise OutputRuleError([(['plan', 'options'], 'plan_calculation',
-                    'Every cost line needs calculation with quantity, unit, unit_price_vnd, discount_percent and days. A price cut or a '
-                    'free drink never costs 0: give discount_percent (or the VND given up per cup), the maximum cups per day and the days.')])
+                    'Every cost line needs calculation with quantity, unit, unit_price_vnd, discount_percent and days.')])
             changes.append('Cost lines without a calculation set to unknown: ' + str(len(missing)))
         over = cap is not None and plan_numbers.total_of(option) > cap
         if over and option is not selected:
@@ -380,53 +379,10 @@ def _plan_numbers(output, payload, last_attempt):
                     'nên chỉ đăng bài và chạy quảng cáo trước hoặc trong khung mục tiêu.')
             lines.append(note)
             output['assessment']['issues'].append(note)
-        percent = plan_numbers.uncosted_discount(selected, handoff + '\n' + selected['approach'])
-        if percent:
-            note = f'Kế hoạch giảm giá {percent}% nhưng khoản giảm này chưa được tính vào chi phí, nên chi phí thật sẽ cao hơn tổng ở trên.'
-            lines.append(note)
-            output['assessment']['issues'].append(note)
-        ads = plan_numbers.ad_line(selected, shop, output['assumptions'])
-        if ads:
-            lines.append(ads)
-        views = (selected.get('_reach') or {}).get('views') or (None, 1)
-        views = views[0] if views[1] > 1 else None
-        optimistic = plan_numbers.unrealistic(handoff + '\n' + selected['approach'], shop)
-        if optimistic:
-            lines.append(optimistic)
         output['handoff'] = (handoff or selected['approach']) + ('\n\nPhép tính của hệ thống:\n' + '\n'.join('- ' + x for x in lines) if lines else '')
     for option in output['plan']['options']:
         option.pop('_discounts', None)
-        option.pop('_offer_costed', None)
-        option.pop('_reach', None)
-    noted = _note_unrealistic(output, ['assumptions'], shop, views if selected else None)
-    if not noted:
-        together = plan_numbers.unrealistic(', '.join(output['assumptions']), shop)
-        if together:
-            output['assumptions'].append(together)
-    return changes + ['Unrealistic forecast marked'] * bool(noted)
-
-
-def _note_unrealistic(rows, keys, shop, views=None):
-    """Append a note to each forecast that cannot hold; the model's own words stay."""
-    count = 0
-    for key in keys:
-        value = rows.get(key)
-        texts = value if isinstance(value, list) else [value]
-        for index, text in enumerate(texts):
-            note = plan_numbers.unrealistic(text, shop, views) if isinstance(text, str) else ''
-            if note:
-                texts[index], count = text.rstrip(' .') + '. ' + note, count + 1
-        if not isinstance(value, list):
-            rows[key] = texts[0]
-    return count
-
-
-def _drop_supplied(rows, payload):
-    """Remove from an open-information list what the user already stated."""
-    shop = plan_numbers.shop_numbers(payload)
-    supplied = [r for r in rows if plan_numbers.already_supplied(r, shop)]
-    rows[:] = [r for r in rows if r not in supplied]
-    return ['Not a gap, the user stated it: ' + r for r in supplied]
+    return changes
 
 
 def _strategy(output, payload, last_attempt=False):
@@ -467,7 +423,6 @@ def _strategy(output, payload, last_attempt=False):
     if output['intent'] in ('ASK_USER', 'REASSESS') and not output['message'].strip():
         output['intent'] = 'PARTIAL'
         changes.append('Question without text lowered to PARTIAL')
-    changes += _drop_supplied(output['plan']['unknowns'], payload)
     changes += _plan_numbers(output, payload, last_attempt)
     facts = _user_facts(payload)
     for option in options:
@@ -546,28 +501,6 @@ def _risk(output, payload, last_attempt=False):
     stated = {(c['item'], c['amount_vnd']) for r in prior.values() if isinstance(r, dict) for c in r.get('costs') or [] if c['basis'] == 'USER_STATED'}
     if _estimate_unproven_costs(extra, lambda c: (c['item'], c['amount_vnd']) in stated):
         changes.append('USER_STATED reviewer cost without a user statement lowered to ESTIMATE')
-    shop, action = plan_numbers.shop_numbers(payload), output['incomplete_action'] or {}
-    known = _drop_supplied(output['missing_information'], payload)
-    if action.get('kind') == 'ASK_USER' and plan_numbers.already_supplied(action['message'], shop):
-        known.append('Not a question, the user stated it: ' + action['message'])
-        action.update(kind='PARTIAL', message='')
-    if known and output['verdict'] == 'INSUFFICIENT_INFORMATION' and not output['missing_information'] and not last_attempt:
-        raise OutputRuleError([(['missing_information'], 'already_supplied',
-            'The user already stated these figures, see information: ' + '; '.join(k.split(': ', 1)[1] for k in known)
-            + '. Use them, remove them from missing_information and incomplete_action, and give the verdict they support.')])
-    changes += known
-    # Nobody can know a forecast before the trial: it is measured, so it does not hold back a verdict the reviewer gave.
-    forecasts = [m for m in output['missing_information'] if is_forecast(m)]
-    if forecasts and output['verdict'] in ('ACCEPTABLE', 'ACCEPTABLE_WITH_CONDITIONS'):
-        output['missing_information'] = [m for m in output['missing_information'] if m not in forecasts]
-        output['limitations'] += [MEASURE + m for m in forecasts]
-        if not any(not i['blocking'] for i in issues) and not output['risks']:
-            output['verdict'] = 'ACCEPTABLE_WITH_CONDITIONS'
-        changes += ['Forecast to measure, not missing information: ' + m for m in forecasts]
-    noted = _note_unrealistic(output, ['handoff'], shop) + sum(
-        _note_unrealistic(row, ['correction'], shop) for row in issues) + sum(_note_unrealistic(row, ['mitigation'], shop) for row in output['risks'])
-    if noted:
-        changes.append('Unrealistic forecast marked')
     changes += _review_action(output, payload)
 
     accepted = output['verdict'] in ('ACCEPTABLE', 'ACCEPTABLE_WITH_CONDITIONS')
