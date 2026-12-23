@@ -1,0 +1,445 @@
+"""Check CaféCrew against the real Groq and Tavily APIs with hard caps.
+
+  dry     Everything stubbed: no key, no network, 0 đ.
+  agents  One agent request at a time is real; every other agent answers from the fixed fixtures below.
+          A failure does not stop the next check, so one run shows all remaining failures.
+  full    One real turn with all five agents, plus one follow-up turn if the app asks a question.
+
+Each request goes through the same Engine, prompts, schemas and validators as the app (app_live_setup).
+Real requests need --confirm-paid. Results are written to a new folder; key values are never written.
+
+  .venv/bin/python scripts/live_agent_check.py dry --output artifacts/check-dry
+  .venv/bin/python scripts/live_agent_check.py agents --env-file ../.env --output artifacts/check-1 --confirm-paid
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from marketing_team import live_config, pricing, providers  # noqa: E402
+from marketing_team.engine import Engine  # noqa: E402
+from marketing_team.providers import ProviderError, TransportResponse  # noqa: E402
+
+MODEL = 'openai/gpt-oss-120b'
+AGENT_OF = {'CoordinatorDecisionV2': 'Coordinator', 'AgentResult': 'Coordinator', 'ResearchPlan': 'Research',
+            'ResearchReport': 'Research', 'StrategyDecisionV1': 'Strategy', 'RiskDecisionV1': 'Risk & Cost',
+            'CreativeDecisionV1': 'Creative'}
+TARGETS = ['CoordinatorDecisionV2', 'ResearchPlan', 'ResearchReport', 'StrategyDecisionV1', 'RiskDecisionV1',
+           'CreativeDecisionV1']
+# Per run: text requests, total tokens, searches and VND at list price.
+CAPS = {'dry': dict(requests=0, tokens=0, searches=0, vnd=0),
+        'agents': dict(requests=12, tokens=130000, searches=3, vnd=2500),
+        'full': dict(requests=24, tokens=260000, searches=6, vnd=5000)}
+HARD_STOPS = ('authentication', 'quota', 'rate_limit', 'unsupported_model', 'cloudflare_1010', 'test_cap')
+
+MESSAGE = """Quán cà phê của tôi ở Thủ Đức, TP.HCM, gần khu đại học, bán chủ lực cà phê muối.
+Mục tiêu: tăng khách buổi chiều từ 14h đến 17h.
+Thời gian: 2 tuần.
+Ngân sách marketing tối đa 5 triệu đồng.
+Giá vốn mỗi ly: 12.000 đồng.
+Giá bán mỗi ly: 35.000 đồng.
+Số khách buổi chiều hiện nay: khoảng 40 khách mỗi ngày.
+Sức phục vụ buổi chiều: tối đa 90 khách mỗi ngày.
+Kênh hiện có: trang Facebook của quán và một nhân viên viết bài.
+
+Hãy làm đủ các việc sau:
+1. Nghiên cứu trên web cách các quán cà phê thu hút sinh viên vào buổi chiều, có ghi nguồn.
+2. Dựa trên kết quả đó, lập kế hoạch marketing và chia ngân sách thành từng khoản.
+3. Đánh giá độc lập rủi ro và chi phí của kế hoạch.
+4. Viết một caption giới thiệu cà phê muối theo kế hoạch đã được đánh giá."""
+FOLLOW_UP = 'Tôi chưa có số liệu này, hãy làm bản sơ bộ và ghi rõ giả định.'
+
+
+# Fixed inputs. They only feed the agent under test; they are never reported as AI output.
+
+def fixture_coordinator(_):
+    def task(name, source, evidence, objective):
+        return dict(task=name, objective=objective, input_source=source, needs_evidence=evidence)
+    facts = [('Mục tiêu', 'tăng khách buổi chiều từ 14h đến 17h'), ('Thời gian', '2 tuần'),
+             ('Giá vốn mỗi ly', '12.000 đồng'), ('Giá bán mỗi ly', '35.000 đồng'),
+             ('Số khách buổi chiều hiện nay', 'khoảng 40 khách mỗi ngày'),
+             ('Sức phục vụ buổi chiều', 'tối đa 90 khách mỗi ngày'),
+             ('Kênh hiện có', 'trang Facebook của quán và một nhân viên viết bài')]
+    return dict(goal='Tăng khách buổi chiều cho quán cà phê gần khu đại học ở Thủ Đức trong 2 tuần', scope='IN_SCOPE',
+                mode='DELEGATE', budget_vnd=5000000, constraints=['Tổng chi không vượt 5 triệu đồng'],
+                facts=[dict(name=n, value=v) for n, v in facts], assumptions=[], missing_information=[], question='',
+                tasks=[task('research', 'user_brief', True, 'Tìm cách các quán cà phê thu hút sinh viên vào buổi chiều, có nguồn'),
+                       task('strategy', 'user_brief', True, 'Lập kế hoạch 2 tuần và chia ngân sách thành từng khoản'),
+                       task('review', 'strategy_proposal', False, 'Đánh giá độc lập rủi ro và chi phí của kế hoạch'),
+                       task('content', 'strategy_proposal', False, 'Viết một caption giới thiệu cà phê muối theo kế hoạch')])
+
+
+QUERIES = [('N1', 'quán cà phê khuyến mãi giờ thấp điểm cho sinh viên'),
+           ('N2', 'sinh viên chọn quán cà phê để học bài vì điều gì'),
+           ('N3', 'chi phí quảng cáo Facebook cho quán cà phê nhỏ')]
+
+
+def fixture_plan(_):
+    needs = [('N1', 'Cách quán cà phê tăng khách vào giờ thấp điểm'), ('N2', 'Điều sinh viên cần khi chọn quán buổi chiều'),
+             ('N3', 'Mức chi quảng cáo Facebook thường gặp của quán nhỏ')]
+    return dict(objective='Tìm cách thu hút sinh viên vào buổi chiều', user_facts=['Quán ở gần khu đại học tại Thủ Đức'],
+                relevant_context=[], constraints=['Ngân sách tối đa 5 triệu đồng'], unknowns=['Ưu đãi của các quán lân cận'],
+                deliverables=['Phát hiện có nguồn cho kế hoạch'], search_needed=True, search_reason='Cần ví dụ công khai có nguồn',
+                needs=[dict(id=i, description=d, priority='HIGH', external_required=True) for i, d in needs],
+                queries=[dict(need_id=i, query=q, reason='Tìm ví dụ cho nhu cầu ' + i) for i, q in QUERIES], limitations=[])
+
+
+SNIPPETS = [
+    'Nhiều quán gần trường áp dụng giờ vàng buổi chiều, mua hai ly giảm ly thứ hai hoặc tặng thêm topping. Chủ quán cho biết khách quay lại '
+    'nhiều hơn khi ưu đãi chỉ kéo dài vài tiếng và được nhắc mỗi ngày trên trang của quán. ',
+    'Sinh viên thường chọn quán có ổ cắm, wifi ổn định, bàn đủ rộng và không bị nhắc giờ. Giá một ly từ 25.000 đến 40.000 đồng được xem là vừa '
+    'túi tiền khi ngồi học từ hai đến ba tiếng. ',
+    'Quán nhỏ thường thử quảng cáo Facebook từ 50.000 đến 100.000 đồng mỗi ngày trong bán kính 2 đến 3 km, theo dõi số tin nhắn và số khách tới '
+    'quán rồi mới tăng tiền. Nội dung có hình ly nước thật được tương tác nhiều hơn. ']
+
+
+def fixture_search(number):
+    snippet = SNIPPETS[(number - 1) % len(SNIPPETS)]
+    return {'results': [{'title': f'Bài mẫu {number}-{i} về quán cà phê và sinh viên', 'url': f'https://example.com/mau/{number}/{i}',
+                         'content': f'Ví dụ {i}. ' + snippet * 4} for i in range(1, 4)]}
+
+
+def fixture_report(payload):
+    ids = [e['id'] for e in payload.get('evidence', [])]
+    needs = [n['id'] for n in payload['plan']['needs']]
+    claims = ['Quán gần trường thường dùng ưu đãi ngắn trong buổi chiều để kéo khách quay lại',
+              'Sinh viên ưu tiên quán có ổ cắm, wifi ổn định và chỗ ngồi học được vài tiếng',
+              'Quán nhỏ thường thử quảng cáo với số tiền thấp mỗi ngày rồi mới tăng']
+    findings = [dict(claim=c, kind='EXTERNAL', need_ids=[needs[i % len(needs)]], evidence_refs=[ids[i * len(ids) // 3]],
+                     qualification='Nguồn là bài viết phổ thông, chưa có số liệu riêng cho Thủ Đức')
+                for i, c in enumerate(claims)] if ids else []
+    return dict(objective=payload['plan']['objective'], findings=findings, assumptions=[], constraints=[],
+                evidence_assessments=[dict(evidence_id=i, relevance='RELEVANT', reason='Nói về quán cà phê và sinh viên', limitations=[])
+                                      for i in ids],
+                unknowns=[], limitations=['Chưa có số liệu riêng cho khu vực Thủ Đức'], unsupported_claims=[], completion='COMPLETE' if ids else 'PARTIAL',
+                confidence='LOW', additional_research_justified=False, next_queries=[], downstream_may_proceed=True,
+                handoff='Có thể dùng ưu đãi giờ chiều và nội dung về chỗ học; hiệu quả cần thử tại quán.')
+
+
+COSTS = [('Ưu đãi giờ chiều - mục đích: mời sinh viên thử cà phê muối - cách ước tính: 200 ly x giảm 10.000 đồng', 2000000),
+         ('Quảng cáo Facebook quanh quán - mục đích: tiếp cận sinh viên trong 3 km - cách ước tính: 14 ngày x 100.000 đồng', 1400000),
+         ('In bảng ưu đãi và tờ rơi - mục đích: nhắc khách đi ngang quán - cách ước tính: 300 tờ x 2.000 đồng', 600000)]
+
+
+def fixture_strategy(payload):
+    ids = list(payload.get('evidence') or {})[:2]
+    plan = ('Tuần 1 chạy ưu đãi giảm 10.000 đồng cho ly cà phê muối từ 14h đến 17h, tối đa 15 ly mỗi ngày, nhân viên đăng một bài lúc 11h. '
+            'Tuần 2 giữ cách có nhiều khách hơn. Mỗi ngày ghi số khách buổi chiều và số ly ưu đãi; dừng quảng cáo nếu sau 5 ngày không có thêm khách. '
+            'Mỗi ly bán giá thường lãi gộp 23.000 đồng, nên cần khoảng 174 ly bán thêm để bù 4.000.000 đồng, tức khoảng 13 ly mỗi ngày.')
+    return dict(intent='DELIVER', message='', research_support=None, handoff=plan,
+                plan=dict(objective='Tăng khách buổi chiều trong 2 tuần', constraints=['Tổng chi không vượt 5 triệu đồng'], unknowns=[],
+                          options=[dict(id='O1', approach='Ưu đãi ngắn giờ chiều cho sinh viên, kết hợp bài đăng hằng ngày và quảng cáo nhỏ quanh quán',
+                                        tradeoffs=['Giảm lãi trên các ly ưu đãi'], requirements=['Nhân viên ghi số khách mỗi ngày'],
+                                        costs=[dict(item=i, amount_vnd=a, basis='ESTIMATE', necessity='RECOMMENDED') for i, a in COSTS],
+                                        evidence_refs=ids, feasibility='FEASIBLE', limitations=['Hiệu quả chưa được kiểm chứng tại quán'])]),
+                decision=dict(selected_option_id='O1', rationale='Dễ làm với một nhân viên và nằm trong ngân sách', affected_decision='Cách tăng khách buổi chiều'),
+                assessment=dict(sufficiency='SUFFICIENT', confidence='LOW', issues=[], refinement_justified=False, refinement_reason='',
+                                termination_reason='Đã có một phương án làm được'),
+                assumptions=['Sinh viên phản hồi với ưu đãi giờ chiều'], limitations=[], revision_reason='', risks=[], material_risk=False)
+
+
+def fixture_risk(_):
+    return dict(verdict='ACCEPTABLE_WITH_CONDITIONS', incomplete_action=None, revision=None,
+                handoff='Kế hoạch nằm trong ngân sách nhưng ưu đãi làm giảm lãi mỗi ly, nên cần giới hạn số suất và theo dõi mỗi ngày.',
+                issues=[dict(id='R1', category='FINANCIAL', severity='MEDIUM', likelihood='MODERATE',
+                             impact='Ly ưu đãi chỉ còn lãi gộp 13.000 đồng nên khách tăng ít sẽ không bù được chi phí', affected_agent='strategy',
+                             proposal_element='costs', supporting_facts=[], evidence_refs=[],
+                             correction='Giữ tối đa 15 ly ưu đãi mỗi ngày và xem lại sau 5 ngày', constraints=[], blocking=False)],
+                constraints=[], new_cost_items=[], missing_information=[], unsupported_claims=[], limitations=[], addressed_issue_ids=[],
+                risks=[dict(level='MEDIUM', issue='Khách đến dồn vào một khung giờ có thể vượt sức phục vụ',
+                            mitigation='Chia ưu đãi theo khung 14h và 16h')], material_risk=False)
+
+
+def fixture_creative(_):
+    text = 'Chiều nay học bài ở đâu? Ghé quán thử một ly cà phê muối từ 14h đến 17h nhé. [Tên quán], [địa chỉ].'
+    return dict(action=dict(kind='DELIVER', message='', requests=[]),
+                plan=dict(objective='Mời sinh viên ghé quán buổi chiều', audience='Sinh viên gần quán', communication_objective='Biết đến cà phê muối',
+                          tone='Thân thiện', format='Bài đăng Facebook', constraints=[], prohibited_claims=[]),
+                draft=dict(text=text, image_prompt='', placeholders=['[Tên quán]', '[địa chỉ]'],
+                           claims=[dict(text='[Tên quán]', kind='PLACEHOLDER', fact_name=None, evidence_refs=[], qualification='Quán cần điền')]),
+                assessment=dict(aligned=True, issues=[], unsupported_claims=[], refinement_justified=False, refinement_reason='',
+                                termination_reason='Bài viết đủ để quán điền và đăng'),
+                assumptions=[], unknowns=['Tên quán và địa chỉ'], limitations=[], revision_reason='', risks=[], costs=[], material_risk=False)
+
+
+FIXTURES = {'CoordinatorDecisionV2': fixture_coordinator, 'ResearchPlan': fixture_plan, 'ResearchReport': fixture_report,
+            'StrategyDecisionV1': fixture_strategy, 'RiskDecisionV1': fixture_risk, 'CreativeDecisionV1': fixture_creative}
+
+
+class Transport:
+    """Replaces providers.post: sends real requests within the caps, answers the rest from fixtures."""
+
+    def __init__(self, caps, real_post, clock=time.monotonic):
+        self.caps, self.real_post, self.clock = caps, real_post, clock
+        self.real = set()        # Schema names sent for real; 'search' for Tavily.
+        self.requests = self.tokens = self.searches = 0
+        self.vnd = 0.0
+        self.search_log, self.saved_rows, self.search_number = [], [], 0
+        self.pacer = None
+        self.stop = ''
+
+    def _refuse(self, reason):
+        self.stop = self.stop or reason
+        raise ProviderError('Test cap reached', category='test_cap')
+
+    def __call__(self, url, key, payload):
+        if 'tavily' in url:
+            return self._search(url, key, payload)
+        name = payload['response_format']['json_schema']['name']
+        if name not in self.real:
+            if self.pacer is not None and self.pacer.history:
+                self.pacer.history.pop()  # Fixtures use no tokens of the real key.
+            output = FIXTURES[name](json.loads(payload['messages'][1]['content']))
+            return TransportResponse({'model': 'fixture', 'choices': [
+                {'finish_reason': 'stop', 'message': {'content': json.dumps(output, ensure_ascii=False)}}]}, None)
+        cap = payload['max_completion_tokens']
+        reserve = live_config.GroqPacer.estimate(payload, cap)
+        worst = float(pricing.text_cost_usd('groq', MODEL, reserve - cap, cap)) * pricing.VND_PER_USD
+        if self.stop:
+            self._refuse(self.stop)
+        if (self.requests >= self.caps['requests'] or self.tokens + reserve > self.caps['tokens']
+                or self.vnd + worst > self.caps['vnd']):
+            self._refuse('giới hạn của bài kiểm (request, token hoặc tiền)')
+        self.requests += 1
+        try:
+            data = self.real_post(url, key, payload)
+        except ProviderError as exc:
+            if exc.category in HARD_STOPS:
+                self.stop = exc.category
+            # Groq does not say whether a failed request is billed: count the worst case against the caps.
+            self.tokens += reserve
+            self.vnd += worst
+            raise
+        usage = data.get('usage') or {}
+        self.tokens += usage.get('total_tokens') or reserve
+        known = pricing.text_cost_usd('groq', MODEL, usage.get('prompt_tokens'), usage.get('completion_tokens'))
+        self.vnd += float(known) * pricing.VND_PER_USD if known is not None else worst
+        return data
+
+    def _search(self, url, key, payload):
+        self.search_number += 1
+        if 'search' not in self.real:
+            rows = self.saved_rows[(self.search_number - 1) % len(self.saved_rows)] if self.saved_rows else None
+            return rows or fixture_search(self.search_number)
+        unit = float(pricing.search_cost_usd(1)) * pricing.VND_PER_USD
+        if self.stop or self.searches >= self.caps['searches'] or self.vnd + unit > self.caps['vnd']:
+            self._refuse('giới hạn của bài kiểm (tìm kiếm)')
+        self.searches += 1
+        self.vnd += unit
+        entry = {'query': payload['query'], 'ok': False, 'rows': 0, 'urls': []}
+        self.search_log.append(entry)
+        data = self.real_post(url, key, payload)
+        rows = [r for r in data.get('results') or [] if isinstance(r, dict)]
+        entry.update(ok=bool(rows), rows=len(rows), urls=[r.get('url') for r in rows])
+        self.saved_rows.append(data)
+        return data
+
+
+def load_env(path):
+    """KEY=VALUE lines, never executed; a variable that is already set wins (same as run_live.sh)."""
+    for line in Path(path).expanduser().read_text(encoding='utf-8').splitlines():
+        match = re.match(r'\s*(?:export\s+)?([A-Za-z_]\w*)\s*=\s*(.*?)\s*$', line)
+        if not match or line.lstrip().startswith('#'):
+            continue
+        name, value = match.groups()
+        quoted = re.fullmatch(r'"(.*)"|\'(.*)\'', value)
+        value = next(g for g in quoted.groups() if g is not None) if quoted else re.sub(r'\s#.*$', '', value).strip()
+        os.environ.setdefault(name, value)
+
+
+def run_turn(transport, folder, previous=None, query=MESSAGE):
+    provider, _, kwargs = live_config.app_live_setup(
+        on_wait=lambda seconds: print(f'  chờ hạn mức Groq khoảng {seconds} giây') if seconds % 15 == 0 else None)
+    transport.pacer = provider.pacer
+    return Engine(provider, artifact_dir=folder, coordinator_prompt='supervisor-v2', **kwargs).run(query, previous)
+
+
+def request_rows(state, only=None):
+    rows = []
+    for record in (state.telemetry or {}).get('provider_records', []):
+        if only is not None and record['schema'] not in only:
+            continue
+        usage, diagnostic = record.get('usage') or {}, record.get('diagnostic') or {}
+        cost = pricing.text_cost_usd('groq', MODEL, usage.get('prompt_tokens'), usage.get('completion_tokens'))
+        rows.append({'agent': AGENT_OF.get(record['schema'], '?'), 'schema': record['schema'], 'phase': record['phase'],
+                     'mode': record.get('schema_mode'), 'outcome': record['outcome'],
+                     'problem': diagnostic or (record.get('validation') if record['outcome'] != 'valid' else None),
+                     'generation_failure': record.get('generation_failure'),
+                     'finish_reason': record.get('finish_reason'), 'completion_cap': record.get('completion_cap'),
+                     'tokens_in': usage.get('prompt_tokens'), 'tokens_out': usage.get('completion_tokens'),
+                     'latency_ms': record.get('latency_ms'), 'wait_ms': record.get('pacing_wait_ms'),
+                     'limit_tokens': (record.get('rate_limit_headers') or {}).get('x-ratelimit-limit-tokens'),
+                     'cost_vnd': pricing.usd_to_vnd(cost) if cost is not None else None,
+                     'output_changes': record.get('output_changes') or []})
+    return rows
+
+
+def accepted_output(state, name):
+    record = next((r for r in reversed((state.telemetry or {}).get('provider_records', []))
+                   if r['schema'] == name and r['outcome'] == 'valid'), None)
+    if record is None:
+        return None
+    if name == 'ResearchPlan':
+        return state.research_plans[-1].model_dump(mode='json') if state.research_plans else None
+    if name == 'ResearchReport':
+        result = next((r for r in state.results.values() if r.research), None)
+        return result.research.model_dump(mode='json') if result else None
+    return record.get('raw_coordinator_decision') or record.get('raw_decision')
+
+
+def failed_agents(state):
+    return [e.agent for e in state.events if e.kind in ('AGENT_FAILED', 'ANALYSIS_FAILED')]
+
+
+def check_agents(transport, folder, real):
+    checks = []
+    owner = {'CoordinatorDecisionV2': 'coordinator', 'ResearchPlan': 'research', 'ResearchReport': 'research',
+             'StrategyDecisionV1': 'strategy', 'RiskDecisionV1': 'risk_cost', 'CreativeDecisionV1': 'creative'}
+    for name in TARGETS:
+        if transport.stop:
+            checks.append({'target': name, 'ok': False, 'reason': 'Chưa gửi: ' + transport.stop, 'requests': [], 'output': None})
+            continue
+        # The Research report is checked with real search results; later checks reuse them.
+        transport.real = ({name} | ({'search'} if name == 'ResearchReport' else set())) if real else set()
+        transport.search_number = 0
+        state = run_turn(transport, folder)
+        (folder / f'trace-{name}.json').write_text(state.model_dump_json(indent=1), encoding='utf-8')
+        rows = request_rows(state, {name})
+        output = accepted_output(state, name)
+        failed = failed_agents(state)
+        ok = output is not None and owner[name] not in failed
+        reason = '' if ok else (transport.stop or (rows[-1]['problem'] if rows and rows[-1]['problem'] else 'Kết quả không được hệ thống nhận: ' + ', '.join(failed)))
+        checks.append({'target': name, 'ok': ok, 'reason': reason, 'requests': rows, 'output': output,
+                       'turn_outcome': state.outcome, 'other_failed': [a for a in failed if a != owner[name]]})
+        print(f"{AGENT_OF[name]} · {name}: {'ĐẠT' if ok else 'KHÔNG ĐẠT'} · {len(rows)} request")
+    return checks
+
+
+def check_full(transport, folder, real):
+    transport.real = ({*TARGETS, 'AgentResult', 'search'}) if real else set()
+    turns, state = [], None
+    for query in (MESSAGE, FOLLOW_UP):
+        started = time.monotonic()
+        state = run_turn(transport, folder, state, query)
+        number = len(turns) + 1
+        (folder / f'trace-turn-{number}.json').write_text(state.model_dump_json(indent=1), encoding='utf-8')
+        rows = request_rows(state)
+        turns.append({'query': query, 'outcome': state.outcome, 'answer': state.response, 'seconds': round(time.monotonic() - started, 1),
+                      'requests': rows, 'agent_failed': failed_agents(state),
+                      'finished': sorted({r['agent'] for r in rows if r['outcome'] == 'valid'}),
+                      'outputs': {n: accepted_output(state, n) for n in TARGETS}, 'evidence': state.evidence})
+        print(f'Lượt {number}: {state.outcome} · {len(rows)} request')
+        if state.outcome != 'WAITING' or transport.stop:
+            break
+    return turns
+
+
+def cell(value):
+    return '-' if value is None else str(value)
+
+
+def table(rows):
+    lines = ['| Agent | Bước | Lần | Kiểu JSON | Kết quả | Dừng vì | Trần ra | Token vào | Token ra | Gọi (s) | Chờ (s) | Giá (đ) |',
+             '|---|---|---|---|---|---|---|---|---|---|---|---|']
+    for r in rows:
+        seconds = ['-' if r[k] is None else f'{r[k] / 1000:.1f}' for k in ('latency_ms', 'wait_ms')]
+        lines.append('| ' + ' | '.join(map(cell, [r['agent'], r['schema'], r['phase'], r['mode'], r['outcome'], r['finish_reason'],
+                                                  r['completion_cap'], r['tokens_in'], r['tokens_out'], *seconds, r['cost_vnd']])) + ' |')
+    return lines
+
+
+def as_json(value):
+    return ['```json', json.dumps(value, ensure_ascii=False, indent=1), '```']
+
+
+def report(result):
+    lines = [f"# Kết quả {result['mode']}", '',
+             f"Tổng: {result['requests']} request chữ, {result['tokens']} token, {result['searches']} lượt tìm, "
+             f"khoảng {round(result['vnd'])} đ theo giá niêm yết. Request lỗi được tính ở mức cao nhất vì không biết có bị trừ tiền không.", '']
+    if result['stop']:
+        lines += ['Dừng sớm: ' + str(result['stop']), '']
+    for check in result.get('checks', []):
+        lines += [f"## {AGENT_OF[check['target']]} · {check['target']}: {'ĐẠT' if check['ok'] else 'KHÔNG ĐẠT'}", '']
+        if check['reason']:
+            lines += ['Lý do: ' + (check['reason'] if isinstance(check['reason'], str) else json.dumps(check['reason'], ensure_ascii=False)), '']
+        lines += table(check['requests']) + ['']
+        lines += ['Hệ thống đã chỉnh: ' + '; '.join(c for r in check['requests'] for c in r['output_changes']), ''] if any(
+            r['output_changes'] for r in check['requests']) else []
+        lines += [f"JSON dở dang ({r['phase']}): " + json.dumps(r['generation_failure']) for r in check['requests'] if r['generation_failure']]
+        lines += ['', *as_json(check['output']), ''] if check['output'] else ['']
+    for number, turn in enumerate(result.get('turns', []), 1):
+        lines += [f"## Lượt {number}: {turn['outcome']} · {turn['seconds']} giây", '',
+                  'Agent có kết quả được nhận: ' + (', '.join(turn['finished']) or 'không có'), '',
+                  *table(turn['requests']), '', '### Câu trả lời người dùng thấy', '', turn['answer'], '']
+        for name, output in turn['outputs'].items():
+            if output:
+                lines += [f'### {AGENT_OF[name]} · {name}', '', *as_json(output), '']
+        for row in turn['requests']:
+            if row['problem'] or row['output_changes']:
+                lines += [f"- {row['schema']} ({row['phase']}): " + json.dumps({'lỗi': row['problem'], 'đã chỉnh': row['output_changes']}, ensure_ascii=False)]
+        lines.append('')
+    if result['search_log']:
+        lines += ['## Tìm kiếm', ''] + [f"- {'có kết quả' if s['ok'] else 'KHÔNG có kết quả'}: {s['query']} ({s['rows']} nguồn) {' '.join(s['urls'])}"
+                                       for s in result['search_log']] + ['']
+    return '\n'.join(lines)
+
+
+def main(argv=None, real_post=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('mode', choices=list(CAPS))
+    parser.add_argument('--output', required=True, help='new folder for the results')
+    parser.add_argument('--env-file')
+    parser.add_argument('--confirm-paid', action='store_true', help='required for modes that call the real APIs')
+    args = parser.parse_args(argv)
+    real = args.mode != 'dry'
+    folder = Path(args.output).resolve()
+    if folder.exists():
+        parser.error('Thư mục kết quả đã tồn tại')
+    if real and not args.confirm_paid:
+        parser.error('Chế độ này gọi API có tính phí; thêm --confirm-paid')
+    if args.env_file:
+        load_env(args.env_file)
+    os.environ.update(LLM_PROVIDER='groq', GROQ_MODEL=MODEL, IMAGE_PROVIDER='none')
+    names = ('GROQ_API_KEY', 'TAVILY_API_KEY')
+    if real:
+        missing = [n for n in names if not os.environ.get(n, '').strip()]
+        print('; '.join(n + ': ' + ('TRỐNG' if n in missing else 'CÓ') for n in names))
+        if missing:
+            return 2
+    else:
+        os.environ.update({n: 'offline-fixture' for n in names})
+    folder.mkdir(parents=True)
+    original = providers.post
+    transport = Transport(CAPS[args.mode], real_post or original)
+    result = {'mode': args.mode, 'caps': CAPS[args.mode]}
+    providers.post = transport
+    try:
+        if args.mode != 'full':
+            result['checks'] = check_agents(transport, folder, real)
+        if args.mode != 'agents':
+            result['turns'] = check_full(transport, folder, real)
+    finally:
+        providers.post = original
+        result.update(requests=transport.requests, tokens=transport.tokens, searches=transport.searches,
+                      vnd=round(transport.vnd, 1), stop=transport.stop, search_log=transport.search_log)
+        (folder / 'results.json').write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding='utf-8')
+        (folder / 'REPORT_DATA.md').write_text(report(result), encoding='utf-8')
+    keys = [v for k, v in os.environ.items() if k.endswith('_API_KEY') and len(v) >= 8] if real else []
+    leaked = any(k in p.read_text(encoding='utf-8', errors='ignore') for p in folder.rglob('*') if p.is_file() for k in keys)
+    print('Quét key trong kết quả: ' + ('NOT CLEAN' if leaked else 'CLEAN'))
+    print(f"Tổng: {transport.requests} request, {transport.tokens} token, {transport.searches} lượt tìm, khoảng {round(transport.vnd)} đ")
+    print('Kết quả: ' + str(folder / 'REPORT_DATA.md'))
+    good = (all(c['ok'] for c in result.get('checks', [])) and all(s['ok'] for s in transport.search_log)
+            and all(not t['agent_failed'] for t in result.get('turns', [])) and not transport.stop and not leaked)
+    return 0 if good else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

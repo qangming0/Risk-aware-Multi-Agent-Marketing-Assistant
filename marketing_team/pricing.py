@@ -1,6 +1,7 @@
 """Listed API prices and per-turn cost estimates for app Live turns.
 
-Estimates use list prices only. Free tiers can make the real charge 0 đ, and an
+Estimates use list prices only. Text requests are charged at these prices on a paid key;
+only Tavily searches can be free, within its monthly credits. An
 unknown model or missing usage is reported as undetermined, never as zero.
 API cost is separate from the user's marketing budget.
 """
@@ -8,7 +9,7 @@ from decimal import Decimal, ROUND_HALF_UP
 
 CHECKED = '2026-12-23'
 VND_PER_USD = 26000  # Approximate exchange rate for display only.
-COST_LABEL = 'ước tính theo giá niêm yết; gói miễn phí có thể là 0 đ'
+COST_LABEL = 'ước tính theo giá niêm yết; tìm kiếm Tavily miễn phí trong hạn mức tháng'
 UNKNOWN = 'chưa xác định'
 
 # USD per 1M tokens.
@@ -36,11 +37,11 @@ SEARCH_PRICES = {
                'source': 'https://docs.tavily.com/documentation/api-credits', 'checked': CHECKED},
 }
 
-# Rough planning figures for one Live turn, derived from the recorded Groq pilot
-# (about 2.5-2.8K input and 1.7K output tokens per request).
-TYPICAL_REQUESTS = 6
-TYPICAL_INPUT_TOKENS = 3000
-TYPICAL_OUTPUT_TOKENS = 1700
+# Rough planning figures for one five-agent Live turn with untrimmed requests: six agent requests plus one
+# repair. Not yet measured on a complete Live turn.
+TYPICAL_REQUESTS = 7
+TYPICAL_INPUT_TOKENS = 5500
+TYPICAL_OUTPUT_TOKENS = 2300
 TYPICAL_SEARCHES = 3
 # Upper bound of input tokens one request may carry: max_context_chars / 3 plus prompts.
 MAX_INPUT_TOKENS_PER_REQUEST = 18000

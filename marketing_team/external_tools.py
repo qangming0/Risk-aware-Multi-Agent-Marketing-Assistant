@@ -43,6 +43,11 @@ def public_locator(url, search_key=''):
         return False
 
 
+def on_domain(url, domains):
+    host = (urlsplit(url).hostname or '').casefold()
+    return any(host == domain or host.endswith('.' + domain) for domain in domains)
+
+
 def source_date(value):
     if not isinstance(value, str) or len(value) > 40:
         return None
@@ -55,8 +60,9 @@ def source_date(value):
 
 class TavilySearch:
     """No LLM/image methods or retries. Caller owns authorization and reservation."""
-    def __init__(self, key):
+    def __init__(self, key, options=None):
         self.key = key
+        self.options = dict(options or {})  # App turns only: 'country' and 'exclude_domains'.
         self.last_response_received = False
         self.metadata = {}
 
@@ -68,7 +74,7 @@ class TavilySearch:
         self.last_response_received = False
         self.metadata = {}
         data = post('https://api.tavily.com/search', self.key,
-                    {'query': query, 'max_results': max_results, 'search_depth': 'basic'})
+                    {'query': query, 'max_results': max_results, 'search_depth': 'basic', **self.options})
         self.last_response_received = True
         retrieved = datetime.now(timezone.utc).isoformat()
         self.metadata = {'retrieved_at': retrieved, 'http_status': getattr(data, 'http_status', None)}
@@ -79,6 +85,8 @@ class TavilySearch:
         # consuming arbitrarily many extra results returned by a faulty upstream.
         for item in data['results'][:max_results]:
             if not isinstance(item, dict) or not public_locator(item.get('url'), self.key):
+                continue
+            if on_domain(item['url'], self.options.get('exclude_domains', ())):
                 continue
             if not all(isinstance(item.get(k), str) and item[k].strip() for k in ('title', 'content')):
                 continue

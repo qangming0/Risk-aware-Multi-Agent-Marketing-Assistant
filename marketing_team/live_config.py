@@ -22,20 +22,29 @@ GROQ_APP_SCHEMA_MODES = {
     'CreativeDecisionV1': 'best-effort',
 }
 
-GROQ_DEFAULT_TPM = 8000
+GROQ_DEFAULT_TPM = 8000  # Used only until Groq reports the key's real limit in its response headers.
+GROQ_LOW_TPM = 30000  # Below this limit, requests are trimmed to fit; at or above it, nothing is trimmed.
 WAIT_MESSAGE = 'Đang chờ hạn mức Groq, còn khoảng {seconds} giây'
 
-APP_LIVE_CONTROLS = {'max_provider_requests': 12, 'max_completion_tokens': 4000}
+APP_LIVE_CONTROLS = {'max_provider_requests': 14, 'max_completion_tokens': 8000}
 APP_LIVE_LIMITS = {'image': 1}
-# Groq app turns only: fewer and shorter evidence excerpts, so the Risk & Cost and Creative requests still
-# fit the per-minute token limit. The shared LIMITS used by the experiment stay unchanged.
-GROQ_APP_RESEARCH_LIMITS = {'research_evidence': 4, 'research_evidence_chars': 2000, 'research_excerpt_chars': 500}
+# Groq app turns only. Three sources for each of the three searches when the key's limit allows it; fewer and
+# shorter excerpts on a low limit. The shared LIMITS used by the experiment stay unchanged.
+GROQ_APP_RESEARCH_LIMITS = {'research_evidence': 9, 'research_evidence_chars': 9000, 'research_excerpt_chars': 1000}
+GROQ_LOW_RESEARCH_LIMITS = {'research_evidence': 4, 'research_evidence_chars': 2000, 'research_excerpt_chars': 500}
 GROQ_APP_WIRE_EVIDENCE_CHARS = 1600  # All excerpts together in one specialist request.
 GROQ_APP_DEADLINE_SECONDS = 600
 DEFAULT_SESSION_LIMIT_VND = 50000
+# App searches only: prefer Vietnamese pages and leave out sites that mostly hold personal posts or
+# re-uploaded student papers, which are weak support for a business plan.
+APP_SEARCH_OPTIONS = {'country': 'vietnam', 'exclude_domains': [
+    'linkedin.com', 'facebook.com', 'instagram.com', 'tiktok.com', 'threads.net', 'x.com', 'twitter.com',
+    'youtube.com', 'pinterest.com', 'quora.com', 'reddit.com',
+    'studocu.com', 'studocu.vn', 'scribd.com', 'slideshare.net', 'coursehero.com', 'tailieu.vn', '123docz.net',
+    '123doc.net', '123doc.org', 'xemtailieu.net', 'luanvan.net.vn', 'doc.edu.vn', 'timtailieu.vn']}
 
 STOP_MESSAGES = {
-    'provider_request_budget': 'Đã dùng hết 12 lượt gọi AI cho lượt này nên dừng lại; kết quả còn dang dở.',
+    'provider_request_budget': f'Đã dùng hết {APP_LIVE_CONTROLS["max_provider_requests"]} lượt gọi AI cho lượt này nên dừng lại; kết quả còn dang dở.',
     'deadline': 'Hết thời gian cho phép của lượt này nên dừng lại; kết quả còn dang dở.',
     'image_budget': 'Đã dùng hết số ảnh cho phép trong lượt này.',
     'search_budget': 'Đã dùng hết số lần tìm kiếm cho phép trong lượt này.',
@@ -65,6 +74,7 @@ def _duration_seconds(value):
 
 
 _RECENT_REQUESTS = []  # (start time, tokens) of this process's app requests on the real clock.
+_KNOWN_LIMIT = {}  # Last token limit Groq reported to this process, so the next turn starts with it.
 
 
 class PacingStop(ProviderError):
@@ -90,6 +100,7 @@ class GroqPacer:
         self.deadline = None
         self.history = []  # (monotonic start time, tokens counted)
         self.waits = []
+        self.known = {}  # {'tokens': limit reported by Groq}
 
     @staticmethod
     def estimate(request, max_completion_tokens):
@@ -97,14 +108,16 @@ class GroqPacer:
         text = json.dumps(body, ensure_ascii=False, default=str)
         return math.ceil(len(text) / 3.5) + 100 + int(max_completion_tokens or 0)
 
-    def _used(self, now):
-        return sum(tokens for start, tokens in self.history if start > now - self.window)
+    def limit(self, headers=None):
+        """Tokens per minute: what Groq last reported for this key, else the configured fallback."""
+        reported = (headers or {}).get('x-ratelimit-limit-tokens')
+        if isinstance(reported, int) and not isinstance(reported, bool) and reported > 0:
+            self.known['tokens'] = reported
+        return self.known.get('tokens', self.tpm)
 
     def wait_needed(self, need, now, headers=None, received_at=None):
-        limit = self.tpm
         headers = headers or {}
-        if isinstance(headers.get('x-ratelimit-limit-tokens'), int):
-            limit = min(limit, headers['x-ratelimit-limit-tokens'])
+        limit = self.limit(headers)
         if need > limit:
             raise PacingStop('Một yêu cầu ước tính ' + str(need) + ' token, vượt hạn mức ' + str(limit)
                              + ' token mỗi phút của Groq; không gửi.', category='pacing_limit')
@@ -125,9 +138,7 @@ class GroqPacer:
 
     def fit_completion(self, request, cap, headers=None):
         """Largest completion cap (at most `cap`) that lets this one request fit the limit."""
-        limit = self.tpm
-        if headers and isinstance(headers.get('x-ratelimit-limit-tokens'), int):
-            limit = min(limit, headers['x-ratelimit-limit-tokens'])
+        limit = self.limit(headers)
         body = request
         room = limit - self.estimate(body, 0)
         if cap is None or room >= cap:
@@ -302,13 +313,19 @@ def app_live_setup(env=None, *, on_wait=None, clock=time.monotonic, sleep=time.s
     limits = dict(APP_LIVE_LIMITS)
     if provider.name == 'groq':
         provider.schema_modes = dict(GROQ_APP_SCHEMA_MODES)
-        provider.compact_payload = compact_specialist_payload
-        provider.pacer = GroqPacer(groq_tpm(env), clock=clock, sleep=sleep, on_wait=on_wait)
+        pacer = provider.pacer = GroqPacer(groq_tpm(env), clock=clock, sleep=sleep, on_wait=on_wait)
         if clock is time.monotonic:
             # The limit belongs to the key, so a quick second turn must see the previous turn's tokens.
-            provider.pacer.history = _RECENT_REQUESTS
+            pacer.history, pacer.known = _RECENT_REQUESTS, _KNOWN_LIMIT
+
+        def low():
+            return pacer.limit(provider.call_records[-1].get('rate_limit_headers') if provider.call_records else None) < GROQ_LOW_TPM
+        provider.compact_payload = lambda payload: compact_specialist_payload(payload) if low() else payload
+        # Read by the Engine when research starts, after the Coordinator's response has shown the real limit.
+        provider.research_limits = lambda: dict(GROQ_LOW_RESEARCH_LIMITS if low() else GROQ_APP_RESEARCH_LIMITS)
         controls['deadline_seconds'] = GROQ_APP_DEADLINE_SECONDS
         limits.update(GROQ_APP_RESEARCH_LIMITS)
+    provider.search_options = dict(APP_SEARCH_OPTIONS)
     image_name = resolve_image_provider(provider.name, env)
     image = create_image_adapter(image_name, env)
     return provider, image, {'controls': controls, 'limits': limits,

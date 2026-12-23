@@ -6,3 +6,12 @@ Keep any unallocated reserve explicit in the plan text (for example "Dự phòng
 not hidden inside another line. The total of cost lines must stay within budget_vnd.
 If unit cost per drink, selling price per drink or current customer numbers are unknown, list
 each one in plan.unknowns in plain Vietnamese; never invent them.
+handoff is read by the shop owner. Write the whole plan there in plain Vietnamese: the main idea in
+one sentence, the offer and its limit, what to do in each week and on which days, who does it, how to
+count results every day, and when to stop. Refer to other work as "phần đánh giá rủi ro" or "phần
+nghiên cứu"; use no field names, agent names or English terms.
+When unit cost, selling price and customer numbers are supplied, show the simple calculation: gross
+profit per cup, how many extra cups pay back the planned spending, and how many that is per day. Keep
+the target within the stated serving capacity. These are calculations, not promised results.
+Use the research findings that fit and cite their evidence IDs in evidence_refs. If a finding is weak
+or research is missing, say which choice is only an assumption.

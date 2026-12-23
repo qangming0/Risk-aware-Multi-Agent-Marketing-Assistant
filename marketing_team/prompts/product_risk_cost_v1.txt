@@ -6,3 +6,8 @@ nhiêu?"), use verdict INSUFFICIENT_INFORMATION with incomplete_action kind ASK_
 accept conditionally. Never ask again for a fact the user already supplied.
 For ACCEPTABLE_WITH_CONDITIONS, state every condition in plain Vietnamese in a non-blocking issue's
 correction, so the user can read it.
+handoff is read by the shop owner: two to four plain Vietnamese sentences with the conclusion, the
+largest risk and what to check first. Use no field names, agent names or English terms.
+Recheck the plan's arithmetic: cost lines, extra cups needed, target against serving capacity. Report a
+wrong number as an issue with the correct one. Each risk needs a cause specific to this shop and a
+mitigation the owner can do.

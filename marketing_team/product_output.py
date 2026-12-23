@@ -3,8 +3,8 @@
 Three rules keep this honest:
 - A user fact is always stored in the user's own words. A value whose numbers differ from the
   user's message is never accepted.
-- Other corrections only lower a claim (COMPLETE to PARTIAL, USER_STATED to ESTIMATE) or fix a
-  label that has one possible value. Findings, amounts and gaps are never deleted or invented.
+- Other corrections only lower a claim (COMPLETE to PARTIAL, USER_STATED to ESTIMATE), fix a
+  label that has one possible value, or make the plan wait for the research the user asked for. Findings, amounts and gaps are never deleted or invented.
 - Every change is written to the call record, next to the model's original output.
 With product rules off nothing here is called, so recorded experiments stay reproducible.
 """
@@ -137,6 +137,7 @@ def bind_user_facts(output, payload, *, last_attempt):
         if value is None:
             failed.append(index)
             continue
+        value = value.rstrip(' .;,') or value
         name = by_value.get(normalized(value), fact['name'])
         if value != fact['value'] or name != fact['name']:
             changes.append(f'facts[{index}] stored in the user\'s own words')
@@ -156,14 +157,29 @@ def bind_user_facts(output, payload, *, last_attempt):
         names.add(fold(label).strip())
         stored.add(normalized(value))
         changes.append('Added a labelled line from the user message: ' + label)
-    unique, seen = [], set()
+    unique, seen, budget = [], set(), False
     for fact in facts:
         key = fold(fact['name']).strip()
+        if key.startswith('ngan sach') and key not in context:
+            # budget_vnd holds the amount; one quoted budget line is enough.
+            if budget:
+                changes.append('Repeated budget fact dropped')
+                continue
+            budget = True
         if key not in seen:
             seen.add(key)
             unique.append(fact)
     output['facts'] = unique
     return changes
+
+
+def _plan_uses_research(output):
+    """When both are selected, the plan must wait for the research and cite it."""
+    tasks = {t.get('task'): t for t in output.get('tasks') or [] if isinstance(t, dict)}
+    if 'research' in tasks and tasks.get('strategy', {}).get('needs_evidence') is False:
+        tasks['strategy']['needs_evidence'] = True
+        return ['Strategy set to use the requested research']
+    return []
 
 
 def _synonyms(value):
@@ -333,7 +349,7 @@ def prepare_output(schema_name, output, payload, *, last_attempt=False):
     if not isinstance(output, dict):
         return []
     if schema_name == 'CoordinatorDecisionV2':
-        return bind_user_facts(output, payload, last_attempt=last_attempt)
+        return bind_user_facts(output, payload, last_attempt=last_attempt) + _plan_uses_research(output)
     changes = ['MEDIUM/MODERATE spelling matched to the schema'] if _synonyms(output) else []
     handler = _HANDLERS.get(schema_name)
     if handler:

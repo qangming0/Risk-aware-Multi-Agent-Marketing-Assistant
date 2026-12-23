@@ -62,7 +62,7 @@ def next_turn_html():
         return ''
     return ('<p class="turn-cost">Lượt AI thật tiếp theo: dự kiến ' + escape(pricing.format_vnd(estimate['expected_vnd']))
             + ', tối đa ' + escape(pricing.format_vnd(estimate['maximum_vnd'])) + ' (' + escape(pricing.COST_LABEL)
-            + '). Trên Groq, một lượt có thể mất vài phút vì phải chờ hạn mức.</p>')
+            + '). Nếu key Groq có hạn mức thấp, một lượt có thể mất vài phút vì phải chờ.</p>')
 
 
 def live_turn_plan(live, product_rules, spent_vnd):

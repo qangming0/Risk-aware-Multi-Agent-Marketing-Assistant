@@ -319,13 +319,15 @@ class Engine:
         s = State(session_id=previous.session_id if previous else uuid.uuid4().hex,
                   query=q, history=clean(history), mode=self.provider.mode, supervisor_mode=self.supervisor_mode)
         self._active_state = s
+        if self.product_rules:
+            s.product['owner_view'] = True  # The answer is written for the owner; see owner_answer.
         effective = q
         if self.product_rules and previous and previous.outcome == 'WAITING' and previous.product.get('pending'):
             # The next message answers the questions: keep the original goal, budget and poster request.
             from .product import says_no_data
             original = previous.product['original_query']
             effective = original + '\nThông tin bổ sung từ người dùng: ' + q
-            s.product = {'original_query': original, 'answer_to': list(previous.product.get('questions', [])),
+            s.product = {'owner_view': True, 'original_query': original, 'answer_to': list(previous.product.get('questions', [])),
                          'no_data': says_no_data(q)}
             self.event(s, 'PRODUCT_ANSWER', 'coordinator', 'No data' if s.product['no_data'] else 'Answer retained with original request')
         s.evidence = clean(context.evidence)
@@ -466,6 +468,8 @@ class Engine:
             for b in group:
                 s.statuses[b] = Status.RUNNING
             self.event(s, 'DELEGATE', agent, ','.join(b.value for b in group))
+            if self.product_rules and agent == 'strategy':
+                self.product_without_research(s)
             try:
                 result = self.execute(s, agent, group, '; '.join(feedback[b] for b in group if b in feedback))
             except Exception as exc:
@@ -731,14 +735,30 @@ class Engine:
     def product_dependency_ready(self, s, dependency):
         """Product rules only: an honest incomplete result may still feed a draft, never a COMPLETE turn."""
         result = s.results.get(dependency)
-        if not self.product_rules or s.statuses.get(dependency) != Status.PARTIAL or not result:
+        if not self.product_rules:
             return False
         if dependency == Box.RESEARCH:
-            return bool(result.research and s.evidence)
+            # Failed or incomplete research is reported as missing; it does not cancel the whole plan.
+            return (s.statuses.get(dependency) in (Status.PARTIAL, Status.FAILED)
+                    or bool(result) and s.statuses.get(dependency) == Status.BLOCKED)
+        if s.statuses.get(dependency) != Status.PARTIAL or not result:
+            return False
         # After the one question round, Creative may draft from a plan whose review still lists gaps.
         return bool(dependency in (Box.RISK, Box.COST) and result.review and s.product.get('answer_to')
                     and result.assessment == 'INSUFFICIENT_INFORMATION'
                     and result.review.costs.feasibility != 'OVER_CAP')
+
+    def product_without_research(self, s):
+        """Plan without research findings: say so in the answer, which can then never be COMPLETE."""
+        from .owner_answer import NO_RESEARCH, research_missing
+        if not research_missing(s):
+            return
+        if NO_RESEARCH not in s.product.get('unconfirmed', []):
+            s.product['unconfirmed'] = [*s.product.get('unconfirmed', []), NO_RESEARCH]
+            self.event(s, 'PRODUCT_NO_RESEARCH', 'coordinator', 'Plan continues without research findings')
+        if not s.evidence:
+            # The evidence rule cannot be met any more; the missing research is stated instead.
+            s.evidence_required = []
 
     def execute(self, s, agent, group, feedback):
         self._current_group = group
@@ -761,6 +781,8 @@ class Engine:
         by = {r.box:r for r in s.analysis.boxes}
         if agent == 'research':
             from .research import run_research
+            if self.product_rules and callable(getattr(self.provider, 'research_limits', None)):
+                self.limits.update(self.provider.research_limits())
             result = self.validated(AgentResult, run_research(self, s, group, feedback))
             from .grounding import validate_research_grounding
             validate_research_grounding(result.research)
@@ -984,7 +1006,7 @@ class Engine:
         if self.product_rules and s.product.get('unconfirmed'):
             incomplete.append('Chưa xác nhận: ' + '; '.join(s.product['unconfirmed']))
         direct = next(r for r in s.analysis.boxes if r.box == Box.DIRECT)
-        parts = []
+        parts, direct_text = [], ''
         direct_selected = direct.necessity == Need.REQUIRED or self.include_recommended and direct.necessity == Need.RECOMMENDED
         if not required and not s.results and direct_selected:
             provisional_direct = False
@@ -1019,6 +1041,7 @@ class Engine:
                     text = result.text
                 if not provisional_direct:
                     parts.append(text)
+                    direct_text = text
                     s.statuses[Box.DIRECT] = Status.COMPLETED
             except Exception:
                 incomplete.append('Không thể tạo câu trả lời trực tiếp hợp lệ.')
@@ -1065,6 +1088,10 @@ class Engine:
             parts.append('Chưa hoàn thành/không hợp lệ: ' + '; '.join(dict.fromkeys(incomplete)) + '. Không xem phương án này là đã được duyệt.')
         s.outcome = 'PARTIAL' if incomplete else 'COMPLETE'
         s.response = '\n\n'.join(parts) or 'Chưa có kết quả đáng tin cậy.'
+        if self.product_rules:
+            from .owner_answer import owner_answer
+            s.product['technical_response'] = redact(s.response)
+            s.response = owner_answer(s, direct_text)
         # Financial turns use deterministic aggregation, never an unchecked LLM rewrite.
         if s.mode == 'live' and unique and not s.financial and not incomplete and not any(r.assessment for r in unique):
             try:
@@ -1078,7 +1105,7 @@ class Engine:
                 self.event(s, 'SYNTHESIS_FALLBACK', 'coordinator')
         if s.analysis.scope == 'MIXED':
             s.response += '\n\nChỉ xử lý phần tư vấn được phép; không thực hiện hành động bên ngoài.'
-        if s.analysis.assumptions:
+        if s.analysis.assumptions and not self.product_rules:
             s.response += '\n\nGiả định/giới hạn: ' + '; '.join(s.analysis.assumptions)
         s.response = redact(s.response)
         self.event(s, 'FINALIZE', 'coordinator', s.outcome)

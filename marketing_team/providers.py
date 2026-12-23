@@ -269,12 +269,14 @@ def post(url, key, payload):
         # Inspect a bounded body only for classification; never retain it or server messages.
         body = b''
         try:
-            body = exc.read(16384)
+            body = exc.read(262144)  # A failed generation is echoed in full, so a short read would lose the error code.
             error = json.loads(body).get('error', {})
+            failed = error.get('failed_generation')
             code = str(error.get('code', '')).lower()
             message = str(error.get('message', '')).lower()
         except Exception:
             code = message = ''
+            failed = None
         status = exc.code
         if status == 403 and re.search(rb'\berror(?:\s+code)?\s*:?\s*1010\b', body, re.IGNORECASE):
             category = 'cloudflare_1010'
@@ -290,10 +292,16 @@ def post(url, key, payload):
         elif status >= 500: category = 'server'
         else: category = 'request'
         retry_after = retry_after_seconds(exc.headers.get('Retry-After')) if exc.headers else None
-        raise ProviderError('External API failed: ' + category, category=category,
+        problem = ProviderError('External API failed: ' + category, category=category,
                             status=status, retry_after=retry_after,
                             rate_limit_headers=safe_rate_limit_headers(exc.headers),
-                            schema_details=safe_schema_error_details(code, message) if category == 'schema' else None) from None
+                            schema_details=safe_schema_error_details(code, message) if category == 'schema' else None)
+        if code == 'json_validate_failed':
+            # Facts that tell a cut-off answer from a malformed one, without keeping any of its text.
+            # Recorded for app turns only; the evaluation diagnostics keep their audited fields.
+            problem.generation_failure = {'output_limit_mentioned': 'max completion tokens' in message,
+                                          'failed_chars': len(failed) if isinstance(failed, str) else None}
+        raise problem from None
     except (urllib.error.URLError, TimeoutError, OSError):
         raise ProviderError('External API failed: network', category='network') from None
     except Exception:
@@ -612,6 +620,8 @@ class LiveProvider:
         # App Live turns only (marketing_team.live_config); None keeps historical behaviour.
         self.pacer = None
         self.compact_payload = None
+        self.research_limits = None
+        self.search_options = {}
         self.product_rules = False
         self._last_response_at = None
 
@@ -679,16 +689,26 @@ class LiveProvider:
             return data, record
         except ProviderError as exc:
             record['diagnostic'] = exc.diagnostic()
+            if self.product_rules and getattr(exc, 'generation_failure', None):
+                record['generation_failure'] = exc.generation_failure
             record['rate_limit_headers'] = exc.rate_limit_headers
             if self.pacer is not None:
                 self._last_response_at = self.pacer.clock()
-            if exc.category in ('authentication', 'quota', 'rate_limit', 'unsupported_model', 'schema', 'cloudflare_1010'):
+            if (exc.category in ('authentication', 'quota', 'rate_limit', 'unsupported_model', 'schema', 'cloudflare_1010')
+                    and not self._failed_generation(exc)):
                 # No automatic retry, sleep, or provider fallback. In particular, a 429
                 # stops this instance even after Retry-After, avoiding daily-quota loops.
                 self.stopped = exc
             raise
         finally:
             record['latency_ms'] = round((time.perf_counter() - start) * 1000, 3)
+
+    def _failed_generation(self, exc):
+        """App turns only: Groq could not finish one JSON answer. The key, model and schema still work,
+        so this call may use its single repair and the other agents may continue."""
+        return (self.product_rules and self.name == 'groq' and exc.category == 'schema'
+                and (exc.schema_details or {}).get('schema_failure_kind') == 'constrained_generation_failure')
+
     def structured_bound(self, instructions, payload, schema, *, state, group):
         """Bind a snapshot outside the model payload; restore it even on quota failure."""
         previous = self._decision_binding
@@ -754,7 +774,19 @@ class LiveProvider:
             request = {'model':self.model,'response_format':response_format,'messages':messages}
             if self.max_completion_tokens is not None:
                 request['max_tokens' if self.name == 'gemini' else 'max_completion_tokens'] = self.max_completion_tokens
-            data, record = self._completion(request, attempt, schema.__name__)
+            try:
+                data, record = self._completion(request, attempt, schema.__name__)
+            except ProviderError as exc:
+                if attempt or isinstance(exc, ProviderStopped) or not self._failed_generation(exc):
+                    raise
+                # The second and last attempt uses best-effort mode: constrained decoding just failed for this
+                # request, and the local validators below check the complete contract in either mode.
+                response_format = {**response_format, 'json_schema': {**response_format['json_schema'], 'strict': False}}
+                messages.append({'role': 'user', 'content':
+                    'The previous attempt did not produce a finished JSON object. Return one complete valid JSON object '
+                    'that matches the schema. Keep every text field short and do not repeat the input. '
+                    'Do not invent missing information.'})
+                continue
             if self.name == 'gemini':
                 record['schema_mode'] = 'json-object-local-validation'
                 record['schema_sha256'] = hashlib.sha256(json.dumps(
@@ -914,7 +946,7 @@ class LiveProvider:
 
     def search_limited(self, query, max_results):
         from .external_tools import TavilySearch
-        return TavilySearch(self.search_key).search_limited(query, max_results)
+        return TavilySearch(self.search_key, self.search_options).search_limited(query, max_results)
     def image(self,prompt,folder):
         if self.name != 'openai':
             raise ProviderError(self.name.title() + ' image generation is unavailable', category='unsupported_capability')

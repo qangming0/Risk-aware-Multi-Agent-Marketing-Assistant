@@ -11,6 +11,7 @@ import streamlit as st
 
 from marketing_team import pricing
 from marketing_team.live_config import stop_message
+from marketing_team.owner_answer import owner_sources, owner_status, owner_view
 from ui.presentation import (
     budget_summary, display_text, poster_card, result_facts, result_heading, status_banner, unique_results,
 )
@@ -50,6 +51,11 @@ def render_response(state, key):
     if separator in state.response:
         st.write(display_text(state.response.split(separator, 1)[0]))
 
+    # Product turns show the owner's version; the untouched text is in the right panel.
+    owner = bool(product.get('owner_view'))
+    if owner and owner_status(state):
+        st.write(display_text(owner_status(state).replace('\n', '\n\n')))
+
     draft = product.get('pending') and state.outcome == 'WAITING'
     if draft:
         st.html('<p class="draft-label">Bản nháp kế hoạch, <b>chưa được duyệt</b>. Poster sẽ được tạo sau khi bạn trả lời.</p>')
@@ -61,6 +67,8 @@ def render_response(state, key):
         st.html('<p class="budget-reserve">Dự phòng chưa phân bổ: <b>' + escape(pricing.format_vnd(reserve)) + '</b></p>')
     posters = []
     for index, (boxes, result) in enumerate(unique_results(state)):
+        if owner:
+            result = owner_view(result)
         with st.container(key=f"result_{key}_{index}"):
             st.html(result_heading(boxes))
             if result.text:
@@ -83,9 +91,10 @@ def render_response(state, key):
             file = Path(path)
             st.download_button("Tải hình ảnh", file.read_bytes(), file.name, "image/png",
                                key=f"poster_{key}_{index}", icon=":material/download:")
-    if state.evidence:
+    sources = owner_sources(state) if owner else state.evidence
+    if sources:
         with st.expander("Nguồn tham khảo"):
-            for ref, evidence in state.evidence.items():
+            for ref, evidence in sources.items():
                 st.write(f"{ref}: {evidence.get('title', '')}")
                 st.write(evidence.get("url", ""))
     if state.analysis and state.analysis.scope == "MIXED":
@@ -153,7 +162,7 @@ def render_technical(state):
             for assumption in state.analysis.assumptions:
                 st.write(display_text(assumption))
     with st.expander(TECHNICAL + "Phản hồi gốc", icon=":material/data_object:"):
-        st.code(state.response, language=None, wrap_lines=True)
+        st.code((getattr(state, 'product', None) or {}).get('technical_response') or state.response, language=None, wrap_lines=True)
     if state.telemetry:
         with st.expander(TECHNICAL + 'Tài nguyên & điều kiện dừng'):
             st.json(state.telemetry, expanded=False)

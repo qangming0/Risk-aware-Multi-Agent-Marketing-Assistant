@@ -142,8 +142,8 @@ def test_groq_app_uses_shared_best_effort_modes_only_in_the_app(monkeypatch):
     assert provider.schema_modes['CoordinatorDecisionV2'] == 'strict'
     assert {provider.schema_modes[n] for n in ('StrategyDecisionV1', 'RiskDecisionV1', 'CreativeDecisionV1')} == {'best-effort'}
     assert isinstance(provider.pacer, GroqPacer) and kwargs['controls']['deadline_seconds'] == 600
-    assert kwargs['controls']['max_provider_requests'] == 12 and kwargs['limits']['image'] == 1
-    assert kwargs['limits']['research_evidence_chars'] == 2000 and LIMITS['research_evidence_chars'] == 6000
+    assert kwargs['controls']['max_provider_requests'] == 14 and kwargs['limits']['image'] == 1
+    assert kwargs['limits']['research_evidence_chars'] == 9000 and LIMITS['research_evidence_chars'] == 6000
     assert kwargs['product_rules'] is True and image is None
     assert create_provider('groq').schema_modes == {} and create_provider('groq').pacer is None
 
@@ -342,7 +342,7 @@ def test_turn_cost_arithmetic_and_listed_prices():
     assert cost['image_vnd'] == pricing.usd_to_vnd(Decimal('0.0672')) and cost['images_failed_may_be_billed'] == 1
     assert cost['total_vnd'] == cost['text_vnd'] + cost['search_vnd'] + cost['image_vnd']
     assert cost['requests'] == 3 and cost['input_tokens'] == 5000 and cost['output_tokens'] == 2500
-    assert pricing.VND_PER_USD == 26000 and 'gói miễn phí' in cost['label']
+    assert pricing.VND_PER_USD == 26000 and 'giá niêm yết' in cost['label'] and '0 đ' not in cost['label']
 
 
 def test_unknown_price_or_missing_usage_is_undetermined_never_zero():

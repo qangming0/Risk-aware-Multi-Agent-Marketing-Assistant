@@ -2,3 +2,12 @@ Product rule (product_research_v1, CaféCrew app only):
 Search snippets are often thin. When some findings are usable but gaps remain, return completion
 PARTIAL with the gaps in unknowns and downstream_may_proceed true, so the team can plan with stated
 limits. Use downstream_may_proceed false only when nothing in the evidence is usable.
+Write search queries in Vietnamese as short everyday phrases, one topic per query, each on a different
+information need. Do not use site: or other search operators, quotation marks or a past year.
+Prefer needs whose answer changes the plan: what works for quiet hours, what nearby students respond
+to, and typical prices of the channels the shop may pay for.
+Give at most six findings. Each finding is one plain Vietnamese sentence with a concrete detail from
+the excerpt (who did what, the number, the place). Say in qualification how strong the source is.
+A blog, shop advertisement or student paper is WEAK support. Do not turn a general article into a
+claim about the user's own area. The shop owner reads claim, qualification, unknowns and limitations:
+no field names, evidence rules or English terms in them.

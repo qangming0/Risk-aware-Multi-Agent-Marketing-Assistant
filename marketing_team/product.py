@@ -123,7 +123,8 @@ def draft_lines(state):
         return []
     lines = [NOT_APPROVED + ':']
     if strategy.text:
-        lines.append(strategy.text)
+        from .owner_answer import owner_view
+        lines.append(owner_view(strategy).text)
     for cost in strategy.costs:
         amount = f'{cost.amount_vnd:,}'.replace(',', '.') + ' đ' if cost.amount_vnd is not None else 'chưa rõ'
         lines.append(f'- {cost.item}: {amount} ({"ước tính" if cost.basis == "ESTIMATE" else "bạn cung cấp" if cost.basis == "USER_STATED" else "chưa rõ căn cứ"})')
