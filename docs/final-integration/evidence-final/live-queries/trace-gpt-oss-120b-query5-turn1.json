@@ -1,0 +1,1850 @@
+{
+ "session_id": "456c17f30c9848808d6223ceb364f133",
+ "query": "Lập kế hoạch marketing ngân sách 5 triệu đồng cho quán cà phê của tôi.",
+ "analysis": {
+  "goal": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+  "scope": "IN_SCOPE",
+  "constraints": [],
+  "information": [
+   {
+    "name": "Vị trí quán cà phê",
+    "value": "",
+    "origin": "UNKNOWN",
+    "importance": "NECESSARY",
+    "verification": "UNKNOWN",
+    "reason": "Không biết vị trí để đề xuất kênh quảng cáo địa phương",
+    "affected_boxes": [],
+    "decision_impact": "CONDITIONAL",
+    "question": ""
+   },
+   {
+    "name": "Khách hàng gần quán",
+    "value": "",
+    "origin": "UNKNOWN",
+    "importance": "NECESSARY",
+    "verification": "UNKNOWN",
+    "reason": "Không biết đối tượng mục tiêu địa phương",
+    "affected_boxes": [],
+    "decision_impact": "CONDITIONAL",
+    "question": ""
+   },
+   {
+    "name": "Sản phẩm chính của quán",
+    "value": "",
+    "origin": "UNKNOWN",
+    "importance": "NECESSARY",
+    "verification": "UNKNOWN",
+    "reason": "Không biết món đặc trưng để tập trung quảng cáo",
+    "affected_boxes": [],
+    "decision_impact": "CONDITIONAL",
+    "question": ""
+   },
+   {
+    "name": "Công suất phục vụ",
+    "value": "",
+    "origin": "UNKNOWN",
+    "importance": "NECESSARY",
+    "verification": "UNKNOWN",
+    "reason": "Không biết khả năng phục vụ để đề xuất chiến lược khuyến mãi phù hợp",
+    "affected_boxes": [],
+    "decision_impact": "CONDITIONAL",
+    "question": ""
+   }
+  ],
+  "assumptions": [],
+  "boxes": [
+   {
+    "box": "research",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "strategy",
+    "necessity": "REQUIRED",
+    "origin": "EXPLICIT",
+    "objective": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+    "reason": "Selected by semantic supervisor",
+    "dependencies": [],
+    "affects_conclusion": true
+   },
+   {
+    "box": "content",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "image",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "risk",
+    "necessity": "REQUIRED",
+    "origin": "POLICY",
+    "objective": "Independent review of strategy_proposal",
+    "reason": "Mandatory independent review of actual proposal",
+    "dependencies": [
+     "strategy"
+    ],
+    "affects_conclusion": true
+   },
+   {
+    "box": "cost",
+    "necessity": "REQUIRED",
+    "origin": "POLICY",
+    "objective": "Independent review of strategy_proposal",
+    "reason": "Mandatory independent review of actual proposal",
+    "dependencies": [
+     "strategy"
+    ],
+    "affects_conclusion": true
+   },
+   {
+    "box": "clarification",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "direct_response",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   }
+  ],
+  "blocking_question": "",
+  "budget_vnd": 5000000,
+  "material_risk": false
+ },
+ "statuses": {
+  "research": "SKIPPED",
+  "strategy": "COMPLETED",
+  "content": "SKIPPED",
+  "image": "SKIPPED",
+  "risk": "WAITING",
+  "cost": "WAITING",
+  "clarification": "SKIPPED",
+  "direct_response": "SKIPPED"
+ },
+ "results": {
+  "strategy": {
+   "status": "COMPLETED",
+   "text": "Kế hoạch marketing: In tờ rơi, quảng cáo Facebook và hợp tác với quán gần. Giới hạn ngân sách 5.000.000 đ, chi phí dự tính <4.5 triệu. Tuần 1: thiết kế và in 1.000 tờ rơi (đánh giá kết quả bằng số tờ phát được). Tuần 2‑3: chạy chiến dịch Facebook 10 ngày (đếm lượt tương tác, click và số khách đến). Tuần 4: trao đổi flyer với quán gần (đánh giá qua số lượt khách mới). Người thực hiện: chủ quán + nhân viên thiết kế (nếu có). Đếm kết quả mỗi ngày: số tờ rơi phát, lượt tương tác Facebook, số khách mới vào quán.",
+   "assumptions": [
+    "Giá in 1 tờ rơi khoảng 1.500 VND",
+    "Chi phí chạy chiến dịch Facebook khoảng 2.000.000 VND cho 10 ngày",
+    "Micro‑influencer có mức phí khoảng 1.000.000 VND cho một bài post"
+   ],
+   "risks": [
+    {
+     "level": "MEDIUM",
+     "issue": "Chiến dịch quảng cáo không tiếp cận đúng đối tượng nếu vị trí quán không xác định",
+     "mitigation": "Thu thập dữ liệu vị trí và đối tượng khách hàng trước khi triển khai"
+    },
+    {
+     "level": "LOW",
+     "issue": "Quá tải nhân viên khi khách đến tăng đột biến",
+     "mitigation": "Xác định công suất tối đa và điều chỉnh thời gian khuyến mãi"
+    }
+   ],
+   "costs": [
+    {
+     "item": "In tờ rơi - mục đích: quảng bá tới khách hàng gần (1000 tờ x 1.500 đ)",
+     "amount_vnd": 1500000,
+     "basis": "ESTIMATE",
+     "necessity": "RECOMMENDED"
+    },
+    {
+     "item": "Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng (1 chiến dịch x 2.000.000 đ)",
+     "amount_vnd": 2000000,
+     "basis": "ESTIMATE",
+     "necessity": "RECOMMENDED"
+    },
+    {
+     "item": "Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận (1 đợt x 0 đ)",
+     "amount_vnd": 0,
+     "basis": "ESTIMATE",
+     "necessity": "OPTIONAL"
+    }
+   ],
+   "evidence_refs": [],
+   "requested_boxes": [],
+   "revision_target": null,
+   "feedback": "",
+   "material_risk": false,
+   "assessment": null,
+   "image_prompt": "",
+   "artifact_path": "",
+   "support_requests": [],
+   "reassessment_required": false,
+   "research": null,
+   "strategy": {
+    "plan": {
+     "objective": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+     "options": [
+      {
+       "id": "opt1",
+       "approach": "In tờ rơi, chạy quảng cáo Facebook và hợp tác trao đổi flyer với các quán gần",
+       "tradeoffs": [
+        "Chi phí in tờ rơi và quảng cáo Facebook có thể cao nếu số lượng tăng",
+        "Hiệu quả phụ thuộc vào vị trí quán và đối tượng mục tiêu chưa rõ",
+        "Hợp tác trao đổi flyer cần thời gian thương lượng"
+       ],
+       "requirements": [
+        "Xác định vị trí quán để chọn khu vực phát tờ rơi",
+        "Biết sản phẩm đặc trưng để thiết kế nội dung",
+        "Biết công suất phục vụ để không quá tải khi chiến dịch thành công"
+       ],
+       "costs": [
+        {
+         "item": "In tờ rơi - mục đích: quảng bá tới khách hàng gần (1000 tờ x 1.500 đ)",
+         "amount_vnd": 1500000,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng (1 chiến dịch x 2.000.000 đ)",
+         "amount_vnd": 2000000,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận (1 đợt x 0 đ)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "OPTIONAL"
+        }
+       ],
+       "evidence_refs": [],
+       "feasibility": "CONDITIONAL",
+       "limitations": [
+        "Nếu không có thông tin vị trí, quảng cáo địa phương sẽ kém hiệu quả",
+        "Nếu công suất thấp, khuyến mãi có thể gây quá tải"
+       ]
+      },
+      {
+       "id": "opt2",
+       "approach": "Quảng cáo Instagram Stories, hợp tác micro‑influencer và treo biển hiệu tại quán",
+       "tradeoffs": [
+        "Chi phí influencer có thể không đồng đều",
+        "Biển hiệu hiệu quả chỉ với lưu lượng khách qua lại lớn",
+        "Instagram Stories yêu cầu nội dung video chất lượng"
+       ],
+       "requirements": [
+        "Biết đối tượng khách trẻ tuổi sử dụng Instagram",
+        "Có video sản phẩm để đăng",
+        "Xác định vị trí quán để đặt biển hiệu"
+       ],
+       "costs": [
+        {
+         "item": "Chi phí micro‑influencer - mục đích: giới thiệu quán tới người theo dõi (1 đợt x 1.000.000 đ)",
+         "amount_vnd": 1000000,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Quảng cáo Instagram Stories - mục đích: tăng nhận diện (1 chiến dịch x 1.500.000 đ)",
+         "amount_vnd": 1500000,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Treo biển hiệu tại quán - mục đích: thu hút khách đi ngang (1 bộ x 500.000 đ)",
+         "amount_vnd": 500000,
+         "basis": "ESTIMATE",
+         "necessity": "OPTIONAL"
+        }
+       ],
+       "evidence_refs": [],
+       "feasibility": "CONDITIONAL",
+       "limitations": [
+        "Nếu không có influencer phù hợp, chi phí không đạt ROI",
+        "Biển hiệu chỉ thu hút khách qua lại, không tạo tương tác online"
+       ]
+      }
+     ],
+     "constraints": [],
+     "unknowns": [
+      "Vị trí quán cà phê chưa được xác minh",
+      "Đối tượng khách hàng gần quán chưa rõ",
+      "Sản phẩm chính (đồ uống đặc trưng) chưa biết",
+      "Công suất phục vụ ngày tối đa chưa xác định",
+      "Giá bán mỗi ly đồ uống chưa biết",
+      "Số khách hiện tại mỗi ngày chưa biết"
+     ]
+    },
+    "decision": {
+     "selected_option_id": "opt1",
+     "rationale": "Chọn phương án in tờ rơi + quảng cáo Facebook vì chi phí hợp lý và có thể đo lường kết quả ngay, phù hợp với ngân sách 5 triệu và khả năng thực hiện nội bộ.",
+     "affected_decision": "Lập kế hoạch marketing cho quán cà phê"
+    },
+    "assessment": {
+     "sufficiency": "CONDITIONAL",
+     "confidence": "MODERATE",
+     "issues": [
+      "Thiếu thông tin vị trí quán, khách hàng mục tiêu, sản phẩm đặc trưng và công suất phục vụ"
+     ],
+     "refinement_justified": false,
+     "refinement_reason": "",
+     "termination_reason": "N/A"
+    },
+    "support": [],
+    "assumptions": [
+     "Giá in 1 tờ rơi khoảng 1.500 VND",
+     "Chi phí chạy chiến dịch Facebook khoảng 2.000.000 VND cho 10 ngày",
+     "Micro‑influencer có mức phí khoảng 1.000.000 VND cho một bài post"
+    ],
+    "limitations": [],
+    "revision_reason": ""
+   },
+   "review": null,
+   "creative": null
+  },
+  "risk": {
+   "status": "NEED_INFORMATION",
+   "text": "Kế hoạch hiện không đủ thông tin để quyết định khả năng thực hiện. Rủi ro lớn nhất là quảng cáo có thể không tiếp cận đúng khách hàng nếu không biết vị trí quán, đối tượng và giá bán. Hãy cung cấp giá vốn mỗi ly, giá bán mỗi ly và số lượng khách hiện tại để tiếp tục đánh giá.",
+   "assumptions": [],
+   "risks": [],
+   "costs": [],
+   "evidence_refs": [],
+   "requested_boxes": [],
+   "revision_target": null,
+   "feedback": "Giá vốn mỗi ly hiện nay là bao nhiêu?",
+   "material_risk": false,
+   "assessment": "INSUFFICIENT_INFORMATION",
+   "image_prompt": "",
+   "artifact_path": "",
+   "support_requests": [],
+   "reassessment_required": false,
+   "research": null,
+   "strategy": null,
+   "review": {
+    "proposal_id": "7935731e7f966f04cc054aa942c1cb8d01a630122fc485dcadb092a0aba73f5d",
+    "issues": [],
+    "costs": {
+     "currency": "VND",
+     "items": [
+      {
+       "item": "In tờ rơi - mục đích: quảng bá tới khách hàng gần (1000 tờ x 1.500 đ)",
+       "amount_vnd": 1500000,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      },
+      {
+       "item": "Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng (1 chiến dịch x 2.000.000 đ)",
+       "amount_vnd": 2000000,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      },
+      {
+       "item": "Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận (1 đợt x 0 đ)",
+       "amount_vnd": 0,
+       "basis": "ESTIMATE",
+       "necessity": "OPTIONAL"
+      }
+     ],
+     "known_total_vnd": 3500000,
+     "unknown_items": [],
+     "conflicts": [],
+     "feasibility": "WITHIN_CAP"
+    },
+    "constraints": [],
+    "verdict": "INSUFFICIENT_INFORMATION",
+    "revision": null,
+    "missing_information": [
+     "Giá vốn mỗi ly hiện nay là bao nhiêu?",
+     "Giá bán mỗi ly hiện nay là bao nhiêu?",
+     "Số khách hiện tại mỗi ngày là bao nhiêu?"
+    ],
+    "unsupported_claims": [],
+    "limitations": [],
+    "addressed_issue_ids": []
+   },
+   "creative": null
+  },
+  "cost": {
+   "status": "NEED_INFORMATION",
+   "text": "Kế hoạch hiện không đủ thông tin để quyết định khả năng thực hiện. Rủi ro lớn nhất là quảng cáo có thể không tiếp cận đúng khách hàng nếu không biết vị trí quán, đối tượng và giá bán. Hãy cung cấp giá vốn mỗi ly, giá bán mỗi ly và số lượng khách hiện tại để tiếp tục đánh giá.",
+   "assumptions": [],
+   "risks": [],
+   "costs": [],
+   "evidence_refs": [],
+   "requested_boxes": [],
+   "revision_target": null,
+   "feedback": "Giá vốn mỗi ly hiện nay là bao nhiêu?",
+   "material_risk": false,
+   "assessment": "INSUFFICIENT_INFORMATION",
+   "image_prompt": "",
+   "artifact_path": "",
+   "support_requests": [],
+   "reassessment_required": false,
+   "research": null,
+   "strategy": null,
+   "review": {
+    "proposal_id": "7935731e7f966f04cc054aa942c1cb8d01a630122fc485dcadb092a0aba73f5d",
+    "issues": [],
+    "costs": {
+     "currency": "VND",
+     "items": [
+      {
+       "item": "In tờ rơi - mục đích: quảng bá tới khách hàng gần (1000 tờ x 1.500 đ)",
+       "amount_vnd": 1500000,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      },
+      {
+       "item": "Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng (1 chiến dịch x 2.000.000 đ)",
+       "amount_vnd": 2000000,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      },
+      {
+       "item": "Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận (1 đợt x 0 đ)",
+       "amount_vnd": 0,
+       "basis": "ESTIMATE",
+       "necessity": "OPTIONAL"
+      }
+     ],
+     "known_total_vnd": 3500000,
+     "unknown_items": [],
+     "conflicts": [],
+     "feasibility": "WITHIN_CAP"
+    },
+    "constraints": [],
+    "verdict": "INSUFFICIENT_INFORMATION",
+    "revision": null,
+    "missing_information": [
+     "Giá vốn mỗi ly hiện nay là bao nhiêu?",
+     "Giá bán mỗi ly hiện nay là bao nhiêu?",
+     "Số khách hiện tại mỗi ngày là bao nhiêu?"
+    ],
+    "unsupported_claims": [],
+    "limitations": [],
+    "addressed_issue_ids": []
+   },
+   "creative": null
+  }
+ },
+ "evidence": {},
+ "research_evidence": {},
+ "research_plans": [],
+ "events": [
+  {
+   "step": 1,
+   "kind": "EXECUTION_POLICY",
+   "agent": "system",
+   "detail": "{\"research_refinement\":true,\"cross_agent_feedback\":true,\"dynamic_support\":true}"
+  },
+  {
+   "step": 2,
+   "kind": "ANALYZE",
+   "agent": "coordinator",
+   "detail": ""
+  },
+  {
+   "step": 3,
+   "kind": "ROLE_POLICY",
+   "agent": "system",
+   "detail": "Bind explicit current budget: 5000000 VND"
+  },
+  {
+   "step": 4,
+   "kind": "COORDINATOR_DECISION",
+   "agent": "coordinator",
+   "detail": "{\"goal\":\"Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng\",\"scope\":\"IN_SCOPE\",\"mode\":\"DELEGATE\",\"tasks\":[{\"task\":\"strategy\",\"objective\":\"Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng\",\"input_source\":\"user_brief\",\"needs_evidence\":false}],\"budget_vnd\":5000000,\"constraints\":[],\"facts\":[],\"assumptions\":[],\"missing_information\":[{\"item\":\"Vị trí quán cà phê\",\"reason\":\"Không biết vị trí để đề xuất kênh quảng cáo địa phương\",\"impact\":\"CONDITIONAL\"},{\"item\":\"Khách hàng gần quán\",\"reason\":\"Không biết đối tượng mục tiêu địa phương\",\"impact\":\"CONDITIONAL\"},{\"item\":\"Sản phẩm chính của quán\",\"reason\":\"Không biết món đặc trưng để tập trung quảng cáo\",\"impact\":\"CONDITIONAL\"},{\"item\":\"Công suất phục vụ\",\"reason\":\"Không biết khả năng phục vụ để đề xuất chiến lược khuyến mãi phù hợp\",\"impact\":\"CONDITIONAL\"}],\"question\":\"\"}"
+  },
+  {
+   "step": 5,
+   "kind": "CANONICAL_PLAN",
+   "agent": "system",
+   "detail": "{\"goal\":\"Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng\",\"scope\":\"IN_SCOPE\",\"constraints\":[],\"information\":[{\"name\":\"Vị trí quán cà phê\",\"value\":\"\",\"origin\":\"UNKNOWN\",\"importance\":\"NECESSARY\",\"verification\":\"UNKNOWN\",\"reason\":\"Không biết vị trí để đề xuất kênh quảng cáo địa phương\",\"affected_boxes\":[],\"decision_impact\":\"CONDITIONAL\",\"question\":\"\"},{\"name\":\"Khách hàng gần quán\",\"value\":\"\",\"origin\":\"UNKNOWN\",\"importance\":\"NECESSARY\",\"verification\":\"UNKNOWN\",\"reason\":\"Không biết đối tượng mục tiêu địa phương\",\"affected_boxes\":[],\"decision_impact\":\"CONDITIONAL\",\"question\":\"\"},{\"name\":\"Sản phẩm chính của quán\",\"value\":\"\",\"origin\":\"UNKNOWN\",\"importance\":\"NECESSARY\",\"verification\":\"UNKNOWN\",\"reason\":\"Không biết món đặc trưng để tập trung quảng cáo\",\"affected_boxes\":[],\"decision_impact\":\"CONDITIONAL\",\"question\":\"\"},{\"name\":\"Công suất phục vụ\",\"value\":\"\",\"origin\":\"UNKNOWN\",\"importance\":\"NECESSARY\",\"verification\":\"UNKNOWN\",\"reason\":\"Không biết khả năng phục vụ để đề xuất chiến lược khuyến mãi phù hợp\",\"affected_boxes\":[],\"decision_impact\":\"CONDITIONAL\",\"question\":\"\"}],\"assumptions\":[],\"boxes\":[{\"box\":\"research\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"strategy\",\"necessity\":\"REQUIRED\",\"origin\":\"EXPLICIT\",\"objective\":\"Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng\",\"reason\":\"Selected by semantic supervisor\",\"dependencies\":[],\"affects_conclusion\":true},{\"box\":\"content\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"image\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"risk\",\"necessity\":\"REQUIRED\",\"origin\":\"POLICY\",\"objective\":\"Independent review of strategy_proposal\",\"reason\":\"Review the bound proposal; do not allocate a new strategy\",\"dependencies\":[\"strategy\"],\"affects_conclusion\":true},{\"box\":\"cost\",\"necessity\":\"REQUIRED\",\"origin\":\"POLICY\",\"objective\":\"Independent review of strategy_proposal\",\"reason\":\"Review the bound proposal; do not allocate a new strategy\",\"dependencies\":[\"strategy\"],\"affects_conclusion\":true},{\"box\":\"clarification\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"direct_response\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false}],\"blocking_question\":\"\",\"budget_vnd\":5000000,\"material_risk\":false}"
+  },
+  {
+   "step": 6,
+   "kind": "ROLE_POLICY",
+   "agent": "system",
+   "detail": "Budgeted Strategy requires independent review of its actual proposal"
+  },
+  {
+   "step": 7,
+   "kind": "ROLE_POLICY",
+   "agent": "system",
+   "detail": "No finalization or clarification dependency; only selected work and role-required review"
+  },
+  {
+   "step": 8,
+   "kind": "ANALYSIS_READY",
+   "agent": "coordinator",
+   "detail": "Eight requirement boxes validated"
+  },
+  {
+   "step": 9,
+   "kind": "DELEGATE",
+   "agent": "strategy",
+   "detail": "strategy"
+  },
+  {
+   "step": 10,
+   "kind": "HANDOFF",
+   "agent": "strategy",
+   "detail": "{\"prior_results\": [], \"evidence_ids\": [], \"proposal_id\": null, \"strategy_id\": null, \"review_id\": null}"
+  },
+  {
+   "step": 11,
+   "kind": "SPECIALIST_REPORT",
+   "agent": "strategy",
+   "detail": "{\"plan\":{\"objective\":\"Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng\",\"options\":[{\"id\":\"opt1\",\"approach\":\"In tờ rơi, chạy quảng cáo Facebook và hợp tác trao đổi flyer với các quán gần\",\"tradeoffs\":[\"Chi phí in tờ rơi và quảng cáo Facebook có thể cao nếu số lượng tăng\",\"Hiệu quả phụ thuộc vào vị trí quán và đối tượng mục tiêu chưa rõ\",\"Hợp tác trao đổi flyer cần thời gian thương lượng\"],\"requirements\":[\"Xác định vị trí quán để chọn khu vực phát tờ rơi\",\"Biết sản phẩm đặc trưng để thiết kế nội dung\",\"Biết công suất phục vụ để không quá tải khi chiến dịch thành công\"],\"costs\":[{\"item\":\"In tờ rơi - mục đích: quảng bá tới khách hàng gần (1000 tờ x 1.500 đ)\",\"amount_vnd\":1500000,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng (1 chiến dịch x 2.000.000 đ)\",\"amount_vnd\":2000000,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận (1 đợt x 0 đ)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"OPTIONAL\"}],\"evidence_refs\":[],\"feasibility\":\"CONDITIONAL\",\"limitations\":[\"Nếu không có thông tin vị trí, quảng cáo địa phương sẽ kém hiệu quả\",\"Nếu công suất thấp, khuyến mãi có thể gây quá tải\"]},{\"id\":\"opt2\",\"approach\":\"Quảng cáo Instagram Stories, hợp tác micro‑influencer và treo biển hiệu tại quán\",\"tradeoffs\":[\"Chi phí influencer có thể không đồng đều\",\"Biển hiệu hiệu quả chỉ với lưu lượng khách qua lại lớn\",\"Instagram Stories yêu cầu nội dung video chất lượng\"],\"requirements\":[\"Biết đối tượng khách trẻ tuổi sử dụng Instagram\",\"Có video sản phẩm để đăng\",\"Xác định vị trí quán để đặt biển hiệu\"],\"costs\":[{\"item\":\"Chi phí micro‑influencer - mục đích: giới thiệu quán tới người theo dõi (1 đợt x 1.000.000 đ)\",\"amount_vnd\":1000000,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Quảng cáo Instagram Stories - mục đích: tăng nhận diện (1 chiến dịch x 1.500.000 đ)\",\"amount_vnd\":1500000,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Treo biển hiệu tại quán - mục đích: thu hút khách đi ngang (1 bộ x 500.000 đ)\",\"amount_vnd\":500000,\"basis\":\"ESTIMATE\",\"necessity\":\"OPTIONAL\"}],\"evidence_refs\":[],\"feasibility\":\"CONDITIONAL\",\"limitations\":[\"Nếu không có influencer phù hợp, chi phí không đạt ROI\",\"Biển hiệu chỉ thu hút khách qua lại, không tạo tương tác online\"]}],\"constraints\":[],\"unknowns\":[\"Vị trí quán cà phê chưa được xác minh\",\"Đối tượng khách hàng gần quán chưa rõ\",\"Sản phẩm chính (đồ uống đặc trưng) chưa biết\",\"Công suất phục vụ ngày tối đa chưa xác định\",\"Giá bán mỗi ly đồ uống chưa biết\",\"Số khách hiện tại mỗi ngày chưa biết\"]},\"decision\":{\"selected_option_id\":\"opt1\",\"rationale\":\"Chọn phương án in tờ rơi + quảng cáo Facebook vì chi phí hợp lý và có thể đo lường kết quả ngay, phù hợp với ngân sách 5 triệu và khả năng thực hiện nội bộ.\",\"affected_decision\":\"Lập kế hoạch marketing cho quán cà phê\"},\"assessment\":{\"sufficiency\":\"CONDITIONAL\",\"confidence\":\"MODERATE\",\"issues\":[\"Thiếu thông tin vị trí quán, khách hàng mục tiêu, sản phẩm đặc trưng và công suất phục vụ\"],\"refinement_justified\":false,\"refinement_reason\":\"\",\"termination_reason\":\"N/A\"},\"support\":[],\"assumptions\":[\"Giá in 1 tờ rơi khoảng 1.500 VND\",\"Chi phí chạy chiến dịch Facebook khoảng 2.000.000 VND cho 10 ngày\",\"Micro‑influencer có mức phí khoảng 1.000.000 VND cho một bài post\"],\"limitations\":[],\"revision_reason\":\"\"}"
+  },
+  {
+   "step": 12,
+   "kind": "SPECIALIST_STOP",
+   "agent": "strategy",
+   "detail": "One specialist decision; support/revision handled by bounded runtime"
+  },
+  {
+   "step": 13,
+   "kind": "AGENT_RESULT",
+   "agent": "strategy",
+   "detail": "COMPLETED"
+  },
+  {
+   "step": 14,
+   "kind": "RISK_GATE",
+   "agent": "system",
+   "detail": "Review actual strategy_proposal"
+  },
+  {
+   "step": 15,
+   "kind": "DELEGATE",
+   "agent": "risk_cost",
+   "detail": "risk,cost"
+  },
+  {
+   "step": 16,
+   "kind": "HANDOFF",
+   "agent": "risk_cost",
+   "detail": "{\"prior_results\": [\"strategy\"], \"evidence_ids\": [], \"proposal_id\": \"7935731e7f966f04cc054aa942c1cb8d01a630122fc485dcadb092a0aba73f5d\", \"strategy_id\": null, \"review_id\": null}"
+  },
+  {
+   "step": 17,
+   "kind": "SPECIALIST_REPORT",
+   "agent": "risk_cost",
+   "detail": "{\"proposal_id\":\"7935731e7f966f04cc054aa942c1cb8d01a630122fc485dcadb092a0aba73f5d\",\"issues\":[],\"costs\":{\"currency\":\"VND\",\"items\":[{\"item\":\"In tờ rơi - mục đích: quảng bá tới khách hàng gần (1000 tờ x 1.500 đ)\",\"amount_vnd\":1500000,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng (1 chiến dịch x 2.000.000 đ)\",\"amount_vnd\":2000000,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận (1 đợt x 0 đ)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"OPTIONAL\"}],\"known_total_vnd\":3500000,\"unknown_items\":[],\"conflicts\":[],\"feasibility\":\"WITHIN_CAP\"},\"constraints\":[],\"verdict\":\"INSUFFICIENT_INFORMATION\",\"revision\":null,\"missing_information\":[\"Giá vốn mỗi ly hiện nay là bao nhiêu?\",\"Giá bán mỗi ly hiện nay là bao nhiêu?\",\"Số khách hiện tại mỗi ngày là bao nhiêu?\"],\"unsupported_claims\":[],\"limitations\":[],\"addressed_issue_ids\":[]}"
+  },
+  {
+   "step": 18,
+   "kind": "SPECIALIST_STOP",
+   "agent": "risk_cost",
+   "detail": "One specialist decision; support/revision handled by bounded runtime"
+  },
+  {
+   "step": 19,
+   "kind": "TOOL_CALL",
+   "agent": "risk_cost",
+   "detail": "sum_budget"
+  },
+  {
+   "step": 20,
+   "kind": "TOOL_RESULT",
+   "agent": "risk_cost",
+   "detail": "sum_budget"
+  },
+  {
+   "step": 21,
+   "kind": "AGENT_RESULT",
+   "agent": "risk_cost",
+   "detail": "NEED_INFORMATION"
+  },
+  {
+   "step": 22,
+   "kind": "ASK_USER",
+   "agent": "coordinator",
+   "detail": "Product rule: material gaps before Creative"
+  },
+  {
+   "step": 23,
+   "kind": "TURN_STOP",
+   "agent": "system",
+   "detail": "WAITING"
+  }
+ ],
+ "history": [],
+ "counters": {
+  "decision": 2,
+  "agent": 2,
+  "review": 1
+ },
+ "response": "Để kế hoạch đáng tin cậy, đội ngũ cần bạn cho biết thêm:\n1. Giá vốn mỗi ly (nguyên liệu, ly, ống hút) hiện nay khoảng bao nhiêu?\n2. Giá bán mỗi ly hiện nay là bao nhiêu?\n3. Hiện nay mỗi ngày quán có khoảng bao nhiêu khách?\n\nBản nháp kế hoạch (chưa được duyệt):\nIn tờ rơi, chạy quảng cáo Facebook và hợp tác trao đổi flyer với các quán gần\n\nKế hoạch marketing: In tờ rơi, quảng cáo Facebook và hợp tác với quán gần. Giới hạn ngân sách 5.000.000 đ, chi phí dự tính <4.5 triệu. Tuần 1: thiết kế và in 1.000 tờ rơi (đánh giá kết quả bằng số tờ phát được). Tuần 2‑3: chạy chiến dịch Facebook 10 ngày (đếm lượt tương tác, click và số khách đến). Tuần 4: trao đổi flyer với quán gần (đánh giá qua số lượt khách mới). Người thực hiện: chủ quán + nhân viên thiết kế (nếu có). Đếm kết quả mỗi ngày: số tờ rơi phát, lượt tương tác Facebook, số khách mới vào quán.\n- In tờ rơi - mục đích: quảng bá tới khách hàng gần (1000 tờ x 1.500 đ): 1.500.000 đ (ước tính)\n- Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng (1 chiến dịch x 2.000.000 đ): 2.000.000 đ (ước tính)\n- Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận (1 đợt x 0 đ): 0 đ (ước tính)\n- Dự phòng chưa phân bổ: 1.500.000 đ\n\nNếu chưa có số liệu, hãy trả lời \"không có số liệu\" để đội ngũ tiếp tục với giả định.",
+ "outcome": "WAITING",
+ "mode": "live",
+ "conditional_reasons": [
+  "Chưa xác minh Vị trí quán cà phê: Không biết vị trí để đề xuất kênh quảng cáo địa phương",
+  "Chưa xác minh Khách hàng gần quán: Không biết đối tượng mục tiêu địa phương",
+  "Chưa xác minh Sản phẩm chính của quán: Không biết món đặc trưng để tập trung quảng cáo",
+  "Chưa xác minh Công suất phục vụ: Không biết khả năng phục vụ để đề xuất chiến lược khuyến mãi phù hợp"
+ ],
+ "financial": null,
+ "feedback_records": [
+  {
+   "requester": "risk_cost",
+   "affected_boxes": [
+    "risk",
+    "cost"
+   ],
+   "result": {
+    "status": "NEED_INFORMATION",
+    "text": "Kế hoạch hiện không đủ thông tin để quyết định khả năng thực hiện. Rủi ro lớn nhất là quảng cáo có thể không tiếp cận đúng khách hàng nếu không biết vị trí quán, đối tượng và giá bán. Hãy cung cấp giá vốn mỗi ly, giá bán mỗi ly và số lượng khách hiện tại để tiếp tục đánh giá.",
+    "assumptions": [],
+    "risks": [],
+    "costs": [],
+    "evidence_refs": [],
+    "requested_boxes": [],
+    "revision_target": null,
+    "feedback": "Giá vốn mỗi ly hiện nay là bao nhiêu?",
+    "material_risk": false,
+    "assessment": "INSUFFICIENT_INFORMATION",
+    "image_prompt": "",
+    "artifact_path": "",
+    "support_requests": [],
+    "reassessment_required": false,
+    "research": null,
+    "strategy": null,
+    "review": {
+     "proposal_id": "7935731e7f966f04cc054aa942c1cb8d01a630122fc485dcadb092a0aba73f5d",
+     "issues": [],
+     "costs": {
+      "currency": "VND",
+      "items": [
+       {
+        "item": "In tờ rơi - mục đích: quảng bá tới khách hàng gần (1000 tờ x 1.500 đ)",
+        "amount_vnd": 1500000,
+        "basis": "ESTIMATE",
+        "necessity": "RECOMMENDED"
+       },
+       {
+        "item": "Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng (1 chiến dịch x 2.000.000 đ)",
+        "amount_vnd": 2000000,
+        "basis": "ESTIMATE",
+        "necessity": "RECOMMENDED"
+       },
+       {
+        "item": "Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận (1 đợt x 0 đ)",
+        "amount_vnd": 0,
+        "basis": "ESTIMATE",
+        "necessity": "OPTIONAL"
+       }
+      ],
+      "known_total_vnd": 3500000,
+      "unknown_items": [],
+      "conflicts": [],
+      "feasibility": "WITHIN_CAP"
+     },
+     "constraints": [],
+     "verdict": "INSUFFICIENT_INFORMATION",
+     "revision": null,
+     "missing_information": [
+      "Giá vốn mỗi ly hiện nay là bao nhiêu?",
+      "Giá bán mỗi ly hiện nay là bao nhiêu?",
+      "Số khách hiện tại mỗi ngày là bao nhiêu?"
+     ],
+     "unsupported_claims": [],
+     "limitations": [],
+     "addressed_issue_ids": []
+    },
+    "creative": null
+   }
+  }
+ ],
+ "support_context": {},
+ "revision_context": {},
+ "evidence_provenance": {},
+ "telemetry": {
+  "logical_llm_invocations": 3,
+  "provider_attempts": 3,
+  "repair_attempts": 0,
+  "provider_records": [
+   {
+    "attempt": 1,
+    "schema": "CoordinatorDecisionV2",
+    "outcome": "valid",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "phase": "initial",
+    "response_received": true,
+    "pacing_wait_ms": 0.005,
+    "rate_limit_headers": {
+     "x-ratelimit-limit-tokens": 250000,
+     "x-ratelimit-remaining-tokens": 245320,
+     "x-ratelimit-reset-tokens": "1.123s",
+     "x-ratelimit-limit-requests": 500000,
+     "x-ratelimit-remaining-requests": 499999,
+     "x-ratelimit-reset-requests": "172ms"
+    },
+    "latency_ms": 2292.677,
+    "usage": {
+     "prompt_tokens": 2887,
+     "completion_tokens": 1028,
+     "total_tokens": 3915
+    },
+    "pacing_tokens_counted": 10610,
+    "completion_cap": 8000,
+    "schema_mode": "strict",
+    "schema_sha256": "4f430a22bef98d668f344d800b8bf6ffab8f6f4581e94ece05f2566382520c0d",
+    "response_model": "openai/gpt-oss-120b",
+    "finish_reason": "stop",
+    "model_output": {
+     "goal": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+     "scope": "IN_SCOPE",
+     "mode": "DELEGATE",
+     "tasks": [
+      {
+       "task": "strategy",
+       "objective": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+       "input_source": "user_brief",
+       "needs_evidence": false
+      }
+     ],
+     "budget_vnd": 5000000,
+     "constraints": [],
+     "facts": [],
+     "assumptions": [],
+     "missing_information": [
+      {
+       "item": "Vị trí quán cà phê",
+       "reason": "Không biết vị trí để đề xuất kênh quảng cáo địa phương",
+       "impact": "BLOCKING"
+      },
+      {
+       "item": "Khách hàng gần quán",
+       "reason": "Không biết đối tượng mục tiêu địa phương",
+       "impact": "BLOCKING"
+      },
+      {
+       "item": "Sản phẩm chính của quán",
+       "reason": "Không biết món đặc trưng để tập trung quảng cáo",
+       "impact": "BLOCKING"
+      },
+      {
+       "item": "Công suất phục vụ",
+       "reason": "Không biết khả năng phục vụ để đề xuất chiến lược khuyến mãi phù hợp",
+       "impact": "BLOCKING"
+      }
+     ],
+     "question": ""
+    },
+    "output_changes": [
+     "Blocking gap next to selected tasks kept as a conditional gap"
+    ],
+    "raw_coordinator_decision": {
+     "goal": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+     "scope": "IN_SCOPE",
+     "mode": "DELEGATE",
+     "tasks": [
+      {
+       "task": "strategy",
+       "objective": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+       "input_source": "user_brief",
+       "needs_evidence": false
+      }
+     ],
+     "budget_vnd": 5000000,
+     "constraints": [],
+     "facts": [],
+     "assumptions": [],
+     "missing_information": [
+      {
+       "item": "Vị trí quán cà phê",
+       "reason": "Không biết vị trí để đề xuất kênh quảng cáo địa phương",
+       "impact": "CONDITIONAL"
+      },
+      {
+       "item": "Khách hàng gần quán",
+       "reason": "Không biết đối tượng mục tiêu địa phương",
+       "impact": "CONDITIONAL"
+      },
+      {
+       "item": "Sản phẩm chính của quán",
+       "reason": "Không biết món đặc trưng để tập trung quảng cáo",
+       "impact": "CONDITIONAL"
+      },
+      {
+       "item": "Công suất phục vụ",
+       "reason": "Không biết khả năng phục vụ để đề xuất chiến lược khuyến mãi phù hợp",
+       "impact": "CONDITIONAL"
+      }
+     ],
+     "question": ""
+    },
+    "coordinator_interface": "supervisor-v2",
+    "canonical_analysis": {
+     "goal": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+     "scope": "IN_SCOPE",
+     "constraints": [],
+     "information": [
+      {
+       "name": "Vị trí quán cà phê",
+       "value": "",
+       "origin": "UNKNOWN",
+       "importance": "NECESSARY",
+       "verification": "UNKNOWN",
+       "reason": "Không biết vị trí để đề xuất kênh quảng cáo địa phương",
+       "affected_boxes": [],
+       "decision_impact": "CONDITIONAL",
+       "question": ""
+      },
+      {
+       "name": "Khách hàng gần quán",
+       "value": "",
+       "origin": "UNKNOWN",
+       "importance": "NECESSARY",
+       "verification": "UNKNOWN",
+       "reason": "Không biết đối tượng mục tiêu địa phương",
+       "affected_boxes": [],
+       "decision_impact": "CONDITIONAL",
+       "question": ""
+      },
+      {
+       "name": "Sản phẩm chính của quán",
+       "value": "",
+       "origin": "UNKNOWN",
+       "importance": "NECESSARY",
+       "verification": "UNKNOWN",
+       "reason": "Không biết món đặc trưng để tập trung quảng cáo",
+       "affected_boxes": [],
+       "decision_impact": "CONDITIONAL",
+       "question": ""
+      },
+      {
+       "name": "Công suất phục vụ",
+       "value": "",
+       "origin": "UNKNOWN",
+       "importance": "NECESSARY",
+       "verification": "UNKNOWN",
+       "reason": "Không biết khả năng phục vụ để đề xuất chiến lược khuyến mãi phù hợp",
+       "affected_boxes": [],
+       "decision_impact": "CONDITIONAL",
+       "question": ""
+      }
+     ],
+     "assumptions": [],
+     "boxes": [
+      {
+       "box": "research",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "strategy",
+       "necessity": "REQUIRED",
+       "origin": "EXPLICIT",
+       "objective": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+       "reason": "Selected by semantic supervisor",
+       "dependencies": [],
+       "affects_conclusion": true
+      },
+      {
+       "box": "content",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "image",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "risk",
+       "necessity": "REQUIRED",
+       "origin": "POLICY",
+       "objective": "Independent review of strategy_proposal",
+       "reason": "Review the bound proposal; do not allocate a new strategy",
+       "dependencies": [
+        "strategy"
+       ],
+       "affects_conclusion": true
+      },
+      {
+       "box": "cost",
+       "necessity": "REQUIRED",
+       "origin": "POLICY",
+       "objective": "Independent review of strategy_proposal",
+       "reason": "Review the bound proposal; do not allocate a new strategy",
+       "dependencies": [
+        "strategy"
+       ],
+       "affects_conclusion": true
+      },
+      {
+       "box": "clarification",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "direct_response",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      }
+     ],
+     "blocking_question": "",
+     "budget_vnd": 5000000,
+     "material_risk": false
+    },
+    "prompt_sha256": "8a71ae91368e2f9e96df9af4f578751699b6a5c5d6c4fca88a0eb7ccfdce0d9a",
+    "validation": {
+     "outcome": "valid",
+     "category": null,
+     "errors": []
+    }
+   },
+   {
+    "attempt": 1,
+    "schema": "StrategyDecisionV1",
+    "outcome": "valid",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "phase": "initial",
+    "response_received": true,
+    "pacing_wait_ms": 0.013,
+    "rate_limit_headers": {
+     "x-ratelimit-limit-tokens": 250000,
+     "x-ratelimit-remaining-tokens": 243968,
+     "x-ratelimit-reset-tokens": "1.447s",
+     "x-ratelimit-limit-requests": 500000,
+     "x-ratelimit-remaining-requests": 499999,
+     "x-ratelimit-reset-requests": "172ms"
+    },
+    "latency_ms": 10050.856,
+    "usage": {
+     "prompt_tokens": 3038,
+     "completion_tokens": 2982,
+     "total_tokens": 6020
+    },
+    "pacing_tokens_counted": 11850,
+    "completion_cap": 8000,
+    "schema_mode": "best-effort",
+    "schema_sha256": "122067888ed3cec89770208efac0a1bde5526e13de9866dc406fbc27867ca20b",
+    "response_model": "openai/gpt-oss-120b",
+    "interface_version": "role-decision-v1",
+    "adapter_version": "role-decision-v1.1",
+    "canonical_schema": "AgentResult",
+    "prompt_sha256": "786294015ca2585a42602414b326eb10f898f7e51c51ebb855c8a01b6bc56aed",
+    "finish_reason": "stop",
+    "model_output": {
+     "intent": "DELIVER",
+     "message": "",
+     "research_support": null,
+     "handoff": "Kế hoạch marketing: In tờ rơi, quảng cáo Facebook và hợp tác với quán gần. Giới hạn ngân sách 5.000.000 đ, chi phí dự tính <4.5 triệu. Tuần 1: thiết kế và in 1.000 tờ rơi (đánh giá kết quả bằng số tờ phát được). Tuần 2‑3: chạy chiến dịch Facebook 10 ngày (đếm lượt tương tác, click và số khách đến). Tuần 4: trao đổi flyer với quán gần (đánh giá qua số lượt khách mới). Người thực hiện: chủ quán + nhân viên thiết kế (nếu có). Đếm kết quả mỗi ngày: số tờ rơi phát, lượt tương tác Facebook, số khách mới vào quán.",
+     "plan": {
+      "objective": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+      "constraints": [],
+      "unknowns": [
+       "Vị trí quán cà phê chưa được xác minh",
+       "Đối tượng khách hàng gần quán chưa rõ",
+       "Sản phẩm chính (đồ uống đặc trưng) chưa biết",
+       "Công suất phục vụ ngày tối đa chưa xác định",
+       "Giá bán mỗi ly đồ uống chưa biết",
+       "Số khách hiện tại mỗi ngày chưa biết"
+      ],
+      "options": [
+       {
+        "id": "opt1",
+        "approach": "In tờ rơi, chạy quảng cáo Facebook và hợp tác trao đổi flyer với các quán gần",
+        "tradeoffs": [
+         "Chi phí in tờ rơi và quảng cáo Facebook có thể cao nếu số lượng tăng",
+         "Hiệu quả phụ thuộc vào vị trí quán và đối tượng mục tiêu chưa rõ",
+         "Hợp tác trao đổi flyer cần thời gian thương lượng"
+        ],
+        "requirements": [
+         "Xác định vị trí quán để chọn khu vực phát tờ rơi",
+         "Biết sản phẩm đặc trưng để thiết kế nội dung",
+         "Biết công suất phục vụ để không quá tải khi chiến dịch thành công"
+        ],
+        "limitations": [
+         "Nếu không có thông tin vị trí, quảng cáo địa phương sẽ kém hiệu quả",
+         "Nếu công suất thấp, khuyến mãi có thể gây quá tải"
+        ],
+        "feasibility": "CONDITIONAL",
+        "evidence_refs": [],
+        "costs": {
+         "items": [
+          {
+           "item": "In tờ rơi - mục đích: quảng bá tới khách hàng gần",
+           "necessity": "RECOMMENDED",
+           "calculation": {
+            "quantity": 1000,
+            "unit": "tờ",
+            "unit_price_vnd": 1500,
+            "discount_percent": null,
+            "days": 1
+           }
+          },
+          {
+           "item": "Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng",
+           "necessity": "RECOMMENDED",
+           "calculation": {
+            "quantity": 1,
+            "unit": "chiến dịch",
+            "unit_price_vnd": 2000000,
+            "discount_percent": null,
+            "days": 1
+           }
+          },
+          {
+           "item": "Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận",
+           "necessity": "OPTIONAL",
+           "calculation": {
+            "quantity": 1,
+            "unit": "đợt",
+            "unit_price_vnd": 0,
+            "discount_percent": null,
+            "days": 1
+           }
+          }
+         ]
+        }
+       },
+       {
+        "id": "opt2",
+        "approach": "Quảng cáo Instagram Stories, hợp tác micro‑influencer và treo biển hiệu tại quán",
+        "tradeoffs": [
+         "Chi phí influencer có thể không đồng đều",
+         "Biển hiệu hiệu quả chỉ với lưu lượng khách qua lại lớn",
+         "Instagram Stories yêu cầu nội dung video chất lượng"
+        ],
+        "requirements": [
+         "Biết đối tượng khách trẻ tuổi sử dụng Instagram",
+         "Có video sản phẩm để đăng",
+         "Xác định vị trí quán để đặt biển hiệu"
+        ],
+        "limitations": [
+         "Nếu không có influencer phù hợp, chi phí không đạt ROI",
+         "Biển hiệu chỉ thu hút khách qua lại, không tạo tương tác online"
+        ],
+        "feasibility": "CONDITIONAL",
+        "evidence_refs": [],
+        "costs": {
+         "items": [
+          {
+           "item": "Chi phí micro‑influencer - mục đích: giới thiệu quán tới người theo dõi",
+           "necessity": "RECOMMENDED",
+           "calculation": {
+            "quantity": 1,
+            "unit": "đợt",
+            "unit_price_vnd": 1000000,
+            "discount_percent": null,
+            "days": 1
+           }
+          },
+          {
+           "item": "Quảng cáo Instagram Stories - mục đích: tăng nhận diện",
+           "necessity": "RECOMMENDED",
+           "calculation": {
+            "quantity": 1,
+            "unit": "chiến dịch",
+            "unit_price_vnd": 1500000,
+            "discount_percent": null,
+            "days": 1
+           }
+          },
+          {
+           "item": "Treo biển hiệu tại quán - mục đích: thu hút khách đi ngang",
+           "necessity": "OPTIONAL",
+           "calculation": {
+            "quantity": 1,
+            "unit": "bộ",
+            "unit_price_vnd": 500000,
+            "discount_percent": null,
+            "days": 1
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "decision": {
+      "affected_decision": "Lập kế hoạch marketing cho quán cà phê",
+      "rationale": "Chọn phương án in tờ rơi + quảng cáo Facebook vì chi phí hợp lý và có thể đo lường kết quả ngay, phù hợp với ngân sách 5 triệu và khả năng thực hiện nội bộ.",
+      "selected_option_id": "opt1"
+     },
+     "assessment": {
+      "sufficiency": "CONDITIONAL",
+      "confidence": "MODERATE",
+      "issues": [
+       "Thiếu thông tin vị trí quán, khách hàng mục tiêu, sản phẩm đặc trưng và công suất phục vụ"
+      ],
+      "refinement_justified": false,
+      "refinement_reason": "",
+      "termination_reason": "N/A"
+     },
+     "assumptions": [
+      "Giá in 1 tờ rơi khoảng 1.500 VND",
+      "Chi phí chạy chiến dịch Facebook khoảng 2.000.000 VND cho 10 ngày",
+      "Micro‑influencer có mức phí khoảng 1.000.000 VND cho một bài post"
+     ],
+     "limitations": [],
+     "revision_reason": "",
+     "risks": [
+      {
+       "level": "MEDIUM",
+       "issue": "Chiến dịch quảng cáo không tiếp cận đúng đối tượng nếu vị trí quán không xác định",
+       "mitigation": "Thu thập dữ liệu vị trí và đối tượng khách hàng trước khi triển khai"
+      },
+      {
+       "level": "LOW",
+       "issue": "Quá tải nhân viên khi khách đến tăng đột biến",
+       "mitigation": "Xác định công suất tối đa và điều chỉnh thời gian khuyến mãi"
+      }
+     ],
+     "material_risk": false,
+     "target_customers_per_day": null
+    },
+    "output_changes": [
+     "JSON shape: plan.options.0.costs unwrapped to a list",
+     "JSON shape: plan.options.1.costs unwrapped to a list",
+     "In tờ rơi - mục đích: quảng bá tới khách hàng gần: Python computed 1.500.000 đ",
+     "Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng: Python computed 2.000.000 đ",
+     "Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận: Python computed 0 đ",
+     "Chi phí micro‑influencer - mục đích: giới thiệu quán tới người theo dõi: Python computed 1.000.000 đ",
+     "Quảng cáo Instagram Stories - mục đích: tăng nhận diện: Python computed 1.500.000 đ",
+     "Treo biển hiệu tại quán - mục đích: thu hút khách đi ngang: Python computed 500.000 đ"
+    ],
+    "raw_decision": {
+     "intent": "DELIVER",
+     "message": "",
+     "research_support": null,
+     "handoff": "Kế hoạch marketing: In tờ rơi, quảng cáo Facebook và hợp tác với quán gần. Giới hạn ngân sách 5.000.000 đ, chi phí dự tính <4.5 triệu. Tuần 1: thiết kế và in 1.000 tờ rơi (đánh giá kết quả bằng số tờ phát được). Tuần 2‑3: chạy chiến dịch Facebook 10 ngày (đếm lượt tương tác, click và số khách đến). Tuần 4: trao đổi flyer với quán gần (đánh giá qua số lượt khách mới). Người thực hiện: chủ quán + nhân viên thiết kế (nếu có). Đếm kết quả mỗi ngày: số tờ rơi phát, lượt tương tác Facebook, số khách mới vào quán.",
+     "plan": {
+      "objective": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+      "options": [
+       {
+        "id": "opt1",
+        "approach": "In tờ rơi, chạy quảng cáo Facebook và hợp tác trao đổi flyer với các quán gần",
+        "tradeoffs": [
+         "Chi phí in tờ rơi và quảng cáo Facebook có thể cao nếu số lượng tăng",
+         "Hiệu quả phụ thuộc vào vị trí quán và đối tượng mục tiêu chưa rõ",
+         "Hợp tác trao đổi flyer cần thời gian thương lượng"
+        ],
+        "requirements": [
+         "Xác định vị trí quán để chọn khu vực phát tờ rơi",
+         "Biết sản phẩm đặc trưng để thiết kế nội dung",
+         "Biết công suất phục vụ để không quá tải khi chiến dịch thành công"
+        ],
+        "costs": [
+         {
+          "item": "In tờ rơi - mục đích: quảng bá tới khách hàng gần (1000 tờ x 1.500 đ)",
+          "amount_vnd": 1500000,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+         },
+         {
+          "item": "Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng (1 chiến dịch x 2.000.000 đ)",
+          "amount_vnd": 2000000,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+         },
+         {
+          "item": "Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận (1 đợt x 0 đ)",
+          "amount_vnd": 0,
+          "basis": "ESTIMATE",
+          "necessity": "OPTIONAL"
+         }
+        ],
+        "evidence_refs": [],
+        "feasibility": "CONDITIONAL",
+        "limitations": [
+         "Nếu không có thông tin vị trí, quảng cáo địa phương sẽ kém hiệu quả",
+         "Nếu công suất thấp, khuyến mãi có thể gây quá tải"
+        ]
+       },
+       {
+        "id": "opt2",
+        "approach": "Quảng cáo Instagram Stories, hợp tác micro‑influencer và treo biển hiệu tại quán",
+        "tradeoffs": [
+         "Chi phí influencer có thể không đồng đều",
+         "Biển hiệu hiệu quả chỉ với lưu lượng khách qua lại lớn",
+         "Instagram Stories yêu cầu nội dung video chất lượng"
+        ],
+        "requirements": [
+         "Biết đối tượng khách trẻ tuổi sử dụng Instagram",
+         "Có video sản phẩm để đăng",
+         "Xác định vị trí quán để đặt biển hiệu"
+        ],
+        "costs": [
+         {
+          "item": "Chi phí micro‑influencer - mục đích: giới thiệu quán tới người theo dõi (1 đợt x 1.000.000 đ)",
+          "amount_vnd": 1000000,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+         },
+         {
+          "item": "Quảng cáo Instagram Stories - mục đích: tăng nhận diện (1 chiến dịch x 1.500.000 đ)",
+          "amount_vnd": 1500000,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+         },
+         {
+          "item": "Treo biển hiệu tại quán - mục đích: thu hút khách đi ngang (1 bộ x 500.000 đ)",
+          "amount_vnd": 500000,
+          "basis": "ESTIMATE",
+          "necessity": "OPTIONAL"
+         }
+        ],
+        "evidence_refs": [],
+        "feasibility": "CONDITIONAL",
+        "limitations": [
+         "Nếu không có influencer phù hợp, chi phí không đạt ROI",
+         "Biển hiệu chỉ thu hút khách qua lại, không tạo tương tác online"
+        ]
+       }
+      ],
+      "constraints": [],
+      "unknowns": [
+       "Vị trí quán cà phê chưa được xác minh",
+       "Đối tượng khách hàng gần quán chưa rõ",
+       "Sản phẩm chính (đồ uống đặc trưng) chưa biết",
+       "Công suất phục vụ ngày tối đa chưa xác định",
+       "Giá bán mỗi ly đồ uống chưa biết",
+       "Số khách hiện tại mỗi ngày chưa biết"
+      ]
+     },
+     "decision": {
+      "selected_option_id": "opt1",
+      "rationale": "Chọn phương án in tờ rơi + quảng cáo Facebook vì chi phí hợp lý và có thể đo lường kết quả ngay, phù hợp với ngân sách 5 triệu và khả năng thực hiện nội bộ.",
+      "affected_decision": "Lập kế hoạch marketing cho quán cà phê"
+     },
+     "assessment": {
+      "sufficiency": "CONDITIONAL",
+      "confidence": "MODERATE",
+      "issues": [
+       "Thiếu thông tin vị trí quán, khách hàng mục tiêu, sản phẩm đặc trưng và công suất phục vụ"
+      ],
+      "refinement_justified": false,
+      "refinement_reason": "",
+      "termination_reason": "N/A"
+     },
+     "assumptions": [
+      "Giá in 1 tờ rơi khoảng 1.500 VND",
+      "Chi phí chạy chiến dịch Facebook khoảng 2.000.000 VND cho 10 ngày",
+      "Micro‑influencer có mức phí khoảng 1.000.000 VND cho một bài post"
+     ],
+     "limitations": [],
+     "revision_reason": "",
+     "risks": [
+      {
+       "level": "MEDIUM",
+       "issue": "Chiến dịch quảng cáo không tiếp cận đúng đối tượng nếu vị trí quán không xác định",
+       "mitigation": "Thu thập dữ liệu vị trí và đối tượng khách hàng trước khi triển khai"
+      },
+      {
+       "level": "LOW",
+       "issue": "Quá tải nhân viên khi khách đến tăng đột biến",
+       "mitigation": "Xác định công suất tối đa và điều chỉnh thời gian khuyến mãi"
+      }
+     ],
+     "material_risk": false
+    },
+    "canonical_mapped_output": {
+     "status": "COMPLETED",
+     "text": "Kế hoạch marketing: In tờ rơi, quảng cáo Facebook và hợp tác với quán gần. Giới hạn ngân sách 5.000.000 đ, chi phí dự tính <4.5 triệu. Tuần 1: thiết kế và in 1.000 tờ rơi (đánh giá kết quả bằng số tờ phát được). Tuần 2‑3: chạy chiến dịch Facebook 10 ngày (đếm lượt tương tác, click và số khách đến). Tuần 4: trao đổi flyer với quán gần (đánh giá qua số lượt khách mới). Người thực hiện: chủ quán + nhân viên thiết kế (nếu có). Đếm kết quả mỗi ngày: số tờ rơi phát, lượt tương tác Facebook, số khách mới vào quán.",
+     "assumptions": [
+      "Giá in 1 tờ rơi khoảng 1.500 VND",
+      "Chi phí chạy chiến dịch Facebook khoảng 2.000.000 VND cho 10 ngày",
+      "Micro‑influencer có mức phí khoảng 1.000.000 VND cho một bài post"
+     ],
+     "risks": [
+      {
+       "level": "MEDIUM",
+       "issue": "Chiến dịch quảng cáo không tiếp cận đúng đối tượng nếu vị trí quán không xác định",
+       "mitigation": "Thu thập dữ liệu vị trí và đối tượng khách hàng trước khi triển khai"
+      },
+      {
+       "level": "LOW",
+       "issue": "Quá tải nhân viên khi khách đến tăng đột biến",
+       "mitigation": "Xác định công suất tối đa và điều chỉnh thời gian khuyến mãi"
+      }
+     ],
+     "costs": [
+      {
+       "item": "In tờ rơi - mục đích: quảng bá tới khách hàng gần (1000 tờ x 1.500 đ)",
+       "amount_vnd": 1500000,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      },
+      {
+       "item": "Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng (1 chiến dịch x 2.000.000 đ)",
+       "amount_vnd": 2000000,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      },
+      {
+       "item": "Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận (1 đợt x 0 đ)",
+       "amount_vnd": 0,
+       "basis": "ESTIMATE",
+       "necessity": "OPTIONAL"
+      }
+     ],
+     "evidence_refs": [],
+     "requested_boxes": [],
+     "revision_target": null,
+     "feedback": "",
+     "material_risk": false,
+     "assessment": null,
+     "image_prompt": "",
+     "artifact_path": "",
+     "support_requests": [],
+     "reassessment_required": false,
+     "research": null,
+     "strategy": {
+      "plan": {
+       "objective": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+       "options": [
+        {
+         "id": "opt1",
+         "approach": "In tờ rơi, chạy quảng cáo Facebook và hợp tác trao đổi flyer với các quán gần",
+         "tradeoffs": [
+          "Chi phí in tờ rơi và quảng cáo Facebook có thể cao nếu số lượng tăng",
+          "Hiệu quả phụ thuộc vào vị trí quán và đối tượng mục tiêu chưa rõ",
+          "Hợp tác trao đổi flyer cần thời gian thương lượng"
+         ],
+         "requirements": [
+          "Xác định vị trí quán để chọn khu vực phát tờ rơi",
+          "Biết sản phẩm đặc trưng để thiết kế nội dung",
+          "Biết công suất phục vụ để không quá tải khi chiến dịch thành công"
+         ],
+         "costs": [
+          {
+           "item": "In tờ rơi - mục đích: quảng bá tới khách hàng gần (1000 tờ x 1.500 đ)",
+           "amount_vnd": 1500000,
+           "basis": "ESTIMATE",
+           "necessity": "RECOMMENDED"
+          },
+          {
+           "item": "Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng (1 chiến dịch x 2.000.000 đ)",
+           "amount_vnd": 2000000,
+           "basis": "ESTIMATE",
+           "necessity": "RECOMMENDED"
+          },
+          {
+           "item": "Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận (1 đợt x 0 đ)",
+           "amount_vnd": 0,
+           "basis": "ESTIMATE",
+           "necessity": "OPTIONAL"
+          }
+         ],
+         "evidence_refs": [],
+         "feasibility": "CONDITIONAL",
+         "limitations": [
+          "Nếu không có thông tin vị trí, quảng cáo địa phương sẽ kém hiệu quả",
+          "Nếu công suất thấp, khuyến mãi có thể gây quá tải"
+         ]
+        },
+        {
+         "id": "opt2",
+         "approach": "Quảng cáo Instagram Stories, hợp tác micro‑influencer và treo biển hiệu tại quán",
+         "tradeoffs": [
+          "Chi phí influencer có thể không đồng đều",
+          "Biển hiệu hiệu quả chỉ với lưu lượng khách qua lại lớn",
+          "Instagram Stories yêu cầu nội dung video chất lượng"
+         ],
+         "requirements": [
+          "Biết đối tượng khách trẻ tuổi sử dụng Instagram",
+          "Có video sản phẩm để đăng",
+          "Xác định vị trí quán để đặt biển hiệu"
+         ],
+         "costs": [
+          {
+           "item": "Chi phí micro‑influencer - mục đích: giới thiệu quán tới người theo dõi (1 đợt x 1.000.000 đ)",
+           "amount_vnd": 1000000,
+           "basis": "ESTIMATE",
+           "necessity": "RECOMMENDED"
+          },
+          {
+           "item": "Quảng cáo Instagram Stories - mục đích: tăng nhận diện (1 chiến dịch x 1.500.000 đ)",
+           "amount_vnd": 1500000,
+           "basis": "ESTIMATE",
+           "necessity": "RECOMMENDED"
+          },
+          {
+           "item": "Treo biển hiệu tại quán - mục đích: thu hút khách đi ngang (1 bộ x 500.000 đ)",
+           "amount_vnd": 500000,
+           "basis": "ESTIMATE",
+           "necessity": "OPTIONAL"
+          }
+         ],
+         "evidence_refs": [],
+         "feasibility": "CONDITIONAL",
+         "limitations": [
+          "Nếu không có influencer phù hợp, chi phí không đạt ROI",
+          "Biển hiệu chỉ thu hút khách qua lại, không tạo tương tác online"
+         ]
+        }
+       ],
+       "constraints": [],
+       "unknowns": [
+        "Vị trí quán cà phê chưa được xác minh",
+        "Đối tượng khách hàng gần quán chưa rõ",
+        "Sản phẩm chính (đồ uống đặc trưng) chưa biết",
+        "Công suất phục vụ ngày tối đa chưa xác định",
+        "Giá bán mỗi ly đồ uống chưa biết",
+        "Số khách hiện tại mỗi ngày chưa biết"
+       ]
+      },
+      "decision": {
+       "selected_option_id": "opt1",
+       "rationale": "Chọn phương án in tờ rơi + quảng cáo Facebook vì chi phí hợp lý và có thể đo lường kết quả ngay, phù hợp với ngân sách 5 triệu và khả năng thực hiện nội bộ.",
+       "affected_decision": "Lập kế hoạch marketing cho quán cà phê"
+      },
+      "assessment": {
+       "sufficiency": "CONDITIONAL",
+       "confidence": "MODERATE",
+       "issues": [
+        "Thiếu thông tin vị trí quán, khách hàng mục tiêu, sản phẩm đặc trưng và công suất phục vụ"
+       ],
+       "refinement_justified": false,
+       "refinement_reason": "",
+       "termination_reason": "N/A"
+      },
+      "support": [],
+      "assumptions": [
+       "Giá in 1 tờ rơi khoảng 1.500 VND",
+       "Chi phí chạy chiến dịch Facebook khoảng 2.000.000 VND cho 10 ngày",
+       "Micro‑influencer có mức phí khoảng 1.000.000 VND cho một bài post"
+      ],
+      "limitations": [],
+      "revision_reason": ""
+     },
+     "review": null,
+     "creative": null
+    },
+    "contextual_validation": {
+     "outcome": "valid",
+     "category": null,
+     "role": "strategy"
+    },
+    "validation": {
+     "outcome": "valid",
+     "category": null,
+     "errors": []
+    }
+   },
+   {
+    "attempt": 1,
+    "schema": "RiskDecisionV1",
+    "outcome": "valid",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "phase": "initial",
+    "response_received": true,
+    "pacing_wait_ms": 0.012,
+    "rate_limit_headers": {
+     "x-ratelimit-limit-tokens": 250000,
+     "x-ratelimit-remaining-tokens": 240819,
+     "x-ratelimit-reset-tokens": "2.203s",
+     "x-ratelimit-limit-requests": 500000,
+     "x-ratelimit-remaining-requests": 499999,
+     "x-ratelimit-reset-requests": "172ms"
+    },
+    "latency_ms": 3548.931,
+    "usage": {
+     "prompt_tokens": 4634,
+     "completion_tokens": 864,
+     "total_tokens": 5498
+    },
+    "pacing_tokens_counted": 13319,
+    "completion_cap": 8000,
+    "schema_mode": "best-effort",
+    "schema_sha256": "0307974056d1601ed3d89d7e434cc3e79d7e53d91b77b0a2c6fdddeaea0092d5",
+    "response_model": "openai/gpt-oss-120b",
+    "interface_version": "role-decision-v1",
+    "adapter_version": "role-decision-v1.1",
+    "canonical_schema": "AgentResult",
+    "prompt_sha256": "25ae364a7e593190658d6a0fabf8883ecceb16ace9eebf54fe9f3eceb1577cc8",
+    "finish_reason": "stop",
+    "model_output": {
+     "verdict": "INSUFFICIENT_INFORMATION",
+     "incomplete_action": {
+      "kind": "ASK_USER",
+      "message": "",
+      "requests": []
+     },
+     "revision": null,
+     "handoff": "Kế hoạch hiện không đủ thông tin để quyết định khả năng thực hiện. Rủi ro lớn nhất là quảng cáo có thể không tiếp cận đúng khách hàng nếu không biết vị trí quán, đối tượng và giá bán. Hãy cung cấp giá vốn mỗi ly, giá bán mỗi ly và số lượng khách hiện tại để tiếp tục đánh giá.",
+     "issues": [],
+     "constraints": [],
+     "new_cost_items": [],
+     "missing_information": [
+      "Giá vốn mỗi ly hiện nay là bao nhiêu?",
+      "Giá bán mỗi ly hiện nay là bao nhiêu?",
+      "Số khách hiện tại mỗi ngày là bao nhiêu?"
+     ],
+     "unsupported_claims": [],
+     "limitations": [],
+     "addressed_issue_ids": [],
+     "risks": [],
+     "material_risk": false
+    },
+    "output_changes": [
+     "Incomplete review action reduced to ASK_USER"
+    ],
+    "raw_decision": {
+     "verdict": "INSUFFICIENT_INFORMATION",
+     "incomplete_action": {
+      "kind": "ASK_USER",
+      "message": "Giá vốn mỗi ly hiện nay là bao nhiêu?",
+      "requests": []
+     },
+     "revision": null,
+     "handoff": "Kế hoạch hiện không đủ thông tin để quyết định khả năng thực hiện. Rủi ro lớn nhất là quảng cáo có thể không tiếp cận đúng khách hàng nếu không biết vị trí quán, đối tượng và giá bán. Hãy cung cấp giá vốn mỗi ly, giá bán mỗi ly và số lượng khách hiện tại để tiếp tục đánh giá.",
+     "issues": [],
+     "constraints": [],
+     "new_cost_items": [],
+     "missing_information": [
+      "Giá vốn mỗi ly hiện nay là bao nhiêu?",
+      "Giá bán mỗi ly hiện nay là bao nhiêu?",
+      "Số khách hiện tại mỗi ngày là bao nhiêu?"
+     ],
+     "unsupported_claims": [],
+     "limitations": [],
+     "addressed_issue_ids": [],
+     "risks": [],
+     "material_risk": false
+    },
+    "canonical_mapped_output": {
+     "status": "NEED_INFORMATION",
+     "text": "Kế hoạch hiện không đủ thông tin để quyết định khả năng thực hiện. Rủi ro lớn nhất là quảng cáo có thể không tiếp cận đúng khách hàng nếu không biết vị trí quán, đối tượng và giá bán. Hãy cung cấp giá vốn mỗi ly, giá bán mỗi ly và số lượng khách hiện tại để tiếp tục đánh giá.",
+     "assumptions": [],
+     "risks": [],
+     "costs": [],
+     "evidence_refs": [],
+     "requested_boxes": [],
+     "revision_target": null,
+     "feedback": "Giá vốn mỗi ly hiện nay là bao nhiêu?",
+     "material_risk": false,
+     "assessment": "INSUFFICIENT_INFORMATION",
+     "image_prompt": "",
+     "artifact_path": "",
+     "support_requests": [],
+     "reassessment_required": false,
+     "research": null,
+     "strategy": null,
+     "review": {
+      "proposal_id": "7935731e7f966f04cc054aa942c1cb8d01a630122fc485dcadb092a0aba73f5d",
+      "issues": [],
+      "costs": {
+       "currency": "VND",
+       "items": [
+        {
+         "item": "In tờ rơi - mục đích: quảng bá tới khách hàng gần (1000 tờ x 1.500 đ)",
+         "amount_vnd": 1500000,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Quảng cáo Facebook - mục đích: tiếp cận khách hàng tiềm năng (1 chiến dịch x 2.000.000 đ)",
+         "amount_vnd": 2000000,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Hợp tác trao đổi flyer với quán gần - mục đích: mở rộng kênh tiếp cận (1 đợt x 0 đ)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "OPTIONAL"
+        }
+       ],
+       "known_total_vnd": 3500000,
+       "unknown_items": [],
+       "conflicts": [],
+       "feasibility": "WITHIN_CAP"
+      },
+      "constraints": [],
+      "verdict": "INSUFFICIENT_INFORMATION",
+      "revision": null,
+      "missing_information": [
+       "Giá vốn mỗi ly hiện nay là bao nhiêu?",
+       "Giá bán mỗi ly hiện nay là bao nhiêu?",
+       "Số khách hiện tại mỗi ngày là bao nhiêu?"
+      ],
+      "unsupported_claims": [],
+      "limitations": [],
+      "addressed_issue_ids": []
+     },
+     "creative": null
+    },
+    "contextual_validation": {
+     "outcome": "valid",
+     "category": null,
+     "role": "risk_cost"
+    },
+    "validation": {
+     "outcome": "valid",
+     "category": null,
+     "errors": []
+    }
+   }
+  ],
+  "reported_tokens": {
+   "prompt_tokens": 10559,
+   "completion_tokens": 4874,
+   "total_tokens": 15433
+  },
+  "usage_complete": true,
+  "api_cost": null,
+  "campaign_costs_separate": true,
+  "search_attempts": 0,
+  "image_attempts": 0,
+  "agent_invocations": 2,
+  "research_iterations": 0,
+  "strategy_refinement_rounds": 0,
+  "review_rounds": 1,
+  "creative_refinement_rounds": 0,
+  "support_reroutes": 0,
+  "revision_rounds": 0,
+  "failure_events": 0,
+  "duration_ms": 15910.732,
+  "termination_reason": "WAITING",
+  "controls": {
+   "max_provider_requests": 14,
+   "max_completion_tokens": 8000,
+   "min_request_interval_seconds": 0.0,
+   "deadline_seconds": 600.0,
+   "max_context_chars": 48000,
+   "carry_evidence_records": 6,
+   "carry_evidence_chars": 6000
+  }
+ },
+ "termination_reason": "WAITING",
+ "supervisor_mode": true,
+ "coordinator_decision": {
+  "goal": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+  "scope": "IN_SCOPE",
+  "mode": "DELEGATE",
+  "tasks": [
+   {
+    "task": "strategy",
+    "objective": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+    "input_source": "user_brief",
+    "needs_evidence": false
+   }
+  ],
+  "budget_vnd": 5000000,
+  "constraints": [],
+  "facts": [],
+  "assumptions": [],
+  "missing_information": [
+   {
+    "item": "Vị trí quán cà phê",
+    "reason": "Không biết vị trí để đề xuất kênh quảng cáo địa phương",
+    "impact": "CONDITIONAL"
+   },
+   {
+    "item": "Khách hàng gần quán",
+    "reason": "Không biết đối tượng mục tiêu địa phương",
+    "impact": "CONDITIONAL"
+   },
+   {
+    "item": "Sản phẩm chính của quán",
+    "reason": "Không biết món đặc trưng để tập trung quảng cáo",
+    "impact": "CONDITIONAL"
+   },
+   {
+    "item": "Công suất phục vụ",
+    "reason": "Không biết khả năng phục vụ để đề xuất chiến lược khuyến mãi phù hợp",
+    "impact": "CONDITIONAL"
+   }
+  ],
+  "question": ""
+ },
+ "canonical_plan": {
+  "goal": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+  "scope": "IN_SCOPE",
+  "constraints": [],
+  "information": [
+   {
+    "name": "Vị trí quán cà phê",
+    "value": "",
+    "origin": "UNKNOWN",
+    "importance": "NECESSARY",
+    "verification": "UNKNOWN",
+    "reason": "Không biết vị trí để đề xuất kênh quảng cáo địa phương",
+    "affected_boxes": [],
+    "decision_impact": "CONDITIONAL",
+    "question": ""
+   },
+   {
+    "name": "Khách hàng gần quán",
+    "value": "",
+    "origin": "UNKNOWN",
+    "importance": "NECESSARY",
+    "verification": "UNKNOWN",
+    "reason": "Không biết đối tượng mục tiêu địa phương",
+    "affected_boxes": [],
+    "decision_impact": "CONDITIONAL",
+    "question": ""
+   },
+   {
+    "name": "Sản phẩm chính của quán",
+    "value": "",
+    "origin": "UNKNOWN",
+    "importance": "NECESSARY",
+    "verification": "UNKNOWN",
+    "reason": "Không biết món đặc trưng để tập trung quảng cáo",
+    "affected_boxes": [],
+    "decision_impact": "CONDITIONAL",
+    "question": ""
+   },
+   {
+    "name": "Công suất phục vụ",
+    "value": "",
+    "origin": "UNKNOWN",
+    "importance": "NECESSARY",
+    "verification": "UNKNOWN",
+    "reason": "Không biết khả năng phục vụ để đề xuất chiến lược khuyến mãi phù hợp",
+    "affected_boxes": [],
+    "decision_impact": "CONDITIONAL",
+    "question": ""
+   }
+  ],
+  "assumptions": [],
+  "boxes": [
+   {
+    "box": "research",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "strategy",
+    "necessity": "REQUIRED",
+    "origin": "EXPLICIT",
+    "objective": "Lập kế hoạch marketing cho quán cà phê với ngân sách 5.000.000 đồng",
+    "reason": "Selected by semantic supervisor",
+    "dependencies": [],
+    "affects_conclusion": true
+   },
+   {
+    "box": "content",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "image",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "risk",
+    "necessity": "REQUIRED",
+    "origin": "POLICY",
+    "objective": "Independent review of strategy_proposal",
+    "reason": "Review the bound proposal; do not allocate a new strategy",
+    "dependencies": [
+     "strategy"
+    ],
+    "affects_conclusion": true
+   },
+   {
+    "box": "cost",
+    "necessity": "REQUIRED",
+    "origin": "POLICY",
+    "objective": "Independent review of strategy_proposal",
+    "reason": "Review the bound proposal; do not allocate a new strategy",
+    "dependencies": [
+     "strategy"
+    ],
+    "affects_conclusion": true
+   },
+   {
+    "box": "clarification",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "direct_response",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   }
+  ],
+  "blocking_question": "",
+  "budget_vnd": 5000000,
+  "material_risk": false
+ },
+ "supervisor_inputs": {
+  "strategy": "user_brief",
+  "review": "strategy_proposal"
+ },
+ "evidence_required": [],
+ "review_target": "strategy_proposal",
+ "unreviewed_targets": [],
+ "user_proposal": null,
+ "support_previous": {},
+ "product": {
+  "owner_view": true,
+  "pending": true,
+  "poster": false,
+  "questions": [
+   "Giá vốn mỗi ly (nguyên liệu, ly, ống hút) hiện nay khoảng bao nhiêu?",
+   "Giá bán mỗi ly hiện nay là bao nhiêu?",
+   "Hiện nay mỗi ngày quán có khoảng bao nhiêu khách?"
+  ],
+  "original_query": "Lập kế hoạch marketing ngân sách 5 triệu đồng cho quán cà phê của tôi."
+ }
+}

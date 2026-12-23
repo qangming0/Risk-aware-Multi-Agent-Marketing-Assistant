@@ -1,0 +1,986 @@
+{
+ "session_id": "796426a12dc1426ea9ff5970e2627be8",
+ "query": "Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1. Không nhắc giá, không cần kế hoạch.",
+ "analysis": {
+  "goal": "Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.",
+  "scope": "IN_SCOPE",
+  "constraints": [],
+  "information": [
+   {
+    "name": "Place",
+    "value": "Quận 1",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Target customers",
+    "value": "dân văn phòng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Product",
+    "value": "trà đào cam sả",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   }
+  ],
+  "assumptions": [],
+  "boxes": [
+   {
+    "box": "research",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "strategy",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "content",
+    "necessity": "REQUIRED",
+    "origin": "EXPLICIT",
+    "objective": "Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.",
+    "reason": "Selected by semantic supervisor",
+    "dependencies": [],
+    "affects_conclusion": true
+   },
+   {
+    "box": "image",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "risk",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "cost",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "clarification",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "direct_response",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   }
+  ],
+  "blocking_question": "",
+  "budget_vnd": null,
+  "material_risk": false
+ },
+ "statuses": {
+  "research": "SKIPPED",
+  "strategy": "SKIPPED",
+  "content": "COMPLETED",
+  "image": "SKIPPED",
+  "risk": "SKIPPED",
+  "cost": "SKIPPED",
+  "clarification": "SKIPPED",
+  "direct_response": "SKIPPED"
+ },
+ "results": {
+  "content": {
+   "status": "COMPLETED",
+   "text": "🌞 Buổi trưa căng thẳng? Hãy ghé [Tên quán] và thưởng thức trà đào cam sả mát lành, thả hồn vào hương vị tươi mới – dành riêng cho dân văn phòng Quận 1! 🌿",
+   "assumptions": [],
+   "risks": [],
+   "costs": [],
+   "evidence_refs": [],
+   "requested_boxes": [],
+   "revision_target": null,
+   "feedback": "",
+   "material_risk": false,
+   "assessment": null,
+   "image_prompt": "",
+   "artifact_path": "",
+   "support_requests": [],
+   "reassessment_required": false,
+   "research": null,
+   "strategy": null,
+   "review": null,
+   "creative": {
+    "plan": {
+     "objective": "Tạo một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1",
+     "audience": "Dân văn phòng tại Quận 1",
+     "communication_objective": "Khuyến khích thử nghiệm sản phẩm mới",
+     "tone": "Vui vẻ, thân thiện",
+     "format": "Caption ngắn gọn cho mạng xã hội",
+     "constraints": [
+      "Không nhắc tới giá",
+      "Không đề cập tới kế hoạch"
+     ],
+     "strategy_id": null,
+     "review_id": null,
+     "prohibited_claims": [
+      "Không được đưa ra thông tin sai về hương vị"
+     ]
+    },
+    "draft": {
+     "text": "🌞 Buổi trưa căng thẳng? Hãy ghé [Tên quán] và thưởng thức trà đào cam sả mát lành, thả hồn vào hương vị tươi mới – dành riêng cho dân văn phòng Quận 1! 🌿",
+     "image_prompt": "",
+     "claims": [
+      {
+       "text": "trà đào cam sả",
+       "kind": "USER_FACT",
+       "fact_name": "Product",
+       "evidence_refs": [],
+       "qualification": "based on user input"
+      },
+      {
+       "text": "Quận 1",
+       "kind": "USER_FACT",
+       "fact_name": "Place",
+       "evidence_refs": [],
+       "qualification": "based on user input"
+      },
+      {
+       "text": "dân văn phòng",
+       "kind": "USER_FACT",
+       "fact_name": "Target customers",
+       "evidence_refs": [],
+       "qualification": "based on user input"
+      }
+     ],
+     "placeholders": [
+      "[Tên quán]"
+     ]
+    },
+    "assessment": {
+     "aligned": true,
+     "issues": [],
+     "unsupported_claims": [],
+     "refinement_justified": false,
+     "refinement_reason": "",
+     "termination_reason": "Completed"
+    },
+    "assumptions": [],
+    "unknowns": [],
+    "limitations": [],
+    "revision_reason": "No revision needed"
+   }
+  }
+ },
+ "evidence": {},
+ "research_evidence": {},
+ "research_plans": [],
+ "events": [
+  {
+   "step": 1,
+   "kind": "EXECUTION_POLICY",
+   "agent": "system",
+   "detail": "{\"research_refinement\":true,\"cross_agent_feedback\":true,\"dynamic_support\":true}"
+  },
+  {
+   "step": 2,
+   "kind": "ANALYZE",
+   "agent": "coordinator",
+   "detail": ""
+  },
+  {
+   "step": 3,
+   "kind": "COORDINATOR_DECISION",
+   "agent": "coordinator",
+   "detail": "{\"goal\":\"Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.\",\"scope\":\"IN_SCOPE\",\"mode\":\"DELEGATE\",\"tasks\":[{\"task\":\"content\",\"objective\":\"Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.\",\"input_source\":\"user_brief\",\"needs_evidence\":false}],\"budget_vnd\":null,\"constraints\":[],\"facts\":[{\"name\":\"Place\",\"value\":\"Quận 1\"},{\"name\":\"Target customers\",\"value\":\"dân văn phòng\"},{\"name\":\"Product\",\"value\":\"trà đào cam sả\"}],\"assumptions\":[],\"missing_information\":[],\"question\":\"\"}"
+  },
+  {
+   "step": 4,
+   "kind": "CANONICAL_PLAN",
+   "agent": "system",
+   "detail": "{\"goal\":\"Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.\",\"scope\":\"IN_SCOPE\",\"constraints\":[],\"information\":[{\"name\":\"Place\",\"value\":\"Quận 1\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Target customers\",\"value\":\"dân văn phòng\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Product\",\"value\":\"trà đào cam sả\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"}],\"assumptions\":[],\"boxes\":[{\"box\":\"research\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"strategy\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"content\",\"necessity\":\"REQUIRED\",\"origin\":\"EXPLICIT\",\"objective\":\"Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.\",\"reason\":\"Selected by semantic supervisor\",\"dependencies\":[],\"affects_conclusion\":true},{\"box\":\"image\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"risk\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"cost\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"clarification\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"direct_response\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false}],\"blocking_question\":\"\",\"budget_vnd\":null,\"material_risk\":false}"
+  },
+  {
+   "step": 5,
+   "kind": "ROLE_POLICY",
+   "agent": "system",
+   "detail": "No finalization or clarification dependency; only selected work and role-required review"
+  },
+  {
+   "step": 6,
+   "kind": "ANALYSIS_READY",
+   "agent": "coordinator",
+   "detail": "Eight requirement boxes validated"
+  },
+  {
+   "step": 7,
+   "kind": "DELEGATE",
+   "agent": "creative",
+   "detail": "content"
+  },
+  {
+   "step": 8,
+   "kind": "HANDOFF",
+   "agent": "creative",
+   "detail": "{\"prior_results\": [], \"evidence_ids\": [], \"proposal_id\": null, \"strategy_id\": null, \"review_id\": null}"
+  },
+  {
+   "step": 9,
+   "kind": "SPECIALIST_REPORT",
+   "agent": "creative",
+   "detail": "{\"plan\":{\"objective\":\"Tạo một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1\",\"audience\":\"Dân văn phòng tại Quận 1\",\"communication_objective\":\"Khuyến khích thử nghiệm sản phẩm mới\",\"tone\":\"Vui vẻ, thân thiện\",\"format\":\"Caption ngắn gọn cho mạng xã hội\",\"constraints\":[\"Không nhắc tới giá\",\"Không đề cập tới kế hoạch\"],\"strategy_id\":null,\"review_id\":null,\"prohibited_claims\":[\"Không được đưa ra thông tin sai về hương vị\"]},\"draft\":{\"text\":\"🌞 Buổi trưa căng thẳng? Hãy ghé [Tên quán] và thưởng thức trà đào cam sả mát lành, thả hồn vào hương vị tươi mới – dành riêng cho dân văn phòng Quận 1! 🌿\",\"image_prompt\":\"\",\"claims\":[{\"text\":\"trà đào cam sả\",\"kind\":\"USER_FACT\",\"fact_name\":\"Product\",\"evidence_refs\":[],\"qualification\":\"based on user input\"},{\"text\":\"Quận 1\",\"kind\":\"USER_FACT\",\"fact_name\":\"Place\",\"evidence_refs\":[],\"qualification\":\"based on user input\"},{\"text\":\"dân văn phòng\",\"kind\":\"USER_FACT\",\"fact_name\":\"Target customers\",\"evidence_refs\":[],\"qualification\":\"based on user input\"}],\"placeholders\":[\"[Tên quán]\"]},\"assessment\":{\"aligned\":true,\"issues\":[],\"unsupported_claims\":[],\"refinement_justified\":false,\"refinement_reason\":\"\",\"termination_reason\":\"Completed\"},\"assumptions\":[],\"unknowns\":[],\"limitations\":[],\"revision_reason\":\"No revision needed\"}"
+  },
+  {
+   "step": 10,
+   "kind": "SPECIALIST_STOP",
+   "agent": "creative",
+   "detail": "One specialist decision; support/revision handled by bounded runtime"
+  },
+  {
+   "step": 11,
+   "kind": "AGENT_RESULT",
+   "agent": "creative",
+   "detail": "COMPLETED"
+  },
+  {
+   "step": 12,
+   "kind": "FINALIZE",
+   "agent": "coordinator",
+   "detail": "COMPLETE"
+  },
+  {
+   "step": 13,
+   "kind": "TURN_STOP",
+   "agent": "system",
+   "detail": "COMPLETE"
+  }
+ ],
+ "history": [],
+ "counters": {
+  "decision": 1,
+  "agent": 1
+ },
+ "response": "Bài viết đề xuất:\n🌞 Buổi trưa căng thẳng? Hãy ghé [Tên quán] và thưởng thức trà đào cam sả mát lành, thả hồn vào hương vị tươi mới – dành riêng cho dân văn phòng Quận 1! 🌿",
+ "outcome": "COMPLETE",
+ "mode": "live",
+ "conditional_reasons": [],
+ "financial": null,
+ "feedback_records": [],
+ "support_context": {},
+ "revision_context": {},
+ "evidence_provenance": {},
+ "telemetry": {
+  "logical_llm_invocations": 2,
+  "provider_attempts": 2,
+  "repair_attempts": 0,
+  "provider_records": [
+   {
+    "attempt": 1,
+    "schema": "CoordinatorDecisionV2",
+    "outcome": "valid",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "phase": "initial",
+    "response_received": true,
+    "pacing_wait_ms": 0.005,
+    "rate_limit_headers": {
+     "x-ratelimit-limit-tokens": 250000,
+     "x-ratelimit-remaining-tokens": 247507,
+     "x-ratelimit-reset-tokens": "598ms",
+     "x-ratelimit-limit-requests": 500000,
+     "x-ratelimit-remaining-requests": 499999,
+     "x-ratelimit-reset-requests": "172ms"
+    },
+    "latency_ms": 2833.529,
+    "usage": {
+     "prompt_tokens": 2110,
+     "completion_tokens": 733,
+     "total_tokens": 2843
+    },
+    "pacing_tokens_counted": 8000,
+    "completion_cap": 5401,
+    "schema_mode": "strict",
+    "schema_sha256": "4f430a22bef98d668f344d800b8bf6ffab8f6f4581e94ece05f2566382520c0d",
+    "response_model": "openai/gpt-oss-120b",
+    "finish_reason": "stop",
+    "model_output": {
+     "goal": "Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.",
+     "scope": "IN_SCOPE",
+     "mode": "DELEGATE",
+     "tasks": [
+      {
+       "task": "content",
+       "objective": "Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.",
+       "input_source": "user_brief",
+       "needs_evidence": false
+      }
+     ],
+     "budget_vnd": null,
+     "constraints": [],
+     "facts": [
+      {
+       "name": "Place",
+       "value": "Quận 1"
+      },
+      {
+       "name": "Target customers",
+       "value": "dân văn phòng"
+      },
+      {
+       "name": "Product",
+       "value": "trà đào cam sả"
+      }
+     ],
+     "assumptions": [],
+     "missing_information": [],
+     "question": ""
+    },
+    "raw_coordinator_decision": {
+     "goal": "Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.",
+     "scope": "IN_SCOPE",
+     "mode": "DELEGATE",
+     "tasks": [
+      {
+       "task": "content",
+       "objective": "Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.",
+       "input_source": "user_brief",
+       "needs_evidence": false
+      }
+     ],
+     "budget_vnd": null,
+     "constraints": [],
+     "facts": [
+      {
+       "name": "Place",
+       "value": "Quận 1"
+      },
+      {
+       "name": "Target customers",
+       "value": "dân văn phòng"
+      },
+      {
+       "name": "Product",
+       "value": "trà đào cam sả"
+      }
+     ],
+     "assumptions": [],
+     "missing_information": [],
+     "question": ""
+    },
+    "coordinator_interface": "supervisor-v2",
+    "canonical_analysis": {
+     "goal": "Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.",
+     "scope": "IN_SCOPE",
+     "constraints": [],
+     "information": [
+      {
+       "name": "Place",
+       "value": "Quận 1",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Target customers",
+       "value": "dân văn phòng",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Product",
+       "value": "trà đào cam sả",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      }
+     ],
+     "assumptions": [],
+     "boxes": [
+      {
+       "box": "research",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "strategy",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "content",
+       "necessity": "REQUIRED",
+       "origin": "EXPLICIT",
+       "objective": "Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.",
+       "reason": "Selected by semantic supervisor",
+       "dependencies": [],
+       "affects_conclusion": true
+      },
+      {
+       "box": "image",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "risk",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "cost",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "clarification",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "direct_response",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      }
+     ],
+     "blocking_question": "",
+     "budget_vnd": null,
+     "material_risk": false
+    },
+    "prompt_sha256": "8a71ae91368e2f9e96df9af4f578751699b6a5c5d6c4fca88a0eb7ccfdce0d9a",
+    "validation": {
+     "outcome": "valid",
+     "category": null,
+     "errors": []
+    }
+   },
+   {
+    "attempt": 1,
+    "schema": "CreativeDecisionV1",
+    "outcome": "valid",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "phase": "initial",
+    "response_received": true,
+    "pacing_wait_ms": 0.11,
+    "rate_limit_headers": {
+     "x-ratelimit-limit-tokens": 250000,
+     "x-ratelimit-remaining-tokens": 247211,
+     "x-ratelimit-reset-tokens": "669ms",
+     "x-ratelimit-limit-requests": 500000,
+     "x-ratelimit-remaining-requests": 499999,
+     "x-ratelimit-reset-requests": "172ms"
+    },
+    "latency_ms": 2868.531,
+    "usage": {
+     "prompt_tokens": 2406,
+     "completion_tokens": 1270,
+     "total_tokens": 3676
+    },
+    "pacing_tokens_counted": 11165,
+    "completion_cap": 8000,
+    "schema_mode": "best-effort",
+    "schema_sha256": "63e0058f1ac915f55538b69c2b653cecb51a5bac588d5477866474bd3fccc8d9",
+    "response_model": "openai/gpt-oss-120b",
+    "interface_version": "role-decision-v1",
+    "adapter_version": "role-decision-v1.1",
+    "canonical_schema": "AgentResult",
+    "prompt_sha256": "8ceba2d9bc2f0509dd7d00d38717af03a801202c0632fe524e94fd3f46631b1b",
+    "finish_reason": "stop",
+    "model_output": {
+     "action": {
+      "kind": "DELIVER",
+      "message": "",
+      "requests": []
+     },
+     "plan": {
+      "objective": "Tạo một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1",
+      "audience": "Dân văn phòng tại Quận 1",
+      "communication_objective": "Khuyến khích thử nghiệm sản phẩm mới",
+      "tone": "Vui vẻ, thân thiện",
+      "format": "Caption ngắn gọn cho mạng xã hội",
+      "constraints": [
+       "Không nhắc tới giá",
+       "Không đề cập tới kế hoạch"
+      ],
+      "prohibited_claims": [
+       "Không được đưa ra thông tin sai về hương vị"
+      ]
+     },
+     "draft": {
+      "text": "🌞 Buổi trưa căng thẳng? Hãy ghé [Tên quán] và thưởng thức trà đào cam sả mát lành, thả hồn vào hương vị tươi mới – dành riêng cho dân văn phòng Quận 1! 🌿",
+      "image_prompt": "",
+      "claims": [
+       {
+        "text": "trà đào cam sả",
+        "kind": "USER_FACT",
+        "fact_name": "Product",
+        "evidence_refs": [],
+        "qualification": "based on user input"
+       },
+       {
+        "text": "Quận 1",
+        "kind": "USER_FACT",
+        "fact_name": "Place",
+        "evidence_refs": [],
+        "qualification": "based on user input"
+       },
+       {
+        "text": "dân văn phòng",
+        "kind": "USER_FACT",
+        "fact_name": "Target customers",
+        "evidence_refs": [],
+        "qualification": "based on user input"
+       }
+      ],
+      "placeholders": [
+       "[Tên quán]"
+      ]
+     },
+     "assessment": {
+      "aligned": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "refinement_justified": false,
+      "refinement_reason": "",
+      "termination_reason": "Completed"
+     },
+     "assumptions": [],
+     "unknowns": [],
+     "limitations": [],
+     "material_risk": false,
+     "risks": [],
+     "costs": [],
+     "revision_reason": "No revision needed"
+    },
+    "raw_decision": {
+     "action": {
+      "kind": "DELIVER",
+      "message": "",
+      "requests": []
+     },
+     "plan": {
+      "objective": "Tạo một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1",
+      "audience": "Dân văn phòng tại Quận 1",
+      "communication_objective": "Khuyến khích thử nghiệm sản phẩm mới",
+      "tone": "Vui vẻ, thân thiện",
+      "format": "Caption ngắn gọn cho mạng xã hội",
+      "constraints": [
+       "Không nhắc tới giá",
+       "Không đề cập tới kế hoạch"
+      ],
+      "prohibited_claims": [
+       "Không được đưa ra thông tin sai về hương vị"
+      ]
+     },
+     "draft": {
+      "text": "🌞 Buổi trưa căng thẳng? Hãy ghé [Tên quán] và thưởng thức trà đào cam sả mát lành, thả hồn vào hương vị tươi mới – dành riêng cho dân văn phòng Quận 1! 🌿",
+      "image_prompt": "",
+      "claims": [
+       {
+        "text": "trà đào cam sả",
+        "kind": "USER_FACT",
+        "fact_name": "Product",
+        "evidence_refs": [],
+        "qualification": "based on user input"
+       },
+       {
+        "text": "Quận 1",
+        "kind": "USER_FACT",
+        "fact_name": "Place",
+        "evidence_refs": [],
+        "qualification": "based on user input"
+       },
+       {
+        "text": "dân văn phòng",
+        "kind": "USER_FACT",
+        "fact_name": "Target customers",
+        "evidence_refs": [],
+        "qualification": "based on user input"
+       }
+      ],
+      "placeholders": [
+       "[Tên quán]"
+      ]
+     },
+     "assessment": {
+      "aligned": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "refinement_justified": false,
+      "refinement_reason": "",
+      "termination_reason": "Completed"
+     },
+     "assumptions": [],
+     "unknowns": [],
+     "limitations": [],
+     "revision_reason": "No revision needed",
+     "risks": [],
+     "costs": [],
+     "material_risk": false
+    },
+    "canonical_mapped_output": {
+     "status": "COMPLETED",
+     "text": "🌞 Buổi trưa căng thẳng? Hãy ghé [Tên quán] và thưởng thức trà đào cam sả mát lành, thả hồn vào hương vị tươi mới – dành riêng cho dân văn phòng Quận 1! 🌿",
+     "assumptions": [],
+     "risks": [],
+     "costs": [],
+     "evidence_refs": [],
+     "requested_boxes": [],
+     "revision_target": null,
+     "feedback": "",
+     "material_risk": false,
+     "assessment": null,
+     "image_prompt": "",
+     "artifact_path": "",
+     "support_requests": [],
+     "reassessment_required": false,
+     "research": null,
+     "strategy": null,
+     "review": null,
+     "creative": {
+      "plan": {
+       "objective": "Tạo một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1",
+       "audience": "Dân văn phòng tại Quận 1",
+       "communication_objective": "Khuyến khích thử nghiệm sản phẩm mới",
+       "tone": "Vui vẻ, thân thiện",
+       "format": "Caption ngắn gọn cho mạng xã hội",
+       "constraints": [
+        "Không nhắc tới giá",
+        "Không đề cập tới kế hoạch"
+       ],
+       "strategy_id": null,
+       "review_id": null,
+       "prohibited_claims": [
+        "Không được đưa ra thông tin sai về hương vị"
+       ]
+      },
+      "draft": {
+       "text": "🌞 Buổi trưa căng thẳng? Hãy ghé [Tên quán] và thưởng thức trà đào cam sả mát lành, thả hồn vào hương vị tươi mới – dành riêng cho dân văn phòng Quận 1! 🌿",
+       "image_prompt": "",
+       "claims": [
+        {
+         "text": "trà đào cam sả",
+         "kind": "USER_FACT",
+         "fact_name": "Product",
+         "evidence_refs": [],
+         "qualification": "based on user input"
+        },
+        {
+         "text": "Quận 1",
+         "kind": "USER_FACT",
+         "fact_name": "Place",
+         "evidence_refs": [],
+         "qualification": "based on user input"
+        },
+        {
+         "text": "dân văn phòng",
+         "kind": "USER_FACT",
+         "fact_name": "Target customers",
+         "evidence_refs": [],
+         "qualification": "based on user input"
+        }
+       ],
+       "placeholders": [
+        "[Tên quán]"
+       ]
+      },
+      "assessment": {
+       "aligned": true,
+       "issues": [],
+       "unsupported_claims": [],
+       "refinement_justified": false,
+       "refinement_reason": "",
+       "termination_reason": "Completed"
+      },
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "revision_reason": "No revision needed"
+     }
+    },
+    "contextual_validation": {
+     "outcome": "valid",
+     "category": null,
+     "role": "creative"
+    },
+    "validation": {
+     "outcome": "valid",
+     "category": null,
+     "errors": []
+    }
+   }
+  ],
+  "reported_tokens": {
+   "prompt_tokens": 4516,
+   "completion_tokens": 2003,
+   "total_tokens": 6519
+  },
+  "usage_complete": true,
+  "api_cost": null,
+  "campaign_costs_separate": true,
+  "search_attempts": 0,
+  "image_attempts": 0,
+  "agent_invocations": 1,
+  "research_iterations": 0,
+  "strategy_refinement_rounds": 0,
+  "review_rounds": 0,
+  "creative_refinement_rounds": 0,
+  "support_reroutes": 0,
+  "revision_rounds": 0,
+  "failure_events": 0,
+  "duration_ms": 5730.575,
+  "termination_reason": "COMPLETE",
+  "controls": {
+   "max_provider_requests": 14,
+   "max_completion_tokens": 8000,
+   "min_request_interval_seconds": 0.0,
+   "deadline_seconds": 600.0,
+   "max_context_chars": 48000,
+   "carry_evidence_records": 6,
+   "carry_evidence_chars": 6000
+  }
+ },
+ "termination_reason": "COMPLETE",
+ "supervisor_mode": true,
+ "coordinator_decision": {
+  "goal": "Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.",
+  "scope": "IN_SCOPE",
+  "mode": "DELEGATE",
+  "tasks": [
+   {
+    "task": "content",
+    "objective": "Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.",
+    "input_source": "user_brief",
+    "needs_evidence": false
+   }
+  ],
+  "budget_vnd": null,
+  "constraints": [],
+  "facts": [
+   {
+    "name": "Place",
+    "value": "Quận 1"
+   },
+   {
+    "name": "Target customers",
+    "value": "dân văn phòng"
+   },
+   {
+    "name": "Product",
+    "value": "trà đào cam sả"
+   }
+  ],
+  "assumptions": [],
+  "missing_information": [],
+  "question": ""
+ },
+ "canonical_plan": {
+  "goal": "Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.",
+  "scope": "IN_SCOPE",
+  "constraints": [],
+  "information": [
+   {
+    "name": "Place",
+    "value": "Quận 1",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Target customers",
+    "value": "dân văn phòng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Product",
+    "value": "trà đào cam sả",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   }
+  ],
+  "assumptions": [],
+  "boxes": [
+   {
+    "box": "research",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "strategy",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "content",
+    "necessity": "REQUIRED",
+    "origin": "EXPLICIT",
+    "objective": "Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1, không nhắc giá, không cần kế hoạch.",
+    "reason": "Selected by semantic supervisor",
+    "dependencies": [],
+    "affects_conclusion": true
+   },
+   {
+    "box": "image",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "risk",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "cost",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "clarification",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "direct_response",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   }
+  ],
+  "blocking_question": "",
+  "budget_vnd": null,
+  "material_risk": false
+ },
+ "supervisor_inputs": {
+  "content": "user_brief"
+ },
+ "evidence_required": [],
+ "review_target": "",
+ "unreviewed_targets": [],
+ "user_proposal": null,
+ "support_previous": {},
+ "product": {
+  "owner_view": true,
+  "technical_response": "🌞 Buổi trưa căng thẳng? Hãy ghé [Tên quán] và thưởng thức trà đào cam sả mát lành, thả hồn vào hương vị tươi mới – dành riêng cho dân văn phòng Quận 1! 🌿"
+ }
+}

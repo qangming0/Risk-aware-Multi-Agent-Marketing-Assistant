@@ -1,0 +1,1414 @@
+{
+ "session_id": "ef4abd80a7bf478bbc2aebe3f6847f05",
+ "query": "Ngân sách marketing của tôi tối đa 5 triệu đồng. Tôi định thuê một KOL giá 8 triệu đồng để quảng bá cà phê trứng trong 1 tuần. Giá vốn mỗi ly 18.000 đồng, giá bán 50.000 đồng, hiện có khoảng 30 khách mỗi ngày. Chỉ đánh giá rủi ro và chi phí của phương án này.",
+ "analysis": {
+  "goal": "Đánh giá rủi ro và chi phí cho chiến dịch KOL quảng bá cà phê trứng",
+  "scope": "IN_SCOPE",
+  "constraints": [],
+  "information": [
+   {
+    "name": "Ngân sách marketing tối đa",
+    "value": "5 triệu đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Chi phí KOL",
+    "value": "8 triệu đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Giá vốn mỗi ly",
+    "value": "18.000 đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Giá bán mỗi ly",
+    "value": "50.000 đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Số khách mỗi ngày",
+    "value": "30 khách mỗi ngày",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   }
+  ],
+  "assumptions": [],
+  "boxes": [
+   {
+    "box": "research",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "strategy",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "content",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "image",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "risk",
+    "necessity": "REQUIRED",
+    "origin": "EXPLICIT",
+    "objective": "Independent review of user_proposal",
+    "reason": "Review the bound proposal; do not allocate a new strategy",
+    "dependencies": [],
+    "affects_conclusion": true
+   },
+   {
+    "box": "cost",
+    "necessity": "REQUIRED",
+    "origin": "EXPLICIT",
+    "objective": "Independent review of user_proposal",
+    "reason": "Review the bound proposal; do not allocate a new strategy",
+    "dependencies": [],
+    "affects_conclusion": true
+   },
+   {
+    "box": "clarification",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "direct_response",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   }
+  ],
+  "blocking_question": "",
+  "budget_vnd": 5000000,
+  "material_risk": false
+ },
+ "statuses": {
+  "research": "SKIPPED",
+  "strategy": "SKIPPED",
+  "content": "SKIPPED",
+  "image": "SKIPPED",
+  "risk": "COMPLETED",
+  "cost": "COMPLETED",
+  "clarification": "SKIPPED",
+  "direct_response": "SKIPPED"
+ },
+ "results": {
+  "risk": {
+   "status": "COMPLETED",
+   "text": "Kế hoạch hiện đang vượt ngân sách 5 triệu đồng lên 8 triệu đồng, gây rủi ro tài chính cao. Để bù chi phí cần tăng đủ khách nhưng hiện chỉ 30, nên khả năng vận hành thấp. Bạn nên xem lại chi phí KOL và tính toán cách tăng lượng khách trước khi tiến hành.\n\nPhép tính của hệ thống:\n- Phương án tốn 8.000.000 đ, vượt ngân sách 5.000.000 đ là 3.000.000 đ.\n- Lãi gộp mỗi ly bán đúng giá: 50.000 đ - 18.000 đ = 32.000 đ.\n- Để bù khoản chi 8.000.000 đ cần bán thêm khoảng 250 ly trong 7 ngày, tức khoảng 36 ly mỗi ngày (giả định mỗi khách mới mua một ly).\n- Muốn vậy cần khoảng 66 khách mỗi ngày, hiện nay 30.",
+   "assumptions": [],
+   "risks": [
+    {
+     "level": "HIGH",
+     "issue": "Vượt ngân sách 3,000,000 VND",
+     "mitigation": "Tìm KOL giá thấp hơn hoặc giảm chi phí khác"
+    },
+    {
+     "level": "HIGH",
+     "issue": "Không đạt doanh thu cần thiết để bù chi phí",
+     "mitigation": "Tăng số lượng khách qua chương trình khuyến mãi, mở rộng giờ phục vụ"
+    }
+   ],
+   "costs": [],
+   "evidence_refs": [],
+   "requested_boxes": [],
+   "revision_target": null,
+   "feedback": "",
+   "material_risk": true,
+   "assessment": "NOT_RECOMMENDED",
+   "image_prompt": "",
+   "artifact_path": "",
+   "support_requests": [],
+   "reassessment_required": false,
+   "research": null,
+   "strategy": null,
+   "review": {
+    "proposal_id": "a3771ac1b2bd4e3d9ff5decfc8e13274ef14dd3fcece346e12a411ad019718ff",
+    "issues": [
+     {
+      "id": "FIN-001",
+      "category": "FINANCIAL",
+      "severity": "HIGH",
+      "likelihood": "HIGH",
+      "impact": "Chi phí KOL 8,000,000 VND vượt ngân sách 5,000,000 VND, thiếu 3,000,000 VND",
+      "affected_agent": "cost",
+      "proposal_element": "Thuê một KOL",
+      "supporting_facts": [
+       "Ngân sách tối đa 5 triệu đồng",
+       "Chi phí KOL 8 triệu đồng"
+      ],
+      "evidence_refs": [],
+      "correction": "Giảm chi phí KOL xuống dưới 5 triệu đồng hoặc tìm KOL với chi phí thấp hơn",
+      "constraints": [],
+      "blocking": false
+     },
+     {
+      "id": "OP-001",
+      "category": "OPERATIONAL",
+      "severity": "HIGH",
+      "likelihood": "MODERATE",
+      "impact": "Cần bán thêm 250 ly trong 7 ngày (≈36 ly/ngày), yêu cầu 66 khách/ngày nhưng hiện chỉ 30 khách/ngày",
+      "affected_agent": "risk",
+      "proposal_element": "Dự kiến tăng doanh thu để bù chi phí",
+      "supporting_facts": [
+       "Lãi gộp mỗi ly 32,000 VND",
+       "Cần bán thêm 250 ly"
+      ],
+      "evidence_refs": [],
+      "correction": "Tăng lượng khách qua các kênh khác, mở rộng giờ phục vụ hoặc giảm chi phí KOL",
+      "constraints": [],
+      "blocking": false
+     },
+     {
+      "id": "EVID-001",
+      "category": "EVIDENCE",
+      "severity": "MEDIUM",
+      "likelihood": "LOW",
+      "impact": "Không có bằng chứng về hiệu quả của KOL trong việc tăng khách hàng",
+      "affected_agent": "research",
+      "proposal_element": "KOL quảng bá",
+      "supporting_facts": [],
+      "evidence_refs": [],
+      "correction": "Thu thập dữ liệu hoặc tham khảo case study về KOL trong ngành cà phê",
+      "constraints": [],
+      "blocking": false
+     },
+     {
+      "id": "CONST-001",
+      "category": "CONSTRAINT",
+      "severity": "HIGH",
+      "likelihood": "HIGH",
+      "impact": "Vi phạm ràng buộc ngân sách tối đa 5,000,000 VND",
+      "affected_agent": "cost",
+      "proposal_element": "Tổng chi phí 8,000,000 VND",
+      "supporting_facts": [
+       "Ngân sách tối đa 5 triệu đồng",
+       "Chi phí KOL 8 triệu đồng"
+      ],
+      "evidence_refs": [],
+      "correction": "Đảm bảo tổng chi phí không vượt ngân sách 5,000,000 VND",
+      "constraints": [],
+      "blocking": false
+     }
+    ],
+    "costs": {
+     "currency": "VND",
+     "items": [
+      {
+       "item": "Thuê một KOL",
+       "amount_vnd": 8000000,
+       "basis": "USER_STATED",
+       "necessity": "OPTIONAL"
+      }
+     ],
+     "known_total_vnd": 8000000,
+     "unknown_items": [],
+     "conflicts": [],
+     "feasibility": "OVER_CAP"
+    },
+    "constraints": [],
+    "verdict": "NOT_RECOMMENDED",
+    "revision": null,
+    "missing_information": [],
+    "unsupported_claims": [],
+    "limitations": [
+     "Không có dữ liệu về hiệu quả KOL",
+     "Ngân sách marketing tối đa 5,000,000 VND"
+    ],
+    "addressed_issue_ids": []
+   },
+   "creative": null
+  },
+  "cost": {
+   "status": "COMPLETED",
+   "text": "Kế hoạch hiện đang vượt ngân sách 5 triệu đồng lên 8 triệu đồng, gây rủi ro tài chính cao. Để bù chi phí cần tăng đủ khách nhưng hiện chỉ 30, nên khả năng vận hành thấp. Bạn nên xem lại chi phí KOL và tính toán cách tăng lượng khách trước khi tiến hành.\n\nPhép tính của hệ thống:\n- Phương án tốn 8.000.000 đ, vượt ngân sách 5.000.000 đ là 3.000.000 đ.\n- Lãi gộp mỗi ly bán đúng giá: 50.000 đ - 18.000 đ = 32.000 đ.\n- Để bù khoản chi 8.000.000 đ cần bán thêm khoảng 250 ly trong 7 ngày, tức khoảng 36 ly mỗi ngày (giả định mỗi khách mới mua một ly).\n- Muốn vậy cần khoảng 66 khách mỗi ngày, hiện nay 30.",
+   "assumptions": [],
+   "risks": [
+    {
+     "level": "HIGH",
+     "issue": "Vượt ngân sách 3,000,000 VND",
+     "mitigation": "Tìm KOL giá thấp hơn hoặc giảm chi phí khác"
+    },
+    {
+     "level": "HIGH",
+     "issue": "Không đạt doanh thu cần thiết để bù chi phí",
+     "mitigation": "Tăng số lượng khách qua chương trình khuyến mãi, mở rộng giờ phục vụ"
+    }
+   ],
+   "costs": [],
+   "evidence_refs": [],
+   "requested_boxes": [],
+   "revision_target": null,
+   "feedback": "",
+   "material_risk": true,
+   "assessment": "NOT_RECOMMENDED",
+   "image_prompt": "",
+   "artifact_path": "",
+   "support_requests": [],
+   "reassessment_required": false,
+   "research": null,
+   "strategy": null,
+   "review": {
+    "proposal_id": "a3771ac1b2bd4e3d9ff5decfc8e13274ef14dd3fcece346e12a411ad019718ff",
+    "issues": [
+     {
+      "id": "FIN-001",
+      "category": "FINANCIAL",
+      "severity": "HIGH",
+      "likelihood": "HIGH",
+      "impact": "Chi phí KOL 8,000,000 VND vượt ngân sách 5,000,000 VND, thiếu 3,000,000 VND",
+      "affected_agent": "cost",
+      "proposal_element": "Thuê một KOL",
+      "supporting_facts": [
+       "Ngân sách tối đa 5 triệu đồng",
+       "Chi phí KOL 8 triệu đồng"
+      ],
+      "evidence_refs": [],
+      "correction": "Giảm chi phí KOL xuống dưới 5 triệu đồng hoặc tìm KOL với chi phí thấp hơn",
+      "constraints": [],
+      "blocking": false
+     },
+     {
+      "id": "OP-001",
+      "category": "OPERATIONAL",
+      "severity": "HIGH",
+      "likelihood": "MODERATE",
+      "impact": "Cần bán thêm 250 ly trong 7 ngày (≈36 ly/ngày), yêu cầu 66 khách/ngày nhưng hiện chỉ 30 khách/ngày",
+      "affected_agent": "risk",
+      "proposal_element": "Dự kiến tăng doanh thu để bù chi phí",
+      "supporting_facts": [
+       "Lãi gộp mỗi ly 32,000 VND",
+       "Cần bán thêm 250 ly"
+      ],
+      "evidence_refs": [],
+      "correction": "Tăng lượng khách qua các kênh khác, mở rộng giờ phục vụ hoặc giảm chi phí KOL",
+      "constraints": [],
+      "blocking": false
+     },
+     {
+      "id": "EVID-001",
+      "category": "EVIDENCE",
+      "severity": "MEDIUM",
+      "likelihood": "LOW",
+      "impact": "Không có bằng chứng về hiệu quả của KOL trong việc tăng khách hàng",
+      "affected_agent": "research",
+      "proposal_element": "KOL quảng bá",
+      "supporting_facts": [],
+      "evidence_refs": [],
+      "correction": "Thu thập dữ liệu hoặc tham khảo case study về KOL trong ngành cà phê",
+      "constraints": [],
+      "blocking": false
+     },
+     {
+      "id": "CONST-001",
+      "category": "CONSTRAINT",
+      "severity": "HIGH",
+      "likelihood": "HIGH",
+      "impact": "Vi phạm ràng buộc ngân sách tối đa 5,000,000 VND",
+      "affected_agent": "cost",
+      "proposal_element": "Tổng chi phí 8,000,000 VND",
+      "supporting_facts": [
+       "Ngân sách tối đa 5 triệu đồng",
+       "Chi phí KOL 8 triệu đồng"
+      ],
+      "evidence_refs": [],
+      "correction": "Đảm bảo tổng chi phí không vượt ngân sách 5,000,000 VND",
+      "constraints": [],
+      "blocking": false
+     }
+    ],
+    "costs": {
+     "currency": "VND",
+     "items": [
+      {
+       "item": "Thuê một KOL",
+       "amount_vnd": 8000000,
+       "basis": "USER_STATED",
+       "necessity": "OPTIONAL"
+      }
+     ],
+     "known_total_vnd": 8000000,
+     "unknown_items": [],
+     "conflicts": [],
+     "feasibility": "OVER_CAP"
+    },
+    "constraints": [],
+    "verdict": "NOT_RECOMMENDED",
+    "revision": null,
+    "missing_information": [],
+    "unsupported_claims": [],
+    "limitations": [
+     "Không có dữ liệu về hiệu quả KOL",
+     "Ngân sách marketing tối đa 5,000,000 VND"
+    ],
+    "addressed_issue_ids": []
+   },
+   "creative": null
+  }
+ },
+ "evidence": {},
+ "research_evidence": {},
+ "research_plans": [],
+ "events": [
+  {
+   "step": 1,
+   "kind": "EXECUTION_POLICY",
+   "agent": "system",
+   "detail": "{\"research_refinement\":true,\"cross_agent_feedback\":true,\"dynamic_support\":true}"
+  },
+  {
+   "step": 2,
+   "kind": "ANALYZE",
+   "agent": "coordinator",
+   "detail": ""
+  },
+  {
+   "step": 3,
+   "kind": "ROLE_POLICY",
+   "agent": "system",
+   "detail": "Bind explicit current budget: 5000000 VND"
+  },
+  {
+   "step": 4,
+   "kind": "COORDINATOR_DECISION",
+   "agent": "coordinator",
+   "detail": "{\"goal\":\"Đánh giá rủi ro và chi phí cho chiến dịch KOL quảng bá cà phê trứng\",\"scope\":\"IN_SCOPE\",\"mode\":\"DELEGATE\",\"tasks\":[{\"task\":\"review\",\"objective\":\"Đánh giá rủi ro và chi phí của việc thuê KOL\",\"input_source\":\"user_proposal\",\"needs_evidence\":false}],\"budget_vnd\":5000000,\"constraints\":[],\"facts\":[{\"name\":\"Ngân sách marketing tối đa\",\"value\":\"5 triệu đồng\"},{\"name\":\"Chi phí KOL\",\"value\":\"8 triệu đồng\"},{\"name\":\"Giá vốn mỗi ly\",\"value\":\"18.000 đồng\"},{\"name\":\"Giá bán mỗi ly\",\"value\":\"50.000 đồng\"},{\"name\":\"Số khách mỗi ngày\",\"value\":\"30 khách mỗi ngày\"}],\"assumptions\":[],\"missing_information\":[],\"question\":\"\"}"
+  },
+  {
+   "step": 5,
+   "kind": "CANONICAL_PLAN",
+   "agent": "system",
+   "detail": "{\"goal\":\"Đánh giá rủi ro và chi phí cho chiến dịch KOL quảng bá cà phê trứng\",\"scope\":\"IN_SCOPE\",\"constraints\":[],\"information\":[{\"name\":\"Ngân sách marketing tối đa\",\"value\":\"5 triệu đồng\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Chi phí KOL\",\"value\":\"8 triệu đồng\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Giá vốn mỗi ly\",\"value\":\"18.000 đồng\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Giá bán mỗi ly\",\"value\":\"50.000 đồng\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Số khách mỗi ngày\",\"value\":\"30 khách mỗi ngày\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"}],\"assumptions\":[],\"boxes\":[{\"box\":\"research\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"strategy\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"content\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"image\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"risk\",\"necessity\":\"REQUIRED\",\"origin\":\"EXPLICIT\",\"objective\":\"Independent review of user_proposal\",\"reason\":\"Review the bound proposal; do not allocate a new strategy\",\"dependencies\":[],\"affects_conclusion\":true},{\"box\":\"cost\",\"necessity\":\"REQUIRED\",\"origin\":\"EXPLICIT\",\"objective\":\"Independent review of user_proposal\",\"reason\":\"Review the bound proposal; do not allocate a new strategy\",\"dependencies\":[],\"affects_conclusion\":true},{\"box\":\"clarification\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"direct_response\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false}],\"blocking_question\":\"\",\"budget_vnd\":5000000,\"material_risk\":false}"
+  },
+  {
+   "step": 6,
+   "kind": "ROLE_POLICY",
+   "agent": "system",
+   "detail": "No finalization or clarification dependency; only selected work and role-required review"
+  },
+  {
+   "step": 7,
+   "kind": "ANALYSIS_READY",
+   "agent": "coordinator",
+   "detail": "Eight requirement boxes validated"
+  },
+  {
+   "step": 8,
+   "kind": "DELEGATE",
+   "agent": "risk_cost",
+   "detail": "risk,cost"
+  },
+  {
+   "step": 9,
+   "kind": "HANDOFF",
+   "agent": "risk_cost",
+   "detail": "{\"prior_results\": [], \"evidence_ids\": [], \"proposal_id\": \"a3771ac1b2bd4e3d9ff5decfc8e13274ef14dd3fcece346e12a411ad019718ff\", \"strategy_id\": null, \"review_id\": null}"
+  },
+  {
+   "step": 10,
+   "kind": "SPECIALIST_REPORT",
+   "agent": "risk_cost",
+   "detail": "{\"proposal_id\":\"a3771ac1b2bd4e3d9ff5decfc8e13274ef14dd3fcece346e12a411ad019718ff\",\"issues\":[{\"id\":\"FIN-001\",\"category\":\"FINANCIAL\",\"severity\":\"HIGH\",\"likelihood\":\"HIGH\",\"impact\":\"Chi phí KOL 8,000,000 VND vượt ngân sách 5,000,000 VND, thiếu 3,000,000 VND\",\"affected_agent\":\"cost\",\"proposal_element\":\"Thuê một KOL\",\"supporting_facts\":[\"Ngân sách tối đa 5 triệu đồng\",\"Chi phí KOL 8 triệu đồng\"],\"evidence_refs\":[],\"correction\":\"Giảm chi phí KOL xuống dưới 5 triệu đồng hoặc tìm KOL với chi phí thấp hơn\",\"constraints\":[],\"blocking\":false},{\"id\":\"OP-001\",\"category\":\"OPERATIONAL\",\"severity\":\"HIGH\",\"likelihood\":\"MODERATE\",\"impact\":\"Cần bán thêm 250 ly trong 7 ngày (≈36 ly/ngày), yêu cầu 66 khách/ngày nhưng hiện chỉ 30 khách/ngày\",\"affected_agent\":\"risk\",\"proposal_element\":\"Dự kiến tăng doanh thu để bù chi phí\",\"supporting_facts\":[\"Lãi gộp mỗi ly 32,000 VND\",\"Cần bán thêm 250 ly\"],\"evidence_refs\":[],\"correction\":\"Tăng lượng khách qua các kênh khác, mở rộng giờ phục vụ hoặc giảm chi phí KOL\",\"constraints\":[],\"blocking\":false},{\"id\":\"EVID-001\",\"category\":\"EVIDENCE\",\"severity\":\"MEDIUM\",\"likelihood\":\"LOW\",\"impact\":\"Không có bằng chứng về hiệu quả của KOL trong việc tăng khách hàng\",\"affected_agent\":\"research\",\"proposal_element\":\"KOL quảng bá\",\"supporting_facts\":[],\"evidence_refs\":[],\"correction\":\"Thu thập dữ liệu hoặc tham khảo case study về KOL trong ngành cà phê\",\"constraints\":[],\"blocking\":false},{\"id\":\"CONST-001\",\"category\":\"CONSTRAINT\",\"severity\":\"HIGH\",\"likelihood\":\"HIGH\",\"impact\":\"Vi phạm ràng buộc ngân sách tối đa 5,000,000 VND\",\"affected_agent\":\"cost\",\"proposal_element\":\"Tổng chi phí 8,000,000 VND\",\"supporting_facts\":[\"Ngân sách tối đa 5 triệu đồng\",\"Chi phí KOL 8 triệu đồng\"],\"evidence_refs\":[],\"correction\":\"Đảm bảo tổng chi phí không vượt ngân sách 5,000,000 VND\",\"constraints\":[],\"blocking\":false}],\"costs\":{\"currency\":\"VND\",\"items\":[{\"item\":\"Thuê một KOL\",\"amount_vnd\":8000000,\"basis\":\"USER_STATED\",\"necessity\":\"OPTIONAL\"}],\"known_total_vnd\":8000000,\"unknown_items\":[],\"conflicts\":[],\"feasibility\":\"OVER_CAP\"},\"constraints\":[],\"verdict\":\"NOT_RECOMMENDED\",\"revision\":null,\"missing_information\":[],\"unsupported_claims\":[],\"limitations\":[\"Không có dữ liệu về hiệu quả KOL\",\"Ngân sách marketing tối đa 5,000,000 VND\"],\"addressed_issue_ids\":[]}"
+  },
+  {
+   "step": 11,
+   "kind": "SPECIALIST_STOP",
+   "agent": "risk_cost",
+   "detail": "One specialist decision; support/revision handled by bounded runtime"
+  },
+  {
+   "step": 12,
+   "kind": "TOOL_CALL",
+   "agent": "risk_cost",
+   "detail": "sum_budget"
+  },
+  {
+   "step": 13,
+   "kind": "TOOL_RESULT",
+   "agent": "risk_cost",
+   "detail": "sum_budget"
+  },
+  {
+   "step": 14,
+   "kind": "AGENT_RESULT",
+   "agent": "risk_cost",
+   "detail": "COMPLETED"
+  },
+  {
+   "step": 15,
+   "kind": "FINALIZE",
+   "agent": "coordinator",
+   "detail": "COMPLETE"
+  },
+  {
+   "step": 16,
+   "kind": "TURN_STOP",
+   "agent": "system",
+   "detail": "COMPLETE"
+  }
+ ],
+ "history": [],
+ "counters": {
+  "decision": 1,
+  "agent": 1,
+  "review": 1
+ },
+ "response": "Đánh giá rủi ro và chi phí:\nKế hoạch hiện đang vượt ngân sách 5 triệu đồng lên 8 triệu đồng, gây rủi ro tài chính cao. Để bù chi phí cần tăng đủ khách nhưng hiện chỉ 30, nên khả năng vận hành thấp. Bạn nên xem lại chi phí KOL và tính toán cách tăng lượng khách trước khi tiến hành.\n\nPhép tính của hệ thống:\n- Phương án tốn 8.000.000 đ, vượt ngân sách 5.000.000 đ là 3.000.000 đ.\n- Lãi gộp mỗi ly bán đúng giá: 50.000 đ - 18.000 đ = 32.000 đ.\n- Để bù khoản chi 8.000.000 đ cần bán thêm khoảng 250 ly trong 7 ngày, tức khoảng 36 ly mỗi ngày (giả định mỗi khách mới mua một ly).\n- Muốn vậy cần khoảng 66 khách mỗi ngày, hiện nay 30.\nRủi ro:\n- Mức cao: Vượt ngân sách 3,000,000 VND. Cách giảm: Tìm KOL giá thấp hơn hoặc giảm chi phí khác\n- Mức cao: Không đạt doanh thu cần thiết để bù chi phí. Cách giảm: Tăng số lượng khách qua chương trình khuyến mãi, mở rộng giờ phục vụ\nKết luận: không nên làm.",
+ "outcome": "COMPLETE",
+ "mode": "live",
+ "conditional_reasons": [],
+ "financial": {
+  "cap_vnd": 5000000,
+  "known_total_vnd": 8000000,
+  "user_stated_total_vnd": 8000000,
+  "estimated_total_vnd": 0,
+  "unknown_items": [],
+  "feasibility": "OVER_CAP"
+ },
+ "feedback_records": [],
+ "support_context": {},
+ "revision_context": {},
+ "evidence_provenance": {},
+ "telemetry": {
+  "logical_llm_invocations": 2,
+  "provider_attempts": 2,
+  "repair_attempts": 0,
+  "provider_records": [
+   {
+    "attempt": 1,
+    "schema": "CoordinatorDecisionV2",
+    "outcome": "valid",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "phase": "initial",
+    "response_received": true,
+    "pacing_wait_ms": 0.005,
+    "rate_limit_headers": {
+     "x-ratelimit-limit-tokens": 250000,
+     "x-ratelimit-remaining-tokens": 243274,
+     "x-ratelimit-reset-tokens": "1.614s",
+     "x-ratelimit-limit-requests": 500000,
+     "x-ratelimit-remaining-requests": 499999,
+     "x-ratelimit-reset-requests": "172ms"
+    },
+    "latency_ms": 1898.779,
+    "usage": {
+     "prompt_tokens": 2179,
+     "completion_tokens": 849,
+     "total_tokens": 3028
+    },
+    "pacing_tokens_counted": 10664,
+    "completion_cap": 8000,
+    "schema_mode": "strict",
+    "schema_sha256": "4f430a22bef98d668f344d800b8bf6ffab8f6f4581e94ece05f2566382520c0d",
+    "response_model": "openai/gpt-oss-120b",
+    "finish_reason": "stop",
+    "model_output": {
+     "goal": "Đánh giá rủi ro và chi phí cho chiến dịch KOL quảng bá cà phê trứng",
+     "scope": "IN_SCOPE",
+     "mode": "DELEGATE",
+     "tasks": [
+      {
+       "task": "review",
+       "objective": "Đánh giá rủi ro và chi phí của việc thuê KOL",
+       "input_source": "user_proposal",
+       "needs_evidence": false
+      }
+     ],
+     "budget_vnd": 5000000,
+     "constraints": [],
+     "facts": [
+      {
+       "name": "Ngân sách marketing tối đa",
+       "value": "5 triệu đồng"
+      },
+      {
+       "name": "Chi phí KOL",
+       "value": "8 triệu đồng"
+      },
+      {
+       "name": "Giá vốn mỗi ly",
+       "value": "18.000 đồng"
+      },
+      {
+       "name": "Giá bán mỗi ly",
+       "value": "50.000 đồng"
+      },
+      {
+       "name": "Số khách mỗi ngày",
+       "value": "30 khách mỗi ngày"
+      }
+     ],
+     "assumptions": [],
+     "missing_information": [],
+     "question": ""
+    },
+    "raw_coordinator_decision": {
+     "goal": "Đánh giá rủi ro và chi phí cho chiến dịch KOL quảng bá cà phê trứng",
+     "scope": "IN_SCOPE",
+     "mode": "DELEGATE",
+     "tasks": [
+      {
+       "task": "review",
+       "objective": "Đánh giá rủi ro và chi phí của việc thuê KOL",
+       "input_source": "user_proposal",
+       "needs_evidence": false
+      }
+     ],
+     "budget_vnd": 5000000,
+     "constraints": [],
+     "facts": [
+      {
+       "name": "Ngân sách marketing tối đa",
+       "value": "5 triệu đồng"
+      },
+      {
+       "name": "Chi phí KOL",
+       "value": "8 triệu đồng"
+      },
+      {
+       "name": "Giá vốn mỗi ly",
+       "value": "18.000 đồng"
+      },
+      {
+       "name": "Giá bán mỗi ly",
+       "value": "50.000 đồng"
+      },
+      {
+       "name": "Số khách mỗi ngày",
+       "value": "30 khách mỗi ngày"
+      }
+     ],
+     "assumptions": [],
+     "missing_information": [],
+     "question": ""
+    },
+    "coordinator_interface": "supervisor-v2",
+    "canonical_analysis": {
+     "goal": "Đánh giá rủi ro và chi phí cho chiến dịch KOL quảng bá cà phê trứng",
+     "scope": "IN_SCOPE",
+     "constraints": [],
+     "information": [
+      {
+       "name": "Ngân sách marketing tối đa",
+       "value": "5 triệu đồng",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Chi phí KOL",
+       "value": "8 triệu đồng",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Giá vốn mỗi ly",
+       "value": "18.000 đồng",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Giá bán mỗi ly",
+       "value": "50.000 đồng",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Số khách mỗi ngày",
+       "value": "30 khách mỗi ngày",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      }
+     ],
+     "assumptions": [],
+     "boxes": [
+      {
+       "box": "research",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "strategy",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "content",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "image",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "risk",
+       "necessity": "REQUIRED",
+       "origin": "EXPLICIT",
+       "objective": "Independent review of user_proposal",
+       "reason": "Review the bound proposal; do not allocate a new strategy",
+       "dependencies": [],
+       "affects_conclusion": true
+      },
+      {
+       "box": "cost",
+       "necessity": "REQUIRED",
+       "origin": "EXPLICIT",
+       "objective": "Independent review of user_proposal",
+       "reason": "Review the bound proposal; do not allocate a new strategy",
+       "dependencies": [],
+       "affects_conclusion": true
+      },
+      {
+       "box": "clarification",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "direct_response",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      }
+     ],
+     "blocking_question": "",
+     "budget_vnd": 5000000,
+     "material_risk": false
+    },
+    "prompt_sha256": "8a71ae91368e2f9e96df9af4f578751699b6a5c5d6c4fca88a0eb7ccfdce0d9a",
+    "validation": {
+     "outcome": "valid",
+     "category": null,
+     "errors": []
+    }
+   },
+   {
+    "attempt": 1,
+    "schema": "RiskDecisionV1",
+    "outcome": "valid",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "phase": "initial",
+    "response_received": true,
+    "pacing_wait_ms": 0.011,
+    "rate_limit_headers": {
+     "x-ratelimit-limit-tokens": 250000,
+     "x-ratelimit-remaining-tokens": 242222,
+     "x-ratelimit-reset-tokens": "1.866s",
+     "x-ratelimit-limit-requests": 500000,
+     "x-ratelimit-remaining-requests": 499999,
+     "x-ratelimit-reset-requests": "172ms"
+    },
+    "latency_ms": 3644.681,
+    "usage": {
+     "prompt_tokens": 3231,
+     "completion_tokens": 2123,
+     "total_tokens": 5354
+    },
+    "pacing_tokens_counted": 11901,
+    "completion_cap": 8000,
+    "schema_mode": "best-effort",
+    "schema_sha256": "950433932541fcbb77c1e4dbe15b57f6271517b1b72351ee09c64c809f452064",
+    "response_model": "openai/gpt-oss-120b",
+    "interface_version": "role-decision-v1",
+    "adapter_version": "role-decision-v1.1",
+    "canonical_schema": "AgentResult",
+    "prompt_sha256": "c74939fbe52bcc674ce5fd1a5ce1c75bd140d21377ea363ce03ff6823d83d976",
+    "finish_reason": "stop",
+    "model_output": {
+     "verdict": "NOT_RECOMMENDED",
+     "incomplete_action": null,
+     "revision": null,
+     "handoff": "Kế hoạch hiện đang vượt ngân sách 5 triệu đồng lên 8 triệu đồng, gây rủi ro tài chính cao. Để bù chi phí cần tăng 66 khách/ngày nhưng hiện chỉ 30, nên khả năng vận hành thấp. Bạn nên xem lại chi phí KOL và tính toán cách tăng lượng khách trước khi tiến hành.",
+     "issues": [
+      {
+       "id": "FIN-001",
+       "category": "FINANCIAL",
+       "severity": "HIGH",
+       "likelihood": "HIGH",
+       "impact": "Chi phí KOL 8,000,000 VND vượt ngân sách 5,000,000 VND, thiếu 3,000,000 VND",
+       "affected_agent": "cost",
+       "proposal_element": "Thuê một KOL",
+       "supporting_facts": [
+        "Ngân sách tối đa 5 triệu đồng",
+        "Chi phí KOL 8 triệu đồng"
+       ],
+       "evidence_refs": [],
+       "correction": "Giảm chi phí KOL xuống dưới 5 triệu đồng hoặc tìm KOL với chi phí thấp hơn",
+       "constraints": [],
+       "blocking": true
+      },
+      {
+       "id": "OP-001",
+       "category": "OPERATIONAL",
+       "severity": "HIGH",
+       "likelihood": "MODERATE",
+       "impact": "Cần bán thêm 250 ly trong 7 ngày (≈36 ly/ngày), yêu cầu 66 khách/ngày nhưng hiện chỉ 30 khách/ngày",
+       "affected_agent": "risk",
+       "proposal_element": "Dự kiến tăng doanh thu để bù chi phí",
+       "supporting_facts": [
+        "Lãi gộp mỗi ly 32,000 VND",
+        "Cần bán thêm 250 ly"
+       ],
+       "evidence_refs": [],
+       "correction": "Tăng lượng khách qua các kênh khác, mở rộng giờ phục vụ hoặc giảm chi phí KOL",
+       "constraints": [],
+       "blocking": true
+      },
+      {
+       "id": "EVID-001",
+       "category": "EVIDENCE",
+       "severity": "MEDIUM",
+       "likelihood": "LOW",
+       "impact": "Không có bằng chứng về hiệu quả của KOL trong việc tăng khách hàng",
+       "affected_agent": "research",
+       "proposal_element": "KOL quảng bá",
+       "supporting_facts": [],
+       "evidence_refs": [],
+       "correction": "Thu thập dữ liệu hoặc tham khảo case study về KOL trong ngành cà phê",
+       "constraints": [],
+       "blocking": false
+      },
+      {
+       "id": "CONST-001",
+       "category": "CONSTRAINT",
+       "severity": "HIGH",
+       "likelihood": "HIGH",
+       "impact": "Vi phạm ràng buộc ngân sách tối đa 5,000,000 VND",
+       "affected_agent": "cost",
+       "proposal_element": "Tổng chi phí 8,000,000 VND",
+       "supporting_facts": [
+        "Ngân sách tối đa 5 triệu đồng",
+        "Chi phí KOL 8 triệu đồng"
+       ],
+       "evidence_refs": [],
+       "correction": "Đảm bảo tổng chi phí không vượt ngân sách 5,000,000 VND",
+       "constraints": [],
+       "blocking": true
+      }
+     ],
+     "constraints": [
+      {
+       "constraint": "Ngân sách marketing tối đa 5,000,000 VND",
+       "status": "FAIL",
+       "explanation": "Chi phí KOL 8,000,000 VND vượt ngân sách"
+      }
+     ],
+     "new_cost_items": [],
+     "missing_information": [],
+     "unsupported_claims": [],
+     "limitations": [
+      "Không có dữ liệu về hiệu quả KOL"
+     ],
+     "addressed_issue_ids": [],
+     "risks": [
+      {
+       "issue": "Vượt ngân sách 3,000,000 VND",
+       "level": "HIGH",
+       "mitigation": "Tìm KOL giá thấp hơn hoặc giảm chi phí khác"
+      },
+      {
+       "issue": "Không đạt doanh thu cần thiết để bù chi phí",
+       "level": "HIGH",
+       "mitigation": "Tăng số lượng khách qua chương trình khuyến mãi, mở rộng giờ phục vụ"
+      }
+     ],
+     "material_risk": true
+    },
+    "output_changes": [
+     "1 profit or loss figure(s) without a source removed",
+     "User proposal over the budget: NOT_RECOMMENDED"
+    ],
+    "raw_decision": {
+     "verdict": "NOT_RECOMMENDED",
+     "incomplete_action": null,
+     "revision": null,
+     "handoff": "Kế hoạch hiện đang vượt ngân sách 5 triệu đồng lên 8 triệu đồng, gây rủi ro tài chính cao. Để bù chi phí cần tăng đủ khách nhưng hiện chỉ 30, nên khả năng vận hành thấp. Bạn nên xem lại chi phí KOL và tính toán cách tăng lượng khách trước khi tiến hành.\n\nPhép tính của hệ thống:\n- Phương án tốn 8.000.000 đ, vượt ngân sách 5.000.000 đ là 3.000.000 đ.\n- Lãi gộp mỗi ly bán đúng giá: 50.000 đ - 18.000 đ = 32.000 đ.\n- Để bù khoản chi 8.000.000 đ cần bán thêm khoảng 250 ly trong 7 ngày, tức khoảng 36 ly mỗi ngày (giả định mỗi khách mới mua một ly).\n- Muốn vậy cần khoảng 66 khách mỗi ngày, hiện nay 30.",
+     "issues": [
+      {
+       "id": "FIN-001",
+       "category": "FINANCIAL",
+       "severity": "HIGH",
+       "likelihood": "HIGH",
+       "impact": "Chi phí KOL 8,000,000 VND vượt ngân sách 5,000,000 VND, thiếu 3,000,000 VND",
+       "affected_agent": "cost",
+       "proposal_element": "Thuê một KOL",
+       "supporting_facts": [
+        "Ngân sách tối đa 5 triệu đồng",
+        "Chi phí KOL 8 triệu đồng"
+       ],
+       "evidence_refs": [],
+       "correction": "Giảm chi phí KOL xuống dưới 5 triệu đồng hoặc tìm KOL với chi phí thấp hơn",
+       "constraints": [],
+       "blocking": false
+      },
+      {
+       "id": "OP-001",
+       "category": "OPERATIONAL",
+       "severity": "HIGH",
+       "likelihood": "MODERATE",
+       "impact": "Cần bán thêm 250 ly trong 7 ngày (≈36 ly/ngày), yêu cầu 66 khách/ngày nhưng hiện chỉ 30 khách/ngày",
+       "affected_agent": "risk",
+       "proposal_element": "Dự kiến tăng doanh thu để bù chi phí",
+       "supporting_facts": [
+        "Lãi gộp mỗi ly 32,000 VND",
+        "Cần bán thêm 250 ly"
+       ],
+       "evidence_refs": [],
+       "correction": "Tăng lượng khách qua các kênh khác, mở rộng giờ phục vụ hoặc giảm chi phí KOL",
+       "constraints": [],
+       "blocking": false
+      },
+      {
+       "id": "EVID-001",
+       "category": "EVIDENCE",
+       "severity": "MEDIUM",
+       "likelihood": "LOW",
+       "impact": "Không có bằng chứng về hiệu quả của KOL trong việc tăng khách hàng",
+       "affected_agent": "research",
+       "proposal_element": "KOL quảng bá",
+       "supporting_facts": [],
+       "evidence_refs": [],
+       "correction": "Thu thập dữ liệu hoặc tham khảo case study về KOL trong ngành cà phê",
+       "constraints": [],
+       "blocking": false
+      },
+      {
+       "id": "CONST-001",
+       "category": "CONSTRAINT",
+       "severity": "HIGH",
+       "likelihood": "HIGH",
+       "impact": "Vi phạm ràng buộc ngân sách tối đa 5,000,000 VND",
+       "affected_agent": "cost",
+       "proposal_element": "Tổng chi phí 8,000,000 VND",
+       "supporting_facts": [
+        "Ngân sách tối đa 5 triệu đồng",
+        "Chi phí KOL 8 triệu đồng"
+       ],
+       "evidence_refs": [],
+       "correction": "Đảm bảo tổng chi phí không vượt ngân sách 5,000,000 VND",
+       "constraints": [],
+       "blocking": false
+      }
+     ],
+     "constraints": [],
+     "new_cost_items": [],
+     "missing_information": [],
+     "unsupported_claims": [],
+     "limitations": [
+      "Không có dữ liệu về hiệu quả KOL",
+      "Ngân sách marketing tối đa 5,000,000 VND"
+     ],
+     "addressed_issue_ids": [],
+     "risks": [
+      {
+       "level": "HIGH",
+       "issue": "Vượt ngân sách 3,000,000 VND",
+       "mitigation": "Tìm KOL giá thấp hơn hoặc giảm chi phí khác"
+      },
+      {
+       "level": "HIGH",
+       "issue": "Không đạt doanh thu cần thiết để bù chi phí",
+       "mitigation": "Tăng số lượng khách qua chương trình khuyến mãi, mở rộng giờ phục vụ"
+      }
+     ],
+     "material_risk": true
+    },
+    "canonical_mapped_output": {
+     "status": "COMPLETED",
+     "text": "Kế hoạch hiện đang vượt ngân sách 5 triệu đồng lên 8 triệu đồng, gây rủi ro tài chính cao. Để bù chi phí cần tăng đủ khách nhưng hiện chỉ 30, nên khả năng vận hành thấp. Bạn nên xem lại chi phí KOL và tính toán cách tăng lượng khách trước khi tiến hành.\n\nPhép tính của hệ thống:\n- Phương án tốn 8.000.000 đ, vượt ngân sách 5.000.000 đ là 3.000.000 đ.\n- Lãi gộp mỗi ly bán đúng giá: 50.000 đ - 18.000 đ = 32.000 đ.\n- Để bù khoản chi 8.000.000 đ cần bán thêm khoảng 250 ly trong 7 ngày, tức khoảng 36 ly mỗi ngày (giả định mỗi khách mới mua một ly).\n- Muốn vậy cần khoảng 66 khách mỗi ngày, hiện nay 30.",
+     "assumptions": [],
+     "risks": [
+      {
+       "level": "HIGH",
+       "issue": "Vượt ngân sách 3,000,000 VND",
+       "mitigation": "Tìm KOL giá thấp hơn hoặc giảm chi phí khác"
+      },
+      {
+       "level": "HIGH",
+       "issue": "Không đạt doanh thu cần thiết để bù chi phí",
+       "mitigation": "Tăng số lượng khách qua chương trình khuyến mãi, mở rộng giờ phục vụ"
+      }
+     ],
+     "costs": [],
+     "evidence_refs": [],
+     "requested_boxes": [],
+     "revision_target": null,
+     "feedback": "",
+     "material_risk": true,
+     "assessment": "NOT_RECOMMENDED",
+     "image_prompt": "",
+     "artifact_path": "",
+     "support_requests": [],
+     "reassessment_required": false,
+     "research": null,
+     "strategy": null,
+     "review": {
+      "proposal_id": "a3771ac1b2bd4e3d9ff5decfc8e13274ef14dd3fcece346e12a411ad019718ff",
+      "issues": [
+       {
+        "id": "FIN-001",
+        "category": "FINANCIAL",
+        "severity": "HIGH",
+        "likelihood": "HIGH",
+        "impact": "Chi phí KOL 8,000,000 VND vượt ngân sách 5,000,000 VND, thiếu 3,000,000 VND",
+        "affected_agent": "cost",
+        "proposal_element": "Thuê một KOL",
+        "supporting_facts": [
+         "Ngân sách tối đa 5 triệu đồng",
+         "Chi phí KOL 8 triệu đồng"
+        ],
+        "evidence_refs": [],
+        "correction": "Giảm chi phí KOL xuống dưới 5 triệu đồng hoặc tìm KOL với chi phí thấp hơn",
+        "constraints": [],
+        "blocking": false
+       },
+       {
+        "id": "OP-001",
+        "category": "OPERATIONAL",
+        "severity": "HIGH",
+        "likelihood": "MODERATE",
+        "impact": "Cần bán thêm 250 ly trong 7 ngày (≈36 ly/ngày), yêu cầu 66 khách/ngày nhưng hiện chỉ 30 khách/ngày",
+        "affected_agent": "risk",
+        "proposal_element": "Dự kiến tăng doanh thu để bù chi phí",
+        "supporting_facts": [
+         "Lãi gộp mỗi ly 32,000 VND",
+         "Cần bán thêm 250 ly"
+        ],
+        "evidence_refs": [],
+        "correction": "Tăng lượng khách qua các kênh khác, mở rộng giờ phục vụ hoặc giảm chi phí KOL",
+        "constraints": [],
+        "blocking": false
+       },
+       {
+        "id": "EVID-001",
+        "category": "EVIDENCE",
+        "severity": "MEDIUM",
+        "likelihood": "LOW",
+        "impact": "Không có bằng chứng về hiệu quả của KOL trong việc tăng khách hàng",
+        "affected_agent": "research",
+        "proposal_element": "KOL quảng bá",
+        "supporting_facts": [],
+        "evidence_refs": [],
+        "correction": "Thu thập dữ liệu hoặc tham khảo case study về KOL trong ngành cà phê",
+        "constraints": [],
+        "blocking": false
+       },
+       {
+        "id": "CONST-001",
+        "category": "CONSTRAINT",
+        "severity": "HIGH",
+        "likelihood": "HIGH",
+        "impact": "Vi phạm ràng buộc ngân sách tối đa 5,000,000 VND",
+        "affected_agent": "cost",
+        "proposal_element": "Tổng chi phí 8,000,000 VND",
+        "supporting_facts": [
+         "Ngân sách tối đa 5 triệu đồng",
+         "Chi phí KOL 8 triệu đồng"
+        ],
+        "evidence_refs": [],
+        "correction": "Đảm bảo tổng chi phí không vượt ngân sách 5,000,000 VND",
+        "constraints": [],
+        "blocking": false
+       }
+      ],
+      "costs": {
+       "currency": "VND",
+       "items": [
+        {
+         "item": "Thuê một KOL",
+         "amount_vnd": 8000000,
+         "basis": "USER_STATED",
+         "necessity": "OPTIONAL"
+        }
+       ],
+       "known_total_vnd": 8000000,
+       "unknown_items": [],
+       "conflicts": [],
+       "feasibility": "OVER_CAP"
+      },
+      "constraints": [],
+      "verdict": "NOT_RECOMMENDED",
+      "revision": null,
+      "missing_information": [],
+      "unsupported_claims": [],
+      "limitations": [
+       "Không có dữ liệu về hiệu quả KOL",
+       "Ngân sách marketing tối đa 5,000,000 VND"
+      ],
+      "addressed_issue_ids": []
+     },
+     "creative": null
+    },
+    "contextual_validation": {
+     "outcome": "valid",
+     "category": null,
+     "role": "risk_cost"
+    },
+    "validation": {
+     "outcome": "valid",
+     "category": null,
+     "errors": []
+    }
+   }
+  ],
+  "reported_tokens": {
+   "prompt_tokens": 5410,
+   "completion_tokens": 2972,
+   "total_tokens": 8382
+  },
+  "usage_complete": true,
+  "api_cost": null,
+  "campaign_costs_separate": true,
+  "search_attempts": 0,
+  "image_attempts": 0,
+  "agent_invocations": 1,
+  "research_iterations": 0,
+  "strategy_refinement_rounds": 0,
+  "review_rounds": 1,
+  "creative_refinement_rounds": 0,
+  "support_reroutes": 0,
+  "revision_rounds": 0,
+  "failure_events": 0,
+  "duration_ms": 5554.282,
+  "termination_reason": "COMPLETE",
+  "controls": {
+   "max_provider_requests": 14,
+   "max_completion_tokens": 8000,
+   "min_request_interval_seconds": 0.0,
+   "deadline_seconds": 600.0,
+   "max_context_chars": 48000,
+   "carry_evidence_records": 6,
+   "carry_evidence_chars": 6000
+  }
+ },
+ "termination_reason": "COMPLETE",
+ "supervisor_mode": true,
+ "coordinator_decision": {
+  "goal": "Đánh giá rủi ro và chi phí cho chiến dịch KOL quảng bá cà phê trứng",
+  "scope": "IN_SCOPE",
+  "mode": "DELEGATE",
+  "tasks": [
+   {
+    "task": "review",
+    "objective": "Đánh giá rủi ro và chi phí của việc thuê KOL",
+    "input_source": "user_proposal",
+    "needs_evidence": false
+   }
+  ],
+  "budget_vnd": 5000000,
+  "constraints": [],
+  "facts": [
+   {
+    "name": "Ngân sách marketing tối đa",
+    "value": "5 triệu đồng"
+   },
+   {
+    "name": "Chi phí KOL",
+    "value": "8 triệu đồng"
+   },
+   {
+    "name": "Giá vốn mỗi ly",
+    "value": "18.000 đồng"
+   },
+   {
+    "name": "Giá bán mỗi ly",
+    "value": "50.000 đồng"
+   },
+   {
+    "name": "Số khách mỗi ngày",
+    "value": "30 khách mỗi ngày"
+   }
+  ],
+  "assumptions": [],
+  "missing_information": [],
+  "question": ""
+ },
+ "canonical_plan": {
+  "goal": "Đánh giá rủi ro và chi phí cho chiến dịch KOL quảng bá cà phê trứng",
+  "scope": "IN_SCOPE",
+  "constraints": [],
+  "information": [
+   {
+    "name": "Ngân sách marketing tối đa",
+    "value": "5 triệu đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Chi phí KOL",
+    "value": "8 triệu đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Giá vốn mỗi ly",
+    "value": "18.000 đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Giá bán mỗi ly",
+    "value": "50.000 đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Số khách mỗi ngày",
+    "value": "30 khách mỗi ngày",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   }
+  ],
+  "assumptions": [],
+  "boxes": [
+   {
+    "box": "research",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "strategy",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "content",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "image",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "risk",
+    "necessity": "REQUIRED",
+    "origin": "EXPLICIT",
+    "objective": "Independent review of user_proposal",
+    "reason": "Review the bound proposal; do not allocate a new strategy",
+    "dependencies": [],
+    "affects_conclusion": true
+   },
+   {
+    "box": "cost",
+    "necessity": "REQUIRED",
+    "origin": "EXPLICIT",
+    "objective": "Independent review of user_proposal",
+    "reason": "Review the bound proposal; do not allocate a new strategy",
+    "dependencies": [],
+    "affects_conclusion": true
+   },
+   {
+    "box": "clarification",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "direct_response",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   }
+  ],
+  "blocking_question": "",
+  "budget_vnd": 5000000,
+  "material_risk": false
+ },
+ "supervisor_inputs": {
+  "review": "user_proposal"
+ },
+ "evidence_required": [],
+ "review_target": "user_proposal",
+ "unreviewed_targets": [],
+ "user_proposal": {
+  "status": "COMPLETED",
+  "text": "Ngân sách marketing của tôi tối đa 5 triệu đồng. Tôi định thuê một KOL giá 8 triệu đồng để quảng bá cà phê trứng trong 1 tuần. Giá vốn mỗi ly 18.000 đồng, giá bán 50.000 đồng, hiện có khoảng 30 khách mỗi ngày. Chỉ đánh giá rủi ro và chi phí của phương án này.",
+  "assumptions": [],
+  "risks": [],
+  "costs": [
+   {
+    "item": "Thuê một KOL",
+    "amount_vnd": 8000000,
+    "basis": "USER_STATED",
+    "necessity": "OPTIONAL"
+   }
+  ],
+  "evidence_refs": [],
+  "requested_boxes": [],
+  "revision_target": null,
+  "feedback": "",
+  "material_risk": false,
+  "assessment": null,
+  "image_prompt": "",
+  "artifact_path": "",
+  "support_requests": [],
+  "reassessment_required": false,
+  "research": null,
+  "strategy": null,
+  "review": null,
+  "creative": null
+ },
+ "support_previous": {},
+ "product": {
+  "owner_view": true,
+  "technical_response": "Kế hoạch hiện đang vượt ngân sách 5 triệu đồng lên 8 triệu đồng, gây rủi ro tài chính cao. Để bù chi phí cần tăng đủ khách nhưng hiện chỉ 30, nên khả năng vận hành thấp. Bạn nên xem lại chi phí KOL và tính toán cách tăng lượng khách trước khi tiến hành.\n\nPhép tính của hệ thống:\n- Phương án tốn 8.000.000 đ, vượt ngân sách 5.000.000 đ là 3.000.000 đ.\n- Lãi gộp mỗi ly bán đúng giá: 50.000 đ - 18.000 đ = 32.000 đ.\n- Để bù khoản chi 8.000.000 đ cần bán thêm khoảng 250 ly trong 7 ngày, tức khoảng 36 ly mỗi ngày (giả định mỗi khách mới mua một ly).\n- Muốn vậy cần khoảng 66 khách mỗi ngày, hiện nay 30.\n\nKết luận đánh giá: NOT_RECOMMENDED\n\nRủi ro: HIGH: Vượt ngân sách 3,000,000 VND. Tìm KOL giá thấp hơn hoặc giảm chi phí khác; HIGH: Không đạt doanh thu cần thiết để bù chi phí. Tăng số lượng khách qua chương trình khuyến mãi, mở rộng giờ phục vụ\n\nTổng các khoản đã có số tiền (gồm ước tính): 8000000 VND. Không phải chi tiêu thực tế."
+ }
+}

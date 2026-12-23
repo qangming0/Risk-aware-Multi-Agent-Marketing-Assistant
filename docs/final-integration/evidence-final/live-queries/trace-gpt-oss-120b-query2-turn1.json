@@ -1,0 +1,2533 @@
+{
+ "session_id": "536f05bdfb84439b87fb71cb3bcb9481",
+ "query": "Quán cà phê của tôi ở Đà Lạt muốn tăng khách buổi sáng từ 7h đến 9h trong 3 tuần. Ngân sách marketing 0 đồng, chỉ có tôi và một nhân viên. Giá vốn mỗi ly 10.000 đồng, giá bán 28.000 đồng, hiện có khoảng 25 khách mỗi buổi sáng, phục vụ tối đa 60 khách. Hãy lập kế hoạch và đánh giá rủi ro.",
+ "analysis": {
+  "goal": "Lập kế hoạch tăng khách buổi sáng từ 7h đến 9h trong 3 tuần và đánh giá rủi ro",
+  "scope": "IN_SCOPE",
+  "constraints": [
+   "Ngân sách marketing 0 đồng",
+   "Chỉ có tôi và một nhân viên"
+  ],
+  "information": [
+   {
+    "name": "Địa điểm",
+    "value": "Đà Lạt",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Thời gian mục tiêu bắt đầu",
+    "value": "7h",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Thời gian mục tiêu kết thúc",
+    "value": "9h",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Thời gian tăng",
+    "value": "3 tuần",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Ngân sách marketing",
+    "value": "0 đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Nhân sự",
+    "value": "tôi và một nhân viên",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Giá vốn mỗi ly",
+    "value": "10.000 đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Giá bán mỗi ly",
+    "value": "28.000 đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Số khách hiện tại mỗi buổi sáng",
+    "value": "25",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Số khách tối đa mỗi buổi sáng",
+    "value": "60",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Giới thiệu quán",
+    "value": "Quán cà phê của tôi ở Đà Lạt muốn tăng khách buổi sáng từ 7h đến 9h trong 3 tuần",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   }
+  ],
+  "assumptions": [],
+  "boxes": [
+   {
+    "box": "research",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "strategy",
+    "necessity": "REQUIRED",
+    "origin": "EXPLICIT",
+    "objective": "Lập kế hoạch marketing không ngân sách cho buổi sáng và đánh giá rủi ro",
+    "reason": "Selected by semantic supervisor",
+    "dependencies": [],
+    "affects_conclusion": true
+   },
+   {
+    "box": "content",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "image",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "risk",
+    "necessity": "REQUIRED",
+    "origin": "POLICY",
+    "objective": "Independent review of strategy_proposal",
+    "reason": "Mandatory independent review of actual proposal",
+    "dependencies": [
+     "strategy"
+    ],
+    "affects_conclusion": true
+   },
+   {
+    "box": "cost",
+    "necessity": "REQUIRED",
+    "origin": "POLICY",
+    "objective": "Independent review of strategy_proposal",
+    "reason": "Mandatory independent review of actual proposal",
+    "dependencies": [
+     "strategy"
+    ],
+    "affects_conclusion": true
+   },
+   {
+    "box": "clarification",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "direct_response",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   }
+  ],
+  "blocking_question": "",
+  "budget_vnd": 0,
+  "material_risk": false
+ },
+ "statuses": {
+  "research": "SKIPPED",
+  "strategy": "COMPLETED",
+  "content": "SKIPPED",
+  "image": "SKIPPED",
+  "risk": "COMPLETED",
+  "cost": "COMPLETED",
+  "clarification": "SKIPPED",
+  "direct_response": "SKIPPED"
+ },
+ "results": {
+  "strategy": {
+   "status": "COMPLETED",
+   "text": "Mục tiêu: tăng số khách buổi sáng từ 7h‑9h trong 3 tuần. Đề xuất thực hiện ba hoạt động tự làm: (1) treo bảng hiệu trong quán, (2) đăng bài giới thiệu món sáng trên Facebook/Instagram mỗi ngày, (3) thu thập phản hồi nhanh từ khách qua phiếu. Tuần 1: chuẩn bị bảng hiệu và lên kế hoạch đăng bài; tuần 2: duy trì đăng bài, thu thập phiếu; tuần 3: tổng hợp phản hồi và điều chỉnh. Người thực hiện: bạn và nhân viên. Mỗi ngày ghi lại số khách vào sổ và so sánh với mục tiêu.\n\nPhép tính của hệ thống:\n- Kế hoạch không chi tiền mặt nên không có khoản nào phải bù; cái giá là thời gian của quán.",
+   "assumptions": [
+    "Giá vốn và giá bán mỗi ly đã được cung cấp"
+   ],
+   "risks": [
+    {
+     "level": "LOW",
+     "issue": "Quá tải nhân viên nếu lượng khách tăng đột biến",
+     "mitigation": "Phân công công việc hợp lý, nghỉ ngơi hợp lý"
+    }
+   ],
+   "costs": [
+    {
+     "item": "Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng (1 bảng x 0 đ)",
+     "amount_vnd": 0,
+     "basis": "ESTIMATE",
+     "necessity": "RECOMMENDED"
+    },
+    {
+     "item": "Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng (1 bài x 0 đ)",
+     "amount_vnd": 0,
+     "basis": "ESTIMATE",
+     "necessity": "RECOMMENDED"
+    },
+    {
+     "item": "Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng (0 đ x 21 ngày)",
+     "amount_vnd": 0,
+     "basis": "ESTIMATE",
+     "necessity": "RECOMMENDED"
+    }
+   ],
+   "evidence_refs": [],
+   "requested_boxes": [],
+   "revision_target": null,
+   "feedback": "",
+   "material_risk": false,
+   "assessment": null,
+   "image_prompt": "",
+   "artifact_path": "",
+   "support_requests": [],
+   "reassessment_required": false,
+   "research": null,
+   "strategy": {
+    "plan": {
+     "objective": "Tăng khách buổi sáng (7h‑9h) trong 3 tuần mà không tốn ngân sách",
+     "options": [
+      {
+       "id": "opt1",
+       "approach": "Tận dụng kênh truyền thông tự nhiên và vật dụng trong quán để thu hút khách buổi sáng",
+       "tradeoffs": [
+        "Cần thời gian chuẩn bị và duy trì đăng bài"
+       ],
+       "requirements": [
+        "Thời gian của 2 nhân viên",
+        "Kết nối internet"
+       ],
+       "costs": [
+        {
+         "item": "Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng (1 bảng x 0 đ)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng (1 bài x 0 đ)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng (0 đ x 21 ngày)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        }
+       ],
+       "evidence_refs": [],
+       "feasibility": "FEASIBLE",
+       "limitations": [
+        "Không có ngân sách cho quảng cáo trả phí",
+        "Không thể đưa giảm giá"
+       ]
+      },
+      {
+       "id": "opt2",
+       "approach": "Hợp tác với khách sạn, nhà nghỉ địa phương để họ giới thiệu khách tới quán vào buổi sáng",
+       "tradeoffs": [
+        "Phụ thuộc vào sự đồng ý và thời gian phản hồi của đối tác"
+       ],
+       "requirements": [
+        "Liên hệ và gặp gỡ đại diện khách sạn",
+        "Thông tin về địa điểm đối tác"
+       ],
+       "costs": [
+        {
+         "item": "Gặp gỡ đối tác khách sạn - mục đích: thỏa thuận giới thiệu khách (1 cuộc gặp x 0 đ)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Lên danh sách khách hàng tiềm năng - mục đích: tạo danh sách giới thiệu (0 đ x 7 ngày)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Biển hiệu tại khách sạn - mục đích: quảng cáo miễn phí (0 đ x 21 ngày)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        }
+       ],
+       "evidence_refs": [],
+       "feasibility": "FEASIBLE",
+       "limitations": [
+        "Cần thời gian thương thảo",
+        "Không chắc khách sạn đồng ý"
+       ]
+      },
+      {
+       "id": "opt3",
+       "approach": "Tăng cường trải nghiệm khách và khuyến khích giới thiệu bạn bè thông qua nhân viên",
+       "tradeoffs": [
+        "Yêu cầu nhân viên luôn năng động và thân thiện"
+       ],
+       "requirements": [
+        "Đào tạo ngắn cho nhân viên",
+        "Công cụ ghi chép số khách"
+       ],
+       "costs": [
+        {
+         "item": "Huấn luyện nhân viên chào khách - mục đích: tạo trải nghiệm tốt (1 buổi x 0 đ)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Chương trình giới thiệu bạn bè - mục đích: khách mời bạn bè tới quán (0 đ x 21 ngày)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Bảng theo dõi số khách mỗi ngày - mục đích: đánh giá hiệu quả (0 đ x 21 ngày)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        }
+       ],
+       "evidence_refs": [],
+       "feasibility": "FEASIBLE",
+       "limitations": [
+        "Không có phần thưởng tài chính để khuyến khích"
+       ]
+      }
+     ],
+     "constraints": [
+      "Ngân sách marketing 0 đồng",
+      "Chỉ có tôi và một nhân viên"
+     ],
+     "unknowns": [
+      "Mức mục tiêu khách hàng mỗi buổi sáng chưa xác định"
+     ]
+    },
+    "decision": {
+     "selected_option_id": "opt1",
+     "rationale": "Chọn phương án 1 vì cân bằng được công sức và khả năng thực hiện nội bộ, đồng thời tạo nội dung liên tục để thu hút khách",
+     "affected_decision": "Lập kế hoạch marketing không ngân sách cho buổi sáng"
+    },
+    "assessment": {
+     "sufficiency": "CONDITIONAL",
+     "confidence": "MODERATE",
+     "issues": [],
+     "refinement_justified": false,
+     "refinement_reason": "",
+     "termination_reason": "Kế hoạch hoàn chỉnh"
+    },
+    "support": [],
+    "assumptions": [
+     "Giá vốn và giá bán mỗi ly đã được cung cấp"
+    ],
+    "limitations": [
+     "Ngân sách 0 đồng",
+     "Chỉ có 2 nhân viên"
+    ],
+    "revision_reason": ""
+   },
+   "review": null,
+   "creative": null
+  },
+  "risk": {
+   "status": "COMPLETED",
+   "text": "Kế hoạch tổng thể có thể thực hiện được với ngân sách 0 đồng, nhưng rủi ro lớn nhất là khả năng quá tải nhân viên nếu số khách tăng nhanh. Hãy xác định mức tăng khách mục tiêu hàng ngày và tính toán thời gian làm việc của 2 nhân viên để tránh giảm chất lượng dịch vụ. Ngoài ra, cần thu thập dữ liệu thử nghiệm trong tuần đầu để kiểm chứng hiệu quả của việc treo bảng và đăng bài.",
+   "assumptions": [],
+   "risks": [
+    {
+     "level": "HIGH",
+     "issue": "Quá tải nhân viên nếu lượng khách tăng nhanh vượt khả năng phục vụ",
+     "mitigation": "Phân chia công việc hợp lý, giới hạn số khách tối đa mỗi ngày, và sẵn sàng tạm dừng các hoạt động marketing nếu cần"
+    }
+   ],
+   "costs": [],
+   "evidence_refs": [],
+   "requested_boxes": [],
+   "revision_target": null,
+   "feedback": "",
+   "material_risk": true,
+   "assessment": "ACCEPTABLE_WITH_CONDITIONS",
+   "image_prompt": "",
+   "artifact_path": "",
+   "support_requests": [],
+   "reassessment_required": false,
+   "research": null,
+   "strategy": null,
+   "review": {
+    "proposal_id": "1ee740327cd2065a3337208f6cf6aed4172c7f5bf044d1ce9496a698defde871",
+    "issues": [
+     {
+      "id": "OP1",
+      "category": "OPERATIONAL",
+      "severity": "HIGH",
+      "likelihood": "MODERATE",
+      "impact": "Có thể gây quá tải nhân viên, giảm chất lượng phục vụ và làm mất khách hàng",
+      "affected_agent": "strategy",
+      "proposal_element": "Tăng khách buổi sáng (7h‑9h)",
+      "supporting_facts": [
+       "Số khách hiện tại 25, tối đa 60, chỉ có 2 nhân viên để phục vụ và thực hiện các hoạt động marketing"
+      ],
+      "evidence_refs": [],
+      "correction": "Xác định mức tăng khách mục tiêu hàng ngày và lập kế hoạch phân chia công việc, cân nhắc giới hạn tối đa khoảng 40 khách để tránh quá tải",
+      "constraints": [
+       "Chỉ có tôi và một nhân viên"
+      ],
+      "blocking": false
+     },
+     {
+      "id": "FIN1",
+      "category": "FINANCIAL",
+      "severity": "MEDIUM",
+      "likelihood": "MODERATE",
+      "impact": "Chi phí thời gian nhân viên không được tính, có thể làm vượt khả năng tài chính thực tế",
+      "affected_agent": "strategy",
+      "proposal_element": "Chi phí nhân công",
+      "supporting_facts": [
+       "Kế hoạch yêu cầu nhân viên dành thời gian đăng bài, thu thập phản hồi mà không có khoản chi tiền mặt"
+      ],
+      "evidence_refs": [],
+      "correction": "Ước tính chi phí thời gian làm việc của 2 nhân viên (ví dụ 20.000 VND/giờ) và đưa vào dự toán",
+      "constraints": [],
+      "blocking": false
+     },
+     {
+      "id": "EVD1",
+      "category": "EVIDENCE",
+      "severity": "LOW",
+      "likelihood": "UNKNOWN",
+      "impact": "Không có bằng chứng rằng các hoạt động tự làm sẽ tăng số khách đủ mức mục tiêu",
+      "affected_agent": "strategy",
+      "proposal_element": "Giả thuyết tăng khách qua bảng hiệu và mạng xã hội không trả phí",
+      "supporting_facts": [
+       "Không có dữ liệu lịch sử về hiệu quả của các hoạt động này"
+      ],
+      "evidence_refs": [],
+      "correction": "Thực hiện thử nghiệm trong tuần đầu để đo lường mức tăng thực tế và điều chỉnh kế hoạch",
+      "constraints": [],
+      "blocking": false
+     }
+    ],
+    "costs": {
+     "currency": "VND",
+     "items": [
+      {
+       "item": "Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng (1 bảng x 0 đ)",
+       "amount_vnd": 0,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      },
+      {
+       "item": "Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng (1 bài x 0 đ)",
+       "amount_vnd": 0,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      },
+      {
+       "item": "Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng (0 đ x 21 ngày)",
+       "amount_vnd": 0,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      }
+     ],
+     "known_total_vnd": 0,
+     "unknown_items": [],
+     "conflicts": [],
+     "feasibility": "WITHIN_CAP"
+    },
+    "constraints": [
+     {
+      "constraint": "Ngân sách marketing 0 đồng",
+      "status": "PASS",
+      "explanation": "Kế hoạch không tiêu tốn chi phí quảng cáo"
+     },
+     {
+      "constraint": "Chỉ có tôi và một nhân viên",
+      "status": "PASS",
+      "explanation": "Kế hoạch chỉ yêu cầu thời gian của 2 nhân viên"
+     }
+    ],
+    "verdict": "ACCEPTABLE_WITH_CONDITIONS",
+    "revision": null,
+    "missing_information": [],
+    "unsupported_claims": [],
+    "limitations": [
+     "Không có ngân sách cho quảng cáo trả phí",
+     "Không thể đưa giảm giá"
+    ],
+    "addressed_issue_ids": []
+   },
+   "creative": null
+  },
+  "cost": {
+   "status": "COMPLETED",
+   "text": "Kế hoạch tổng thể có thể thực hiện được với ngân sách 0 đồng, nhưng rủi ro lớn nhất là khả năng quá tải nhân viên nếu số khách tăng nhanh. Hãy xác định mức tăng khách mục tiêu hàng ngày và tính toán thời gian làm việc của 2 nhân viên để tránh giảm chất lượng dịch vụ. Ngoài ra, cần thu thập dữ liệu thử nghiệm trong tuần đầu để kiểm chứng hiệu quả của việc treo bảng và đăng bài.",
+   "assumptions": [],
+   "risks": [
+    {
+     "level": "HIGH",
+     "issue": "Quá tải nhân viên nếu lượng khách tăng nhanh vượt khả năng phục vụ",
+     "mitigation": "Phân chia công việc hợp lý, giới hạn số khách tối đa mỗi ngày, và sẵn sàng tạm dừng các hoạt động marketing nếu cần"
+    }
+   ],
+   "costs": [],
+   "evidence_refs": [],
+   "requested_boxes": [],
+   "revision_target": null,
+   "feedback": "",
+   "material_risk": true,
+   "assessment": "ACCEPTABLE_WITH_CONDITIONS",
+   "image_prompt": "",
+   "artifact_path": "",
+   "support_requests": [],
+   "reassessment_required": false,
+   "research": null,
+   "strategy": null,
+   "review": {
+    "proposal_id": "1ee740327cd2065a3337208f6cf6aed4172c7f5bf044d1ce9496a698defde871",
+    "issues": [
+     {
+      "id": "OP1",
+      "category": "OPERATIONAL",
+      "severity": "HIGH",
+      "likelihood": "MODERATE",
+      "impact": "Có thể gây quá tải nhân viên, giảm chất lượng phục vụ và làm mất khách hàng",
+      "affected_agent": "strategy",
+      "proposal_element": "Tăng khách buổi sáng (7h‑9h)",
+      "supporting_facts": [
+       "Số khách hiện tại 25, tối đa 60, chỉ có 2 nhân viên để phục vụ và thực hiện các hoạt động marketing"
+      ],
+      "evidence_refs": [],
+      "correction": "Xác định mức tăng khách mục tiêu hàng ngày và lập kế hoạch phân chia công việc, cân nhắc giới hạn tối đa khoảng 40 khách để tránh quá tải",
+      "constraints": [
+       "Chỉ có tôi và một nhân viên"
+      ],
+      "blocking": false
+     },
+     {
+      "id": "FIN1",
+      "category": "FINANCIAL",
+      "severity": "MEDIUM",
+      "likelihood": "MODERATE",
+      "impact": "Chi phí thời gian nhân viên không được tính, có thể làm vượt khả năng tài chính thực tế",
+      "affected_agent": "strategy",
+      "proposal_element": "Chi phí nhân công",
+      "supporting_facts": [
+       "Kế hoạch yêu cầu nhân viên dành thời gian đăng bài, thu thập phản hồi mà không có khoản chi tiền mặt"
+      ],
+      "evidence_refs": [],
+      "correction": "Ước tính chi phí thời gian làm việc của 2 nhân viên (ví dụ 20.000 VND/giờ) và đưa vào dự toán",
+      "constraints": [],
+      "blocking": false
+     },
+     {
+      "id": "EVD1",
+      "category": "EVIDENCE",
+      "severity": "LOW",
+      "likelihood": "UNKNOWN",
+      "impact": "Không có bằng chứng rằng các hoạt động tự làm sẽ tăng số khách đủ mức mục tiêu",
+      "affected_agent": "strategy",
+      "proposal_element": "Giả thuyết tăng khách qua bảng hiệu và mạng xã hội không trả phí",
+      "supporting_facts": [
+       "Không có dữ liệu lịch sử về hiệu quả của các hoạt động này"
+      ],
+      "evidence_refs": [],
+      "correction": "Thực hiện thử nghiệm trong tuần đầu để đo lường mức tăng thực tế và điều chỉnh kế hoạch",
+      "constraints": [],
+      "blocking": false
+     }
+    ],
+    "costs": {
+     "currency": "VND",
+     "items": [
+      {
+       "item": "Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng (1 bảng x 0 đ)",
+       "amount_vnd": 0,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      },
+      {
+       "item": "Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng (1 bài x 0 đ)",
+       "amount_vnd": 0,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      },
+      {
+       "item": "Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng (0 đ x 21 ngày)",
+       "amount_vnd": 0,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      }
+     ],
+     "known_total_vnd": 0,
+     "unknown_items": [],
+     "conflicts": [],
+     "feasibility": "WITHIN_CAP"
+    },
+    "constraints": [
+     {
+      "constraint": "Ngân sách marketing 0 đồng",
+      "status": "PASS",
+      "explanation": "Kế hoạch không tiêu tốn chi phí quảng cáo"
+     },
+     {
+      "constraint": "Chỉ có tôi và một nhân viên",
+      "status": "PASS",
+      "explanation": "Kế hoạch chỉ yêu cầu thời gian của 2 nhân viên"
+     }
+    ],
+    "verdict": "ACCEPTABLE_WITH_CONDITIONS",
+    "revision": null,
+    "missing_information": [],
+    "unsupported_claims": [],
+    "limitations": [
+     "Không có ngân sách cho quảng cáo trả phí",
+     "Không thể đưa giảm giá"
+    ],
+    "addressed_issue_ids": []
+   },
+   "creative": null
+  }
+ },
+ "evidence": {},
+ "research_evidence": {},
+ "research_plans": [],
+ "events": [
+  {
+   "step": 1,
+   "kind": "EXECUTION_POLICY",
+   "agent": "system",
+   "detail": "{\"research_refinement\":true,\"cross_agent_feedback\":true,\"dynamic_support\":true}"
+  },
+  {
+   "step": 2,
+   "kind": "ANALYZE",
+   "agent": "coordinator",
+   "detail": ""
+  },
+  {
+   "step": 3,
+   "kind": "ROLE_POLICY",
+   "agent": "system",
+   "detail": "Bind explicit current budget: 0 VND"
+  },
+  {
+   "step": 4,
+   "kind": "COORDINATOR_DECISION",
+   "agent": "coordinator",
+   "detail": "{\"goal\":\"Lập kế hoạch tăng khách buổi sáng từ 7h đến 9h trong 3 tuần và đánh giá rủi ro\",\"scope\":\"IN_SCOPE\",\"mode\":\"DELEGATE\",\"tasks\":[{\"task\":\"strategy\",\"objective\":\"Lập kế hoạch marketing không ngân sách cho buổi sáng và đánh giá rủi ro\",\"input_source\":\"user_brief\",\"needs_evidence\":false}],\"budget_vnd\":0,\"constraints\":[\"Ngân sách marketing 0 đồng\",\"Chỉ có tôi và một nhân viên\"],\"facts\":[{\"name\":\"Địa điểm\",\"value\":\"Đà Lạt\"},{\"name\":\"Thời gian mục tiêu bắt đầu\",\"value\":\"7h\"},{\"name\":\"Thời gian mục tiêu kết thúc\",\"value\":\"9h\"},{\"name\":\"Thời gian tăng\",\"value\":\"3 tuần\"},{\"name\":\"Ngân sách marketing\",\"value\":\"0 đồng\"},{\"name\":\"Nhân sự\",\"value\":\"tôi và một nhân viên\"},{\"name\":\"Giá vốn mỗi ly\",\"value\":\"10.000 đồng\"},{\"name\":\"Giá bán mỗi ly\",\"value\":\"28.000 đồng\"},{\"name\":\"Số khách hiện tại mỗi buổi sáng\",\"value\":\"25\"},{\"name\":\"Số khách tối đa mỗi buổi sáng\",\"value\":\"60\"},{\"name\":\"Giới thiệu quán\",\"value\":\"Quán cà phê của tôi ở Đà Lạt muốn tăng khách buổi sáng từ 7h đến 9h trong 3 tuần\"}],\"assumptions\":[],\"missing_information\":[],\"question\":\"\"}"
+  },
+  {
+   "step": 5,
+   "kind": "CANONICAL_PLAN",
+   "agent": "system",
+   "detail": "{\"goal\":\"Lập kế hoạch tăng khách buổi sáng từ 7h đến 9h trong 3 tuần và đánh giá rủi ro\",\"scope\":\"IN_SCOPE\",\"constraints\":[\"Ngân sách marketing 0 đồng\",\"Chỉ có tôi và một nhân viên\"],\"information\":[{\"name\":\"Địa điểm\",\"value\":\"Đà Lạt\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Thời gian mục tiêu bắt đầu\",\"value\":\"7h\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Thời gian mục tiêu kết thúc\",\"value\":\"9h\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Thời gian tăng\",\"value\":\"3 tuần\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Ngân sách marketing\",\"value\":\"0 đồng\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Nhân sự\",\"value\":\"tôi và một nhân viên\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Giá vốn mỗi ly\",\"value\":\"10.000 đồng\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Giá bán mỗi ly\",\"value\":\"28.000 đồng\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Số khách hiện tại mỗi buổi sáng\",\"value\":\"25\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Số khách tối đa mỗi buổi sáng\",\"value\":\"60\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"},{\"name\":\"Giới thiệu quán\",\"value\":\"Quán cà phê của tôi ở Đà Lạt muốn tăng khách buổi sáng từ 7h đến 9h trong 3 tuần\",\"origin\":\"USER\",\"importance\":\"OPTIONAL\",\"verification\":\"USER_STATED\",\"reason\":\"\",\"affected_boxes\":[],\"decision_impact\":null,\"question\":\"\"}],\"assumptions\":[],\"boxes\":[{\"box\":\"research\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"strategy\",\"necessity\":\"REQUIRED\",\"origin\":\"EXPLICIT\",\"objective\":\"Lập kế hoạch marketing không ngân sách cho buổi sáng và đánh giá rủi ro\",\"reason\":\"Selected by semantic supervisor\",\"dependencies\":[],\"affects_conclusion\":true},{\"box\":\"content\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"image\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"risk\",\"necessity\":\"REQUIRED\",\"origin\":\"POLICY\",\"objective\":\"Independent review of strategy_proposal\",\"reason\":\"Review the bound proposal; do not allocate a new strategy\",\"dependencies\":[\"strategy\"],\"affects_conclusion\":true},{\"box\":\"cost\",\"necessity\":\"REQUIRED\",\"origin\":\"POLICY\",\"objective\":\"Independent review of strategy_proposal\",\"reason\":\"Review the bound proposal; do not allocate a new strategy\",\"dependencies\":[\"strategy\"],\"affects_conclusion\":true},{\"box\":\"clarification\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false},{\"box\":\"direct_response\",\"necessity\":\"NOT_NEEDED\",\"origin\":\"NONE\",\"objective\":\"\",\"reason\":\"\",\"dependencies\":[],\"affects_conclusion\":false}],\"blocking_question\":\"\",\"budget_vnd\":0,\"material_risk\":false}"
+  },
+  {
+   "step": 6,
+   "kind": "ROLE_POLICY",
+   "agent": "system",
+   "detail": "Budgeted Strategy requires independent review of its actual proposal"
+  },
+  {
+   "step": 7,
+   "kind": "ROLE_POLICY",
+   "agent": "system",
+   "detail": "No finalization or clarification dependency; only selected work and role-required review"
+  },
+  {
+   "step": 8,
+   "kind": "ANALYSIS_READY",
+   "agent": "coordinator",
+   "detail": "Eight requirement boxes validated"
+  },
+  {
+   "step": 9,
+   "kind": "DELEGATE",
+   "agent": "strategy",
+   "detail": "strategy"
+  },
+  {
+   "step": 10,
+   "kind": "HANDOFF",
+   "agent": "strategy",
+   "detail": "{\"prior_results\": [], \"evidence_ids\": [], \"proposal_id\": null, \"strategy_id\": null, \"review_id\": null}"
+  },
+  {
+   "step": 11,
+   "kind": "SPECIALIST_REPORT",
+   "agent": "strategy",
+   "detail": "{\"plan\":{\"objective\":\"Tăng khách buổi sáng (7h‑9h) trong 3 tuần mà không tốn ngân sách\",\"options\":[{\"id\":\"opt1\",\"approach\":\"Tận dụng kênh truyền thông tự nhiên và vật dụng trong quán để thu hút khách buổi sáng\",\"tradeoffs\":[\"Cần thời gian chuẩn bị và duy trì đăng bài\"],\"requirements\":[\"Thời gian của 2 nhân viên\",\"Kết nối internet\"],\"costs\":[{\"item\":\"Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng (1 bảng x 0 đ)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng (1 bài x 0 đ)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng (0 đ x 21 ngày)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"}],\"evidence_refs\":[],\"feasibility\":\"FEASIBLE\",\"limitations\":[\"Không có ngân sách cho quảng cáo trả phí\",\"Không thể đưa giảm giá\"]},{\"id\":\"opt2\",\"approach\":\"Hợp tác với khách sạn, nhà nghỉ địa phương để họ giới thiệu khách tới quán vào buổi sáng\",\"tradeoffs\":[\"Phụ thuộc vào sự đồng ý và thời gian phản hồi của đối tác\"],\"requirements\":[\"Liên hệ và gặp gỡ đại diện khách sạn\",\"Thông tin về địa điểm đối tác\"],\"costs\":[{\"item\":\"Gặp gỡ đối tác khách sạn - mục đích: thỏa thuận giới thiệu khách (1 cuộc gặp x 0 đ)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Lên danh sách khách hàng tiềm năng - mục đích: tạo danh sách giới thiệu (0 đ x 7 ngày)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Biển hiệu tại khách sạn - mục đích: quảng cáo miễn phí (0 đ x 21 ngày)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"}],\"evidence_refs\":[],\"feasibility\":\"FEASIBLE\",\"limitations\":[\"Cần thời gian thương thảo\",\"Không chắc khách sạn đồng ý\"]},{\"id\":\"opt3\",\"approach\":\"Tăng cường trải nghiệm khách và khuyến khích giới thiệu bạn bè thông qua nhân viên\",\"tradeoffs\":[\"Yêu cầu nhân viên luôn năng động và thân thiện\"],\"requirements\":[\"Đào tạo ngắn cho nhân viên\",\"Công cụ ghi chép số khách\"],\"costs\":[{\"item\":\"Huấn luyện nhân viên chào khách - mục đích: tạo trải nghiệm tốt (1 buổi x 0 đ)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Chương trình giới thiệu bạn bè - mục đích: khách mời bạn bè tới quán (0 đ x 21 ngày)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Bảng theo dõi số khách mỗi ngày - mục đích: đánh giá hiệu quả (0 đ x 21 ngày)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"}],\"evidence_refs\":[],\"feasibility\":\"FEASIBLE\",\"limitations\":[\"Không có phần thưởng tài chính để khuyến khích\"]}],\"constraints\":[\"Ngân sách marketing 0 đồng\",\"Chỉ có tôi và một nhân viên\"],\"unknowns\":[\"Mức mục tiêu khách hàng mỗi buổi sáng chưa xác định\"]},\"decision\":{\"selected_option_id\":\"opt1\",\"rationale\":\"Chọn phương án 1 vì cân bằng được công sức và khả năng thực hiện nội bộ, đồng thời tạo nội dung liên tục để thu hút khách\",\"affected_decision\":\"Lập kế hoạch marketing không ngân sách cho buổi sáng\"},\"assessment\":{\"sufficiency\":\"CONDITIONAL\",\"confidence\":\"MODERATE\",\"issues\":[],\"refinement_justified\":false,\"refinement_reason\":\"\",\"termination_reason\":\"Kế hoạch hoàn chỉnh\"},\"support\":[],\"assumptions\":[\"Giá vốn và giá bán mỗi ly đã được cung cấp\"],\"limitations\":[\"Ngân sách 0 đồng\",\"Chỉ có 2 nhân viên\"],\"revision_reason\":\"\"}"
+  },
+  {
+   "step": 12,
+   "kind": "SPECIALIST_STOP",
+   "agent": "strategy",
+   "detail": "One specialist decision; support/revision handled by bounded runtime"
+  },
+  {
+   "step": 13,
+   "kind": "AGENT_RESULT",
+   "agent": "strategy",
+   "detail": "COMPLETED"
+  },
+  {
+   "step": 14,
+   "kind": "RISK_GATE",
+   "agent": "system",
+   "detail": "Review actual strategy_proposal"
+  },
+  {
+   "step": 15,
+   "kind": "DELEGATE",
+   "agent": "risk_cost",
+   "detail": "risk,cost"
+  },
+  {
+   "step": 16,
+   "kind": "HANDOFF",
+   "agent": "risk_cost",
+   "detail": "{\"prior_results\": [\"strategy\"], \"evidence_ids\": [], \"proposal_id\": \"1ee740327cd2065a3337208f6cf6aed4172c7f5bf044d1ce9496a698defde871\", \"strategy_id\": null, \"review_id\": null}"
+  },
+  {
+   "step": 17,
+   "kind": "SPECIALIST_REPORT",
+   "agent": "risk_cost",
+   "detail": "{\"proposal_id\":\"1ee740327cd2065a3337208f6cf6aed4172c7f5bf044d1ce9496a698defde871\",\"issues\":[{\"id\":\"OP1\",\"category\":\"OPERATIONAL\",\"severity\":\"HIGH\",\"likelihood\":\"MODERATE\",\"impact\":\"Có thể gây quá tải nhân viên, giảm chất lượng phục vụ và làm mất khách hàng\",\"affected_agent\":\"strategy\",\"proposal_element\":\"Tăng khách buổi sáng (7h‑9h)\",\"supporting_facts\":[\"Số khách hiện tại 25, tối đa 60, chỉ có 2 nhân viên để phục vụ và thực hiện các hoạt động marketing\"],\"evidence_refs\":[],\"correction\":\"Xác định mức tăng khách mục tiêu hàng ngày và lập kế hoạch phân chia công việc, cân nhắc giới hạn tối đa khoảng 40 khách để tránh quá tải\",\"constraints\":[\"Chỉ có tôi và một nhân viên\"],\"blocking\":false},{\"id\":\"FIN1\",\"category\":\"FINANCIAL\",\"severity\":\"MEDIUM\",\"likelihood\":\"MODERATE\",\"impact\":\"Chi phí thời gian nhân viên không được tính, có thể làm vượt khả năng tài chính thực tế\",\"affected_agent\":\"strategy\",\"proposal_element\":\"Chi phí nhân công\",\"supporting_facts\":[\"Kế hoạch yêu cầu nhân viên dành thời gian đăng bài, thu thập phản hồi mà không có khoản chi tiền mặt\"],\"evidence_refs\":[],\"correction\":\"Ước tính chi phí thời gian làm việc của 2 nhân viên (ví dụ 20.000 VND/giờ) và đưa vào dự toán\",\"constraints\":[],\"blocking\":false},{\"id\":\"EVD1\",\"category\":\"EVIDENCE\",\"severity\":\"LOW\",\"likelihood\":\"UNKNOWN\",\"impact\":\"Không có bằng chứng rằng các hoạt động tự làm sẽ tăng số khách đủ mức mục tiêu\",\"affected_agent\":\"strategy\",\"proposal_element\":\"Giả thuyết tăng khách qua bảng hiệu và mạng xã hội không trả phí\",\"supporting_facts\":[\"Không có dữ liệu lịch sử về hiệu quả của các hoạt động này\"],\"evidence_refs\":[],\"correction\":\"Thực hiện thử nghiệm trong tuần đầu để đo lường mức tăng thực tế và điều chỉnh kế hoạch\",\"constraints\":[],\"blocking\":false}],\"costs\":{\"currency\":\"VND\",\"items\":[{\"item\":\"Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng (1 bảng x 0 đ)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng (1 bài x 0 đ)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"},{\"item\":\"Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng (0 đ x 21 ngày)\",\"amount_vnd\":0,\"basis\":\"ESTIMATE\",\"necessity\":\"RECOMMENDED\"}],\"known_total_vnd\":0,\"unknown_items\":[],\"conflicts\":[],\"feasibility\":\"WITHIN_CAP\"},\"constraints\":[{\"constraint\":\"Ngân sách marketing 0 đồng\",\"status\":\"PASS\",\"explanation\":\"Kế hoạch không tiêu tốn chi phí quảng cáo\"},{\"constraint\":\"Chỉ có tôi và một nhân viên\",\"status\":\"PASS\",\"explanation\":\"Kế hoạch chỉ yêu cầu thời gian của 2 nhân viên\"}],\"verdict\":\"ACCEPTABLE_WITH_CONDITIONS\",\"revision\":null,\"missing_information\":[],\"unsupported_claims\":[],\"limitations\":[\"Không có ngân sách cho quảng cáo trả phí\",\"Không thể đưa giảm giá\"],\"addressed_issue_ids\":[]}"
+  },
+  {
+   "step": 18,
+   "kind": "SPECIALIST_STOP",
+   "agent": "risk_cost",
+   "detail": "One specialist decision; support/revision handled by bounded runtime"
+  },
+  {
+   "step": 19,
+   "kind": "TOOL_CALL",
+   "agent": "risk_cost",
+   "detail": "sum_budget"
+  },
+  {
+   "step": 20,
+   "kind": "TOOL_RESULT",
+   "agent": "risk_cost",
+   "detail": "sum_budget"
+  },
+  {
+   "step": 21,
+   "kind": "AGENT_RESULT",
+   "agent": "risk_cost",
+   "detail": "COMPLETED"
+  },
+  {
+   "step": 22,
+   "kind": "FINALIZE",
+   "agent": "coordinator",
+   "detail": "COMPLETE"
+  },
+  {
+   "step": 23,
+   "kind": "TURN_STOP",
+   "agent": "system",
+   "detail": "COMPLETE"
+  }
+ ],
+ "history": [],
+ "counters": {
+  "decision": 2,
+  "agent": 2,
+  "review": 1
+ },
+ "response": "Kế hoạch đề xuất:\nTận dụng kênh truyền thông tự nhiên và vật dụng trong quán để thu hút khách buổi sáng\n\nMục tiêu: tăng số khách buổi sáng từ 7h‑9h trong 3 tuần. Đề xuất thực hiện ba hoạt động tự làm: (1) treo bảng hiệu trong quán, (2) đăng bài giới thiệu món sáng trên Facebook/Instagram mỗi ngày, (3) thu thập phản hồi nhanh từ khách qua phiếu. Tuần 1: chuẩn bị bảng hiệu và lên kế hoạch đăng bài; tuần 2: duy trì đăng bài, thu thập phiếu; tuần 3: tổng hợp phản hồi và điều chỉnh. Người thực hiện: bạn và nhân viên. Mỗi ngày ghi lại số khách vào sổ và so sánh với mục tiêu.\n\nPhép tính của hệ thống:\n- Kế hoạch không chi tiền mặt nên không có khoản nào phải bù; cái giá là thời gian của quán.\nCác khoản chi:\n- Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng (1 bảng x 0 đ): 0 đ (ước tính)\n- Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng (1 bài x 0 đ): 0 đ (ước tính)\n- Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng (0 đ x 21 ngày): 0 đ (ước tính)\nTổng: 0 đ\nRủi ro:\n- Mức thấp: Quá tải nhân viên nếu lượng khách tăng đột biến. Cách giảm: Phân công công việc hợp lý, nghỉ ngơi hợp lý\nGiả định: Giá vốn và giá bán mỗi ly đã được cung cấp\n\nĐánh giá rủi ro và chi phí:\nKế hoạch tổng thể có thể thực hiện được với ngân sách 0 đồng, nhưng rủi ro lớn nhất là khả năng quá tải nhân viên nếu số khách tăng nhanh. Hãy xác định mức tăng khách mục tiêu hàng ngày và tính toán thời gian làm việc của 2 nhân viên để tránh giảm chất lượng dịch vụ. Ngoài ra, cần thu thập dữ liệu thử nghiệm trong tuần đầu để kiểm chứng hiệu quả của việc treo bảng và đăng bài.\nRủi ro:\n- Mức cao: Quá tải nhân viên nếu lượng khách tăng nhanh vượt khả năng phục vụ. Cách giảm: Phân chia công việc hợp lý, giới hạn số khách tối đa mỗi ngày, và sẵn sàng tạm dừng các hoạt động marketing nếu cần\nKết luận: chấp nhận được nếu giữ đúng các điều kiện.\n\nĐiều kiện để chấp nhận phương án:\n- Xác định mức tăng khách mục tiêu hàng ngày và lập kế hoạch phân chia công việc, cân nhắc giới hạn tối đa khoảng 40 khách để tránh quá tải\n- Ước tính chi phí thời gian làm việc của 2 nhân viên (ví dụ 20.000 VND/giờ) và đưa vào dự toán\n- Thực hiện thử nghiệm trong tuần đầu để đo lường mức tăng thực tế và điều chỉnh kế hoạch\n- Phân chia công việc hợp lý, giới hạn số khách tối đa mỗi ngày, và sẵn sàng tạm dừng các hoạt động marketing nếu cần\n\nCần đo trong lúc chạy thử, vì chưa ai biết trước:\n- Mức mục tiêu khách hàng mỗi buổi sáng chưa xác định",
+ "outcome": "COMPLETE",
+ "mode": "live",
+ "conditional_reasons": [],
+ "financial": {
+  "cap_vnd": 0,
+  "known_total_vnd": 0,
+  "user_stated_total_vnd": 0,
+  "estimated_total_vnd": 0,
+  "unknown_items": [],
+  "feasibility": "WITHIN_CAP"
+ },
+ "feedback_records": [],
+ "support_context": {},
+ "revision_context": {},
+ "evidence_provenance": {},
+ "telemetry": {
+  "logical_llm_invocations": 3,
+  "provider_attempts": 3,
+  "repair_attempts": 0,
+  "provider_records": [
+   {
+    "attempt": 1,
+    "schema": "CoordinatorDecisionV2",
+    "outcome": "valid",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "phase": "initial",
+    "response_received": true,
+    "pacing_wait_ms": 0.006,
+    "rate_limit_headers": {
+     "x-ratelimit-limit-tokens": 250000,
+     "x-ratelimit-remaining-tokens": 247436,
+     "x-ratelimit-reset-tokens": "615ms",
+     "x-ratelimit-limit-requests": 500000,
+     "x-ratelimit-remaining-requests": 499999,
+     "x-ratelimit-reset-requests": "172ms"
+    },
+    "latency_ms": 3541.777,
+    "usage": {
+     "prompt_tokens": 2194,
+     "completion_tokens": 1451,
+     "total_tokens": 3645
+    },
+    "pacing_tokens_counted": 8000,
+    "completion_cap": 5330,
+    "schema_mode": "strict",
+    "schema_sha256": "4f430a22bef98d668f344d800b8bf6ffab8f6f4581e94ece05f2566382520c0d",
+    "response_model": "openai/gpt-oss-120b",
+    "finish_reason": "stop",
+    "model_output": {
+     "goal": "Lập kế hoạch tăng khách buổi sáng từ 7h đến 9h trong 3 tuần và đánh giá rủi ro",
+     "scope": "IN_SCOPE",
+     "mode": "DELEGATE",
+     "tasks": [
+      {
+       "task": "strategy",
+       "objective": "Lập kế hoạch marketing không ngân sách cho buổi sáng và đánh giá rủi ro",
+       "input_source": "user_brief",
+       "needs_evidence": false
+      }
+     ],
+     "budget_vnd": 0,
+     "constraints": [
+      "Ngân sách marketing 0 đồng",
+      "Chỉ có tôi và một nhân viên"
+     ],
+     "facts": [
+      {
+       "name": "Địa điểm",
+       "value": "Đà Lạt"
+      },
+      {
+       "name": "Thời gian mục tiêu bắt đầu",
+       "value": "7h"
+      },
+      {
+       "name": "Thời gian mục tiêu kết thúc",
+       "value": "9h"
+      },
+      {
+       "name": "Thời gian tăng",
+       "value": "3 tuần"
+      },
+      {
+       "name": "Ngân sách marketing",
+       "value": "0 đồng"
+      },
+      {
+       "name": "Nhân sự",
+       "value": "tôi và một nhân viên"
+      },
+      {
+       "name": "Giá vốn mỗi ly",
+       "value": "10.000 đồng"
+      },
+      {
+       "name": "Giá bán mỗi ly",
+       "value": "28.000 đồng"
+      },
+      {
+       "name": "Số khách hiện tại mỗi buổi sáng",
+       "value": "25"
+      },
+      {
+       "name": "Số khách tối đa mỗi buổi sáng",
+       "value": "60"
+      }
+     ],
+     "assumptions": [],
+     "missing_information": [],
+     "question": ""
+    },
+    "output_changes": [
+     "Added the sentence that introduces the shop"
+    ],
+    "raw_coordinator_decision": {
+     "goal": "Lập kế hoạch tăng khách buổi sáng từ 7h đến 9h trong 3 tuần và đánh giá rủi ro",
+     "scope": "IN_SCOPE",
+     "mode": "DELEGATE",
+     "tasks": [
+      {
+       "task": "strategy",
+       "objective": "Lập kế hoạch marketing không ngân sách cho buổi sáng và đánh giá rủi ro",
+       "input_source": "user_brief",
+       "needs_evidence": false
+      }
+     ],
+     "budget_vnd": 0,
+     "constraints": [
+      "Ngân sách marketing 0 đồng",
+      "Chỉ có tôi và một nhân viên"
+     ],
+     "facts": [
+      {
+       "name": "Địa điểm",
+       "value": "Đà Lạt"
+      },
+      {
+       "name": "Thời gian mục tiêu bắt đầu",
+       "value": "7h"
+      },
+      {
+       "name": "Thời gian mục tiêu kết thúc",
+       "value": "9h"
+      },
+      {
+       "name": "Thời gian tăng",
+       "value": "3 tuần"
+      },
+      {
+       "name": "Ngân sách marketing",
+       "value": "0 đồng"
+      },
+      {
+       "name": "Nhân sự",
+       "value": "tôi và một nhân viên"
+      },
+      {
+       "name": "Giá vốn mỗi ly",
+       "value": "10.000 đồng"
+      },
+      {
+       "name": "Giá bán mỗi ly",
+       "value": "28.000 đồng"
+      },
+      {
+       "name": "Số khách hiện tại mỗi buổi sáng",
+       "value": "25"
+      },
+      {
+       "name": "Số khách tối đa mỗi buổi sáng",
+       "value": "60"
+      },
+      {
+       "name": "Giới thiệu quán",
+       "value": "Quán cà phê của tôi ở Đà Lạt muốn tăng khách buổi sáng từ 7h đến 9h trong 3 tuần"
+      }
+     ],
+     "assumptions": [],
+     "missing_information": [],
+     "question": ""
+    },
+    "coordinator_interface": "supervisor-v2",
+    "canonical_analysis": {
+     "goal": "Lập kế hoạch tăng khách buổi sáng từ 7h đến 9h trong 3 tuần và đánh giá rủi ro",
+     "scope": "IN_SCOPE",
+     "constraints": [
+      "Ngân sách marketing 0 đồng",
+      "Chỉ có tôi và một nhân viên"
+     ],
+     "information": [
+      {
+       "name": "Địa điểm",
+       "value": "Đà Lạt",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Thời gian mục tiêu bắt đầu",
+       "value": "7h",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Thời gian mục tiêu kết thúc",
+       "value": "9h",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Thời gian tăng",
+       "value": "3 tuần",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Ngân sách marketing",
+       "value": "0 đồng",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Nhân sự",
+       "value": "tôi và một nhân viên",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Giá vốn mỗi ly",
+       "value": "10.000 đồng",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Giá bán mỗi ly",
+       "value": "28.000 đồng",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Số khách hiện tại mỗi buổi sáng",
+       "value": "25",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Số khách tối đa mỗi buổi sáng",
+       "value": "60",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      },
+      {
+       "name": "Giới thiệu quán",
+       "value": "Quán cà phê của tôi ở Đà Lạt muốn tăng khách buổi sáng từ 7h đến 9h trong 3 tuần",
+       "origin": "USER",
+       "importance": "OPTIONAL",
+       "verification": "USER_STATED",
+       "reason": "",
+       "affected_boxes": [],
+       "decision_impact": null,
+       "question": ""
+      }
+     ],
+     "assumptions": [],
+     "boxes": [
+      {
+       "box": "research",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "strategy",
+       "necessity": "REQUIRED",
+       "origin": "EXPLICIT",
+       "objective": "Lập kế hoạch marketing không ngân sách cho buổi sáng và đánh giá rủi ro",
+       "reason": "Selected by semantic supervisor",
+       "dependencies": [],
+       "affects_conclusion": true
+      },
+      {
+       "box": "content",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "image",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "risk",
+       "necessity": "REQUIRED",
+       "origin": "POLICY",
+       "objective": "Independent review of strategy_proposal",
+       "reason": "Review the bound proposal; do not allocate a new strategy",
+       "dependencies": [
+        "strategy"
+       ],
+       "affects_conclusion": true
+      },
+      {
+       "box": "cost",
+       "necessity": "REQUIRED",
+       "origin": "POLICY",
+       "objective": "Independent review of strategy_proposal",
+       "reason": "Review the bound proposal; do not allocate a new strategy",
+       "dependencies": [
+        "strategy"
+       ],
+       "affects_conclusion": true
+      },
+      {
+       "box": "clarification",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      },
+      {
+       "box": "direct_response",
+       "necessity": "NOT_NEEDED",
+       "origin": "NONE",
+       "objective": "",
+       "reason": "",
+       "dependencies": [],
+       "affects_conclusion": false
+      }
+     ],
+     "blocking_question": "",
+     "budget_vnd": 0,
+     "material_risk": false
+    },
+    "prompt_sha256": "8a71ae91368e2f9e96df9af4f578751699b6a5c5d6c4fca88a0eb7ccfdce0d9a",
+    "validation": {
+     "outcome": "valid",
+     "category": null,
+     "errors": []
+    }
+   },
+   {
+    "attempt": 1,
+    "schema": "StrategyDecisionV1",
+    "outcome": "valid",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "phase": "initial",
+    "response_received": true,
+    "pacing_wait_ms": 0.086,
+    "rate_limit_headers": {
+     "x-ratelimit-limit-tokens": 250000,
+     "x-ratelimit-remaining-tokens": 246254,
+     "x-ratelimit-reset-tokens": "899ms",
+     "x-ratelimit-limit-requests": 500000,
+     "x-ratelimit-remaining-requests": 499999,
+     "x-ratelimit-reset-requests": "172ms"
+    },
+    "latency_ms": 6060.661,
+    "usage": {
+     "prompt_tokens": 3376,
+     "completion_tokens": 2568,
+     "total_tokens": 5944
+    },
+    "pacing_tokens_counted": 12216,
+    "completion_cap": 8000,
+    "schema_mode": "best-effort",
+    "schema_sha256": "122067888ed3cec89770208efac0a1bde5526e13de9866dc406fbc27867ca20b",
+    "response_model": "openai/gpt-oss-120b",
+    "interface_version": "role-decision-v1",
+    "adapter_version": "role-decision-v1.1",
+    "canonical_schema": "AgentResult",
+    "prompt_sha256": "cf38637f40c757fa52779f33c354192a467706d28a3d35c208eed3e4ee8f888b",
+    "finish_reason": "stop",
+    "model_output": {
+     "intent": "DELIVER",
+     "message": "",
+     "research_support": null,
+     "handoff": "Mục tiêu: tăng số khách buổi sáng từ 7h‑9h trong 3 tuần. Đề xuất thực hiện ba hoạt động tự làm: (1) treo bảng hiệu trong quán, (2) đăng bài giới thiệu món sáng trên Facebook/Instagram mỗi ngày, (3) thu thập phản hồi nhanh từ khách qua phiếu. Tuần 1: chuẩn bị bảng hiệu và lên kế hoạch đăng bài; tuần 2: duy trì đăng bài, thu thập phiếu; tuần 3: tổng hợp phản hồi và điều chỉnh. Người thực hiện: bạn và nhân viên. Mỗi ngày ghi lại số khách vào sổ và so sánh với mục tiêu.",
+     "plan": {
+      "objective": "Tăng khách buổi sáng (7h‑9h) trong 3 tuần mà không tốn ngân sách",
+      "constraints": [
+       "Ngân sách marketing 0 đồng",
+       "Chỉ có tôi và một nhân viên"
+      ],
+      "unknowns": [
+       "Mức mục tiêu khách hàng mỗi buổi sáng chưa xác định"
+      ],
+      "options": [
+       {
+        "id": "opt1",
+        "approach": "Tận dụng kênh truyền thông tự nhiên và vật dụng trong quán để thu hút khách buổi sáng",
+        "tradeoffs": [
+         "Cần thời gian chuẩn bị và duy trì đăng bài"
+        ],
+        "requirements": [
+         "Thời gian của 2 nhân viên",
+         "Kết nối internet"
+        ],
+        "costs": {
+         "items": [
+          {
+           "item": "Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng",
+           "necessity": "RECOMMENDED",
+           "calculation": {
+            "quantity": 1,
+            "unit": "bảng",
+            "unit_price_vnd": 0,
+            "discount_percent": null,
+            "days": 1
+           }
+          },
+          {
+           "item": "Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng",
+           "necessity": "RECOMMENDED",
+           "calculation": {
+            "quantity": 1,
+            "unit": "bài",
+            "unit_price_vnd": 0,
+            "discount_percent": null,
+            "days": 1
+           }
+          },
+          {
+           "item": "Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng",
+           "necessity": "RECOMMENDED",
+           "calculation": {
+            "quantity": 1,
+            "unit": "phiếu",
+            "unit_price_vnd": 0,
+            "discount_percent": null,
+            "days": 21
+           }
+          }
+         ]
+        },
+        "evidence_refs": [],
+        "feasibility": "FEASIBLE",
+        "limitations": [
+         "Không có ngân sách cho quảng cáo trả phí",
+         "Không thể đưa giảm giá"
+        ]
+       },
+       {
+        "id": "opt2",
+        "approach": "Hợp tác với khách sạn, nhà nghỉ địa phương để họ giới thiệu khách tới quán vào buổi sáng",
+        "tradeoffs": [
+         "Phụ thuộc vào sự đồng ý và thời gian phản hồi của đối tác"
+        ],
+        "requirements": [
+         "Liên hệ và gặp gỡ đại diện khách sạn",
+         "Thông tin về địa điểm đối tác"
+        ],
+        "costs": {
+         "items": [
+          {
+           "item": "Gặp gỡ đối tác khách sạn - mục đích: thỏa thuận giới thiệu khách",
+           "necessity": "RECOMMENDED",
+           "calculation": {
+            "quantity": 1,
+            "unit": "cuộc gặp",
+            "unit_price_vnd": 0,
+            "discount_percent": null,
+            "days": 1
+           }
+          },
+          {
+           "item": "Lên danh sách khách hàng tiềm năng - mục đích: tạo danh sách giới thiệu",
+           "necessity": "RECOMMENDED",
+           "calculation": {
+            "quantity": 1,
+            "unit": "danh sách",
+            "unit_price_vnd": 0,
+            "discount_percent": null,
+            "days": 7
+           }
+          },
+          {
+           "item": "Biển hiệu tại khách sạn - mục đích: quảng cáo miễn phí",
+           "necessity": "RECOMMENDED",
+           "calculation": {
+            "quantity": 1,
+            "unit": "biển",
+            "unit_price_vnd": 0,
+            "discount_percent": null,
+            "days": 21
+           }
+          }
+         ]
+        },
+        "evidence_refs": [],
+        "feasibility": "FEASIBLE",
+        "limitations": [
+         "Cần thời gian thương thảo",
+         "Không chắc khách sạn đồng ý"
+        ]
+       },
+       {
+        "id": "opt3",
+        "approach": "Tăng cường trải nghiệm khách và khuyến khích giới thiệu bạn bè thông qua nhân viên",
+        "tradeoffs": [
+         "Yêu cầu nhân viên luôn năng động và thân thiện"
+        ],
+        "requirements": [
+         "Đào tạo ngắn cho nhân viên",
+         "Công cụ ghi chép số khách"
+        ],
+        "costs": {
+         "items": [
+          {
+           "item": "Huấn luyện nhân viên chào khách - mục đích: tạo trải nghiệm tốt",
+           "necessity": "RECOMMENDED",
+           "calculation": {
+            "quantity": 1,
+            "unit": "buổi",
+            "unit_price_vnd": 0,
+            "discount_percent": null,
+            "days": 1
+           }
+          },
+          {
+           "item": "Chương trình giới thiệu bạn bè - mục đích: khách mời bạn bè tới quán",
+           "necessity": "RECOMMENDED",
+           "calculation": {
+            "quantity": 1,
+            "unit": "chương trình",
+            "unit_price_vnd": 0,
+            "discount_percent": null,
+            "days": 21
+           }
+          },
+          {
+           "item": "Bảng theo dõi số khách mỗi ngày - mục đích: đánh giá hiệu quả",
+           "necessity": "RECOMMENDED",
+           "calculation": {
+            "quantity": 1,
+            "unit": "bảng",
+            "unit_price_vnd": 0,
+            "discount_percent": null,
+            "days": 21
+           }
+          }
+         ]
+        },
+        "evidence_refs": [],
+        "feasibility": "FEASIBLE",
+        "limitations": [
+         "Không có phần thưởng tài chính để khuyến khích"
+        ]
+       }
+      ]
+     },
+     "decision": {
+      "affected_decision": "Lập kế hoạch marketing không ngân sách cho buổi sáng",
+      "rationale": "Chọn phương án 1 vì cân bằng được công sức và khả năng thực hiện nội bộ, đồng thời tạo nội dung liên tục để thu hút khách",
+      "selected_option_id": "opt1"
+     },
+     "assessment": {
+      "sufficiency": "SUFFICIENT",
+      "confidence": "MODERATE",
+      "issues": [],
+      "refinement_justified": false,
+      "refinement_reason": "",
+      "termination_reason": "Kế hoạch hoàn chỉnh"
+     },
+     "assumptions": [
+      "Giá vốn và giá bán mỗi ly đã được cung cấp"
+     ],
+     "limitations": [
+      "Ngân sách 0 đồng",
+      "Chỉ có 2 nhân viên"
+     ],
+     "revision_reason": "",
+     "risks": [
+      {
+       "level": "LOW",
+       "issue": "Quá tải nhân viên nếu lượng khách tăng đột biến",
+       "mitigation": "Phân công công việc hợp lý, nghỉ ngơi hợp lý"
+      }
+     ],
+     "material_risk": false,
+     "target_customers_per_day": null
+    },
+    "output_changes": [
+     "JSON shape: plan.options.0.costs unwrapped to a list",
+     "JSON shape: plan.options.1.costs unwrapped to a list",
+     "JSON shape: plan.options.2.costs unwrapped to a list",
+     "Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng: Python computed 0 đ",
+     "Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng: Python computed 0 đ",
+     "Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng: Python computed 0 đ",
+     "Gặp gỡ đối tác khách sạn - mục đích: thỏa thuận giới thiệu khách: Python computed 0 đ",
+     "Lên danh sách khách hàng tiềm năng - mục đích: tạo danh sách giới thiệu: Python computed 0 đ",
+     "Biển hiệu tại khách sạn - mục đích: quảng cáo miễn phí: Python computed 0 đ",
+     "Huấn luyện nhân viên chào khách - mục đích: tạo trải nghiệm tốt: Python computed 0 đ",
+     "Chương trình giới thiệu bạn bè - mục đích: khách mời bạn bè tới quán: Python computed 0 đ",
+     "Bảng theo dõi số khách mỗi ngày - mục đích: đánh giá hiệu quả: Python computed 0 đ",
+     "SUFFICIENT with open gaps lowered to CONDITIONAL"
+    ],
+    "raw_decision": {
+     "intent": "DELIVER",
+     "message": "",
+     "research_support": null,
+     "handoff": "Mục tiêu: tăng số khách buổi sáng từ 7h‑9h trong 3 tuần. Đề xuất thực hiện ba hoạt động tự làm: (1) treo bảng hiệu trong quán, (2) đăng bài giới thiệu món sáng trên Facebook/Instagram mỗi ngày, (3) thu thập phản hồi nhanh từ khách qua phiếu. Tuần 1: chuẩn bị bảng hiệu và lên kế hoạch đăng bài; tuần 2: duy trì đăng bài, thu thập phiếu; tuần 3: tổng hợp phản hồi và điều chỉnh. Người thực hiện: bạn và nhân viên. Mỗi ngày ghi lại số khách vào sổ và so sánh với mục tiêu.\n\nPhép tính của hệ thống:\n- Kế hoạch không chi tiền mặt nên không có khoản nào phải bù; cái giá là thời gian của quán.",
+     "plan": {
+      "objective": "Tăng khách buổi sáng (7h‑9h) trong 3 tuần mà không tốn ngân sách",
+      "options": [
+       {
+        "id": "opt1",
+        "approach": "Tận dụng kênh truyền thông tự nhiên và vật dụng trong quán để thu hút khách buổi sáng",
+        "tradeoffs": [
+         "Cần thời gian chuẩn bị và duy trì đăng bài"
+        ],
+        "requirements": [
+         "Thời gian của 2 nhân viên",
+         "Kết nối internet"
+        ],
+        "costs": [
+         {
+          "item": "Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng (1 bảng x 0 đ)",
+          "amount_vnd": 0,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+         },
+         {
+          "item": "Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng (1 bài x 0 đ)",
+          "amount_vnd": 0,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+         },
+         {
+          "item": "Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng (0 đ x 21 ngày)",
+          "amount_vnd": 0,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+         }
+        ],
+        "evidence_refs": [],
+        "feasibility": "FEASIBLE",
+        "limitations": [
+         "Không có ngân sách cho quảng cáo trả phí",
+         "Không thể đưa giảm giá"
+        ]
+       },
+       {
+        "id": "opt2",
+        "approach": "Hợp tác với khách sạn, nhà nghỉ địa phương để họ giới thiệu khách tới quán vào buổi sáng",
+        "tradeoffs": [
+         "Phụ thuộc vào sự đồng ý và thời gian phản hồi của đối tác"
+        ],
+        "requirements": [
+         "Liên hệ và gặp gỡ đại diện khách sạn",
+         "Thông tin về địa điểm đối tác"
+        ],
+        "costs": [
+         {
+          "item": "Gặp gỡ đối tác khách sạn - mục đích: thỏa thuận giới thiệu khách (1 cuộc gặp x 0 đ)",
+          "amount_vnd": 0,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+         },
+         {
+          "item": "Lên danh sách khách hàng tiềm năng - mục đích: tạo danh sách giới thiệu (0 đ x 7 ngày)",
+          "amount_vnd": 0,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+         },
+         {
+          "item": "Biển hiệu tại khách sạn - mục đích: quảng cáo miễn phí (0 đ x 21 ngày)",
+          "amount_vnd": 0,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+         }
+        ],
+        "evidence_refs": [],
+        "feasibility": "FEASIBLE",
+        "limitations": [
+         "Cần thời gian thương thảo",
+         "Không chắc khách sạn đồng ý"
+        ]
+       },
+       {
+        "id": "opt3",
+        "approach": "Tăng cường trải nghiệm khách và khuyến khích giới thiệu bạn bè thông qua nhân viên",
+        "tradeoffs": [
+         "Yêu cầu nhân viên luôn năng động và thân thiện"
+        ],
+        "requirements": [
+         "Đào tạo ngắn cho nhân viên",
+         "Công cụ ghi chép số khách"
+        ],
+        "costs": [
+         {
+          "item": "Huấn luyện nhân viên chào khách - mục đích: tạo trải nghiệm tốt (1 buổi x 0 đ)",
+          "amount_vnd": 0,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+         },
+         {
+          "item": "Chương trình giới thiệu bạn bè - mục đích: khách mời bạn bè tới quán (0 đ x 21 ngày)",
+          "amount_vnd": 0,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+         },
+         {
+          "item": "Bảng theo dõi số khách mỗi ngày - mục đích: đánh giá hiệu quả (0 đ x 21 ngày)",
+          "amount_vnd": 0,
+          "basis": "ESTIMATE",
+          "necessity": "RECOMMENDED"
+         }
+        ],
+        "evidence_refs": [],
+        "feasibility": "FEASIBLE",
+        "limitations": [
+         "Không có phần thưởng tài chính để khuyến khích"
+        ]
+       }
+      ],
+      "constraints": [
+       "Ngân sách marketing 0 đồng",
+       "Chỉ có tôi và một nhân viên"
+      ],
+      "unknowns": [
+       "Mức mục tiêu khách hàng mỗi buổi sáng chưa xác định"
+      ]
+     },
+     "decision": {
+      "selected_option_id": "opt1",
+      "rationale": "Chọn phương án 1 vì cân bằng được công sức và khả năng thực hiện nội bộ, đồng thời tạo nội dung liên tục để thu hút khách",
+      "affected_decision": "Lập kế hoạch marketing không ngân sách cho buổi sáng"
+     },
+     "assessment": {
+      "sufficiency": "CONDITIONAL",
+      "confidence": "MODERATE",
+      "issues": [],
+      "refinement_justified": false,
+      "refinement_reason": "",
+      "termination_reason": "Kế hoạch hoàn chỉnh"
+     },
+     "assumptions": [
+      "Giá vốn và giá bán mỗi ly đã được cung cấp"
+     ],
+     "limitations": [
+      "Ngân sách 0 đồng",
+      "Chỉ có 2 nhân viên"
+     ],
+     "revision_reason": "",
+     "risks": [
+      {
+       "level": "LOW",
+       "issue": "Quá tải nhân viên nếu lượng khách tăng đột biến",
+       "mitigation": "Phân công công việc hợp lý, nghỉ ngơi hợp lý"
+      }
+     ],
+     "material_risk": false
+    },
+    "canonical_mapped_output": {
+     "status": "COMPLETED",
+     "text": "Mục tiêu: tăng số khách buổi sáng từ 7h‑9h trong 3 tuần. Đề xuất thực hiện ba hoạt động tự làm: (1) treo bảng hiệu trong quán, (2) đăng bài giới thiệu món sáng trên Facebook/Instagram mỗi ngày, (3) thu thập phản hồi nhanh từ khách qua phiếu. Tuần 1: chuẩn bị bảng hiệu và lên kế hoạch đăng bài; tuần 2: duy trì đăng bài, thu thập phiếu; tuần 3: tổng hợp phản hồi và điều chỉnh. Người thực hiện: bạn và nhân viên. Mỗi ngày ghi lại số khách vào sổ và so sánh với mục tiêu.\n\nPhép tính của hệ thống:\n- Kế hoạch không chi tiền mặt nên không có khoản nào phải bù; cái giá là thời gian của quán.",
+     "assumptions": [
+      "Giá vốn và giá bán mỗi ly đã được cung cấp"
+     ],
+     "risks": [
+      {
+       "level": "LOW",
+       "issue": "Quá tải nhân viên nếu lượng khách tăng đột biến",
+       "mitigation": "Phân công công việc hợp lý, nghỉ ngơi hợp lý"
+      }
+     ],
+     "costs": [
+      {
+       "item": "Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng (1 bảng x 0 đ)",
+       "amount_vnd": 0,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      },
+      {
+       "item": "Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng (1 bài x 0 đ)",
+       "amount_vnd": 0,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      },
+      {
+       "item": "Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng (0 đ x 21 ngày)",
+       "amount_vnd": 0,
+       "basis": "ESTIMATE",
+       "necessity": "RECOMMENDED"
+      }
+     ],
+     "evidence_refs": [],
+     "requested_boxes": [],
+     "revision_target": null,
+     "feedback": "",
+     "material_risk": false,
+     "assessment": null,
+     "image_prompt": "",
+     "artifact_path": "",
+     "support_requests": [],
+     "reassessment_required": false,
+     "research": null,
+     "strategy": {
+      "plan": {
+       "objective": "Tăng khách buổi sáng (7h‑9h) trong 3 tuần mà không tốn ngân sách",
+       "options": [
+        {
+         "id": "opt1",
+         "approach": "Tận dụng kênh truyền thông tự nhiên và vật dụng trong quán để thu hút khách buổi sáng",
+         "tradeoffs": [
+          "Cần thời gian chuẩn bị và duy trì đăng bài"
+         ],
+         "requirements": [
+          "Thời gian của 2 nhân viên",
+          "Kết nối internet"
+         ],
+         "costs": [
+          {
+           "item": "Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng (1 bảng x 0 đ)",
+           "amount_vnd": 0,
+           "basis": "ESTIMATE",
+           "necessity": "RECOMMENDED"
+          },
+          {
+           "item": "Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng (1 bài x 0 đ)",
+           "amount_vnd": 0,
+           "basis": "ESTIMATE",
+           "necessity": "RECOMMENDED"
+          },
+          {
+           "item": "Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng (0 đ x 21 ngày)",
+           "amount_vnd": 0,
+           "basis": "ESTIMATE",
+           "necessity": "RECOMMENDED"
+          }
+         ],
+         "evidence_refs": [],
+         "feasibility": "FEASIBLE",
+         "limitations": [
+          "Không có ngân sách cho quảng cáo trả phí",
+          "Không thể đưa giảm giá"
+         ]
+        },
+        {
+         "id": "opt2",
+         "approach": "Hợp tác với khách sạn, nhà nghỉ địa phương để họ giới thiệu khách tới quán vào buổi sáng",
+         "tradeoffs": [
+          "Phụ thuộc vào sự đồng ý và thời gian phản hồi của đối tác"
+         ],
+         "requirements": [
+          "Liên hệ và gặp gỡ đại diện khách sạn",
+          "Thông tin về địa điểm đối tác"
+         ],
+         "costs": [
+          {
+           "item": "Gặp gỡ đối tác khách sạn - mục đích: thỏa thuận giới thiệu khách (1 cuộc gặp x 0 đ)",
+           "amount_vnd": 0,
+           "basis": "ESTIMATE",
+           "necessity": "RECOMMENDED"
+          },
+          {
+           "item": "Lên danh sách khách hàng tiềm năng - mục đích: tạo danh sách giới thiệu (0 đ x 7 ngày)",
+           "amount_vnd": 0,
+           "basis": "ESTIMATE",
+           "necessity": "RECOMMENDED"
+          },
+          {
+           "item": "Biển hiệu tại khách sạn - mục đích: quảng cáo miễn phí (0 đ x 21 ngày)",
+           "amount_vnd": 0,
+           "basis": "ESTIMATE",
+           "necessity": "RECOMMENDED"
+          }
+         ],
+         "evidence_refs": [],
+         "feasibility": "FEASIBLE",
+         "limitations": [
+          "Cần thời gian thương thảo",
+          "Không chắc khách sạn đồng ý"
+         ]
+        },
+        {
+         "id": "opt3",
+         "approach": "Tăng cường trải nghiệm khách và khuyến khích giới thiệu bạn bè thông qua nhân viên",
+         "tradeoffs": [
+          "Yêu cầu nhân viên luôn năng động và thân thiện"
+         ],
+         "requirements": [
+          "Đào tạo ngắn cho nhân viên",
+          "Công cụ ghi chép số khách"
+         ],
+         "costs": [
+          {
+           "item": "Huấn luyện nhân viên chào khách - mục đích: tạo trải nghiệm tốt (1 buổi x 0 đ)",
+           "amount_vnd": 0,
+           "basis": "ESTIMATE",
+           "necessity": "RECOMMENDED"
+          },
+          {
+           "item": "Chương trình giới thiệu bạn bè - mục đích: khách mời bạn bè tới quán (0 đ x 21 ngày)",
+           "amount_vnd": 0,
+           "basis": "ESTIMATE",
+           "necessity": "RECOMMENDED"
+          },
+          {
+           "item": "Bảng theo dõi số khách mỗi ngày - mục đích: đánh giá hiệu quả (0 đ x 21 ngày)",
+           "amount_vnd": 0,
+           "basis": "ESTIMATE",
+           "necessity": "RECOMMENDED"
+          }
+         ],
+         "evidence_refs": [],
+         "feasibility": "FEASIBLE",
+         "limitations": [
+          "Không có phần thưởng tài chính để khuyến khích"
+         ]
+        }
+       ],
+       "constraints": [
+        "Ngân sách marketing 0 đồng",
+        "Chỉ có tôi và một nhân viên"
+       ],
+       "unknowns": [
+        "Mức mục tiêu khách hàng mỗi buổi sáng chưa xác định"
+       ]
+      },
+      "decision": {
+       "selected_option_id": "opt1",
+       "rationale": "Chọn phương án 1 vì cân bằng được công sức và khả năng thực hiện nội bộ, đồng thời tạo nội dung liên tục để thu hút khách",
+       "affected_decision": "Lập kế hoạch marketing không ngân sách cho buổi sáng"
+      },
+      "assessment": {
+       "sufficiency": "CONDITIONAL",
+       "confidence": "MODERATE",
+       "issues": [],
+       "refinement_justified": false,
+       "refinement_reason": "",
+       "termination_reason": "Kế hoạch hoàn chỉnh"
+      },
+      "support": [],
+      "assumptions": [
+       "Giá vốn và giá bán mỗi ly đã được cung cấp"
+      ],
+      "limitations": [
+       "Ngân sách 0 đồng",
+       "Chỉ có 2 nhân viên"
+      ],
+      "revision_reason": ""
+     },
+     "review": null,
+     "creative": null
+    },
+    "contextual_validation": {
+     "outcome": "valid",
+     "category": null,
+     "role": "strategy"
+    },
+    "validation": {
+     "outcome": "valid",
+     "category": null,
+     "errors": []
+    }
+   },
+   {
+    "attempt": 1,
+    "schema": "RiskDecisionV1",
+    "outcome": "valid",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "phase": "initial",
+    "response_received": true,
+    "pacing_wait_ms": 0.011,
+    "rate_limit_headers": {
+     "x-ratelimit-limit-tokens": 250000,
+     "x-ratelimit-remaining-tokens": 244775,
+     "x-ratelimit-reset-tokens": "1.254s",
+     "x-ratelimit-limit-requests": 500000,
+     "x-ratelimit-remaining-requests": 499999,
+     "x-ratelimit-reset-requests": "172ms"
+    },
+    "latency_ms": 6182.381,
+    "usage": {
+     "prompt_tokens": 4836,
+     "completion_tokens": 2817,
+     "total_tokens": 7653
+    },
+    "pacing_tokens_counted": 13575,
+    "completion_cap": 8000,
+    "schema_mode": "best-effort",
+    "schema_sha256": "0307974056d1601ed3d89d7e434cc3e79d7e53d91b77b0a2c6fdddeaea0092d5",
+    "response_model": "openai/gpt-oss-120b",
+    "interface_version": "role-decision-v1",
+    "adapter_version": "role-decision-v1.1",
+    "canonical_schema": "AgentResult",
+    "prompt_sha256": "25ae364a7e593190658d6a0fabf8883ecceb16ace9eebf54fe9f3eceb1577cc8",
+    "finish_reason": "stop",
+    "model_output": {
+     "verdict": "ACCEPTABLE_WITH_CONDITIONS",
+     "incomplete_action": null,
+     "revision": null,
+     "handoff": "Kế hoạch tổng thể có thể thực hiện được với ngân sách 0 đồng, nhưng rủi ro lớn nhất là khả năng quá tải nhân viên nếu số khách tăng nhanh. Hãy xác định mức tăng khách mục tiêu hàng ngày và tính toán thời gian làm việc của 2 nhân viên để tránh giảm chất lượng dịch vụ. Ngoài ra, cần thu thập dữ liệu thử nghiệm trong tuần đầu để kiểm chứng hiệu quả của việc treo bảng và đăng bài.",
+     "issues": [
+      {
+       "id": "OP1",
+       "category": "OPERATIONAL",
+       "severity": "HIGH",
+       "likelihood": "MODERATE",
+       "impact": "Có thể gây quá tải nhân viên, giảm chất lượng phục vụ và làm mất khách hàng",
+       "affected_agent": "risk",
+       "proposal_element": "Tăng khách buổi sáng (7h‑9h)",
+       "supporting_facts": [
+        "Số khách hiện tại 25, tối đa 60, chỉ có 2 nhân viên để phục vụ và thực hiện các hoạt động marketing"
+       ],
+       "evidence_refs": [],
+       "correction": "Xác định mức tăng khách mục tiêu hàng ngày và lập kế hoạch phân chia công việc, cân nhắc giới hạn tối đa khoảng 40 khách để tránh quá tải",
+       "constraints": [
+        "Chỉ có tôi và một nhân viên"
+       ],
+       "blocking": false
+      },
+      {
+       "id": "FIN1",
+       "category": "FINANCIAL",
+       "severity": "MEDIUM",
+       "likelihood": "MODERATE",
+       "impact": "Chi phí thời gian nhân viên không được tính, có thể làm vượt khả năng tài chính thực tế",
+       "affected_agent": "cost",
+       "proposal_element": "Chi phí nhân công",
+       "supporting_facts": [
+        "Kế hoạch yêu cầu nhân viên dành thời gian đăng bài, thu thập phản hồi mà không có khoản chi tiền mặt"
+       ],
+       "evidence_refs": [],
+       "correction": "Ước tính chi phí thời gian làm việc của 2 nhân viên (ví dụ 20.000 VND/giờ) và đưa vào dự toán",
+       "constraints": [],
+       "blocking": false
+      },
+      {
+       "id": "EVD1",
+       "category": "EVIDENCE",
+       "severity": "LOW",
+       "likelihood": "UNKNOWN",
+       "impact": "Không có bằng chứng rằng các hoạt động tự làm sẽ tăng số khách đủ mức mục tiêu",
+       "affected_agent": "research",
+       "proposal_element": "Giả thuyết tăng khách qua bảng hiệu và mạng xã hội không trả phí",
+       "supporting_facts": [
+        "Không có dữ liệu lịch sử về hiệu quả của các hoạt động này"
+       ],
+       "evidence_refs": [],
+       "correction": "Thực hiện thử nghiệm trong tuần đầu để đo lường mức tăng thực tế và điều chỉnh kế hoạch",
+       "constraints": [],
+       "blocking": false
+      }
+     ],
+     "constraints": [
+      {
+       "constraint": "Ngân sách marketing 0 đồng",
+       "status": "PASS",
+       "explanation": "Kế hoạch không tiêu tốn chi phí quảng cáo"
+      },
+      {
+       "constraint": "Chỉ có tôi và một nhân viên",
+       "status": "PASS",
+       "explanation": "Kế hoạch chỉ yêu cầu thời gian của 2 nhân viên"
+      }
+     ],
+     "new_cost_items": [],
+     "missing_information": [],
+     "unsupported_claims": [],
+     "limitations": [
+      "Không có ngân sách cho quảng cáo trả phí",
+      "Không thể đưa giảm giá"
+     ],
+     "addressed_issue_ids": [
+      "OP1",
+      "FIN1",
+      "EVD1"
+     ],
+     "risks": [
+      {
+       "level": "HIGH",
+       "issue": "Quá tải nhân viên nếu lượng khách tăng nhanh vượt khả năng phục vụ",
+       "mitigation": "Phân chia công việc hợp lý, giới hạn số khách tối đa mỗi ngày, và sẵn sàng tạm dừng các hoạt động marketing nếu cần"
+      }
+     ],
+     "material_risk": true
+    },
+    "output_changes": [
+     "Issues and revision bound to the reviewed proposal: strategy",
+     "addressed_issue_ids without an earlier review dropped"
+    ],
+    "raw_decision": {
+     "verdict": "ACCEPTABLE_WITH_CONDITIONS",
+     "incomplete_action": null,
+     "revision": null,
+     "handoff": "Kế hoạch tổng thể có thể thực hiện được với ngân sách 0 đồng, nhưng rủi ro lớn nhất là khả năng quá tải nhân viên nếu số khách tăng nhanh. Hãy xác định mức tăng khách mục tiêu hàng ngày và tính toán thời gian làm việc của 2 nhân viên để tránh giảm chất lượng dịch vụ. Ngoài ra, cần thu thập dữ liệu thử nghiệm trong tuần đầu để kiểm chứng hiệu quả của việc treo bảng và đăng bài.",
+     "issues": [
+      {
+       "id": "OP1",
+       "category": "OPERATIONAL",
+       "severity": "HIGH",
+       "likelihood": "MODERATE",
+       "impact": "Có thể gây quá tải nhân viên, giảm chất lượng phục vụ và làm mất khách hàng",
+       "affected_agent": "strategy",
+       "proposal_element": "Tăng khách buổi sáng (7h‑9h)",
+       "supporting_facts": [
+        "Số khách hiện tại 25, tối đa 60, chỉ có 2 nhân viên để phục vụ và thực hiện các hoạt động marketing"
+       ],
+       "evidence_refs": [],
+       "correction": "Xác định mức tăng khách mục tiêu hàng ngày và lập kế hoạch phân chia công việc, cân nhắc giới hạn tối đa khoảng 40 khách để tránh quá tải",
+       "constraints": [
+        "Chỉ có tôi và một nhân viên"
+       ],
+       "blocking": false
+      },
+      {
+       "id": "FIN1",
+       "category": "FINANCIAL",
+       "severity": "MEDIUM",
+       "likelihood": "MODERATE",
+       "impact": "Chi phí thời gian nhân viên không được tính, có thể làm vượt khả năng tài chính thực tế",
+       "affected_agent": "strategy",
+       "proposal_element": "Chi phí nhân công",
+       "supporting_facts": [
+        "Kế hoạch yêu cầu nhân viên dành thời gian đăng bài, thu thập phản hồi mà không có khoản chi tiền mặt"
+       ],
+       "evidence_refs": [],
+       "correction": "Ước tính chi phí thời gian làm việc của 2 nhân viên (ví dụ 20.000 VND/giờ) và đưa vào dự toán",
+       "constraints": [],
+       "blocking": false
+      },
+      {
+       "id": "EVD1",
+       "category": "EVIDENCE",
+       "severity": "LOW",
+       "likelihood": "UNKNOWN",
+       "impact": "Không có bằng chứng rằng các hoạt động tự làm sẽ tăng số khách đủ mức mục tiêu",
+       "affected_agent": "strategy",
+       "proposal_element": "Giả thuyết tăng khách qua bảng hiệu và mạng xã hội không trả phí",
+       "supporting_facts": [
+        "Không có dữ liệu lịch sử về hiệu quả của các hoạt động này"
+       ],
+       "evidence_refs": [],
+       "correction": "Thực hiện thử nghiệm trong tuần đầu để đo lường mức tăng thực tế và điều chỉnh kế hoạch",
+       "constraints": [],
+       "blocking": false
+      }
+     ],
+     "constraints": [
+      {
+       "constraint": "Ngân sách marketing 0 đồng",
+       "status": "PASS",
+       "explanation": "Kế hoạch không tiêu tốn chi phí quảng cáo"
+      },
+      {
+       "constraint": "Chỉ có tôi và một nhân viên",
+       "status": "PASS",
+       "explanation": "Kế hoạch chỉ yêu cầu thời gian của 2 nhân viên"
+      }
+     ],
+     "new_cost_items": [],
+     "missing_information": [],
+     "unsupported_claims": [],
+     "limitations": [
+      "Không có ngân sách cho quảng cáo trả phí",
+      "Không thể đưa giảm giá"
+     ],
+     "addressed_issue_ids": [],
+     "risks": [
+      {
+       "level": "HIGH",
+       "issue": "Quá tải nhân viên nếu lượng khách tăng nhanh vượt khả năng phục vụ",
+       "mitigation": "Phân chia công việc hợp lý, giới hạn số khách tối đa mỗi ngày, và sẵn sàng tạm dừng các hoạt động marketing nếu cần"
+      }
+     ],
+     "material_risk": true
+    },
+    "canonical_mapped_output": {
+     "status": "COMPLETED",
+     "text": "Kế hoạch tổng thể có thể thực hiện được với ngân sách 0 đồng, nhưng rủi ro lớn nhất là khả năng quá tải nhân viên nếu số khách tăng nhanh. Hãy xác định mức tăng khách mục tiêu hàng ngày và tính toán thời gian làm việc của 2 nhân viên để tránh giảm chất lượng dịch vụ. Ngoài ra, cần thu thập dữ liệu thử nghiệm trong tuần đầu để kiểm chứng hiệu quả của việc treo bảng và đăng bài.",
+     "assumptions": [],
+     "risks": [
+      {
+       "level": "HIGH",
+       "issue": "Quá tải nhân viên nếu lượng khách tăng nhanh vượt khả năng phục vụ",
+       "mitigation": "Phân chia công việc hợp lý, giới hạn số khách tối đa mỗi ngày, và sẵn sàng tạm dừng các hoạt động marketing nếu cần"
+      }
+     ],
+     "costs": [],
+     "evidence_refs": [],
+     "requested_boxes": [],
+     "revision_target": null,
+     "feedback": "",
+     "material_risk": true,
+     "assessment": "ACCEPTABLE_WITH_CONDITIONS",
+     "image_prompt": "",
+     "artifact_path": "",
+     "support_requests": [],
+     "reassessment_required": false,
+     "research": null,
+     "strategy": null,
+     "review": {
+      "proposal_id": "1ee740327cd2065a3337208f6cf6aed4172c7f5bf044d1ce9496a698defde871",
+      "issues": [
+       {
+        "id": "OP1",
+        "category": "OPERATIONAL",
+        "severity": "HIGH",
+        "likelihood": "MODERATE",
+        "impact": "Có thể gây quá tải nhân viên, giảm chất lượng phục vụ và làm mất khách hàng",
+        "affected_agent": "strategy",
+        "proposal_element": "Tăng khách buổi sáng (7h‑9h)",
+        "supporting_facts": [
+         "Số khách hiện tại 25, tối đa 60, chỉ có 2 nhân viên để phục vụ và thực hiện các hoạt động marketing"
+        ],
+        "evidence_refs": [],
+        "correction": "Xác định mức tăng khách mục tiêu hàng ngày và lập kế hoạch phân chia công việc, cân nhắc giới hạn tối đa khoảng 40 khách để tránh quá tải",
+        "constraints": [
+         "Chỉ có tôi và một nhân viên"
+        ],
+        "blocking": false
+       },
+       {
+        "id": "FIN1",
+        "category": "FINANCIAL",
+        "severity": "MEDIUM",
+        "likelihood": "MODERATE",
+        "impact": "Chi phí thời gian nhân viên không được tính, có thể làm vượt khả năng tài chính thực tế",
+        "affected_agent": "strategy",
+        "proposal_element": "Chi phí nhân công",
+        "supporting_facts": [
+         "Kế hoạch yêu cầu nhân viên dành thời gian đăng bài, thu thập phản hồi mà không có khoản chi tiền mặt"
+        ],
+        "evidence_refs": [],
+        "correction": "Ước tính chi phí thời gian làm việc của 2 nhân viên (ví dụ 20.000 VND/giờ) và đưa vào dự toán",
+        "constraints": [],
+        "blocking": false
+       },
+       {
+        "id": "EVD1",
+        "category": "EVIDENCE",
+        "severity": "LOW",
+        "likelihood": "UNKNOWN",
+        "impact": "Không có bằng chứng rằng các hoạt động tự làm sẽ tăng số khách đủ mức mục tiêu",
+        "affected_agent": "strategy",
+        "proposal_element": "Giả thuyết tăng khách qua bảng hiệu và mạng xã hội không trả phí",
+        "supporting_facts": [
+         "Không có dữ liệu lịch sử về hiệu quả của các hoạt động này"
+        ],
+        "evidence_refs": [],
+        "correction": "Thực hiện thử nghiệm trong tuần đầu để đo lường mức tăng thực tế và điều chỉnh kế hoạch",
+        "constraints": [],
+        "blocking": false
+       }
+      ],
+      "costs": {
+       "currency": "VND",
+       "items": [
+        {
+         "item": "Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng (1 bảng x 0 đ)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng (1 bài x 0 đ)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        },
+        {
+         "item": "Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng (0 đ x 21 ngày)",
+         "amount_vnd": 0,
+         "basis": "ESTIMATE",
+         "necessity": "RECOMMENDED"
+        }
+       ],
+       "known_total_vnd": 0,
+       "unknown_items": [],
+       "conflicts": [],
+       "feasibility": "WITHIN_CAP"
+      },
+      "constraints": [
+       {
+        "constraint": "Ngân sách marketing 0 đồng",
+        "status": "PASS",
+        "explanation": "Kế hoạch không tiêu tốn chi phí quảng cáo"
+       },
+       {
+        "constraint": "Chỉ có tôi và một nhân viên",
+        "status": "PASS",
+        "explanation": "Kế hoạch chỉ yêu cầu thời gian của 2 nhân viên"
+       }
+      ],
+      "verdict": "ACCEPTABLE_WITH_CONDITIONS",
+      "revision": null,
+      "missing_information": [],
+      "unsupported_claims": [],
+      "limitations": [
+       "Không có ngân sách cho quảng cáo trả phí",
+       "Không thể đưa giảm giá"
+      ],
+      "addressed_issue_ids": []
+     },
+     "creative": null
+    },
+    "contextual_validation": {
+     "outcome": "valid",
+     "category": null,
+     "role": "risk_cost"
+    },
+    "validation": {
+     "outcome": "valid",
+     "category": null,
+     "errors": []
+    }
+   }
+  ],
+  "reported_tokens": {
+   "prompt_tokens": 10406,
+   "completion_tokens": 6836,
+   "total_tokens": 17242
+  },
+  "usage_complete": true,
+  "api_cost": null,
+  "campaign_costs_separate": true,
+  "search_attempts": 0,
+  "image_attempts": 0,
+  "agent_invocations": 2,
+  "research_iterations": 0,
+  "strategy_refinement_rounds": 0,
+  "review_rounds": 1,
+  "creative_refinement_rounds": 0,
+  "support_reroutes": 0,
+  "revision_rounds": 0,
+  "failure_events": 0,
+  "duration_ms": 15820.996,
+  "termination_reason": "COMPLETE",
+  "controls": {
+   "max_provider_requests": 14,
+   "max_completion_tokens": 8000,
+   "min_request_interval_seconds": 0.0,
+   "deadline_seconds": 600.0,
+   "max_context_chars": 48000,
+   "carry_evidence_records": 6,
+   "carry_evidence_chars": 6000
+  }
+ },
+ "termination_reason": "COMPLETE",
+ "supervisor_mode": true,
+ "coordinator_decision": {
+  "goal": "Lập kế hoạch tăng khách buổi sáng từ 7h đến 9h trong 3 tuần và đánh giá rủi ro",
+  "scope": "IN_SCOPE",
+  "mode": "DELEGATE",
+  "tasks": [
+   {
+    "task": "strategy",
+    "objective": "Lập kế hoạch marketing không ngân sách cho buổi sáng và đánh giá rủi ro",
+    "input_source": "user_brief",
+    "needs_evidence": false
+   }
+  ],
+  "budget_vnd": 0,
+  "constraints": [
+   "Ngân sách marketing 0 đồng",
+   "Chỉ có tôi và một nhân viên"
+  ],
+  "facts": [
+   {
+    "name": "Địa điểm",
+    "value": "Đà Lạt"
+   },
+   {
+    "name": "Thời gian mục tiêu bắt đầu",
+    "value": "7h"
+   },
+   {
+    "name": "Thời gian mục tiêu kết thúc",
+    "value": "9h"
+   },
+   {
+    "name": "Thời gian tăng",
+    "value": "3 tuần"
+   },
+   {
+    "name": "Ngân sách marketing",
+    "value": "0 đồng"
+   },
+   {
+    "name": "Nhân sự",
+    "value": "tôi và một nhân viên"
+   },
+   {
+    "name": "Giá vốn mỗi ly",
+    "value": "10.000 đồng"
+   },
+   {
+    "name": "Giá bán mỗi ly",
+    "value": "28.000 đồng"
+   },
+   {
+    "name": "Số khách hiện tại mỗi buổi sáng",
+    "value": "25"
+   },
+   {
+    "name": "Số khách tối đa mỗi buổi sáng",
+    "value": "60"
+   },
+   {
+    "name": "Giới thiệu quán",
+    "value": "Quán cà phê của tôi ở Đà Lạt muốn tăng khách buổi sáng từ 7h đến 9h trong 3 tuần"
+   }
+  ],
+  "assumptions": [],
+  "missing_information": [],
+  "question": ""
+ },
+ "canonical_plan": {
+  "goal": "Lập kế hoạch tăng khách buổi sáng từ 7h đến 9h trong 3 tuần và đánh giá rủi ro",
+  "scope": "IN_SCOPE",
+  "constraints": [
+   "Ngân sách marketing 0 đồng",
+   "Chỉ có tôi và một nhân viên"
+  ],
+  "information": [
+   {
+    "name": "Địa điểm",
+    "value": "Đà Lạt",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Thời gian mục tiêu bắt đầu",
+    "value": "7h",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Thời gian mục tiêu kết thúc",
+    "value": "9h",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Thời gian tăng",
+    "value": "3 tuần",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Ngân sách marketing",
+    "value": "0 đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Nhân sự",
+    "value": "tôi và một nhân viên",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Giá vốn mỗi ly",
+    "value": "10.000 đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Giá bán mỗi ly",
+    "value": "28.000 đồng",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Số khách hiện tại mỗi buổi sáng",
+    "value": "25",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Số khách tối đa mỗi buổi sáng",
+    "value": "60",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   },
+   {
+    "name": "Giới thiệu quán",
+    "value": "Quán cà phê của tôi ở Đà Lạt muốn tăng khách buổi sáng từ 7h đến 9h trong 3 tuần",
+    "origin": "USER",
+    "importance": "OPTIONAL",
+    "verification": "USER_STATED",
+    "reason": "",
+    "affected_boxes": [],
+    "decision_impact": null,
+    "question": ""
+   }
+  ],
+  "assumptions": [],
+  "boxes": [
+   {
+    "box": "research",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "strategy",
+    "necessity": "REQUIRED",
+    "origin": "EXPLICIT",
+    "objective": "Lập kế hoạch marketing không ngân sách cho buổi sáng và đánh giá rủi ro",
+    "reason": "Selected by semantic supervisor",
+    "dependencies": [],
+    "affects_conclusion": true
+   },
+   {
+    "box": "content",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "image",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "risk",
+    "necessity": "REQUIRED",
+    "origin": "POLICY",
+    "objective": "Independent review of strategy_proposal",
+    "reason": "Review the bound proposal; do not allocate a new strategy",
+    "dependencies": [
+     "strategy"
+    ],
+    "affects_conclusion": true
+   },
+   {
+    "box": "cost",
+    "necessity": "REQUIRED",
+    "origin": "POLICY",
+    "objective": "Independent review of strategy_proposal",
+    "reason": "Review the bound proposal; do not allocate a new strategy",
+    "dependencies": [
+     "strategy"
+    ],
+    "affects_conclusion": true
+   },
+   {
+    "box": "clarification",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   },
+   {
+    "box": "direct_response",
+    "necessity": "NOT_NEEDED",
+    "origin": "NONE",
+    "objective": "",
+    "reason": "",
+    "dependencies": [],
+    "affects_conclusion": false
+   }
+  ],
+  "blocking_question": "",
+  "budget_vnd": 0,
+  "material_risk": false
+ },
+ "supervisor_inputs": {
+  "strategy": "user_brief",
+  "review": "strategy_proposal"
+ },
+ "evidence_required": [],
+ "review_target": "strategy_proposal",
+ "unreviewed_targets": [],
+ "user_proposal": null,
+ "support_previous": {},
+ "product": {
+  "owner_view": true,
+  "measure": [
+   "Mức mục tiêu khách hàng mỗi buổi sáng chưa xác định"
+  ],
+  "technical_response": "Mục tiêu: tăng số khách buổi sáng từ 7h‑9h trong 3 tuần. Đề xuất thực hiện ba hoạt động tự làm: (1) treo bảng hiệu trong quán, (2) đăng bài giới thiệu món sáng trên Facebook/Instagram mỗi ngày, (3) thu thập phản hồi nhanh từ khách qua phiếu. Tuần 1: chuẩn bị bảng hiệu và lên kế hoạch đăng bài; tuần 2: duy trì đăng bài, thu thập phiếu; tuần 3: tổng hợp phản hồi và điều chỉnh. Người thực hiện: bạn và nhân viên. Mỗi ngày ghi lại số khách vào sổ và so sánh với mục tiêu.\n\nPhép tính của hệ thống:\n- Kế hoạch không chi tiền mặt nên không có khoản nào phải bù; cái giá là thời gian của quán.\n\nChi phí đề xuất: Bảng hiệu trong quán - mục đích: thu hút khách buổi sáng (1 bảng x 0 đ): 0 VND (ESTIMATE); Bài đăng Facebook/Instagram - mục đích: chia sẻ hình ảnh món sáng (1 bài x 0 đ): 0 VND (ESTIMATE); Phiếu khảo sát nhanh - mục đích: thu thập phản hồi về món sáng (0 đ x 21 ngày): 0 VND (ESTIMATE)\n\nRủi ro: LOW: Quá tải nhân viên nếu lượng khách tăng đột biến. Phân công công việc hợp lý, nghỉ ngơi hợp lý\n\nGiả định: Giá vốn và giá bán mỗi ly đã được cung cấp\n\nKế hoạch tổng thể có thể thực hiện được với ngân sách 0 đồng, nhưng rủi ro lớn nhất là khả năng quá tải nhân viên nếu số khách tăng nhanh. Hãy xác định mức tăng khách mục tiêu hàng ngày và tính toán thời gian làm việc của 2 nhân viên để tránh giảm chất lượng dịch vụ. Ngoài ra, cần thu thập dữ liệu thử nghiệm trong tuần đầu để kiểm chứng hiệu quả của việc treo bảng và đăng bài.\n\nKết luận đánh giá: ACCEPTABLE_WITH_CONDITIONS\n\nRủi ro: HIGH: Quá tải nhân viên nếu lượng khách tăng nhanh vượt khả năng phục vụ. Phân chia công việc hợp lý, giới hạn số khách tối đa mỗi ngày, và sẵn sàng tạm dừng các hoạt động marketing nếu cần\n\nTổng các khoản đã có số tiền (gồm ước tính): 0 VND. Không phải chi tiêu thực tế.\n\nĐiều kiện để chấp nhận phương án:\n- Xác định mức tăng khách mục tiêu hàng ngày và lập kế hoạch phân chia công việc, cân nhắc giới hạn tối đa khoảng 40 khách để tránh quá tải\n- Ước tính chi phí thời gian làm việc của 2 nhân viên (ví dụ 20.000 VND/giờ) và đưa vào dự toán\n- Thực hiện thử nghiệm trong tuần đầu để đo lường mức tăng thực tế và điều chỉnh kế hoạch\n- Phân chia công việc hợp lý, giới hạn số khách tối đa mỗi ngày, và sẵn sàng tạm dừng các hoạt động marketing nếu cần"
+ }
+}
