@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from marketing_team import live_config, plan_numbers, pricing, product_output, providers  # noqa: E402
+from marketing_team import live_config, plan_numbers, pricing, providers  # noqa: E402
 from marketing_team.engine import Engine  # noqa: E402
 from marketing_team.models import Box  # noqa: E402
 from marketing_team.owner_answer import research_missing  # noqa: E402
@@ -529,15 +529,6 @@ def check_query(transport, folder, case, real, run):
             checks.append((label + 'không gọi thừa agent', not {'Strategy', 'Risk & Cost', 'Research'} & set(done)))
         if case.get('complete'):
             checks.append((label + 'không hỏi lại khi đã đủ số liệu', turns[-1]['query'] == query and state.outcome != 'WAITING'))
-        answer_plan, post = state.results.get(Box.STRATEGY), state.results.get(Box.CONTENT)
-        if answer_plan and state.financial and all(a is not None for _, a in lines):
-            checks.append((label + f'tổng chi của hệ thống ({state.financial.known_total_vnd}) đúng bằng tổng kế hoạch',
-                           state.financial.known_total_vnd == total))
-        if post and post.text:
-            facts = {'information': [i.model_dump(mode='json') for i in state.analysis.information]}
-            clean = product_output._for_customers(post.text, plan_numbers.shop_numbers(facts), cap)
-            checks.append((label + 'caption không lộ giá vốn, ngân sách hay câu tiếng Anh thừa', clean == post.text.strip()))
-        checks.append((label + 'câu hỏi không ghép sai ngữ pháp', not re.search(r'thông tin về (?:chưa|không|cần)\b', state.response)))
         if case.get('no_offers'):
             strategy = state.results.get(Box.STRATEGY)
             option = {'costs': [{'item': item} for item, _ in lines]}

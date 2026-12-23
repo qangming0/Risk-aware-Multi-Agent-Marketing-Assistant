@@ -662,22 +662,18 @@ class Engine:
 
     def product_wait(self, s, review_result, ask=False):
         """Stop as WAITING when material gaps remain on a budget plan (product rules only)."""
-        from .product import (already_answered, collect_gaps, gap_name, is_forecast, missing_core, open_questions, owner_knows, questions_for,
-                              stated_core, user_text, waiting_response, CORE_LABELS)
+        from .product import collect_gaps, is_forecast, missing_core, owner_knows, questions_for, waiting_response, CORE_LABELS
         effective = self._effective_query(s)
         core = missing_core(s, effective)
         gaps = collect_gaps(self, s, review_result)
         if ask and review_result.review:
             gaps = list(dict.fromkeys([*review_result.review.missing_information, *gaps]))
-        known = stated_core(user_text(s, effective))
-        # A figure the user already gave is not a gap, whoever asks for it again.
-        gaps = [g for g in (open_questions(g, known) for g in gaps) if g and not already_answered(gap_name(g), known)]
         strategy = s.results.get(Box.STRATEGY)
         costs = {c.item for r in (strategy, review_result) if r for c in r.costs}
         measure = [g for g in gaps if g not in costs and (is_forecast(g) or not core and not owner_knows(g))]
         if measure:
             # Market forecasts are measured during the trial; asking the owner for them cannot help.
-            s.product['measure'] = list(dict.fromkeys([*s.product.get('measure', []), *map(gap_name, measure)]))
+            s.product['measure'] = list(dict.fromkeys([*s.product.get('measure', []), *measure]))
             gaps = [g for g in gaps if g not in measure]
             ask = ask and (bool(gaps) or not is_forecast(review_result.feedback))
         if s.product.get('no_data'):

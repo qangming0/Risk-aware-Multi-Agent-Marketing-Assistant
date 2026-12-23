@@ -12,7 +12,3 @@ Write a proposed offer as a blank, for example "[ưu đãi cần quán xác nh�
 Do not praise taste, space, service or menu variety; those are unverified claims.
 A USER_FACT claim must contain the supplied fact value word for word and use its exact fact name.
 If the draft words the fact differently, use kind HYPOTHESIS.
-
-When prior_results holds a strategy, that plan already lists every expense: return costs as []. Never repeat or
-rename a plan cost. The selling price may appear in the caption only if the user asked for it. Write every text field
-in Vietnamese; action.message is "" when the draft is delivered.
