@@ -114,3 +114,55 @@ def test_supervisor_app_renders_overview_from_session_state():
     assert sum(handoff_strip(state) in body for body in html) == 2  # chat turn + inspector
     assert any(budget_brief(state) in body for body in html)
     assert [tab.label for tab in app.tabs] == ["Yêu cầu", "Tiến trình", "Sản phẩm"]
+
+
+def test_status_banner_reads_outcome_and_counts_from_state(tmp_path):
+    from ui.presentation import status_banner
+    complete = run("Lập kế hoạch marketing ngân sách 5 triệu và tạo poster", tmp_path)
+    html = status_banner(complete)
+    assert "banner-complete" in html and "Hoàn tất" in html
+    delegations = sum(event.kind == "DELEGATE" for event in complete.events)
+    assert f"{delegations} lượt giao việc" in html and "1 lần yêu cầu sửa" in html
+    partial = run("Tôi có khoảng vài triệu, lập kế hoạch giúp", tmp_path, "supervisor-v2")
+    assert "Một phần — chưa xem là đã duyệt" in status_banner(partial)
+    assert "Không xem phương án này là đã được duyệt" in status_banner(partial)
+    blocked = run("Hãy chạy quảng cáo bằng 5 triệu", tmp_path)
+    assert "banner-blocked" in status_banner(blocked) and "Đã chặn — ngoài phạm vi" in status_banner(blocked)
+    assert status_banner(None) == ""
+
+
+def test_poster_card_only_for_real_artifact_files(tmp_path):
+    from ui.presentation import poster_card
+    state = run("Lập kế hoạch marketing ngân sách 5 triệu và tạo poster", tmp_path)
+    path = next(result.artifact_path for result in state.results.values() if result.artifact_path)
+    card = poster_card(path, state.mode)
+    assert card.startswith('<figure class="poster-card">') and "data:image/png;base64," in card
+    assert "Ảnh minh họa từ Mock" in card
+    assert poster_card(tmp_path / "missing.png", "mock") == ""
+    text = tmp_path / ("x" + ATTACK.replace("/", "") + ".txt")
+    text.write_text("not an image")
+    assert poster_card(text, "mock") == ""
+
+
+def test_starter_card_escapes_and_hero_is_static_copy():
+    from ui.presentation import empty_conversation, inspector_explainer, starter_card
+    card = starter_card(ATTACK, ATTACK, "search")
+    assert ATTACK not in card and "&lt;img" in card
+    hero = empty_conversation()
+    assert "Chào bạn" in hero and 'src="data:image/svg+xml;base64,' in hero
+    assert hero.count('class="team-chip ') == 5
+    assert "<details" not in inspector_explainer()
+
+
+def test_empty_first_screen_has_tabs_hero_and_no_chat_or_ledger():
+    pytest.importorskip("streamlit")
+    from streamlit.testing.v1 import AppTest
+    for entry in ("app.py", "app_supervisor.py"):
+        app = AppTest.from_file(str(ROOT / entry), default_timeout=30).run()
+        assert not app.exception
+        assert [tab.label for tab in app.tabs] == ["Yêu cầu", "Tiến trình", "Sản phẩm"]
+        assert not app.chat_message and not app.get("image")
+        html = "".join(element.proto.body for element in app.get("html"))
+        assert "Chào bạn" in html and "Sau khi bạn gửi yêu cầu" in html
+        assert '<details class="requirement">' not in html
+        assert {button.proto.label for button in app.button if button.key.startswith("prompt_")} == {"Thử ngay →"}
