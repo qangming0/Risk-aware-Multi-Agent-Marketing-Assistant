@@ -101,6 +101,7 @@ class GroqPacer:
         self.history = []  # (monotonic start time, tokens counted)
         self.waits = []
         self.known = {}  # {'tokens': limit reported by Groq}
+        self.assumed = False  # True when tpm is only this file's fallback, not a limit someone stated.
 
     @staticmethod
     def estimate(request, max_completion_tokens):
@@ -115,9 +116,15 @@ class GroqPacer:
             self.known['tokens'] = reported
         return self.known.get('tokens', self.tpm)
 
+    def _unproven(self):
+        """No limit was reported or configured, so the fallback may space requests but not refuse one."""
+        return self.assumed and 'tokens' not in self.known
+
     def wait_needed(self, need, now, headers=None, received_at=None):
         headers = headers or {}
         limit = self.limit(headers)
+        if need > limit and self._unproven():
+            need = limit  # Waits for a clear window, then sends; a real 429 still stops the provider.
         if need > limit:
             raise PacingStop('Một yêu cầu ước tính ' + str(need) + ' token, vượt hạn mức ' + str(limit)
                              + ' token mỗi phút của Groq; không gửi.', category='pacing_limit')
@@ -145,6 +152,8 @@ class GroqPacer:
             return cap
         if room >= self.MIN_COMPLETION_TOKENS:
             return room
+        if self._unproven():
+            return cap
         raise PacingStop('Một yêu cầu ước tính ' + str(self.estimate(body, 0)) + ' token đầu vào, không còn đủ chỗ cho câu trả lời '
                          'trong hạn mức ' + str(limit) + ' token mỗi phút của Groq; không gửi.', category='pacing_limit')
 
@@ -314,6 +323,7 @@ def app_live_setup(env=None, *, on_wait=None, clock=time.monotonic, sleep=time.s
     if provider.name == 'groq':
         provider.schema_modes = dict(GROQ_APP_SCHEMA_MODES)
         pacer = provider.pacer = GroqPacer(groq_tpm(env), clock=clock, sleep=sleep, on_wait=on_wait)
+        pacer.assumed = not (env.get('GROQ_TPM') or '').strip()
         if clock is time.monotonic:
             # The limit belongs to the key, so a quick second turn must see the previous turn's tokens.
             pacer.history, pacer.known = _RECENT_REQUESTS, _KNOWN_LIMIT

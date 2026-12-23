@@ -45,8 +45,8 @@ class LimitWire(GroqLikeWire):
         return TransportResponse(super().__call__(url, key, body), self.limit, 200)
 
 
-def turn(monkeypatch, tmp_path, wire, query=MESSAGE, previous=None):
-    for name, value in {'LLM_PROVIDER': 'groq', 'IMAGE_PROVIDER': 'none', 'GROQ_API_KEY': SECRET, 'GROQ_TPM': '8000',
+def turn(monkeypatch, tmp_path, wire, query=MESSAGE, previous=None, tpm='8000'):
+    for name, value in {'LLM_PROVIDER': 'groq', 'IMAGE_PROVIDER': 'none', 'GROQ_API_KEY': SECRET, 'GROQ_TPM': tpm,
                         'TAVILY_API_KEY': 'tvly-' + SECRET}.items():
         monkeypatch.setenv(name, value)
     monkeypatch.setattr('marketing_team.providers.post', wire)

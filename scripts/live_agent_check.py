@@ -260,6 +260,10 @@ class Replay:
         self.answers, self.rows, self.log, self.pacer = {}, {}, [], None
         self.query = trace['query']
         records = (trace.get('telemetry') or {}).get('provider_records', [])
+        # The limit Groq reported in the real run; without it the pacer would assume a much lower one.
+        limits = [(r.get('rate_limit_headers') or {}).get('x-ratelimit-limit-tokens') for r in records]
+        limit = next((n for n in limits if n), None)
+        self.headers = {'x-ratelimit-limit-tokens': str(limit)} if limit else None
         for record in records:
             if record.get('response_model') in (None, 'fixture') or record['schema'] not in FIXTURES:
                 continue
@@ -289,7 +293,7 @@ class Replay:
         before, output = queue.pop(0) if queue else (None, FIXTURES[name](json.loads(payload['messages'][1]['content'])))
         self.sent.append((name, before))
         return TransportResponse({'model': 'replay' if before else 'fixture', 'choices': [
-            {'finish_reason': 'stop', 'message': {'content': json.dumps(output, ensure_ascii=False)}}]}, None)
+            {'finish_reason': 'stop', 'message': {'content': json.dumps(output, ensure_ascii=False)}}]}, self.headers)
 
 
 def check_replay(folders, folder):
@@ -303,6 +307,7 @@ def check_replay(folders, folder):
             transport = providers.post = Replay(trace)
             if not transport.answers:
                 continue
+            failed = []
             for number in range(1, 7):
                 state = run_turn(transport, folder, query=transport.query)
                 rows = [r for r in state.telemetry['provider_records'] if r['schema'] in FIXTURES]
@@ -314,10 +319,11 @@ def check_replay(folders, folder):
                                               'changes': row.get('output_changes') or []})
                 transport.sent = []
                 (folder / f'trace-replay-{len(replays) + 1}-{number}.json').write_text(state.model_dump_json(indent=1), encoding='utf-8')
+                failed += failed_agents(state)
                 if not any(transport.answers.values()):
                     break  # Every recorded answer has been used.
-            replays.append({'source': path.parent.name + '/' + path.name, 'outcome': state.outcome, 'agent_failed': failed_agents(state),
-                            'answers': transport.log})
+            replays.append({'source': path.parent.name + '/' + path.name, 'outcome': state.outcome, 'agent_failed': failed,
+                            'finished': finished_agents(state), 'answers': transport.log})
             print(f"{replays[-1]['source']}: {len(transport.log)} câu trả lời thật · {state.outcome}")
     return replays
 
@@ -472,7 +478,8 @@ def report(result):
         lines += [f"| {r['run']} | {'CÓ' if r['five'] else 'KHÔNG'} | {r['outcome']} | {r['verdict'] or '-'} | {r['requests']} | {r['seconds']} | "
                   f"{r['text_vnd']} | {', '.join(r['finished']) or '-'} |" for r in result['runs']] + ['']
     for replay in result.get('replays', []):
-        lines += [f"## {replay['source']}: {replay['outcome']}", '', '| Bước | Lúc chạy thật | Bây giờ | Lý do |', '|---|---|---|---|']
+        lines += [f"## {replay['source']}: {replay['outcome']}", '', 'Agent xong: ' + ', '.join(replay['finished'])
+                  + '. Agent lỗi: ' + (', '.join(replay['agent_failed']) or 'không có') + '.', '', '| Bước | Lúc chạy thật | Bây giờ | Lý do |', '|---|---|---|---|']
         lines += [f"| {a['schema']} | {a['before']} | {a['now']} | {a['why'] or '-'} |" for a in replay['answers']] + ['']
         lines += [f"- {a['schema']} đã chỉnh: " + '; '.join(a['changes']) for a in replay['answers'] if a.get('changes')] + ['']
     for check in result.get('checks', []):

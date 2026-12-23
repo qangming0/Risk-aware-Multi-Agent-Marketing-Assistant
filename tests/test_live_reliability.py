@@ -287,3 +287,63 @@ def test_experiment_wire_and_modes_are_unchanged(monkeypatch):
     monkeypatch.setenv('LLM_PROVIDER', 'groq')
     assert GroqProvider().schema_modes.get('ResearchReport') is None and not GroqProvider().product_rules
     assert app_live_setup()[0].schema_modes['ResearchReport'] == 'best-effort'
+
+
+# The revision loop at real sizes
+
+def long_review(wire, rounds=1):
+    text = 'Chi phí ưu đãi có thể vượt phần dự kiến nếu khách tăng nhanh trong khung giờ chiều. ' * 3
+
+    def risk(output):
+        if wire.names.count('RiskDecisionV1') <= rounds:
+            output.update(verdict='REVISION_REQUIRED', handoff=text * 3,
+                          issues=[issue(n, affected_agent='cost', impact=text, correction=text, supporting_facts=[text]) for n in range(6)],
+                          revision=dict(target='strategy', issue_ids=['R1'], required_correction=text))
+    return risk
+
+
+@pytest.mark.parametrize('limit,configured', [(HIGH, '8000'), (None, '')])
+def test_long_revision_loop_reaches_creative(monkeypatch, tmp_path, limit, configured):
+    """Also when Groq never reports a limit and none is configured: the fallback may slow a turn, not end it."""
+    wire = LimitWire(limit)
+    wire.edits['RiskDecisionV1'] = long_review(wire)
+    state, _ = turn(monkeypatch, tmp_path, wire, tpm=configured)
+    assert not [e for e in state.events if e.kind == 'AGENT_FAILED']
+    assert wire.names[-5:] == ['StrategyDecisionV1', 'RiskDecisionV1'] * 2 + ['CreativeDecisionV1'] and state.outcome == 'COMPLETE'
+    revision = json.loads(wire.requests[-3]['messages'][1]['content'])['revision_context'][0]
+    assert len(revision['review']['issues']) == 6 and revision['previous_result']['costs']
+
+
+def test_a_configured_low_limit_still_refuses_what_cannot_fit(monkeypatch, tmp_path):
+    wire = LimitWire(None)
+    wire.edits['RiskDecisionV1'] = long_review(wire)
+    state, _ = turn(monkeypatch, tmp_path, wire, tpm='8000')
+    assert state.outcome == 'PARTIAL' and any(e.detail == 'PacingStop' for e in state.events)
+
+
+def test_one_response_without_headers_keeps_the_reported_limit():
+    pacer = GroqPacer(8000)
+    pacer.limit({'x-ratelimit-limit-tokens': 250000})
+    assert pacer.fit_completion({'x': 'a' * 60000}, 8000, {}) == 8000 and pacer.wait_needed(26000, 100.0, {}) == 0
+
+
+def test_replay_uses_the_recorded_limit_through_a_revision(script, tmp_path):  # noqa: F811
+    post, calls = real_api(script)
+    reviews = [0]
+
+    def revising(url, key, body):
+        data = post(url, key, body)
+        if calls[-1] == 'RiskDecisionV1':
+            reviews[0] += 1
+            message = data['choices'][0]['message']
+            output = json.loads(message['content'])
+            wire = type('W', (), {'names': ['RiskDecisionV1'] * reviews[0]})
+            long_review(wire)(output)
+            message['content'] = json.dumps(output, ensure_ascii=False)
+        return data
+    source, out = tmp_path / 'real', tmp_path / 'replay'
+    assert script.main(['full', '--output', str(source), '--confirm-paid'], real_post=revising) == 0
+    assert script.main(['replay', '--from', str(source), '--output', str(out)]) == 0
+    replay = json.loads((out / 'results.json').read_text(encoding='utf-8'))['replays'][0]
+    assert replay['finished'] == script.FIVE and replay['outcome'] == 'COMPLETE' and not replay['agent_failed']
+    assert [a['schema'] for a in replay['answers']].count('RiskDecisionV1') == 2
