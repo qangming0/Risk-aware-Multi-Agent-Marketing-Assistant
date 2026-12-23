@@ -568,7 +568,8 @@ ROLE_REPAIR_CHECKS = {
 
 
 PRODUCT_ADDENDA = {'strategy': 'product_strategy_v1.txt', 'risk_cost': 'product_risk_cost_v1.txt',
-                   'creative': 'product_creative_v1.txt'}
+                   'creative': 'product_creative_v1.txt', 'coordinator': 'product_coordinator_v1.txt',
+                   'research': 'product_research_v1.txt'}
 
 
 class LiveProvider:
@@ -700,6 +701,7 @@ class LiveProvider:
     def structured(self, instructions, payload, schema):
         from .decisions import ROLE_SCHEMAS, INTERFACE_VERSION, ADAPTER_VERSION, specialist_role, adapt_decision
         from .supervisor import CoordinatorDecisionV2, adapt_supervisor, REPAIR as SUPERVISOR_REPAIR
+        from .product_output import FactBindingError, explain
         role = specialist_role(schema, payload) if self.interface_version in (INTERFACE_VERSION, 'supervisor-v2') else None
         canonical_schema = schema
         legacy_role = specialist_role(schema, payload) if not role and self._decision_binding else None
@@ -707,6 +709,8 @@ class LiveProvider:
             schema = ROLE_SCHEMAS[role]
             instructions = (Path(__file__).with_name('prompts') / (role + '_decision_v1.txt')).read_text()
         product_role = (role or legacy_role) if self.product_rules else None
+        if self.product_rules and schema in (CoordinatorDecisionV2, ResearchPlan, ResearchReport):
+            product_role = 'coordinator' if schema is CoordinatorDecisionV2 else 'research'
         if product_role in PRODUCT_ADDENDA:
             # Versioned product addendum, appended only when the app enables product rules.
             instructions += '\n' + (Path(__file__).with_name('prompts') / PRODUCT_ADDENDA[product_role]).read_text()
@@ -782,6 +786,8 @@ class LiveProvider:
                 if not isinstance(content, str) or not content.strip():
                     failure_category = 'empty_response'
                     raise ValueError('Missing model content')
+                if self.product_rules:
+                    content = self._prepared_content(schema.__name__, content, payload, record, attempt)
                 result = schema.model_validate_json(content, context={'llm':True})
                 if schema is CoordinatorDecisionV2:
                     record['raw_coordinator_decision'] = clean(json.loads(content))
@@ -826,7 +832,9 @@ class LiveProvider:
                 return result
             except (ValidationError, ValueError, KeyError, IndexError, TypeError) as exc:
                 record['outcome'] = 'invalid_output'
-                if schema is Analysis and type(exc) is ValueError and str(exc) == 'Budget review dependency cycle':
+                if isinstance(exc, FactBindingError):
+                    record['validation'] = exc.validation()
+                elif schema is Analysis and type(exc) is ValueError and str(exc) == 'Budget review dependency cycle':
                     record['validation'] = {'outcome':'invalid', 'category':failure_category, 'errors':[
                         {'code':'value_error', 'path':['boxes'], 'category':failure_category,
                          'constraint':'budget_review_order', 'repair_instruction':BUDGET_ORDER}]}
@@ -841,6 +849,8 @@ class LiveProvider:
                          'constraint':'supervisor_context', 'repair_instruction':SUPERVISOR_REPAIR[str(exc)]}]}
                 elif (role or legacy_role or schema is ResearchReport) and failure_category in ('adapter_validation','contextual_validation'):
                     record['validation'] = role_guard_diagnostic(exc, failure_category)
+                    if self.product_rules:
+                        explain(exc, record['validation'])
                     if failure_category == 'contextual_validation':
                         record['contextual_validation'] = {'outcome':'invalid','category':failure_category,'role':role}
                         # Unknown runtime/integrity failures remain fail-closed; do not
@@ -850,12 +860,14 @@ class LiveProvider:
                 else:
                     record['validation'] = validation_diagnostic(exc, wire_schema) if isinstance(exc, ValidationError) else {
                         'outcome':'invalid','category':failure_category,'errors':[]}
+                if self.product_rules:
+                    explain(exc, record['validation'])
                 if attempt:
                     raise ProviderError('Invalid structured output after one repair', category='structured_output') from None
                 contract_feedback = ' '.join(dict.fromkeys(
                     error['repair_instruction'] for error in record['validation']['errors']
                     if error.get('repair_instruction')))
-                if schema is CoordinatorDecisionV2:
+                if schema is CoordinatorDecisionV2 or self.product_rules:
                     contract_feedback = role_repair_feedback(record['validation'])
                 if role:
                     feedback = role_repair_feedback(record['validation'])
@@ -877,6 +889,26 @@ class LiveProvider:
                     + 'Do not invent missing information. This is the only repair attempt.'
                     ' Preserve supported decisions where possible; correct contract violations and return the complete object.'
                     + (' ' + contract_feedback if contract_feedback else '')})
+    @staticmethod
+    def _prepared_content(schema_name, content, payload, record, attempt):
+        """Product rules only: see product_output. The original output stays in the call record."""
+        from .product_output import FactBindingError, prepare_output
+        try:
+            output = json.loads(content)
+        except ValueError:
+            return content
+        original = json.loads(content)
+        try:
+            changes = prepare_output(schema_name, output, payload, last_attempt=bool(attempt))
+        except FactBindingError:
+            record['model_output'] = clean(original)
+            raise
+        if not changes:
+            return content
+        record['output_changes'] = clean(changes)
+        record['model_output'] = clean(original)
+        return json.dumps(output, ensure_ascii=False)
+
     def search(self, query):
         return self.search_limited(query, 4)
 

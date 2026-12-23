@@ -27,6 +27,9 @@ CORE_FACTS = [
     ('customers', re.compile(r'\d[\d.,]*\s*(?:khach|luot khach|nguoi)\b|\d+\s*customers?'),
      'Hiện nay mỗi buổi chiều quán có khoảng bao nhiêu khách?'),
 ]
+UNSTATED_CONDITIONS = 'Điều kiện để chấp nhận phương án chưa được nêu rõ'
+_GAP_PREFIX = re.compile(r'^(?:rủi ro chưa xác định:\s*)?(?:hiện\s+)?(?:chưa|không)\s+(?:rõ|biết|có|xác định(?: được)?)\s+'
+                         r'(?:thông tin|dữ liệu|số liệu)?\s*(?:về\s+)?|^thiếu\s+(?:thông tin|dữ liệu|số liệu)?\s*(?:về\s+)?', re.IGNORECASE)
 CORE_LABELS = {'unit_cost': 'giá vốn mỗi ly', 'price': 'giá bán mỗi ly', 'customers': 'số khách buổi chiều hiện nay'}
 MATERIAL = re.compile(r'chi phi|gia|ngan sach|loi nhuan|doanh thu|khach|kha thi|von|bien|tien|cost|price|budget|'
                       r'profit|revenue|customer|feasib|margin|roi\b', re.IGNORECASE)
@@ -82,7 +85,7 @@ def collect_gaps(engine, state, review_result):
     gaps += state.conditional_reasons
     material = [g for g in gaps if g in unknown_costs or MATERIAL.search(fold(g))]
     if review_result and review_result.assessment == 'ACCEPTABLE_WITH_CONDITIONS' and not stated_conditions(state, review_result):
-        material.append('Điều kiện để chấp nhận phương án chưa được nêu rõ')
+        material.append(UNSTATED_CONDITIONS)
     return list(dict.fromkeys(g.strip() for g in material if g and g.strip()))
 
 
@@ -94,8 +97,13 @@ def questions_for(core_keys, gaps):
     for gap in gaps:
         if len(questions) >= MAX_QUESTIONS:
             break
-        text = gap.rstrip(' .')
-        question = text if text.endswith('?') else 'Bạn có thể cho biết: ' + text[0].lower() + text[1:] + '?'
+        if gap == UNSTATED_CONDITIONS:
+            continue  # The reviewer owes this, not the user; it stays listed as unconfirmed.
+        text = gap.strip().rstrip(' .')
+        if not text.endswith('?'):
+            text = _GAP_PREFIX.sub('', text).strip() or text
+            text = 'Bạn có thông tin về ' + text[0].lower() + text[1:] + ' không?'
+        question = text
         if question not in questions:
             questions.append(question)
     return questions[:MAX_QUESTIONS]

@@ -1,0 +1,5 @@
+Product rule (product_coordinator_v1, CaféCrew app only):
+Each facts[].value must be copied character by character from the user's message: same digits,
+separators, unit and language. "12.000 đồng" stays "12.000 đồng", never "12,000 VND".
+Use the user's own label as the fact name. budget_vnd is the only converted number.
+List a gap in missing_information only if the user can answer it and it changes the plan.

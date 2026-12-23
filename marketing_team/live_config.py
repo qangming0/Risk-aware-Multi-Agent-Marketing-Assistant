@@ -64,6 +64,9 @@ def _duration_seconds(value):
     return total
 
 
+_RECENT_REQUESTS = []  # (start time, tokens) of this process's app requests on the real clock.
+
+
 class PacingStop(ProviderError):
     """A request was not sent because it cannot fit the token limit or the turn deadline."""
 
@@ -150,6 +153,7 @@ class GroqPacer:
         waited = self.clock() - start
         if waited:
             self.waits.append(round(waited, 3))
+        self.history[:] = [row for row in self.history if row[0] > self.clock() - self.window]
         self.history.append((self.clock(), need))
         return need, waited
 
@@ -183,10 +187,32 @@ def _compact_result(result):
     if result.get('strategy'):
         strategy = dict(result['strategy'])
         plan = dict(strategy.get('plan') or {})
+        chosen = (strategy.get('decision') or {}).get('selected_option_id')
         plan['options'] = [{k: v for k, v in option.items() if k != 'costs' or v != result.get('costs')}
+                           if chosen in (None, option.get('id')) else {k: option.get(k) for k in ('id', 'approach')}
                            for option in plan.get('options') or []]
         strategy['plan'] = plan
         result['strategy'] = strategy
+    return _without_empty(result)
+
+
+def _for_drafting(result):
+    """What Creative needs from the plan and its review: decision, costs, risks, conditions and gaps."""
+    result = dict(result)
+    if result.get('strategy'):
+        report = result['strategy']
+        chosen = (report.get('decision') or {}).get('selected_option_id')
+        result['strategy'] = {
+            'chosen': [{k: o[k] for k in ('approach', 'limitations') if k in o}
+                       for o in (report.get('plan') or {}).get('options', []) if o.get('id') == chosen],
+            'unknowns': (report.get('plan') or {}).get('unknowns'), 'limitations': report.get('limitations')}
+    if result.get('review'):
+        report = result['review']
+        result['review'] = {**{k: report.get(k) for k in ('verdict', 'missing_information', 'unsupported_claims')},
+                            'issues': [{k: i[k] for k in ('severity', 'impact', 'correction') if k in i}
+                                       for i in report.get('issues', [])]}
+        # Same amounts as the plan's cost lines.
+        result.pop('costs', None)
     return _without_empty(result)
 
 
@@ -202,6 +228,12 @@ def compact_specialist_payload(payload, evidence_chars=GROQ_APP_WIRE_EVIDENCE_CH
     if 'risk' in prior and prior.get('cost') == prior['risk']:
         # One Risk & Cost call fills both boxes with the same review.
         prior['cost'] = 'Same review as risk'
+    drafting = bool({task.get('box') for task in payload.get('tasks') or []} & {'content', 'image'})
+    if drafting and 'strategy' in prior:
+        # Creative writes from the reviewed plan, which already uses the findings; sources stay in evidence.
+        prior.pop('research', None)
+        prior = {box: _for_drafting(result) if isinstance(result, dict) else result for box, result in prior.items()}
+        evidence_chars //= 2
     if 'prior_results' in payload:
         compact['prior_results'] = prior
     revisions = []
@@ -272,6 +304,9 @@ def app_live_setup(env=None, *, on_wait=None, clock=time.monotonic, sleep=time.s
         provider.schema_modes = dict(GROQ_APP_SCHEMA_MODES)
         provider.compact_payload = compact_specialist_payload
         provider.pacer = GroqPacer(groq_tpm(env), clock=clock, sleep=sleep, on_wait=on_wait)
+        if clock is time.monotonic:
+            # The limit belongs to the key, so a quick second turn must see the previous turn's tokens.
+            provider.pacer.history = _RECENT_REQUESTS
         controls['deadline_seconds'] = GROQ_APP_DEADLINE_SECONDS
         limits.update(GROQ_APP_RESEARCH_LIMITS)
     image_name = resolve_image_provider(provider.name, env)

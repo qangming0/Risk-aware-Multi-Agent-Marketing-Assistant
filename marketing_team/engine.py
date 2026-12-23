@@ -26,6 +26,9 @@ ANALYSIS_FAILURE_MESSAGES = {
     'validation':
         'Không thể phân tích yêu cầu thành một kế hoạch hợp lệ. '
         'Hãy diễn đạt lại hoặc nêu rõ một mục tiêu hay một mức ngân sách cụ thể.',
+    'product_validation':
+        'AI trả về kết quả không đúng cấu trúc, kể cả sau một lần sửa, nên chưa có kế hoạch nào được lập. '
+        'Lỗi này đến từ AI, không phải do thông tin bạn đưa. Bạn có thể gửi lại đúng yêu cầu này.',
     'other':
         'Không thể phân tích yêu cầu lúc này nên chưa có kế hoạch nào được lập. Hãy thử lại sau.',
 }
@@ -421,6 +424,9 @@ class Engine:
         except Exception as exc:
             s.outcome = 'PARTIAL'
             detail, s.response = analysis_failure(exc)
+            if self.product_rules and s.response == ANALYSIS_FAILURE_MESSAGES['validation']:
+                # Do not ask again for a goal or budget the user may already have given.
+                s.response = ANALYSIS_FAILURE_MESSAGES['product_validation']
             self.event(s, 'ANALYSIS_FAILED', detail=detail)
             return s
         self.event(s, 'ANALYSIS_READY', 'coordinator', 'Eight requirement boxes validated')
@@ -443,7 +449,8 @@ class Engine:
                 self.event(s, 'EXECUTION_LIMIT', detail='decision')
                 break
             by = {r.box: r for r in s.analysis.boxes}
-            ready = [b for b in pending if all(self.dependency_ready(s, d) for d in by[b].dependencies)]
+            ready = [b for b in pending if all(self.dependency_ready(s, d) or self.product_dependency_ready(s, d)
+                                                    for d in by[b].dependencies)]
             if not ready:
                 self.event(s, 'DEPENDENCY_BLOCKED')
                 for box in pending:
@@ -663,6 +670,7 @@ class Engine:
             return False
         questions = questions_for(core, gaps)
         if not questions:
+            s.product['unconfirmed'] = list(dict.fromkeys([*s.product.get('unconfirmed', []), *gaps]))
             return False
         s.product.update(pending=True, questions=questions,
                          original_query=s.product.get('original_query') or s.query)
@@ -720,6 +728,18 @@ class Engine:
         return bool(dependency == Box.RESEARCH and s.statuses.get(dependency) == Status.PARTIAL
                     and result and result.research and result.research.downstream_may_proceed)
 
+    def product_dependency_ready(self, s, dependency):
+        """Product rules only: an honest incomplete result may still feed a draft, never a COMPLETE turn."""
+        result = s.results.get(dependency)
+        if not self.product_rules or s.statuses.get(dependency) != Status.PARTIAL or not result:
+            return False
+        if dependency == Box.RESEARCH:
+            return bool(result.research and s.evidence)
+        # After the one question round, Creative may draft from a plan whose review still lists gaps.
+        return bool(dependency in (Box.RISK, Box.COST) and result.review and s.product.get('answer_to')
+                    and result.assessment == 'INSUFFICIENT_INFORMATION'
+                    and result.review.costs.feasibility != 'OVER_CAP')
+
     def execute(self, s, agent, group, feedback):
         self._current_group = group
         if s.supervisor_mode and agent == 'creative' and s.review_target == 'strategy_proposal' and any(
@@ -727,9 +747,13 @@ class Engine:
             from .review import proposal_identity
             proposal = s.results.get(Box.STRATEGY)
             reviewer = s.results.get(Box.RISK) or s.results.get(Box.COST)
-            if (not proposal or not reviewer or not reviewer.review or reviewer.status != Feedback.COMPLETED or
+            # Product rules: after the question round a draft may follow a review that still lists gaps.
+            # The review must still be of this exact proposal, and the turn stays PARTIAL.
+            draft_only = self.product_dependency_ready(s, Box.RISK) or self.product_dependency_ready(s, Box.COST)
+            if (not proposal or not reviewer or not reviewer.review or
                     reviewer.review.proposal_id != proposal_identity(proposal) or
-                    reviewer.review.verdict not in ('ACCEPTABLE','ACCEPTABLE_WITH_CONDITIONS')):
+                    not draft_only and (reviewer.status != Feedback.COMPLETED or
+                    reviewer.review.verdict not in ('ACCEPTABLE','ACCEPTABLE_WITH_CONDITIONS'))):
                 raise ValueError('Creative requires the current proposal review')
         self.ledger.check_deadline()
         if agent == 'risk_cost' and not self.count(s, 'review'):

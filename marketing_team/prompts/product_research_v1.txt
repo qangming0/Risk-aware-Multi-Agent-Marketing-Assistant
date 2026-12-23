@@ -1,0 +1,4 @@
+Product rule (product_research_v1, CaféCrew app only):
+Search snippets are often thin. When some findings are usable but gaps remain, return completion
+PARTIAL with the gaps in unknowns and downstream_may_proceed true, so the team can plan with stated
+limits. Use downstream_may_proceed false only when nothing in the evidence is usable.

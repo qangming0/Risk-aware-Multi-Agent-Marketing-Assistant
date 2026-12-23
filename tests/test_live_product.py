@@ -557,7 +557,9 @@ def test_compact_copy_keeps_ids_amounts_and_the_full_trace(monkeypatch, tmp_path
     assert set(sent['evidence']) == set(state.evidence)
     assert [c['amount_vnd'] for c in sent['prior_results']['strategy']['costs']] == [1000000] * 4
     assert sent['prior_results']['risk']['review']['issues'][0]['correction'] == 'Chạy thử 3 ngày rồi mới tăng chi'
-    assert sent['prior_results']['research']['research']['findings']
+    review = json.loads(wire.requests[-2]['messages'][1]['content'])
+    assert review['prior_results']['research']['research']['findings']
+    assert 'research' not in sent['prior_results']  # Creative writes from the reviewed plan.
     assert state.results[Box.RESEARCH].text and state.results[Box.STRATEGY].strategy.plan.options[0].costs
 
 
