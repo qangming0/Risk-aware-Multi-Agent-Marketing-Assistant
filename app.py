@@ -7,24 +7,29 @@ import streamlit as st
 from marketing_team.engine import Engine
 from marketing_team.providers import create_provider, MockProvider
 from ui.presentation import (
-    BOX_LABELS, agent_roster, budget_brief, display_text, empty_conversation, empty_tab,
-    handoff_strip, inspector_explainer, requirement_ledger, run_summary, starter_card,
-    trace_timeline, workspace_header,
+    BOX_LABELS, agent_roster, brand_block, brand_footer, budget_brief, display_text, empty_conversation,
+    empty_tab, handoff_strip, inspector_explainer, mode_explainer, mode_label, mode_note,
+    requirement_ledger, run_summary, starter_card, trace_timeline, workspace_header,
 )
 from ui.response import render_response
+from ui.theme import BRAND, PERSONA_BY_KEY, asset_path, css_variables
 
 st.set_page_config(
-    page_title="AI Marketing Team | Quán cà phê", layout="wide",
+    page_title=BRAND["page_title"], page_icon=str(asset_path(BRAND["mascot"])), layout="wide",
     initial_sidebar_state="auto",
 )
 st.set_option("client.toolbarMode", "minimal")
+# Design tokens (ui/theme.py) as CSS custom properties, then the stylesheet that only uses var(--…).
+st.html("<style>" + css_variables() + "</style>")
 st.html(Path(__file__).parent / "ui" / "workspace.css")
 
+# (button key suffix — kept for tests and the demo guide, café scenario title, prompt sent, illustration, slug)
 PROMPTS = [
-    ("Viết nội dung", "Viết caption giới thiệu cà phê muối", "edit_note", "content"),
-    ("Lập kế hoạch", "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster", "checklist", "plan"),
-    ("Nghiên cứu thị trường", "Nghiên cứu thị trường cà phê", "search", "research"),
+    ("Viết nội dung", "Viết bài giới thiệu món mới", "Viết caption giới thiệu cà phê muối", "new-drink", "content"),
+    ("Lập kế hoạch", "Kế hoạch tăng khách, 5 triệu", "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster", "plan", "plan"),
+    ("Nghiên cứu thị trường", "Tìm hiểu khách quanh quán", "Nghiên cứu thị trường cà phê", "neighbourhood", "research"),
 ]
+COORDINATOR_AVATAR = str(asset_path(PERSONA_BY_KEY["coordinator"]["avatar"]))
 
 
 def new_session():
@@ -40,32 +45,30 @@ def choose_prompt(query):
 @st.dialog("Bản nháp hình ảnh", width="large")
 def preview_image(path, mode):
     st.image(str(path), width="stretch")
-    st.caption("Ảnh minh họa từ Mock" if mode == "mock" else "Bản nháp từ Live")
+    st.caption("Ảnh minh họa của chế độ thử (Mock)" if mode == "mock" else "Bản nháp từ AI thật (Live)")
 
 
 with st.sidebar:
-    st.html('<div class="brand"><span class="brand-mark" aria-hidden="true">local_cafe</span>'
-            '<div>AI Marketing Team<span class="brand-sub">Trợ lý cho quán cà phê</span></div></div>')
+    st.html(brand_block())
     st.button("Cuộc trò chuyện mới", icon=":material/add:", type="primary",
               on_click=new_session, width="stretch", key="new_session")
     st.html('<div class="sidebar-label">Cuộc trò chuyện hiện tại</div>')
     messages = st.session_state.get("messages", [])
     st.caption(messages[0]["text"][:100] if messages else "Chưa có yêu cầu")
-    if st.session_state.get("state"):
-        st.html('<div class="sidebar-label">Đội ngũ trong lượt này</div>')
-        st.html(agent_roster(st.session_state["state"]))
-    st.divider()
-    with st.expander("Cấu hình phiên", expanded=True, icon=":material/tune:"):
-        mode = st.radio("Chế độ", ["Mock (không API)", "Live (API thật)"],
-                        on_change=new_session)
-        recommend = st.checkbox("Thực thi nhu cầu bổ trợ", False,
-                                help="Thực thi cả nhu cầu bổ trợ, bên cạnh các nhu cầu bắt buộc.")
+    st.html('<div class="sidebar-label">' + ("Đội ngũ trong lượt này" if st.session_state.get("state") else "Đội ngũ của quán") + '</div>')
+    st.html(agent_roster(st.session_state.get("state")))
     st.html('<div class="sidebar-note"><strong>Chỉ tư vấn và tạo bản nháp</strong>'
             '<p>Không đăng bài, chạy quảng cáo hoặc chi tiền.</p></div>')
-    with st.expander("Thông tin chế độ", icon=":material/info:"):
-        st.caption("Mock: phân loại theo fixture/rule, nguồn và ảnh minh họa, "
-                   "không phải kết quả AI thực. Live: dùng OpenAI, Groq hoặc Gemini đã cấu hình; "
-                   "Research cần Tavily. Chỉ OpenAI hỗ trợ tạo ảnh.")
+    with st.expander("Chế độ thử là gì?", icon=":material/info:"):
+        st.html(mode_explainer())
+    with st.expander("Cài đặt nâng cao", expanded=False, icon=":material/tune:"):
+        # Option VALUES stay "Mock (không API)" / "Live (API thật)"; only the displayed text is friendlier.
+        mode = st.radio("Chạy bằng", ["Mock (không API)", "Live (API thật)"], format_func=mode_label,
+                        on_change=new_session)
+        recommend = st.checkbox("Làm thêm cả việc nên làm (không bắt buộc)", False,
+                                help="Ngoài những việc bắt buộc, đội ngũ làm thêm các việc được đánh giá là nên có. "
+                                     "Lượt xử lý sẽ lâu hơn một chút.")
+    st.html(brand_footer())
 
 if st.session_state.get("mode") != mode:
     new_session()
@@ -73,11 +76,11 @@ if st.session_state.get("mode") != mode:
 
 state = st.session_state.get("state")
 with st.container(key="workspace_top"):
-    title, view = st.columns([5, 1], gap="small", vertical_alignment="center")
+    title, view = st.columns([4, 1], gap="small", vertical_alignment="center")
     with title:
         st.html(workspace_header(mode, state))
     with view:
-        show_inspector = st.toggle("Hiện chi tiết", value=True, key="show_inspector")
+        show_inspector = st.toggle("Xem đội ngũ làm gì", value=True, key="show_inspector")
 
 if show_inspector:
     # A narrower explainer panel before the first run, a wider inspector once there is a trace.
@@ -86,32 +89,31 @@ else:
     conversation, inspector = st.container(), None
 with conversation:
     with st.container(key="conversation"):
-        st.html('<div class="region-heading"><h2>Trò chuyện với đội ngũ</h2>'
-                '<span>Marketing cho quán cà phê</span></div>')
         messages = st.session_state.get("messages", [])
-        with st.container(key="message_history", height=520, border=False):
-            if not messages:
+        if not messages:
+            # Empty state flows with the page: no fixed-height scroller, hero fully visible on load.
+            with st.container(key="welcome"):
                 st.html(empty_conversation())
-                for column, (label, prompt, glyph_name, slug) in zip(st.columns(3, gap="small"), PROMPTS):
+                for column, (key, title, prompt, art, slug) in zip(st.columns(3, gap="small"), PROMPTS):
                     with column:
                         with st.container(key="card_" + slug):
-                            st.html(starter_card(label, prompt, glyph_name))
+                            st.html(starter_card(title, prompt, art))
                             st.button("Thử ngay →", help=prompt, on_click=choose_prompt,
-                                      args=(prompt,), width="stretch", key="prompt_" + label)
-            for index, message in enumerate(messages):
-                is_user = message["role"] == "user"
-                with st.chat_message(message["role"], avatar=":material/person:" if is_user else ":material/hub:"):
-                    st.html('<div class="message-author">' + ("Bạn" if is_user else "Đội ngũ · Coordinator tổng hợp") + '</div>')
-                    if not is_user and message.get("result"):
-                        render_response(message["result"], str(index))
-                    else:
-                        st.write(message["text"] if is_user else display_text(message["text"]))
+                                      args=(prompt,), width="stretch", key="prompt_" + key)
+        else:
+            # Only a conversation scrolls; its height is set in CSS (calc on 100dvh) and Streamlit keeps it at the newest turn.
+            with st.container(key="message_history", height=520, border=False):
+                for index, message in enumerate(messages):
+                    is_user = message["role"] == "user"
+                    with st.chat_message(message["role"], avatar=":material/person:" if is_user else COORDINATOR_AVATAR):
+                        st.html('<div class="message-author">' + ("Bạn" if is_user else "Quản lý quán tổng hợp") + '</div>')
+                        if not is_user and message.get("result"):
+                            render_response(message["result"], str(index))
+                        else:
+                            st.write(message["text"] if is_user else display_text(message["text"]))
         st.html('<div class="composer-label" id="composer-label">Bạn cần đội ngũ làm gì?</div>')
         query = st.chat_input("Ví dụ: Lập kế hoạch tăng khách buổi chiều, ngân sách 5 triệu…", key="composer")
-        st.html('<div class="composer-note">'
-                + ("Chế độ Mock: phản hồi mô phỏng, nguồn và ảnh minh họa" if mode.startswith("Mock")
-                   else "Chế độ Live: sử dụng API thật, có thể phát sinh phí dịch vụ AI")
-                + '</div>')
+        st.html(mode_note(mode))
 
 if inspector is not None:
     with inspector, st.container(key="inspector"):
@@ -149,7 +151,7 @@ if inspector is not None:
                         path = Path(result.artifact_path)
                         st.markdown("### Bản nháp hình ảnh")
                         st.image(str(path), width="stretch")
-                        st.caption("Ảnh minh họa từ Mock" if state.mode == "mock" else "Bản nháp từ Live")
+                        st.caption("Ảnh minh họa của chế độ thử (Mock)" if state.mode == "mock" else "Bản nháp từ AI thật (Live)")
                         st.button("Phóng to hình ảnh", icon=":material/open_in_full:",
                                   on_click=preview_image, args=(path, state.mode),
                                   key="preview_" + str(len(shown)), width="stretch")

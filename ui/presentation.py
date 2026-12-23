@@ -1,10 +1,12 @@
 """Escaped HTML views over existing engine state; no routing or execution logic."""
 
 import base64
+from functools import lru_cache
 from html import escape
 from pathlib import Path
 import re
 from marketing_team.models import AGENTS, Box
+from ui.theme import BOUNDARY, BRAND, MODE_COPY, PERSONA_BY_KEY, PERSONAS, asset_path
 
 BOX_LABELS = {
     Box.RESEARCH: "Nghiên cứu", Box.STRATEGY: "Chiến lược",
@@ -12,13 +14,8 @@ BOX_LABELS = {
     Box.COST: "Chi phí", Box.CLARIFICATION: "Làm rõ yêu cầu",
     Box.DIRECT: "Phản hồi trực tiếp",
 }
-TEAM = [
-    ("coordinator", "Co", "Coordinator", "Phân tích & điều phối"),
-    ("research", "Re", "Research", "Thị trường & bằng chứng"),
-    ("strategy", "St", "Strategy", "Kế hoạch marketing"),
-    ("creative", "Cr", "Creative", "Nội dung & hình ảnh"),
-    ("risk_cost", "Ri", "Risk & Cost", "Rủi ro & ngân sách"),
-]
+# (key, initials, English role, one-line role): derived from the persona table in ui/theme.py.
+TEAM = [(p["key"], p["name"][:2], p["name"], p["role"]) for p in PERSONAS]
 NEED_LABELS = {
     "REQUIRED": "Bắt buộc", "RECOMMENDED": "Bổ trợ",
     "NOT_NEEDED": "Không cần", "UNDETERMINED": "Chưa xác định",
@@ -47,6 +44,8 @@ EVENT_LABELS = {
     "PRIVACY_REDACTION": "Lọc thông tin riêng tư", "SYNTHESIS_FALLBACK": "Giữ kết quả chuyên gia",
 }
 AGENT_LABELS = {agent: name for agent, _, name, _ in TEAM} | {"system": "Hệ thống"}
+# Vietnamese café-crew titles shown first; English role names stay for traces, report and tests.
+AGENT_TITLES = {key: persona["title"] for key, persona in PERSONA_BY_KEY.items()}
 ASSESSMENT_LABELS = {
     "ACCEPTABLE": "Chấp nhận được", "ACCEPTABLE_WITH_CONDITIONS": "Chấp nhận có điều kiện",
     "REVISION_REQUIRED": "Cần điều chỉnh", "INSUFFICIENT_INFORMATION": "Chưa đủ thông tin",
@@ -84,9 +83,7 @@ TONE_GLYPHS = {"complete": "check_circle", "partial": "timelapse", "revision": "
 
 
 # Each agent owns one colour (CSS class agent-<id>), used for avatar, rail node, chips and result cards.
-CHIP_ROLES = {"coordinator": "Phân tích, điều phối", "research": "Tìm hiểu thị trường",
-              "strategy": "Lên kế hoạch", "risk_cost": "Soát ngân sách, rủi ro",
-              "creative": "Viết nội dung, ảnh"}
+CHIP_ROLES = {p["key"]: p["role"] for p in PERSONAS}
 BANNERS = {
     "COMPLETE": ("Hoàn tất", "Đội ngũ đã hoàn thành các việc cần làm cho yêu cầu này."),
     "PARTIAL": ("Một phần — chưa xem là đã duyệt", "Lượt xử lý chưa hoàn tất. Không xem phương án này là đã được duyệt."),
@@ -95,7 +92,7 @@ BANNERS = {
     "RUNNING": ("Đang xử lý", ""),
 }
 SEGMENT_SLOTS = 4  # Validated warm categorical slots; later cost items share one neutral "other" tone.
-HERO_ART = Path(__file__).with_name("assets") / "hero-cafe.svg"
+HERO_ART = asset_path("hero-cafe.svg")
 
 
 def icon(name):
@@ -110,9 +107,28 @@ def agent_class(agent):
     return "agent-" + (agent if agent in AGENT_LABELS else "system")
 
 
+@lru_cache(maxsize=None)
+def svg_data_uri(name):
+    """Local SVG asset as a data URI (st.html strips inline <svg>; no runtime CDN)."""
+    return "data:image/svg+xml;base64," + base64.b64encode(asset_path(name).read_bytes()).decode("ascii")
+
+
 def avatar(agent, size=""):
-    return ('<span class="avatar ' + agent_class(agent) + (' avatar-' + size if size else '') + '">'
-            + icon(AGENT_ICONS.get(agent, "system")) + '</span>')
+    """Crew avatar: the persona's café illustration, or a neutral glyph for the system."""
+    persona = PERSONA_BY_KEY.get(agent)
+    inner = (('<img src="' + svg_data_uri(persona["avatar"]) + '" alt="" width="40" height="40">')
+             if persona and persona["avatar"] else icon(AGENT_ICONS.get(agent, "system")))
+    return ('<span class="avatar ' + agent_class(agent) + (' avatar-' + size if size else '')
+            + (' avatar-art' if persona and persona["avatar"] else '') + '">' + inner + '</span>')
+
+
+def crew_name(agent, css="crew-name"):
+    """'Thủ quỹ · Risk & Cost': Vietnamese crew title first, English role small and muted."""
+    title = AGENT_TITLES.get(agent)
+    english = AGENT_LABELS.get(agent, agent)
+    if not title or title == english:
+        return '<span class="' + css + '"><b>' + safe(english) + '</b></span>'
+    return ('<span class="' + css + '"><b>' + safe(title) + '</b><small lang="en">' + safe(english) + '</small></span>')
 
 
 def tone(status):
@@ -250,7 +266,7 @@ def result_heading(boxes):
         title = "Đề xuất chiến lược"
     return ('<div class="result-heading ' + agent_class(agent) + '">' + avatar(agent, "sm") + '<h3>'
             + safe(title) + '</h3><span class="agent-chip ' + agent_class(agent) + '">'
-            + safe(AGENT_LABELS[agent]) + '</span></div>')
+            + safe(AGENT_TITLES.get(agent, "")) + ' · <span lang="en">' + safe(AGENT_LABELS[agent]) + '</span></span></div>')
 
 
 def result_facts(result):
@@ -290,11 +306,11 @@ def poster_card(path, mode):
     if not path.is_file() or path.suffix.lower() not in kinds:
         return ""
     data = base64.b64encode(path.read_bytes()).decode("ascii")
-    note = "Ảnh minh họa từ Mock" if mode == "mock" else "Bản nháp từ Live"
+    note = "Ảnh minh họa của chế độ thử (Mock)" if mode == "mock" else "Bản nháp từ AI thật (Live)"
     return ('<figure class="poster-card"><img src="data:' + kinds[path.suffix.lower()] + ';base64,' + data
             + '" alt="Bản nháp hình ảnh (' + safe(note) + ')" width="160" height="160" loading="lazy">'
             '<figcaption><b>Bản nháp hình ảnh</b><span>' + safe(note) + '</span>'
-            '<span class="poster-hint">' + glyph("open_in_full") + 'Phóng to hoặc tải ở tab Sản phẩm (bật “Hiện chi tiết”)</span>'
+            '<span class="poster-hint">' + glyph("open_in_full") + 'Phóng to hoặc tải ở tab Sản phẩm (bật “Xem đội ngũ làm gì”)</span>'
             '</figcaption></figure>')
 
 
@@ -306,47 +322,91 @@ def safe(item):
     return escape(str(item), quote=True)
 
 
+def is_mock(mode):
+    return str(mode).startswith("Mock")
+
+
+def mode_pill(mode):
+    """Always-visible disclosure: simulated data in Mock, possible API cost in Live."""
+    key = "mock" if is_mock(mode) else "live"
+    copy = MODE_COPY[key]
+    return ('<span class="mode-chip mode-' + key + '">' + glyph("science" if key == "mock" else "bolt")
+            + '<span><b>' + safe(copy["pill"]) + '</b> · ' + safe(copy["detail"]) + '</span></span>')
+
+
+def mode_note(mode):
+    """The same disclosure, repeated under the composer."""
+    return '<div class="composer-note" role="note">' + mode_pill(mode) + '</div>'
+
+
+def mode_label(option):
+    """format_func for the mode radio: option values stay 'Mock (không API)' / 'Live (API thật)'."""
+    return MODE_COPY["mock" if is_mock(option) else "live"]["option"]
+
+
+def brand_mark(size=40):
+    return ('<img class="brand-mark" src="' + svg_data_uri(BRAND["mascot"]) + '" alt="" width="' + str(size)
+            + '" height="' + str(size) + '">')
+
+
+def brand_block():
+    """Sidebar brand: mascot, product name and tagline from BRAND."""
+    return ('<div class="brand">' + brand_mark() + '<div><span class="brand-name">' + safe(BRAND["name"])
+            + '</span><span class="brand-sub">' + safe(BRAND["tagline"]) + '</span></div></div>')
+
+
+def brand_footer():
+    return '<p class="brand-footer">' + safe(BRAND["footer"]) + '</p>'
+
+
+def mode_explainer():
+    return ('<p class="mode-explainer">Chế độ thử dùng dữ liệu, nguồn và ảnh minh họa có sẵn để bạn xem cách đội ngũ làm việc; '
+            'đây không phải kết quả AI thật và không tốn phí. Khi chọn AI thật, ứng dụng gọi OpenAI, Groq hoặc Gemini '
+            'đã cấu hình (khảo sát cần Tavily, chỉ OpenAI tạo được ảnh) và có thể phát sinh phí.</p>')
+
+
 def workspace_header(mode, state):
-    mock = mode.startswith("Mock")
-    chip = ('<span class="mode-chip mode-mock">' + glyph("science") + '<span><b>Mock</b> · mô phỏng, không phải AI thật</span></span>'
-            if mock else
-            '<span class="mode-chip mode-live">' + glyph("bolt") + '<span><b>Live</b> · API thật, có thể phát sinh phí</span></span>')
-    return ('<header class="workspace-header"><h1>Trợ lý marketing cho quán cà phê</h1>'
-            '<div class="workspace-meta">' + chip + '<p class="boundary">' + glyph("verified_user")
-            + '<span>Chỉ tư vấn và tạo bản nháp — không đăng bài, chạy quảng cáo hoặc chi tiền</span></p></div></header>')
+    """Slim top bar: brand, mode disclosure and the advisory boundary. Not a heading."""
+    return ('<header class="top-bar"><span class="top-brand">' + brand_mark(28) + '<span>' + safe(BRAND["name"]) + '</span></span>'
+            '<div class="workspace-meta">' + mode_pill(mode) + '<p class="boundary">' + glyph("verified_user")
+            + '<span>' + safe(BOUNDARY) + '</span></p></div></header>')
 
 
 def hero_art():
-    data = base64.b64encode(HERO_ART.read_bytes()).decode("ascii")
-    return ('<img class="hero-art" src="data:image/svg+xml;base64,' + data + '" width="240" height="200" '
-            'alt="Minh họa: tách cà phê và năm trợ lý AI">')
+    return ('<img class="hero-art" src="' + svg_data_uri("hero-cafe.svg") + '" width="420" height="220" '
+            'alt="Minh họa: quầy quán cà phê với bảng menu, chậu cây và đội 5 trợ lý hình tách cà phê">')
 
 
 def team_chips():
-    return ('<ul class="team-chips" aria-label="Đội ngũ của bạn">' + ''.join(
-        '<li class="team-chip ' + agent_class(agent) + '">' + avatar(agent) + '<span><b>' + safe(name) + '</b>'
-        + safe(CHIP_ROLES[agent]) + '</span></li>' for agent, _, name, _ in TEAM) + '</ul>')
+    return ('<ul class="team-chips" aria-label="Đội ngũ của quán">' + ''.join(
+        '<li class="team-chip ' + agent_class(agent) + '">' + avatar(agent) + '<span class="team-chip-text">'
+        + crew_name(agent) + '<span class="team-chip-role">' + safe(CHIP_ROLES[agent]) + '</span></span></li>'
+        for agent, _, name, _ in TEAM) + '</ul>')
 
 
 def empty_conversation():
     return ('<div class="empty-conversation"><section class="hero"><div class="hero-text">'
-            '<h2>Chào bạn 👋 Hôm nay quán mình cần gì?</h2>'
-            '<p>Một đội 5 trợ lý AI cùng lên kế hoạch, kiểm tra ngân sách và rủi ro, rồi đưa bạn bản nháp để duyệt.</p>'
-            '</div>' + hero_art() + '</section>'
-            '<section class="team"><h3>Đội ngũ của bạn</h3>' + team_chips() + '</section>'
-            '<p class="starter-label">Bắt đầu nhanh với một gợi ý</p></div>')
+            '<h1>Chào bạn 👋 Hôm nay quán mình cần gì?</h1>'
+            '<p>' + safe(BRAND["name"]) + ' là đội 5 trợ lý cùng lên kế hoạch, soát chi phí và rủi ro, '
+            'rồi đưa bạn bản nháp để duyệt.</p></div>' + hero_art() + '</section>'
+            '<section class="team" aria-label="Đội ngũ của quán"><p class="section-label">Đội ngũ của quán</p>' + team_chips() + '</section>'
+            '<p class="section-label starter-label">Hôm nay quán muốn làm gì?</p></div>')
 
 
 def starter_card(label, prompt, icon_name):
-    return ('<div class="starter-card"><span class="starter-icon">' + glyph(icon_name) + '</span>'
-            '<h3>' + safe(label) + '</h3><p>“' + safe(prompt) + '”</p></div>')
+    """Café scenario card. icon_name is a scene illustration in ui/assets/scenes/ or a Material glyph."""
+    scene = asset_path("scenes/" + str(icon_name) + ".svg")
+    art = (('<img class="starter-art" src="' + svg_data_uri("scenes/" + icon_name + ".svg") + '" alt="" width="56" height="56">')
+           if scene.is_file() else '<span class="starter-icon">' + glyph(icon_name) + '</span>')
+    return ('<div class="starter-card">' + art + '<div class="starter-text"><h3>' + safe(label) + '</h3>'
+            '<p title="' + safe(prompt) + '">“' + safe(prompt) + '”</p></div></div>')
 
 
 def inspector_explainer():
     steps = [("groups", "Ai đã làm gì", "Từng trợ lý nhận việc gì, bàn giao cho ai, ai yêu cầu sửa lại."),
              ("account_balance_wallet", "Ngân sách được chia thế nào", "Tổng đề xuất so với ngân sách bạn nêu, từng khoản một."),
-             ("shield", "Rủi ro cần lưu ý", "Những điểm Risk & Cost thấy chưa chắc chắn và cách giảm thiểu.")]
-    return ('<section class="explainer"><p class="explainer-lead">Sau khi bạn gửi yêu cầu, bảng này cho thấy:</p><ol>'
+             ("shield", "Rủi ro cần lưu ý", "Những điểm Thủ quỹ thấy chưa chắc chắn và cách giảm thiểu.")]
+    return ('<section class="explainer"><p class="explainer-lead">Sau khi bạn gửi yêu cầu, bảng này cho thấy</p><ol>'
             + ''.join('<li><span class="explainer-icon">' + glyph(name) + '</span><div><b>' + safe(title) + '</b><span>'
                       + safe(text) + '</span></div></li>' for name, title, text in steps)
             + '</ol></section>')
@@ -382,7 +442,8 @@ def agent_roster(state):
             count = delegated[agent]
             note = f"{count} lượt giao việc" if count else ("Đã tham gia" if active else "Chưa tham gia")
         rows.append('<li class="' + ("is-active" if active else "is-idle") + ' ' + agent_class(agent) + '">' + avatar(agent, "sm")
-                    + '<div class="agent-name">' + name + '<span class="agent-state" title="'
+                    + '<div class="agent-name"><span class="agent-title">' + safe(AGENT_TITLES[agent]) + '</span> <small lang="en">' + name
+                    + '</small><span class="agent-state" title="'
                     + ("Đã tham gia lượt này" if active else "Chưa tham gia") + '">' + safe(note) + '</span></div></li>')
     return '<ul class="agent-roster">' + ''.join(rows) + '</ul>'
 
@@ -444,16 +505,18 @@ def handoff_strip(state):
     items = []
     for kind, agent, text, status, step in handoff_hops(state):
         who = AGENT_LABELS.get(agent, agent)
+        title = AGENT_TITLES.get(agent, who)
+        by = safe(title) + ('' if title == who else ' · <span lang="en">' + safe(who) + '</span>')
         if kind in ("start", "agent"):
             mark = avatar(agent)
-            body = '<span class="hop-who">' + safe(who) + '</span><span class="hop-what">' + safe(text) + '</span>'
+            body = crew_name(agent, "hop-who") + '<span class="hop-what">' + safe(text) + '</span>'
         elif kind in ("revision", "reroute"):
             mark = '<span class="avatar avatar-loop">' + glyph(HOP_GLYPHS[kind]) + '</span>'
-            body = '<span class="hop-what">' + safe(text) + '</span><span class="hop-by">bởi ' + safe(who) + '</span>'
+            body = '<span class="hop-what">' + safe(text) + '</span><span class="hop-by">bởi ' + by + '</span>'
         else:
             mark = '<span class="avatar avatar-' + kind + '">' + glyph(HOP_GLYPHS[kind]) + '</span>'
             body = ('<span class="hop-what">' + safe(text) + '</span>'
-                    + ('<span class="hop-by">' + safe(who) + '</span>' if kind != "end" else ''))
+                    + ('<span class="hop-by">' + by + '</span>' if kind != "end" else ''))
         badge = ('<span class="hop-status">' + status_badge(status) + '</span>'
                  if status and kind in ("agent", "end") else '<span class="hop-status"></span>')
         items.append('<li class="hop hop-' + kind + ' ' + agent_class(agent) + '">' + ticket(step)
@@ -519,8 +582,8 @@ def trace_timeline(state):
         steps = str(first.step) if first.step == last.step else f'{first.step}–{last.step}'
         kind = "is-agent" if first.kind == "DELEGATE" else ("is-key" if first.kind in ("FINALIZE", "POLICY_BLOCK", "ASK_USER", "ANALYZE") else "is-system")
         rows.append('<li class="timeline-group ' + kind + ' ' + agent_class(agent) + '"><div class="timeline-identity">' + ticket(first.step)
-                    + icon(AGENT_ICONS.get(agent, "coordinator")) + '<span>' + safe(AGENT_LABELS.get(agent, agent))
-                    + '</span><small>Bước ' + steps + '</small></div><div class="timeline-heading"><h3>'
+                    + avatar(agent, "xs") + crew_name(agent, "timeline-who")
+                    + '<small>Bước ' + steps + '</small></div><div class="timeline-heading"><h3>'
                     + safe(title) + '</h3>' + outcome + '</div>' + ''.join(actions)
                     + '<details class="event-disclosure"><summary>' + str(len(group))
                     + ' sự kiện gốc</summary><ol>' + raw + '</ol></details></li>')
