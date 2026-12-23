@@ -106,7 +106,7 @@ def explicit_budget(query):
     if unit.casefold().split()[0] in ('triệu', 'tr'):
         amount = Decimal(value.replace(',', '.')) * 1000000
     elif unit.casefold().split()[0] in ('nghìn', 'ngàn', 'k'):
-        if not re.fullmatch(r'\d+(?:[.,]\d+)?', value):
+        if not re.fullmatch(r'\d+(?:[.,]\d+)?', value) or re.fullmatch(r'\d{1,3}(?:[.,]\d{3})+', value):
             raise ValueError('Current thousand-unit budget must be a plain number')
         amount = Decimal(value.replace(',', '.')) * 1000
     else:

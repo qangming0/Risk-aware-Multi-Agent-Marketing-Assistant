@@ -88,6 +88,9 @@ def collect_gaps(engine, state, review_result):
 
 def questions_for(core_keys, gaps):
     questions = [q for key, _, q in CORE_FACTS if key in core_keys]
+    if questions:
+        # Other profit gaps follow from these facts; ask only the specific core questions.
+        return questions[:MAX_QUESTIONS]
     for gap in gaps:
         if len(questions) >= MAX_QUESTIONS:
             break

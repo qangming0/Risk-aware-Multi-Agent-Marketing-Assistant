@@ -54,6 +54,17 @@ def live_settings_html(spent_vnd):
             + '. Chi phí API tách riêng khỏi ngân sách marketing.</p></div>')
 
 
+def next_turn_html():
+    """Expected and maximum API cost of the next Live turn, shown under the composer."""
+    try:
+        _, estimate = live_estimate()
+    except ValueError:
+        return ''
+    return ('<p class="turn-cost">Lượt AI thật tiếp theo: dự kiến ' + escape(pricing.format_vnd(estimate['expected_vnd']))
+            + ', tối đa ' + escape(pricing.format_vnd(estimate['maximum_vnd'])) + ' (' + escape(pricing.COST_LABEL)
+            + '). Trên Groq, một lượt có thể mất vài phút vì phải chờ hạn mức.</p>')
+
+
 def live_turn_plan(live, product_rules, spent_vnd):
     """How to build this turn's provider, or why it must not be sent."""
     if not live:

@@ -86,7 +86,8 @@ class GroqPacer:
 
     @staticmethod
     def estimate(request, max_completion_tokens):
-        text = json.dumps(request, ensure_ascii=False, default=str)
+        body = {k: v for k, v in request.items() if k not in ('max_completion_tokens', 'max_tokens')}
+        text = json.dumps(body, ensure_ascii=False, default=str)
         return math.ceil(len(text) / 3) + 100 + int(max_completion_tokens or 0)
 
     def _used(self, now):
@@ -112,6 +113,22 @@ class GroqPacer:
         if isinstance(remaining, int) and remaining < need and reset is not None and received_at is not None:
             wait = max(wait, received_at + reset - now)
         return max(0.0, wait)
+
+    MIN_COMPLETION_TOKENS = 2000
+
+    def fit_completion(self, request, cap, headers=None):
+        """Largest completion cap (at most `cap`) that lets this one request fit the limit."""
+        limit = self.tpm
+        if headers and isinstance(headers.get('x-ratelimit-limit-tokens'), int):
+            limit = min(limit, headers['x-ratelimit-limit-tokens'])
+        body = request
+        room = limit - self.estimate(body, 0)
+        if cap is None or room >= cap:
+            return cap
+        if room >= self.MIN_COMPLETION_TOKENS:
+            return room
+        raise PacingStop('Một yêu cầu ước tính ' + str(self.estimate(body, 0)) + ' token đầu vào, không còn đủ chỗ cho câu trả lời '
+                         'trong hạn mức ' + str(limit) + ' token mỗi phút của Groq; không gửi.', category='pacing_limit')
 
     def before(self, request, max_completion_tokens, headers=None, received_at=None):
         """Block until the next request fits; return (tokens counted, seconds waited)."""
@@ -204,4 +221,9 @@ def stop_message(state):
         category = (record.get('diagnostic') or {}).get('category')
         if category in STOP_MESSAGES:
             return STOP_MESSAGES[category]
+    for event in state.events if state else []:
+        if event.detail.startswith('PacingStop'):
+            # Raised before sending, so no provider record exists for it.
+            return ('Dừng vì không đủ hạn mức token mỗi phút của Groq hoặc hết thời gian của lượt; '
+                    'yêu cầu tiếp theo chưa được gửi. Hãy đợi khoảng một phút rồi gửi lại.')
     return ''

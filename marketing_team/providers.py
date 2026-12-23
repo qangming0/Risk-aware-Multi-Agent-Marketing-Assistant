@@ -634,8 +634,12 @@ class LiveProvider:
         if self.pacer is not None:
             headers = self.call_records[-1].get('rate_limit_headers') if self.call_records else None
             try:
-                pacer_tokens, waited = self.pacer.before(payload, self.max_completion_tokens,
-                                                         headers, self._last_response_at)
+                key = 'max_tokens' if 'max_tokens' in payload else 'max_completion_tokens'
+                fitted = self.pacer.fit_completion(payload, payload.get(key, self.max_completion_tokens), headers)
+                if fitted is not None and key in payload and fitted != payload[key]:
+                    # Lower this request's completion cap so it fits the per-minute token limit.
+                    payload[key] = fitted
+                pacer_tokens, waited = self.pacer.before(payload, fitted, headers, self._last_response_at)
             except ProviderError as exc:
                 # Not sent. Later calls in this turn would face the same limit.
                 self.stopped = exc
@@ -648,6 +652,7 @@ class LiveProvider:
                   'latency_ms':None, 'usage':None}
         if pacer_tokens is not None:
             record['pacing_tokens_counted'] = pacer_tokens
+            record['completion_cap'] = payload.get('max_completion_tokens', payload.get('max_tokens'))
         wire = payload.get('response_format', {}).get('json_schema', {}).get('schema')
         if wire is not None:
             record['schema_mode'] = ('strict' if payload['response_format']['json_schema']['strict'] else 'best-effort')

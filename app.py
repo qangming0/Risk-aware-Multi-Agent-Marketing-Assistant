@@ -12,7 +12,7 @@ from ui.presentation import (
     requirement_ledger, run_summary, starter_card, trace_timeline, workspace_header,
 )
 from ui.response import render_response, render_technical, turn_cost_html
-from ui.live import live_settings_html, live_turn_plan, finish_live_turn
+from ui.live import finish_live_turn, live_settings_html, live_turn_plan, next_turn_html
 from ui.theme import BRAND, PERSONA_BY_KEY, asset_path, css_variables
 
 st.set_page_config(
@@ -130,6 +130,8 @@ with conversation:
         st.html('<div class="composer-label" id="composer-label">Bạn cần đội ngũ làm gì?</div>')
         query = st.chat_input("Ví dụ: Lập kế hoạch tăng khách buổi chiều, ngân sách 5 triệu…", key="composer")
         st.html(mode_note(mode))
+        if PRODUCT_RULES and mode.startswith("Live"):
+            st.html(next_turn_html())
 
 if inspector is not None:
     with inspector, st.container(key="inspector"):
