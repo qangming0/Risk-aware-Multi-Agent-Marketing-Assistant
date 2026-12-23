@@ -7,8 +7,8 @@ import streamlit as st
 from marketing_team.engine import Engine
 from marketing_team.providers import create_provider, MockProvider
 from ui.presentation import (
-    BOX_LABELS, agent_roster, display_text, empty_conversation, requirement_ledger, run_summary,
-    trace_timeline, workspace_header,
+    BOX_LABELS, agent_roster, budget_brief, display_text, empty_conversation, handoff_strip,
+    requirement_ledger, run_summary, trace_timeline, workspace_header,
 )
 from ui.response import render_response
 
@@ -37,8 +37,8 @@ def preview_image(path, mode):
 
 
 with st.sidebar:
-    st.html('<div class="brand"><span class="brand-mark" aria-hidden="true">m</span>'
-            '<div>AI Marketing Team<span class="brand-sub">CS311 Workspace</span></div></div>')
+    st.html('<div class="brand"><span class="brand-mark" aria-hidden="true">local_cafe</span>'
+            '<div>AI Marketing Team<span class="brand-sub">CS311 · Đội ngũ đa agent</span></div></div>')
     st.button("Cuộc trò chuyện mới", icon=":material/add:",
               on_click=new_session, width="stretch", key="new_session")
     st.html('<div class="sidebar-label">Cuộc trò chuyện hiện tại</div>')
@@ -47,7 +47,7 @@ with st.sidebar:
         st.caption(messages[0]["text"][:100])
     else:
         st.caption("Chưa có yêu cầu")
-    st.html('<div class="sidebar-label">Đội ngũ của bạn</div>')
+    st.html('<div class="sidebar-label">Đội ngũ · lượt gần nhất</div>')
     st.html(agent_roster(st.session_state.get("state")))
     st.divider()
     with st.expander("Cấu hình phiên", expanded=True, icon=":material/tune:"):
@@ -59,8 +59,8 @@ with st.sidebar:
             '<p>Không đăng bài, chạy quảng cáo hoặc chi tiền.</p></div>')
     with st.expander("Thông tin chế độ", icon=":material/info:"):
         st.caption("Mock: phân loại theo fixture/rule, nguồn và ảnh minh họa, "
-                   "không phải kết quả AI thực. Live: dùng OpenAI hoặc Groq đã cấu hình; "
-                   "Research cần Tavily. Groq không hỗ trợ tạo ảnh.")
+                   "không phải kết quả AI thực. Live: dùng OpenAI, Groq hoặc Gemini đã cấu hình; "
+                   "Research cần Tavily. Chỉ OpenAI hỗ trợ tạo ảnh.")
 
 if st.session_state.get("mode") != mode:
     new_session()
@@ -113,6 +113,9 @@ if inspector is not None:
     with inspector, st.container(key="inspector"):
         st.html('<div class="region-heading"><h2>Chi tiết lượt xử lý</h2></div>')
         st.html(run_summary(state))
+        overview = handoff_strip(state) + budget_brief(state)
+        if overview:
+            st.html(overview)
         requirements, activity, artifacts = st.tabs(["Yêu cầu", "Tiến trình", "Sản phẩm"])
         with requirements:
             st.html(requirement_ledger(state))

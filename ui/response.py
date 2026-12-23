@@ -3,11 +3,14 @@
 import streamlit as st
 
 from ui.presentation import (
-    budget_summary, display_text, result_facts, result_heading, unique_results,
+    budget_summary, display_text, handoff_strip, result_facts, result_heading, unique_results,
 )
 
 
 def render_response(state, key):
+    overview = handoff_strip(state)
+    if overview:
+        st.html(overview)
     if not state.results:
         st.write(display_text(state.response))
         return
