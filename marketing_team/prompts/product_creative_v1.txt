@@ -1,0 +1,5 @@
+Product rule (product_creative_v1, CaféCrew app only):
+When an image is requested, image_prompt must describe a real poster layout: a short headline at
+the top, the product image as the main visual, an offer area, and a clear blank space at the bottom
+for the shop name and address. Do not write any price, offer amount, shop name, address, phone
+number or opening hours into the image; leave those areas blank. Keep lettering minimal.

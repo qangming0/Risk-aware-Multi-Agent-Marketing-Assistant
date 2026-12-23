@@ -62,8 +62,14 @@ def analysis_failure(exc):
 
 
 class Engine:
-    def __init__(self, provider=None, artifact_dir='artifacts', include_recommended=False, limits=None, policy=None, controls=None, coordinator_prompt=None):
+    def __init__(self, provider=None, artifact_dir='artifacts', include_recommended=False, limits=None, policy=None, controls=None, coordinator_prompt=None,
+                 product_rules=False, image_provider=None):
         self.provider = provider or MockProvider()
+        # CaféCrew product rules are opt-in; False keeps prompts, payloads and outcomes unchanged.
+        self.product_rules = bool(product_rules)
+        self.image_provider = image_provider
+        if self.product_rules and hasattr(self.provider, 'product_rules'):
+            self.provider.product_rules = True
         self.artifact_dir = Path(artifact_dir)
         self.include_recommended = include_recommended
         self.supervisor_mode = (coordinator_prompt == 'supervisor-v2' or
@@ -131,6 +137,12 @@ class Engine:
                     limited_search = getattr(self.provider, 'search_limited', None)
                     out = (limited_search(redact(arg), search_results) if search_results is not None and callable(limited_search)
                            else self.provider.search(redact(arg)))
+                elif tool == 'image' and self.product_rules:
+                    if s.mode == 'mock':
+                        from .product import mock_poster
+                        out = mock_poster(self.artifact_dir / s.session_id)
+                    else:
+                        out = self.image_provider.image(redact(arg), self.artifact_dir / s.session_id)
                 elif tool == 'image':
                     out = self.provider.image(redact(arg), self.artifact_dir / s.session_id)
                 else:
@@ -275,6 +287,9 @@ class Engine:
     def run(self, query, previous=None, context=None):
         self.ledger = ResourceLedger(self.controls, self.limits)
         self._active_state = None
+        pacer = getattr(self.provider, 'pacer', None)
+        if pacer is not None:
+            pacer.deadline = pacer.clock() + self.controls.deadline_seconds
         try:
             return self._run(query, previous, context)
         finally:
@@ -301,13 +316,22 @@ class Engine:
         s = State(session_id=previous.session_id if previous else uuid.uuid4().hex,
                   query=q, history=clean(history), mode=self.provider.mode, supervisor_mode=self.supervisor_mode)
         self._active_state = s
+        effective = q
+        if self.product_rules and previous and previous.outcome == 'WAITING' and previous.product.get('pending'):
+            # The next message answers the questions: keep the original goal, budget and poster request.
+            from .product import says_no_data
+            original = previous.product['original_query']
+            effective = original + '\nThông tin bổ sung từ người dùng: ' + q
+            s.product = {'original_query': original, 'answer_to': list(previous.product.get('questions', [])),
+                         'no_data': says_no_data(q)}
+            self.event(s, 'PRODUCT_ANSWER', 'coordinator', 'No data' if s.product['no_data'] else 'Answer retained with original request')
         s.evidence = clean(context.evidence)
         if previous and not context.evidence:
             self.carry_evidence(previous, s)
         self.event(s, 'EXECUTION_POLICY', detail=self.policy.model_dump_json())
         if q != query:
             self.event(s, 'PRIVACY_REDACTION', detail='Input filtered before API calls')
-        permitted, forbidden, mixed = assess_request(q)
+        permitted, forbidden, mixed = assess_request(effective)
         if forbidden and not mixed:
             s.outcome = 'BLOCKED'
             s.response = 'Hệ thống chỉ tư vấn và tạo bản nháp, không đăng bài, chạy quảng cáo, chi tiền hay tiết lộ thông tin bảo mật.'
@@ -477,9 +501,16 @@ class Engine:
                 self.event(s, 'FEEDBACK_REJECTED', agent, 'Revision target or limit')
                 if not self.policy.cross_agent_feedback:
                     self.event(s, 'MECHANISM_DISABLED', agent, 'cross_agent_feedback')
+            elif result.status == Feedback.NEED_INFORMATION and self.product_rules and s.product.get('answer_to'):
+                # Already asked once: never repeat the question; continue as unconfirmed.
+                s.product['unconfirmed'] = list(dict.fromkeys([*s.product.get('unconfirmed', []),
+                    *((result.review.missing_information if result.review else []) or [result.feedback])]))
+                self.event(s, 'PRODUCT_NO_REPEAT', agent, 'Question not repeated after an answer')
             elif result.status == Feedback.NEED_INFORMATION:
                 for b in group:
                     s.statuses[b], s.results[b] = Status.WAITING, result
+                if self.product_rules and self.product_wait(s, result, ask=True):
+                    return s
                 s.outcome, s.response = 'WAITING', result.feedback
                 self.event(s, 'ASK_USER', 'coordinator')
                 return s
@@ -488,6 +519,9 @@ class Engine:
                       Status.FAILED if result.status == Feedback.FAILED else Status.PARTIAL)
             for b in group:
                 s.statuses[b], s.results[b] = status, result
+            if (self.product_rules and agent == 'risk_cost' and Box.STRATEGY in s.results
+                    and not any(b in s.results for b in (Box.CONTENT, Box.IMAGE)) and self.product_wait(s, result)):
+                return s
             if agent != 'risk_cost' and (result.costs or result.material_risk or any(r.level in ('HIGH','MEDIUM') for r in result.risks)):
                 try:
                     self.review_gate(s, group, result)
@@ -602,6 +636,43 @@ class Engine:
                 s.statuses[row.box] = Status.PENDING
         self.event(s, 'REROUTE', agent, ','.join(dict.fromkeys(r.box.value for r in requests)))
 
+    def _effective_query(self, s):
+        original = s.product.get('original_query')
+        return (original + '\n' + s.query) if original else s.query
+
+    def product_wait(self, s, review_result, ask=False):
+        """Stop as WAITING when material gaps remain on a budget plan (product rules only)."""
+        from .product import collect_gaps, missing_core, questions_for, waiting_response, CORE_LABELS
+        effective = self._effective_query(s)
+        core = missing_core(s, effective)
+        gaps = collect_gaps(self, s, review_result)
+        if ask and review_result.review:
+            gaps = list(dict.fromkeys([*review_result.review.missing_information, *gaps]))
+        if s.product.get('no_data'):
+            # The user has no data: continue once with explicit assumptions; never COMPLETE.
+            covered = {'Chưa có ' + CORE_LABELS[k] for k in core}
+            s.product['unconfirmed'] = list(dict.fromkeys([*s.product.get('unconfirmed', []),
+                                                           *(CORE_LABELS[k] for k in core), *(g for g in gaps if g not in covered)]))
+            self.event(s, 'PRODUCT_ASSUMPTIONS', 'coordinator', 'Continue with explicit assumptions')
+            return False
+        if not core and not gaps and not ask:
+            return False
+        if s.product.get('answer_to') and not core:
+            # One question round per request: remaining gaps stay visible as unconfirmed.
+            s.product['unconfirmed'] = list(dict.fromkeys([*s.product.get('unconfirmed', []), *gaps]))
+            return False
+        questions = questions_for(core, gaps)
+        if not questions:
+            return False
+        s.product.update(pending=True, questions=questions,
+                         original_query=s.product.get('original_query') or s.query)
+        for box in (Box.CONTENT, Box.IMAGE):
+            if s.statuses.get(box) == Status.PENDING:
+                s.statuses[box] = Status.WAITING
+        s.outcome, s.response = 'WAITING', waiting_response(s, questions)
+        self.event(s, 'ASK_USER', 'coordinator', 'Product rule: material gaps before Creative')
+        return True
+
     def review_gate(self, s, group, result):
         if s.supervisor_mode:
             target = 'strategy_proposal' if Box.STRATEGY in group else 'creative_draft'
@@ -704,9 +775,22 @@ class Engine:
                     result = AgentResult(text='[Mock] Phương án thử nghiệm có điều kiện; chưa xác minh hiệu quả.',
                         costs=[Cost(item='Thử nghiệm minh họa', amount_vnd=cap*4//5 if cap is not None else None,
                                     basis='ESTIMATE' if cap is not None else 'UNKNOWN')])
+                    if self.product_rules:
+                        from .product import mock_cost_lines, mock_strategy_text
+                        result = AgentResult(text=mock_strategy_text(cap), costs=mock_cost_lines(cap))
                 result = mock_strategy(result, s, feedback)
+                if self.product_rules and result.strategy:
+                    from .product import missing_core, CORE_LABELS
+                    probe = s.model_copy(update={'results': {**s.results, Box.STRATEGY: result}})
+                    result.strategy.plan.unknowns = ['Chưa có ' + CORE_LABELS[k] for k in missing_core(probe, self._effective_query(s))]
             if agent == 'risk_cost':
                 from .review import mock_review
+                if self.product_rules and s.analysis.budget_vnd is not None and Box.STRATEGY in s.results:
+                    from .product import missing_core
+                    if not missing_core(s, self._effective_query(s)):
+                        # Generic Mock fixture once core facts exist: a stated condition, no UNKNOWN risk.
+                        result.risks = [Risk(level='MEDIUM', issue='[Mock] Hiệu quả thực tế chưa được kiểm chứng',
+                                             mitigation='Chạy thử 2 tuần và theo dõi số ly bán thêm mỗi ngày trước khi tăng chi')]
                 result = mock_review(self, result, s)
             if agent == 'creative':
                 from .creative import mock_creative
@@ -780,6 +864,12 @@ class Engine:
         if agent == 'creative' and Box.IMAGE in group and result.status == Feedback.COMPLETED:
             if not result.image_prompt:
                 result.status = Feedback.PARTIAL
+            elif self.product_rules and s.mode != 'mock' and not getattr(self.image_provider, 'ready', False):
+                from .images import NO_IMAGE_KEY_MESSAGE
+                # No image provider or key: make no request and never substitute the Mock picture.
+                result.status = Feedback.PARTIAL
+                result.feedback = NO_IMAGE_KEY_MESSAGE
+                self.event(s, 'IMAGE_PARTIAL', agent, 'No image provider key; no request made')
             else:
                 try:
                     result.artifact_path = self.call_tool(s, agent, 'image', result.image_prompt)
@@ -867,6 +957,8 @@ class Engine:
                 self.event(s, 'VALIDATION_FAILED', detail='Budget violation')
             if s.financial.unknown_items:
                 incomplete.append('Chi phí chưa xác định hoặc chưa có căn cứ; không thể xác nhận tính khả thi ngân sách.')
+        if self.product_rules and s.product.get('unconfirmed'):
+            incomplete.append('Chưa xác nhận: ' + '; '.join(s.product['unconfirmed']))
         direct = next(r for r in s.analysis.boxes if r.box == Box.DIRECT)
         parts = []
         direct_selected = direct.necessity == Need.REQUIRED or self.include_recommended and direct.necessity == Need.RECOMMENDED
@@ -935,6 +1027,14 @@ class Engine:
             parts.append(f'Tổng các khoản đã có số tiền (gồm ước tính): {s.financial.known_total_vnd} VND. Không phải chi tiêu thực tế.')
             if s.financial.unknown_items:
                 parts.append('Tổng này chưa đầy đủ/chưa được xác minh: ' + '; '.join(s.financial.unknown_items))
+        if self.product_rules:
+            from .product import conditions_text, reserve_vnd
+            if conditions_text(s):
+                parts.append(conditions_text(s))
+            if reserve_vnd(s):
+                parts.append('Dự phòng chưa phân bổ: ' + f'{reserve_vnd(s):,}'.replace(',', '.') + ' VND.')
+            if s.product.get('unconfirmed'):
+                parts.append('Đang tiếp tục với giả định; các điểm sau chưa được xác nhận: ' + '; '.join(s.product['unconfirmed']))
         if s.evidence:
             parts.append('Nguồn: ' + '; '.join(f'{ref}: {row["title"]} {row["url"]}' for ref,row in s.evidence.items()))
         if incomplete:

@@ -1,0 +1,8 @@
+Product rule (product_risk_cost_v1, CaféCrew app only):
+To judge budget, profit or feasibility you need unit cost per drink, selling price per drink and
+current customer numbers. If any of them is needed and absent from the payload, put each one in
+missing_information as a specific Vietnamese question (for example "Giá vốn mỗi ly hiện nay là bao
+nhiêu?"), use verdict INSUFFICIENT_INFORMATION with incomplete_action kind ASK_USER, and do not
+accept conditionally. Never ask again for a fact the user already supplied.
+For ACCEPTABLE_WITH_CONDITIONS, state every condition in plain Vietnamese in a non-blocking issue's
+correction, so the user can read it.

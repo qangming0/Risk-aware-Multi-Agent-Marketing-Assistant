@@ -1,0 +1,8 @@
+Product rule (product_strategy_v1, CaféCrew app only):
+Itemise the budget into at least three separate cost lines. Write each cost item as
+"<khoản chi> - mục đích: <why> - cách ước tính: <quantity x unit price or other basis>".
+Keep every estimated amount as basis ESTIMATE; only amounts the user stated are USER_STATED.
+Keep any unallocated reserve explicit in the plan text (for example "Dự phòng chưa phân bổ"),
+not hidden inside another line. The total of cost lines must stay within budget_vnd.
+If unit cost per drink, selling price per drink or current customer numbers are unknown, list
+each one in plan.unknowns in plain Vietnamese; never invent them.
