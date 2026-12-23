@@ -1,17 +1,18 @@
 """Streamlit workspace. Agent execution remains owned by marketing_team.engine."""
 
+import os
 from pathlib import Path
 
 import streamlit as st
 
 from marketing_team.engine import Engine
-from marketing_team.providers import create_provider, MockProvider
 from ui.presentation import (
     BOX_LABELS, agent_roster, brand_block, brand_footer, budget_brief, display_text, empty_conversation,
     empty_tab, handoff_strip, inspector_explainer, mode_explainer, mode_label, mode_note,
     requirement_ledger, run_summary, starter_card, trace_timeline, workspace_header,
 )
-from ui.response import render_response
+from ui.response import render_response, render_technical, turn_cost_html
+from ui.live import live_settings_html, live_turn_plan, finish_live_turn
 from ui.theme import BRAND, PERSONA_BY_KEY, asset_path, css_variables
 
 st.set_page_config(
@@ -30,11 +31,18 @@ PROMPTS = [
     ("Nghiên cứu thị trường", "Tìm hiểu khách quanh quán", "Nghiên cứu thị trường cà phê", "neighbourhood", "research"),
 ]
 COORDINATOR_AVATAR = str(asset_path(PERSONA_BY_KEY["coordinator"]["avatar"]))
+COORDINATOR_INTERFACE = globals().get('COORDINATOR_INTERFACE', 'guided-v2')
+# Product rules and app Live settings apply only to the supervisor UI.
+PRODUCT_RULES = COORDINATOR_INTERFACE == 'supervisor-v2'
+MODES = ["Mock (không API)", "Live (API thật)"]
+DEFAULT_MODE = 1 if os.environ.get("CAFECREW_DEFAULT_MODE", "").strip().lower() == "live" else 0
 
 
 def new_session():
     st.session_state["state"] = None
     st.session_state["messages"] = []
+    # API spending is tracked for the whole browser session, across conversations.
+    st.session_state.setdefault("session_cost_vnd", 0)
     st.session_state.pop("pending_query", None)
 
 
@@ -63,11 +71,14 @@ with st.sidebar:
         st.html(mode_explainer())
     with st.expander("Cài đặt nâng cao", expanded=False, icon=":material/tune:"):
         # Option VALUES stay "Mock (không API)" / "Live (API thật)"; only the displayed text is friendlier.
-        mode = st.radio("Chạy bằng", ["Mock (không API)", "Live (API thật)"], format_func=mode_label,
+        mode = st.radio("Chạy bằng", MODES, index=DEFAULT_MODE, format_func=mode_label,
                         on_change=new_session)
         recommend = st.checkbox("Làm thêm cả việc nên làm (không bắt buộc)", False,
                                 help="Ngoài những việc bắt buộc, đội ngũ làm thêm các việc được đánh giá là nên có. "
                                      "Lượt xử lý sẽ lâu hơn một chút.")
+        if PRODUCT_RULES:
+            # Readiness and cost limits only; key values are never read into the page.
+            st.html(live_settings_html(st.session_state.get("session_cost_vnd", 0)))
     st.html(brand_footer())
 
 if st.session_state.get("mode") != mode:
@@ -80,13 +91,14 @@ with st.container(key="workspace_top"):
     with title:
         st.html(workspace_header(mode, state))
     with view:
-        show_inspector = st.toggle("Xem đội ngũ làm gì", value=True, key="show_inspector")
+        show_inspector = st.toggle("Xem đội ngũ làm gì", value=False, key="show_inspector")
 
-if show_inspector:
-    # A narrower explainer panel before the first run, a wider inspector once there is a trace.
-    conversation, inspector = st.columns([1.6, 1] if state else [2.2, 1], gap="large")
-else:
-    conversation, inspector = st.container(), None
+# The technical panel is always rendered (tests read its tabs, image and table); when the
+# toggle is off CSS hides its column and the conversation takes the full width.
+conversation, inspector = st.columns([1.6, 1] if state else [2.2, 1], gap="large")
+if not show_inspector:
+    st.html("<style>div[data-testid='stColumn']:has(.st-key-inspector){display:none}"
+            "div[data-testid='stColumn']:has(.st-key-conversation){flex:1 1 100%;width:100%;max-width:100%}</style>")
 with conversation:
     with st.container(key="conversation"):
         messages = st.session_state.get("messages", [])
@@ -109,6 +121,10 @@ with conversation:
                         st.html('<div class="message-author">' + ("Bạn" if is_user else "Quản lý quán tổng hợp") + '</div>')
                         if not is_user and message.get("result"):
                             render_response(message["result"], str(index))
+                            if message.get("cost") is not None:
+                                st.html(turn_cost_html(message["cost"], message.get("session_cost_vnd")))
+                        elif not is_user and message.get("notice"):
+                            st.warning(message["text"])
                         else:
                             st.write(message["text"] if is_user else display_text(message["text"]))
         st.html('<div class="composer-label" id="composer-label">Bạn cần đội ngũ làm gì?</div>')
@@ -123,6 +139,7 @@ if inspector is not None:
             overview = handoff_strip(state) + budget_brief(state)
             if overview:
                 st.html(overview)
+            render_technical(state)
         else:
             st.html(inspector_explainer())
         requirements, activity, artifacts = st.tabs(["Yêu cầu", "Tiến trình", "Sản phẩm"])
@@ -173,14 +190,25 @@ if inspector is not None:
 
 query = query or st.session_state.pop("pending_query", None)
 if query:
-    engine = Engine(create_provider() if mode.startswith("Live") else MockProvider(),
-                    include_recommended=recommend, coordinator_prompt=globals().get('COORDINATOR_INTERFACE','guided-v2'))
+    live = mode.startswith("Live")
+    plan = live_turn_plan(live, PRODUCT_RULES, st.session_state.get("session_cost_vnd", 0))
+    if plan.get("blocked"):
+        # Not sent: missing key or the session spending limit would be exceeded.
+        st.session_state["messages"] += [{"role": "user", "text": query},
+                                         {"role": "assistant", "text": plan["blocked"], "notice": True}]
+        st.rerun()
     with conversation:
+        wait_box = st.empty()
+        provider, extra = plan["setup"](lambda seconds: wait_box.info(plan["wait_message"].format(seconds=seconds)))
+        engine = Engine(provider, include_recommended=recommend, coordinator_prompt=COORDINATOR_INTERFACE, **extra)
         with st.spinner("Đội ngũ đang xử lý yêu cầu…"):
             result = engine.run(query, st.session_state.get("state"))
+        wait_box.empty()
+    cost, session_total = finish_live_turn(result, extra.get("image_provider"), st.session_state.get("session_cost_vnd", 0), plan)
+    st.session_state["session_cost_vnd"] = session_total
     st.session_state["state"] = result
     st.session_state["messages"] += [
         {"role": "user", "text": result.query},
-        {"role": "assistant", "text": result.response, "result": result},
+        {"role": "assistant", "text": result.response, "result": result, "cost": cost, "session_cost_vnd": session_total},
     ]
     st.rerun()

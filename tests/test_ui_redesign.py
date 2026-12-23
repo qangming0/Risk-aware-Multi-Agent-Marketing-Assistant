@@ -112,7 +112,7 @@ def test_supervisor_app_renders_overview_from_session_state():
     assert not app.exception
     state = app.session_state["state"]
     html = [element.proto.body for element in app.get("html")]
-    assert sum(handoff_strip(state) in body for body in html) == 2  # chat turn + inspector
+    assert sum(handoff_strip(state) in body for body in html) == 1  # inspector only; the chat shows the answer
     assert any(budget_brief(state) in body for body in html)
     assert [tab.label for tab in app.tabs] == ["Yêu cầu", "Tiến trình", "Sản phẩm"]
 

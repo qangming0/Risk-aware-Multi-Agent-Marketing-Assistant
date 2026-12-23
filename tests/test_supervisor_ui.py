@@ -7,12 +7,21 @@ from streamlit.testing.v1 import AppTest
 from marketing_team.models import Box
 
 ROOT=Path(__file__).resolve().parents[1]
+ANSWER='Giá vốn 12.000 đ/ly, giá bán 35.000 đ/ly, buổi chiều hiện có khoảng 40 khách.'
 
 
 def test_supervisor_ui_review_artifact_trace_and_followup():
     app=AppTest.from_file(str(ROOT/'app_supervisor.py'),default_timeout=30).run()
     assert not app.exception
     app.chat_input[0].set_value('Lập kế hoạch marketing ngân sách 5 triệu và tạo poster').run()
+    assert not app.exception
+    waiting=app.session_state['state']
+    # Product rule: a budget plan missing unit cost, price and customers asks first, without Creative.
+    assert waiting.supervisor_mode and waiting.outcome=='WAITING'
+    assert 1<=len(waiting.product['questions'])<=3
+    assert 'creative' not in [e.agent for e in waiting.events if e.kind=='DELEGATE']
+    assert len(app.get('image'))==0
+    app.chat_input[0].set_value(ANSWER).run()
     assert not app.exception
     state=app.session_state['state']
     assert state.supervisor_mode and state.outcome=='COMPLETE'
@@ -25,7 +34,8 @@ def test_supervisor_ui_review_artifact_trace_and_followup():
     assert not app.exception
     new=app.session_state['state']
     assert new.supervisor_mode and new.analysis.budget_vnd==2000000
-    assert new.results[Box.STRATEGY].costs[0].amount_vnd==1600000
+    assert len(new.results[Box.STRATEGY].costs)>=3
+    assert sum(c.amount_vnd for c in new.results[Box.STRATEGY].costs)==1600000
 
 
 def test_caption_ui_uses_only_selected_creative():
@@ -40,14 +50,16 @@ def test_caption_ui_uses_only_selected_creative():
 def test_supervisor_ui_natural_budget_zero_after_history():
     app=AppTest.from_file(str(ROOT/'app_supervisor.py'),default_timeout=30).run()
     previous_id=None
-    for query,cap in [('Lập kế hoạch marketing ngân sách 5 triệu và tạo poster',5000000),
+    app.chat_input[0].set_value('Lập kế hoạch marketing ngân sách 5 triệu và tạo poster').run()
+    assert app.session_state['state'].outcome=='WAITING'
+    for query,cap in [(ANSWER,5000000),
                       ('Đổi ngân sách còn 2 triệu và lập kế hoạch',2000000),
                       ('Lập kế hoạch marketing ngân sách 0 đồng',0)]:
         app.chat_input[0].set_value(query).run()
         assert not app.exception
         state=app.session_state['state']
         assert state.analysis.budget_vnd==cap and state.outcome=='COMPLETE'
-        assert state.results[Box.STRATEGY].costs[0].amount_vnd==cap*4//5
+        assert sum(c.amount_vnd for c in state.results[Box.STRATEGY].costs)==cap*4//5
         identity=state.results[Box.RISK].review.proposal_id
         assert identity!=previous_id
         previous_id=identity
@@ -75,13 +87,19 @@ def test_exact_human_acceptance_budget_and_new_conversation(monkeypatch):
     assert app.session_state['state'] is None and app.session_state['messages']==[]
     app.chat_input[0].set_value(query).run()
     assert not app.exception
+    first=app.session_state['state']
+    assert first.query==query and first.history==[]
+    assert first.supervisor_mode and first.mode=='mock' and first.outcome=='WAITING'
+    app.chat_input[0].set_value(ANSWER).run()
+    assert not app.exception
     state=app.session_state['state']
-    assert state.query==query and state.history==[]
+    assert state.query==ANSWER and state.product['original_query']==query
     assert state.supervisor_mode and state.mode=='mock' and state.outcome=='COMPLETE'
     assert state.analysis.budget_vnd==5000000
     assert state.coordinator_decision['budget_vnd']==5000000
     assert state.canonical_plan['budget_vnd']==5000000
     assert {e.agent for e in state.events if e.kind=='DELEGATE'}=={'strategy','risk_cost'}
+    assert first.session_id==state.session_id
     assert sum(c.amount_vnd for c in state.results[Box.STRATEGY].costs)==4000000
     assert any(b.proto.label=='Tải execution trace JSON' for b in app.get('download_button'))
     for text,cap in [('Ngân sách marketing của tôi giảm xuống còn 2.000.000 VNĐ. Hãy cập nhật lại kế hoạch, giữ nguyên mục tiêu ban đầu.',2000000),
