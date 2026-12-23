@@ -93,14 +93,14 @@ def compute_costs(option, shop):
             changes.append('Reserve line removed; Python computes the reserve')
             continue
         kept.append(cost)
-        if not isinstance(calculation, dict):
+        if not isinstance(calculation, dict) or _whole(calculation.get('quantity')) is None or not _whole(calculation.get('days')):
             # Without quantity and price nobody can check the amount, so it does not count as known.
             missing.append(cost.get('item'))
             if cost.get('amount_vnd') is not None:
                 cost['item'] += f" (AI ước chừng {money(cost['amount_vnd'])}, chưa có phép tính)"
             cost.update(amount_vnd=None, basis='UNKNOWN')
             continue
-        quantity, days = _whole(calculation.get('quantity')), _whole(calculation.get('days')) or 1
+        quantity, days = _whole(calculation.get('quantity')), _whole(calculation.get('days'))
         unit, price, percent = str(calculation.get('unit') or 'lần'), _whole(calculation.get('unit_price_vnd')), _whole(
             calculation.get('discount_percent'))
         if percent and shop.get('price'):

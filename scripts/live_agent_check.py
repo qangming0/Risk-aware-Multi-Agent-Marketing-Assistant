@@ -5,10 +5,12 @@
           A failure does not stop the next check, so one run shows all remaining failures.
   full    One real turn with all five agents, plus one follow-up turn if the app asks a question.
           --runs N repeats it in separate folders and reports how many runs finished all five agents.
+  tail    Strategy, Risk & Cost and Creative are real in one turn; Coordinator, Research and the search results come
+          from a turn recorded earlier (--from). Cheap check of the second half before a full run.
   replay  Real answers recorded in earlier result folders (--from) go through the current code. 0 đ, no network.
 
 Each request goes through the same Engine, prompts, schemas and validators as the app (app_live_setup).
-Real requests need --confirm-paid. Results are written to a new folder; key values are never written.
+Real requests need --confirm-paid. --ledger FILE keeps one cost total across several commands. Results are written to a new folder; key values are never written.
 
   .venv/bin/python scripts/live_agent_check.py dry --output artifacts/check-dry
   .venv/bin/python scripts/live_agent_check.py agents --env-file ../.env --output artifacts/check-1 --confirm-paid
@@ -41,9 +43,13 @@ TARGETS = ['CoordinatorDecisionV2', 'ResearchPlan', 'ResearchReport', 'StrategyD
 CAPS = {'dry': dict(requests=0, tokens=0, searches=0, vnd=0),
         'agents': dict(requests=12, tokens=130000, searches=3, vnd=2500),
         'full': dict(requests=20, tokens=220000, searches=6, vnd=3500),
+        'tail': dict(requests=12, tokens=160000, searches=0, vnd=1500),
         'replay': dict(requests=0, tokens=0, searches=0, vnd=0)}
 TOTAL_VND = 9000  # All runs of one `full` command together.
 RUN_VND = 2000  # A run starts only with this much left, so the total cap never cuts a normal run short.
+LEDGER_VND = 10000  # All commands that share one --ledger file.
+LEDGER_TAILS = 4
+TAIL = ('StrategyDecisionV1', 'RiskDecisionV1', 'CreativeDecisionV1')
 FIVE = ['Coordinator', 'Research', 'Strategy', 'Risk & Cost', 'Creative']
 HARD_STOPS = ('authentication', 'quota', 'rate_limit', 'unsupported_model', 'cloudflare_1010', 'test_cap')
 
@@ -194,6 +200,7 @@ class Transport:
         self.vnd = 0.0
         self.search_log, self.saved_rows, self.search_number = [], [], 0
         self.pacer = None
+        self.recorded = None     # A Replay that answers what is not sent for real.
         self.stop = ''
 
     def _refuse(self, reason):
@@ -201,6 +208,9 @@ class Transport:
         raise ProviderError('Test cap reached', category='test_cap')
 
     def __call__(self, url, key, payload):
+        if self.recorded and ('tavily' in url or payload['response_format']['json_schema']['name'] not in self.real):
+            self.recorded.pacer = self.pacer
+            return self.recorded(url, key, payload)
         if 'tavily' in url:
             return self._search(url, key, payload)
         name = payload['response_format']['json_schema']['name']
@@ -417,21 +427,31 @@ def check_agents(transport, folder, real):
     return checks
 
 
+def recordings(folders):
+    """Recorded turns whose Coordinator and Research answers can feed the second half."""
+    found = []
+    for path in (p for f in folders for p in sorted(Path(f).expanduser().rglob('trace-*.json'))):
+        trace = json.loads(path.read_text(encoding='utf-8'))
+        if not trace.get('history') and {'CoordinatorDecisionV2', 'ResearchPlan', 'ResearchReport'} <= set(Replay(trace).answers):
+            found.append((path, trace))
+    return found
+
+
 def check_full(transport, folder, real, run=1):
-    transport.real = ({*TARGETS, 'AgentResult', 'search'}) if real else set()
+    transport.real = set() if not real else set(TAIL) if transport.recorded else {*TARGETS, 'AgentResult', 'search'}
     turns, state = [], None
-    for query in (MESSAGE, FOLLOW_UP):
+    for query in (transport.recorded.query if transport.recorded else MESSAGE, FOLLOW_UP):
         started = time.monotonic()
         state = run_turn(transport, folder, state, query)
         number = len(turns) + 1
         (folder / f'trace-turn-{number}.json').write_text(state.model_dump_json(indent=1), encoding='utf-8')
         rows = request_rows(state)
-        turns.append({'run': run, 'query': query, 'outcome': state.outcome, 'answer': state.response, 'seconds': round(time.monotonic() - started, 1),
+        turns.append({'run': run, 'turn': number, 'query': query, 'outcome': state.outcome, 'answer': state.response, 'seconds': round(time.monotonic() - started, 1),
                       'requests': rows, 'agent_failed': failed_agents(state),
                       'finished': finished_agents(state), 'vnd': sum(r['cost_vnd'] or 0 for r in rows),
                       'verdict': next((r.assessment for r in state.results.values() if r.review), ''),
                       'outputs': {n: accepted_output(state, n) for n in TARGETS}, 'evidence': state.evidence})
-        print(f'Lượt {number}: {state.outcome} · {len(rows)} request')
+        print(f'Lần chạy {run} · Lượt {number}: {state.outcome} · {len(rows)} request')
         if state.outcome != 'WAITING' or transport.stop:
             break
     return turns
@@ -491,8 +511,8 @@ def report(result):
             r['output_changes'] for r in check['requests']) else []
         lines += [f"JSON dở dang ({r['phase']}): " + json.dumps(r['generation_failure']) for r in check['requests'] if r['generation_failure']]
         lines += ['', *as_json(check['output']), ''] if check['output'] else ['']
-    for number, turn in enumerate(result.get('turns', []), 1):
-        lines += [f"## Lần chạy {turn['run']} · Lượt {number}: {turn['outcome']} · {turn['seconds']} giây", '',
+    for turn in result.get('turns', []):
+        lines += [f"## Lần chạy {turn['run']} · Lượt {turn['turn']}: {turn['outcome']} · {turn['seconds']} giây", '',
                   'Agent có kết quả được nhận: ' + (', '.join(turn['finished']) or 'không có'), '',
                   *table(turn['requests']), '', '### Câu trả lời người dùng thấy', '', turn['answer'], '']
         for name, output in turn['outputs'].items():
@@ -513,18 +533,28 @@ def main(argv=None, real_post=None):
     parser.add_argument('mode', choices=list(CAPS))
     parser.add_argument('--output', required=True, help='new folder for the results')
     parser.add_argument('--env-file')
-    parser.add_argument('--runs', type=int, choices=range(1, 6), default=1, help='number of full runs')
-    parser.add_argument('--from', dest='sources', nargs='+', default=[], help='earlier result folders for replay')
+    parser.add_argument('--runs', type=int, choices=range(1, 6), default=1, help='number of full or tail runs')
+    parser.add_argument('--from', dest='sources', nargs='+', default=[], help='earlier result folders for replay and tail')
+    parser.add_argument('--ledger', help='file that adds up the cost of several paid commands')
     parser.add_argument('--confirm-paid', action='store_true', help='required for modes that call the real APIs')
     args = parser.parse_args(argv)
     real = args.mode not in ('dry', 'replay')
-    if (args.mode == 'replay') != bool(args.sources) or args.runs > 1 and args.mode != 'full':
-        parser.error('--from chỉ dùng với replay, --runs chỉ dùng với full')
+    if (args.mode in ('replay', 'tail')) != bool(args.sources) or args.runs > 1 and args.mode not in ('full', 'tail'):
+        parser.error('--from chỉ dùng với replay và tail, --runs chỉ dùng với full và tail')
     folder = Path(args.output).resolve()
     if folder.exists():
         parser.error('Thư mục kết quả đã tồn tại')
     if real and not args.confirm_paid:
         parser.error('Chế độ này gọi API có tính phí; thêm --confirm-paid')
+    ledger = json.loads(Path(args.ledger).read_text(encoding='utf-8')) if args.ledger and Path(args.ledger).exists() else []
+    budget = min(TOTAL_VND, LEDGER_VND - sum(e['vnd'] for e in ledger)) if args.ledger else TOTAL_VND
+    if real and args.ledger and (budget < min(RUN_VND, CAPS[args.mode]['vnd'])
+                                 or args.mode == 'tail' and sum(e['mode'] == 'tail' for e in ledger) >= LEDGER_TAILS):
+        print('Không chạy: sổ chi phí đã hết trần tiền hoặc hết số lần thử')
+        return 2
+    sources = recordings(args.sources) if args.mode == 'tail' else []
+    if args.mode == 'tail' and not sources:
+        parser.error('Không có lượt nào đủ câu trả lời Coordinator và Research để dùng lại')
     if args.env_file:
         load_env(args.env_file)
     os.environ.update(LLM_PROVIDER='groq', GROQ_MODEL=MODEL, IMAGE_PROVIDER='none')
@@ -538,7 +568,11 @@ def main(argv=None, real_post=None):
         os.environ.update({n: 'offline-fixture' for n in names})
     folder.mkdir(parents=True)
     original = providers.post
-    transport = Transport(CAPS[args.mode], real_post or original)
+    def new_transport(number, left):
+        made = Transport({**CAPS[args.mode], 'vnd': min(CAPS[args.mode]['vnd'], left)}, real_post or original)
+        made.recorded = Replay(sources[(number - 1) % len(sources)][1]) if sources else None
+        return made
+    transport = new_transport(1, budget)
     result = {'mode': args.mode, 'caps': CAPS[args.mode], 'runs_asked': args.runs}
     spent = [transport]
     providers.post = transport
@@ -547,16 +581,16 @@ def main(argv=None, real_post=None):
             result['replays'] = check_replay(args.sources, folder)
         if args.mode in ('dry', 'agents'):
             result['checks'] = check_agents(transport, folder, real)
-        if args.mode in ('dry', 'full'):
+        if args.mode in ('dry', 'full', 'tail'):
             result['turns'] = []
             for number in range(1, args.runs + 1):
                 if number > 1:
                     # A failed run does not cancel the next one, unless the key itself has a problem.
-                    left = TOTAL_VND - sum(t.vnd for t in spent)
-                    if transport.stop in HARD_STOPS or left < RUN_VND:
+                    left = budget - sum(t.vnd for t in spent)
+                    if transport.stop in HARD_STOPS or left < min(RUN_VND, CAPS[args.mode]['vnd']):
                         print(f'Không chạy lượt {number}: ' + (transport.stop if transport.stop in HARD_STOPS else 'sắp hết trần chi phí'))
                         break
-                    transport = providers.post = Transport({**CAPS['full'], 'vnd': min(CAPS['full']['vnd'], left)}, real_post or original)
+                    transport = providers.post = new_transport(number, left)
                     spent.append(transport)
                 target = folder / f'run-{number}' if args.runs > 1 else folder
                 target.mkdir(exist_ok=True)
@@ -567,12 +601,18 @@ def main(argv=None, real_post=None):
         result.update({k: sum(getattr(t, k) for t in spent) for k in ('requests', 'tokens', 'searches')},
                       vnd=round(sum(t.vnd for t in spent), 1), stop='; '.join(dict.fromkeys(t.stop for t in spent if t.stop)),
                       search_log=[row for t in spent for row in t.search_log])
+        if args.ledger and real:
+            ledger.append({'mode': args.mode, 'output': folder.name, 'requests': result['requests'], 'vnd': result['vnd']})
+            Path(args.ledger).write_text(json.dumps(ledger, ensure_ascii=False, indent=1), encoding='utf-8')
+            result['ledger_vnd'] = round(sum(e['vnd'] for e in ledger), 1)
         (folder / 'results.json').write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding='utf-8')
         (folder / 'REPORT_DATA.md').write_text(report(result), encoding='utf-8')
     keys = [v for k, v in os.environ.items() if k.endswith('_API_KEY') and len(v) >= 8] if real else []
     leaked = any(k in p.read_text(encoding='utf-8', errors='ignore') for p in folder.rglob('*') if p.is_file() for k in keys)
     print('Quét key trong kết quả: ' + ('NOT CLEAN' if leaked else 'CLEAN'))
     print(f"Tổng: {result['requests']} request, {result['tokens']} token, {result['searches']} lượt tìm, khoảng {round(result['vnd'])} đ")
+    if 'ledger_vnd' in result:
+        print(f"Sổ chi phí: {round(result['ledger_vnd'])}/{LEDGER_VND} đ")
     if result.get('runs'):
         print(f"Đủ 5 agent: {sum(r['five'] for r in result['runs'])}/{args.runs} lượt chạy")
     print('Kết quả: ' + str(folder / 'REPORT_DATA.md'))

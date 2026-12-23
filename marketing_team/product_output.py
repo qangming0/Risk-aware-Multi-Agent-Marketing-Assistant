@@ -9,6 +9,7 @@ Three rules keep this honest:
 With product rules off nothing here is called, so recorded experiments stay reproducible.
 """
 from decimal import Decimal
+import json
 import re
 
 from . import plan_numbers
@@ -60,6 +61,9 @@ def numbers(text):
                 re.sub(r'[.,]', '', number))
         found.add(('%' if unit == '%' else '', (value * _SCALE.get(unit, 1)).normalize()))
     return found
+
+
+_SHOP = re.compile(r'^(?:quan|tiem|shop|cua hang)\b.*\b(?:cua toi|cua minh|toi|o|tai|gan)\b')
 
 
 def _words(text):
@@ -165,6 +169,15 @@ def bind_user_facts(output, payload, *, last_attempt):
         names.add(fold(label).strip())
         stored.add(normalized(value))
         changes.append('Added a labelled line from the user message: ' + label)
+    # The sentence that introduces the shop has no label; without it the team does not know the place or the product.
+    for label, value, whole in sorted(_statements(payload.get('query', '')), key=lambda row: -len(row[2])):
+        if label or not _SHOP.search(fold(value)) or len(value) < 25:
+            continue
+        words = _words(value)
+        if _overlap(words, set().union(*(_words(f['value']) for f in [*facts, *previous]))) < 0.6 and 'gioi thieu quan' not in names:
+            facts.append({'name': 'Giới thiệu quán', 'value': value})
+            names.add('gioi thieu quan')
+            changes.append('Added the sentence that introduces the shop')
     unique, seen, budget = [], set(), False
     for fact in facts:
         key = fold(fact['name']).strip()
@@ -179,6 +192,17 @@ def bind_user_facts(output, payload, *, last_attempt):
             unique.append(fact)
     output['facts'] = unique
     return changes
+
+
+def _question_only_when_clarifying(output):
+    """A question next to delegated work does not block it: keep it as open information."""
+    question, missing = output.get('question'), output.get('missing_information')
+    if output.get('mode') != 'DELEGATE' or not isinstance(question, str) or not question.strip() or not isinstance(missing, list) or any(
+            not isinstance(i, dict) or i.get('impact') == 'BLOCKING' for i in missing):
+        return []
+    missing.append({'item': question.strip(), 'reason': 'Câu hỏi AI nêu thêm, không chặn công việc', 'impact': 'OPTIONAL'})
+    output['question'] = ''
+    return ['Non-blocking question moved to missing_information']
 
 
 def _plan_uses_research(output):
@@ -220,6 +244,29 @@ def _estimate_unproven_costs(costs, supplied):
     return changed
 
 
+_FIGURE = re.compile(r'\d+(?:[.,]\d+)*')
+
+
+def _figures(text):
+    # "16 000" and "16.000" are the same figure; "10-15" is two.
+    text = re.sub(r'(?<=\d)[\s\u00a0\u202f](?=\d{3}(?!\d))', '', text or '')
+    return {re.sub(r'[.,](?=\d{3}(?!\d))', '', n) for n in _FIGURE.findall(text)}, {n for _, n in numbers(text)}
+
+
+def _numbers_not_in(claim, sources):
+    """Figures of 5 or more in a claim that no given text contains, whatever the separators or scale."""
+    texts = [_figures(s) for s in sources if s]
+    raw, values = set().union(*(t[0] for t in texts)), set().union(*(t[1] for t in texts))
+    claim_text = re.sub(r'\bE\d+\b', '', claim)
+    missing = []
+    for figure in sorted(_figures(claim_text)[0]):
+        value = Decimal(figure.replace(',', '.')) if figure.count(',') + figure.count('.') < 2 else None
+        if figure not in raw and value is not None and value >= 5 and value not in values and not any(
+                value * scale in values for scale in (1000, 1000000)):
+            missing.append(figure)
+    return missing
+
+
 def _unique_ids(rows):
     """Second and later rows with the same id get a new one."""
     seen, changed = set(), 0
@@ -235,6 +282,8 @@ def _research_report(output, payload):
     changes = []
     evidence = [e['id'] for e in payload.get('evidence') or []]
     plan_needs = (payload.get('plan') or {}).get('needs') or []
+    excerpts = {e['id']: f"{e.get('title')} {e.get('excerpt')}" for e in payload.get('evidence') or []}
+    known = [json.dumps(payload.get(k), ensure_ascii=False) for k in ('goal', 'information') if payload.get(k)]
     need_ids = {n['id'] for n in plan_needs}
     # One assessment per selected source. A source the agent skipped counts as weak, never as support.
     assessed = {}
@@ -254,6 +303,11 @@ def _research_report(output, payload):
         if refs != finding['evidence_refs']:
             finding['evidence_refs'] = refs
             changes.append('Citation of an unavailable or irrelevant source removed')
+        invented = _numbers_not_in(finding['claim'], [excerpts.get(r) for r in refs] + known)
+        if finding['kind'] == 'EXTERNAL' and refs and invented:
+            finding['kind'] = 'HYPOTHESIS'
+            finding['qualification'] += ' Con số ' + ', '.join(invented) + ' không có trong trích đoạn nguồn.'
+            changes.append('Finding with numbers missing from its cited excerpts lowered to HYPOTHESIS: ' + ', '.join(invented))
         if finding['kind'] == 'EXTERNAL' and not refs:
             finding['kind'] = 'HYPOTHESIS'
             changes.append('External finding without a usable source lowered to HYPOTHESIS')
@@ -338,6 +392,19 @@ def _strategy(output, payload, last_attempt=False):
     if len(options) > 4:
         output['plan']['options'] = options = sorted(options, key=lambda o: o['id'] != chosen)[:4]
         changes.append('Options beyond four dropped')
+    ids = {str(o['id']).casefold(): o['id'] for o in options}
+    if isinstance(chosen, str) and chosen not in ids.values():
+        match = ids.get(re.sub(r'^(?:option|phương án)\s+', '', chosen.strip().casefold()))
+        if match:
+            output['decision']['selected_option_id'] = chosen = match
+            changes.append('Selected option matched to its ID')
+    if chosen is None:
+        if output['intent'] == 'DELIVER':
+            output['intent'] = 'PARTIAL'
+            changes.append('DELIVER without a selected option lowered to PARTIAL')
+        if output['assessment']['sufficiency'] == 'SUFFICIENT':
+            output['assessment']['sufficiency'] = 'CONDITIONAL'
+            changes.append('SUFFICIENT without a selected option lowered to CONDITIONAL')
     evidence = payload.get('evidence') or {}
     for option in options:
         refs = [r for r in dict.fromkeys(option['evidence_refs']) if r in evidence]
@@ -593,7 +660,7 @@ def prepare_output(schema_name, output, payload, *, last_attempt=False):
     if not isinstance(output, dict):
         return []
     if schema_name == 'CoordinatorDecisionV2':
-        return bind_user_facts(output, payload, last_attempt=last_attempt) + _plan_uses_research(output)
+        return bind_user_facts(output, payload, last_attempt=last_attempt) + _plan_uses_research(output) + _question_only_when_clarifying(output)
     changes = ['MEDIUM/MODERATE spelling matched to the schema'] if _synonyms(output) else []
     handler = _HANDLERS.get(schema_name)
     if handler:
@@ -636,6 +703,8 @@ EXPLAINED = frozenset({
     'Revision target must match affected proposal',
     'Risk needs a meaningful issue',
     'Search decision needs actionable queries',
+    'Select an available, non-infeasible option',
+    'Sufficient strategy needs a selection without unresolved gaps',
     'Support needs explicit requests and no duplicate message',
     'Support reason must have one authoritative source',
     'Unconditional acceptance contradicts unresolved constraints',

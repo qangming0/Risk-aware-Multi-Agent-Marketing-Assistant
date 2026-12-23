@@ -841,7 +841,7 @@ class LiveProvider:
                     failure_category = 'empty_response'
                     raise ValueError('Missing model content')
                 if self.product_rules:
-                    content = self._prepared_content(schema.__name__, content, prepared, record, attempt)
+                    content = self._prepared_content(schema.__name__, content, prepared, record, attempt, wire_schema)
                 result = schema.model_validate_json(content, context={'llm':True})
                 if schema is CoordinatorDecisionV2:
                     record['raw_coordinator_decision'] = clean(json.loads(content))
@@ -954,20 +954,25 @@ class LiveProvider:
                     + (' ' + contract_feedback if contract_feedback else '')})
                 attempt = 1
     @staticmethod
-    def _prepared_content(schema_name, content, payload, record, attempt):
+    def _prepared_content(schema_name, content, payload, record, attempt, wire_schema):
         """Product rules only: see product_output. The original output stays in the call record."""
+        from .answer_shape import fit_shape, parse
         from .product_output import prepare_output
         try:
-            output = json.loads(content)
+            original = parse(content)
         except ValueError:
             return content
-        original = json.loads(content)
         # Kept for every answer, also a rejected one, so a real run can be replayed offline.
         record['model_output'] = clean(original)
-        changes = prepare_output(schema_name, output, payload, last_attempt=bool(attempt))
-        if output == original:
-            return content
+        # Packaging first, then content rules, which stay as strict as before.
+        output, changes = fit_shape(json.loads(json.dumps(original)), wire_schema)
         record['output_changes'] = clean(changes)
+        changes = changes + prepare_output(schema_name, output, payload, last_attempt=bool(attempt))
+        record['output_changes'] = clean(changes)
+        if not changes:
+            del record['output_changes']
+        if output == original:
+            return json.dumps(original, ensure_ascii=False)
         return json.dumps(output, ensure_ascii=False)
 
     def search(self, query):
