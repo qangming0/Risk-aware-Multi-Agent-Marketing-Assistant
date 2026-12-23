@@ -4,10 +4,9 @@ Nothing here writes marketing ideas or imitates an AI answer. The reviewer's fig
 user typed, so the numbers follow the request; every sentence that is a fixed sample says so.
 """
 import math
-import re
 
 from .models import Box, Cost, Risk
-from .plan_numbers import money, shop_numbers
+from .plan_numbers import money, text_numbers
 
 SAMPLE = '[Mock] Các con số dưới đây được tính từ số liệu bạn đưa; lời nhận xét là câu mẫu, không phải AI phân tích.'
 FREE_LINES = (('Đăng bài trên trang sẵn có của quán', 'nhắc khách quanh quán'),
@@ -25,12 +24,7 @@ def typed_numbers(state, effective_query):
     """The shop's figures from this request and, for a follow-up, from earlier messages. Newest wins."""
     found = {}
     for text in [effective_query, *(turn.get('query', '') for turn in reversed(state.history))]:
-        rows = []
-        for clause in re.split(r'[\n;]|,\s+|\.\s+|(?i:\s+và\s+)', text or ''):
-            clause = re.sub(r'^\s*(?:\d{1,2}[.)]|[-*•])\s*', '', clause).strip()
-            if clause:
-                rows.append({'origin': 'USER', 'name': clause, 'value': clause})
-        for key, value in shop_numbers({'information': rows}).items():
+        for key, value in text_numbers(text).items():
             found.setdefault(key, value)
     return found
 

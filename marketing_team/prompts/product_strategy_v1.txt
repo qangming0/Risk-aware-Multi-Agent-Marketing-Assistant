@@ -21,3 +21,5 @@ Put forecasts nobody can know yet (ad prices, conversion, best discount) in assu
 measure them, not in plan.unknowns.
 Use the research findings that fit and cite their evidence IDs in evidence_refs. If a finding is weak
 or research is missing, say which choice is only an assumption.
+With a budget of 0, a discount, gift or voucher is not free: leave all of them out and plan only work the shop does itself.
+The items and quantities named in handoff and assumptions must be the same as in the cost lines.

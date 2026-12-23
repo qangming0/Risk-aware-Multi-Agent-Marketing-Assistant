@@ -73,6 +73,9 @@ STRATEGY_SUFFICIENCY_REPAIR = (
     'do not merely change labels, invent facts or delete real gaps to pass validation.'
 )
 
+NETWORK_WAIT_SECONDS = 5
+
+
 class ProviderError(RuntimeError):
     def __init__(self, message='Provider request failed', *, category='provider', status=None, retry_after=None, rate_limit_headers=None, schema_details=None):
         super().__init__(message)
@@ -278,7 +281,10 @@ def post(url, key, payload):
             code = message = ''
             failed = None
         status = exc.code
-        if status == 403 and re.search(rb'\berror(?:\s+code)?\s*:?\s*1010\b', body, re.IGNORECASE):
+        blocked = code if code in ('model_permission_blocked_org', 'model_permission_blocked_project') else ''
+        if blocked:
+            category = 'unsupported_model'  # The key works; this model is switched off in the organization or project settings.
+        elif status == 403 and re.search(rb'\berror(?:\s+code)?\s*:?\s*1010\b', body, re.IGNORECASE):
             category = 'cloudflare_1010'
         elif status in (401, 403): category = 'authentication'
         elif status == 402 or code in ('insufficient_quota', 'quota_exceeded', 'billing_hard_limit_reached') or (
@@ -296,6 +302,7 @@ def post(url, key, payload):
                             status=status, retry_after=retry_after,
                             rate_limit_headers=safe_rate_limit_headers(exc.headers),
                             schema_details=safe_schema_error_details(code, message) if category == 'schema' else None)
+        problem.model_blocked = blocked
         if code == 'json_validate_failed':
             # Facts that tell a cut-off answer from a malformed one, without keeping any of its text.
             # Recorded for app turns only; the evaluation diagnostics keep their audited fields.
@@ -692,6 +699,8 @@ class LiveProvider:
             record['diagnostic'] = exc.diagnostic()
             if self.product_rules and getattr(exc, 'generation_failure', None):
                 record['generation_failure'] = exc.generation_failure
+            if self.product_rules and getattr(exc, 'model_blocked', ''):
+                record['model_blocked'] = exc.model_blocked
             record['rate_limit_headers'] = exc.rate_limit_headers
             if self.pacer is not None:
                 self._last_response_at = self.pacer.clock()
@@ -750,6 +759,11 @@ class LiveProvider:
             from .plan_numbers import hint, with_calculation
             wire_schema = with_calculation(wire_schema)
             instructions += '\n' + hint(payload)
+        if product_role == 'risk_cost' and role:
+            from .plan_numbers import review_lines
+            lines = review_lines(payload)
+            if lines:
+                instructions += '\nFigures computed by the application; use them and state no other profit, loss or break-even figure: ' + ' '.join(lines)
         owners = None
         if role == 'risk_cost' and self._decision_binding and self._decision_binding[0] is not None:
             from .decisions import revision_owners
@@ -806,6 +820,8 @@ class LiveProvider:
                 if resent or not self._may_resend(exc):
                     raise
                 resent = True
+                if exc.category == 'network' and self.pacer is not None:
+                    self.pacer.sleep(NETWORK_WAIT_SECONDS)  # A short outage is often over by then; still one resend only.
                 if self._failed_generation(exc):
                     response_format = relax()
                     messages.append({'role': 'user', 'content': resend_note})

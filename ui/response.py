@@ -58,7 +58,7 @@ def render_response(state, key):
 
     draft = product.get('pending') and state.outcome == 'WAITING'
     if draft:
-        st.html('<p class="draft-label">Bản nháp kế hoạch, <b>chưa được duyệt</b>. Poster sẽ được tạo sau khi bạn trả lời.</p>')
+        st.html('<p class="draft-label">Bản nháp kế hoạch, <b>chưa được duyệt</b>.' + (' Poster sẽ được tạo sau khi bạn trả lời.' if product.get('poster', True) else '') + '</p>')
     summary = budget_summary(state)
     if summary:
         st.html(summary)

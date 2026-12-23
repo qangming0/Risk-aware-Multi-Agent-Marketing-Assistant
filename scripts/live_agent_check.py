@@ -9,6 +9,7 @@
           from a turn recorded earlier (--from). Cheap check of the second half before a full run.
   queries Five clearly different requests, one real conversation each (QUERIES below), to see whether the answer follows
           the request. Also compares the cost lines before and after a budget change. Judge the texts by reading them.
+  access  One very small request to --model: may this key use it? Costs about 1 đ or less.
   replay  Real answers recorded in earlier result folders (--from) go through the current code. 0 đ, no network.
 
 Each request goes through the same Engine, prompts, schemas and validators as the app (app_live_setup).
@@ -29,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from marketing_team import live_config, pricing, providers  # noqa: E402
+from marketing_team import live_config, plan_numbers, pricing, providers  # noqa: E402
 from marketing_team.engine import Engine  # noqa: E402
 from marketing_team.models import Box  # noqa: E402
 from marketing_team.owner_answer import research_missing  # noqa: E402
@@ -48,13 +49,15 @@ CAPS = {'dry': dict(requests=0, tokens=0, searches=0, vnd=0),
         'agents': dict(requests=12, tokens=130000, searches=3, vnd=2500),
         'full': dict(requests=20, tokens=220000, searches=6, vnd=3500),
         'tail': dict(requests=12, tokens=160000, searches=0, vnd=1500),
-        'queries': dict(requests=20, tokens=220000, searches=6, vnd=3500),
+        'queries': dict(requests=28, tokens=300000, searches=6, vnd=4500),
+        'access': dict(requests=1, tokens=2000, searches=0, vnd=50),
         'replay': dict(requests=0, tokens=0, searches=0, vnd=0)}
 TOTAL_VND = 9000  # All runs of one `full` command together.
 RUN_VND = 2000  # A run starts only with this much left, so the total cap never cuts a normal run short.
 LEDGER_VND = 10000  # All commands that share one --ledger file; --ledger-max raises it.
 LEDGER_MAX_VND = 50000
 LEDGER_TAILS = 4
+NETWORK_PAUSE = 30  # Seconds before a conversation that lost its connection is run once more.
 TAIL = ('StrategyDecisionV1', 'RiskDecisionV1', 'CreativeDecisionV1')
 FIVE = ['Coordinator', 'Research', 'Strategy', 'Risk & Cost', 'Creative']
 HARD_STOPS = ('authentication', 'quota', 'rate_limit', 'unsupported_model', 'cloudflare_1010', 'test_cap')
@@ -80,16 +83,16 @@ FOLLOW_UP = 'Tôi chưa có số liệu này, hãy làm bản sơ bộ và ghi r
 QUERIES = [
     dict(name='chỉ viết caption', needs=['Coordinator', 'Creative'], budgets=[None], mentions=r'trà đào', messages=[
         'Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1. Không nhắc giá, không cần kế hoạch.']),
-    dict(name='ngân sách 0 đồng', needs=['Coordinator', 'Strategy', 'Risk & Cost'], budgets=[0], mentions=r'sáng', messages=[
+    dict(name='ngân sách 0 đồng', needs=['Coordinator', 'Strategy', 'Risk & Cost'], budgets=[0], mentions=r'sáng', complete=True, no_offers=True, messages=[
         'Quán cà phê của tôi ở Đà Lạt muốn tăng khách buổi sáng từ 7h đến 9h trong 3 tuần. Ngân sách marketing 0 đồng, chỉ có tôi và một '
         'nhân viên. Giá vốn mỗi ly 10.000 đồng, giá bán 28.000 đồng, hiện có khoảng 25 khách mỗi buổi sáng, phục vụ tối đa 60 khách. '
         'Hãy lập kế hoạch và đánh giá rủi ro.']),
-    dict(name='trà sữa mang đi, đổi ngân sách', needs=FIVE, budgets=[12000000, 4000000], mentions=r'trà sữa', avoid=r'giảm giá|giảm \d+ ?%|voucher|facebook', messages=[
+    dict(name='trà sữa mang đi, đổi ngân sách', needs=FIVE, budgets=[12000000, 4000000], mentions=r'trà sữa', avoid=r'giảm giá|giảm \d+ ?%|voucher|facebook', complete=True, messages=[
         'Quán trà sữa của tôi ở Cần Thơ muốn tăng đơn mang đi buổi tối từ 18h đến 21h trong 1 tháng. Ngân sách marketing tối đa 12 triệu đồng. '
         'Giá vốn mỗi ly 15.000 đồng, giá bán 45.000 đồng, hiện có khoảng 60 khách mỗi tối, phục vụ tối đa 150 khách. Không giảm giá và không '
         'chạy quảng cáo Facebook. Hãy nghiên cứu, lập kế hoạch chia ngân sách từng khoản, đánh giá rủi ro và viết caption.',
         'Đổi ngân sách còn 4 triệu đồng, giữ các yêu cầu khác và lập lại kế hoạch.']),
-    dict(name='đánh giá phương án có sẵn', needs=['Coordinator', 'Risk & Cost'], budgets=[5000000], mentions=r'KOL', messages=[
+    dict(name='đánh giá phương án có sẵn', needs=['Coordinator', 'Risk & Cost'], budgets=[5000000], mentions=r'KOL', complete=True, expects=[('nói rõ vượt ngân sách 3.000.000 đ', r'3\.000\.000|3 triệu'), ('nêu đúng số ly hòa vốn 250', r'\b250 ly')], messages=[
         'Ngân sách marketing của tôi tối đa 5 triệu đồng. Tôi định thuê một KOL giá 8 triệu đồng để quảng bá cà phê trứng trong 1 tuần. Giá vốn '
         'mỗi ly 18.000 đồng, giá bán 50.000 đồng, hiện có khoảng 30 khách mỗi ngày. Chỉ đánh giá rủi ro và chi phí của phương án này.']),
     dict(name='thiếu số liệu', needs=['Coordinator'], budgets=[5000000], waits=True, messages=[
@@ -489,18 +492,18 @@ def plan_lines(state):
 
 
 def same_shares(before, after):
-    """True when a new budget only rescaled the old lines (same count, each share within one point)."""
+    """True when a new budget only rescaled the old lines (same count, each share within six points)."""
     amounts = [[a or 0 for _, a in rows] for rows in (before, after)]
     if not all(sum(a) for a in amounts) or len(before) != len(after):
         return False
     old, new = ([x * 100 / sum(a) for x in a] for a in amounts)
-    return all(abs(x - y) <= 1 for x, y in zip(old, new))
+    return all(abs(x - y) <= 6 for x, y in zip(old, new))
 
 
 def check_query(transport, folder, case, real, run):
     """One conversation. The checks are facts about the answer; whether it is a good answer is for a reader."""
     transport.real = {*TARGETS, 'AgentResult', 'search'} if real else set()
-    turns, state, plans, checks = [], None, [], []
+    turns, state, plans, checks, done = [], None, [], [], []
     for query, budget in zip(case['messages'], case['budgets']):
         for attempt, text in enumerate((query, FOLLOW_UP)):
             started = time.monotonic()
@@ -515,7 +518,8 @@ def check_query(transport, folder, case, real, run):
             print(f"{case['name']} · Lượt {len(turns)}: {state.outcome} · {len(rows)} request")
             if state.outcome != 'WAITING' or case.get('waits') or transport.stop:
                 break
-        lines, done = plan_lines(state), turns[-1]['finished']
+        # An agent that finished in an earlier turn of this conversation did its work; its result is still in use.
+        lines, done = plan_lines(state), [a for a in FIVE if a in done or any(a in t['finished'] for t in turns)]
         plans.append(lines)
         cap, total = state.analysis.budget_vnd if state.analysis else None, sum(a or 0 for _, a in lines)
         label = f"Tin nhắn {len(plans)}: "
@@ -523,6 +527,13 @@ def check_query(transport, folder, case, real, run):
                    (label + f'hiểu đúng ngân sách ({budget})', cap == budget)]
         if case['needs'] == ['Coordinator', 'Creative']:
             checks.append((label + 'không gọi thừa agent', not {'Strategy', 'Risk & Cost', 'Research'} & set(done)))
+        if case.get('complete'):
+            checks.append((label + 'không hỏi lại khi đã đủ số liệu', turns[-1]['query'] == query and state.outcome != 'WAITING'))
+        if case.get('no_offers'):
+            strategy = state.results.get(Box.STRATEGY)
+            option = {'costs': [{'item': item} for item, _ in lines]}
+            checks.append((label + 'không có giảm giá, quà tặng trong kế hoạch 0 đồng', bool(strategy) and not plan_numbers.unfunded_offers(option, strategy.text)))
+        checks += [(label + text, bool(re.search(pattern, state.response))) for text, pattern in case.get('expects', [])]
         if budget is not None and lines:
             checks.append((label + f'tổng {total} không vượt ngân sách', total <= budget))
         if case.get('mentions'):
@@ -537,6 +548,27 @@ def check_query(transport, folder, case, real, run):
     if len(plans) == 2:
         checks.append(('Đổi ngân sách không chỉ nhân lại cùng tỉ lệ', bool(plans[0] and plans[1]) and not same_shares(*plans)))
     return turns, {'name': case['name'], 'checks': checks, 'plans': plans, 'stopped': transport.stop or len(plans) < len(case['messages'])}
+
+
+def network_failure(turns):
+    """The conversation lost an agent to the connection, not to an answer."""
+    return any(t['agent_failed'] for t in turns) and any(
+        ((r['problem'] or {}).get('category') == 'network') for t in turns for r in t['requests'] if r['outcome'] == 'provider_error')
+
+
+def check_access(transport):
+    """Whether this key may use the model. Not an agent request; the answer text is not kept."""
+    provider, _, _ = live_config.app_live_setup()
+    body = {'model': MODEL, 'messages': [{'role': 'user', 'content': 'Trả lời đúng một chữ: có'}], 'max_completion_tokens': 200}
+    try:
+        data = transport.real_post(provider.base_url + '/chat/completions', provider.key, body)
+    except ProviderError as exc:
+        return {'model': MODEL, 'ok': False, 'http_status': exc.status, 'category': exc.category, 'code': getattr(exc, 'model_blocked', '')}
+    usage = data.get('usage') or {}
+    cost = pricing.text_cost_usd('groq', MODEL, usage.get('prompt_tokens'), usage.get('completion_tokens'))
+    transport.requests, transport.tokens = 1, usage.get('total_tokens') or 0
+    transport.vnd = float(cost) * pricing.VND_PER_USD if cost is not None else 50.0
+    return {'model': MODEL, 'ok': True, 'http_status': 200, 'category': '', 'code': ''}
 
 
 def run_summary(turns):
@@ -579,6 +611,9 @@ def report(result):
                   '| Lượt chạy | Đủ 5 agent | Kết quả | Kết luận rủi ro | Request | Giây | Tiền chữ (đ) | Agent xong |', '|---|---|---|---|---|---|---|---|']
         lines += [f"| {r['run']} | {'CÓ' if r['five'] else 'KHÔNG'} | {r['outcome']} | {r['verdict'] or '-'} | {r['requests']} | {r['seconds']} | "
                   f"{r['text_vnd']} | {', '.join(r['finished']) or '-'} |" for r in result['runs']] + ['']
+    if result.get('access'):
+        a = result['access']
+        lines += [f"Quyền dùng {a['model']}: {'CÓ' if a['ok'] else 'KHÔNG'} (HTTP {a['http_status']} {a['category']} {a['code']})".rstrip(), '']
     for query in result.get('queries', []):
         lines += [f"## Yêu cầu: {query['name']}", '', '| Kiểm tra | Kết quả |', '|---|---|']
         lines += [f"| {text} | {'ĐẠT' if ok else 'KHÔNG ĐẠT'} |" for text, ok in query['checks']] + ['']
@@ -586,6 +621,8 @@ def report(result):
             total = sum(a or 0 for _, a in plan)
             lines += [f'Khoản chi sau tin nhắn {number}:'] + [
                 f"- {item}: {'chưa rõ' if a is None else a} đ" + (f' ({a * 100 / total:.0f}%)' if a and total else '') for item, a in plan] + [''] if plan else []
+    for lost in result.get('network_retries', []):
+        lines += [f"Mất kết nối ở '{lost['name']}': lần đầu {len(lost['turns'])} lượt, {sum(t['vnd'] for t in lost['turns'])} đ, đã chạy lại một lần. Vết lần đầu vẫn được giữ.", '']
     for replay in result.get('replays', []):
         lines += [f"## {replay['source']}: {replay['outcome']}", '', 'Agent xong: ' + ', '.join(replay['finished'])
                   + '. Agent lỗi: ' + (', '.join(replay['agent_failed']) or 'không có') + '.', '', '| Bước | Lúc chạy thật | Bây giờ | Lý do |', '|---|---|---|---|']
@@ -651,7 +688,7 @@ def main(argv=None, real_post=None):
     budget = TOTAL_VND * scale['vnd']
     if args.ledger:
         budget = min(budget, args.ledger_max - sum(e['vnd'] for e in ledger))
-    if real and args.ledger and (budget < min(run_vnd, caps['vnd'])
+    if real and args.mode != 'access' and args.ledger and (budget < min(run_vnd, caps['vnd'])
                                  or args.mode == 'tail' and sum(e['mode'] == 'tail' for e in ledger) >= LEDGER_TAILS):
         print('Không chạy: sổ chi phí đã hết trần tiền hoặc hết số lần thử')
         return 2
@@ -699,6 +736,8 @@ def main(argv=None, real_post=None):
                 target.mkdir(exist_ok=True)
                 result['turns'] += check_full(transport, target, real, number)
             result['runs'] = run_summary(result['turns'])
+        if args.mode == 'access':
+            result['access'] = check_access(transport)
         if args.mode == 'queries':
             result['turns'], result['queries'] = [], []
             for number, case in cases:
@@ -712,6 +751,17 @@ def main(argv=None, real_post=None):
                 target = folder / f'query-{number}'
                 target.mkdir()
                 turns, checked = check_query(transport, target, case, real, number)
+                left = budget - sum(t.vnd for t in spent)
+                if network_failure(turns) and left >= run_vnd and transport.stop not in HARD_STOPS:
+                    # Once only, and both attempts stay in the report.
+                    print(f"{case['name']}: mất kết nối, chờ {NETWORK_PAUSE} giây rồi chạy lại một lần")
+                    result.setdefault('network_retries', []).append({'name': case['name'], 'turns': turns, 'checks': checked})
+                    time.sleep(NETWORK_PAUSE)
+                    transport = providers.post = new_transport(number, left)
+                    spent.append(transport)
+                    target = folder / f'query-{number}-retry'
+                    target.mkdir()
+                    turns, checked = check_query(transport, target, case, real, number)
                 result['turns'] += turns
                 result['queries'].append(checked)
     finally:
@@ -733,6 +783,8 @@ def main(argv=None, real_post=None):
         print(f"Sổ chi phí: {round(result['ledger_vnd'])}/{args.ledger_max} đ")
     if result.get('runs'):
         print(f"Đủ 5 agent: {sum(r['five'] for r in result['runs'])}/{args.runs} lượt chạy")
+    if 'access' in result:
+        print(f"Quyền dùng {MODEL}: " + ('CÓ' if result['access']['ok'] else f"KHÔNG ({result['access']['http_status']} {result['access']['category']} {result['access']['code']})"))
     if 'queries' in result:
         print(f"Đạt mọi kiểm tra: {sum(all(ok for _, ok in q['checks']) and not q['stopped'] for q in result['queries'])}/{len(cases)} yêu cầu")
     print('Kết quả: ' + str(folder / 'REPORT_DATA.md'))
@@ -741,6 +793,7 @@ def main(argv=None, real_post=None):
             and all(r['five'] for r in result.get('runs', [])) and len(result.get('runs', [0] * args.runs)) == args.runs
             and (args.mode != 'queries' or len(result['queries']) == len(cases)
                  and all(ok and not q['stopped'] for q in result['queries'] for _, ok in q['checks']))
+            and (args.mode != 'access' or result['access']['ok'])
             and (args.mode != 'replay' or bool(result['replays']) and all(not r['agent_failed'] for r in result['replays'])))
     return 0 if good else 1
 

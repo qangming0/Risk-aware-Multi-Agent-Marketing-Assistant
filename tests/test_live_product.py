@@ -130,7 +130,8 @@ def test_supplied_fact_is_not_asked_again(tmp_path):
     engine = Engine(MockProvider(), artifact_dir=tmp_path, coordinator_prompt='supervisor-v2', product_rules=True)
     state = engine.run(QUERY + '. Giá vốn 15.000 đ mỗi ly, giá bán 39.000 đ.')
     assert state.outcome == 'WAITING'
-    assert state.product['questions'] == ['Hiện nay mỗi buổi chiều quán có khoảng bao nhiêu khách?']
+    # The request does not mention the afternoon, so the question does not either.
+    assert state.product['questions'] == ['Hiện nay mỗi ngày quán có khoảng bao nhiêu khách?']
 
 
 # B. Live: Groq text, schema modes, pacing, separate image provider

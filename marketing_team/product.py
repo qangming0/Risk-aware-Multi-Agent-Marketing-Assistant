@@ -30,8 +30,12 @@ CORE_FACTS = [
 UNSTATED_CONDITIONS = 'Điều kiện để chấp nhận phương án chưa được nêu rõ'
 # Nobody can know these before the trial, so the owner is not asked; they are listed as things to measure.
 FORECAST = re.compile(r'\b(?:cpc|cpm|cpa|ctr)\b|chuyen doi|phan hoi|ty le (?:click|tuong tac|quay lai)|toi uu|'
+                      r'du kien|ky vong|\bse (?:dap ung|den|mua|tham gia|phan hoi|quay lai|su dung|dung|tang)\b|muc do (?:quan tam|hap dan)|'
                       r'hieu qua (?:thuc te|cua)|du bao|doi thu|canh tranh|xu huong|'
                       r'(?:gia|chi phi)(?: \w+){0,4} (?:quang cao|kenh|kol)\b', re.IGNORECASE)
+# What only the owner can tell. Once the core figures are known, other open points are measured, not asked.
+_OWNER = re.compile(r'gia von|gia ban|doanh thu|hien (?:nay|co|tai)|suc phuc vu|suc chua|nhan vien|nhan su|gio mo cua|dia chi|ten quan|menu|'
+                    r'thuc don|chi phi|giay phep|kenh|san co|cho ngoi|dien tich|thoi gian|ngan sach|so khach', re.IGNORECASE)
 _GAP_PREFIX = re.compile(r'^(?:rủi ro chưa xác định:\s*)?(?:hiện\s+)?(?:chưa|không)\s+(?:rõ|biết|có|xác định(?: được)?)\s+'
                          r'(?:thông tin|dữ liệu|số liệu)?\s*(?:về\s+)?|^thiếu\s+(?:thông tin|dữ liệu|số liệu)?\s*(?:về\s+)?', re.IGNORECASE)
 CORE_LABELS = {'unit_cost': 'giá vốn mỗi ly', 'price': 'giá bán mỗi ly', 'customers': 'số khách buổi chiều hiện nay'}
@@ -97,8 +101,14 @@ def is_forecast(gap):
     return bool(FORECAST.search(fold(gap))) and not re.search(r'gia von|gia ban', fold(gap))
 
 
-def questions_for(core_keys, gaps):
+def owner_knows(gap):
+    return gap == UNSTATED_CONDITIONS or bool(_OWNER.search(fold(gap)))
+
+
+def questions_for(core_keys, gaps, query='chieu'):
     questions = [q for key, _, q in CORE_FACTS if key in core_keys]
+    if 'chieu' not in fold(query):
+        questions = [q.replace('mỗi buổi chiều', 'mỗi ngày') for q in questions]
     if questions:
         # Other profit gaps follow from these facts; ask only the specific core questions.
         return questions[:MAX_QUESTIONS]
@@ -151,7 +161,8 @@ def waiting_response(state, questions):
     numbered = '\n'.join(f'{i}. {q}' for i, q in enumerate(questions, 1))
     parts = ['Để kế hoạch đáng tin cậy, đội ngũ cần bạn cho biết thêm:\n' + numbered,
              '\n'.join(draft_lines(state)),
-             'Poster sẽ được tạo sau khi bạn trả lời, để không tốn chi phí tạo ảnh cho một kế hoạch chưa duyệt. '
+             ('Poster sẽ được tạo sau khi bạn trả lời, để không tốn chi phí tạo ảnh cho một kế hoạch chưa duyệt. '
+              if state.product.get('poster') else '') +
              'Nếu chưa có số liệu, hãy trả lời "không có số liệu" để đội ngũ tiếp tục với giả định.']
     return '\n\n'.join(p for p in parts if p)
 

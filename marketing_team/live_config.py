@@ -55,6 +55,7 @@ STOP_MESSAGES = {
     'pacing_limit': 'Một yêu cầu vượt hạn mức token mỗi phút của Groq nên không được gửi.',
     'rate_limit': 'Groq báo vượt hạn mức (429). Hệ thống không tự thử lại; hãy đợi khoảng một phút rồi gửi lại.',
     'quota': 'Đã hết hạn mức trong ngày của nhà cung cấp AI. Hãy thử lại sau.',
+    'unsupported_model': 'Key này chưa được dùng mô hình đang chọn. Hãy bật mô hình đó trong Groq (Settings, Project, Limits, Allowed Models) hoặc chọn mô hình khác.',
     'authentication': 'Key không hợp lệ hoặc chưa được nhận. Hãy kiểm tra file .env.',
 }
 

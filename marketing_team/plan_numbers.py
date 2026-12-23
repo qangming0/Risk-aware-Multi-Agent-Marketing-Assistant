@@ -21,6 +21,11 @@ _RESERVE = re.compile(r'\bdu phong\b')
 _TOTALS = re.compile(r'\btong (?:chi|cong|ngan sach)\b')
 _OWNED = re.compile(r'\b(?:tong (?:chi|cong|ngan sach)|lai gop|loi nhuan gop|hoa von|bu (?:lai |du )?(?:chi phi|tong chi|khoan))')
 # With accents, because "dùng quảng cáo" (use ads) is not "dừng quảng cáo" (stop ads).
+_OFFER = re.compile(r'giảm\s+giá|giảm\s*\d|ưu\s+đãi|khuyến\s+m[ãạ]i|voucher|mã\s+giảm|\btặng\b|đồng\s+giá|miễn\s+phí\s+(?:\d+\s+)?(?:ly|món|topping|đồ uống|nước)')
+_NO_OFFER = re.compile(r'\b(?:không|chưa|tránh|đừng|thay\s+vì)\s+(?:\S+\s+){0,3}?(?=giảm|ưu|khuyến|voucher|mã|tặng|đồng|miễn)')
+_CONCLUSION = re.compile(r'\b(?:lỗ|lãi|lợi nhuận|hòa vốn|hoà vốn|bù|thu hồi)\b')
+_AMOUNT = re.compile(r'(?P<lead>(?:\b(?:khoảng|gần|hơn|tới|đến|ít nhất|tối thiểu)\s+)*)(?P<n>\d+(?:[.,]\d+)*)\s*(?P<unit>triệu\s*(?:đồng|đ\b|vnd|vnđ)?|(?:nghìn|ngàn|k)\b\s*(?:đồng|đ\b)?|đồng|đ\b|vnd|vnđ'
+                     r'|(?:khách|ly|lượt|người)\b(?:\s*/\s*(?:ngày|tuần)|\s+(?:mỗi|một)\s+ngày)?)', re.IGNORECASE)
 _STOP = re.compile(r'\b(?:dừng|ngừng|ngưng)\b')
 
 
@@ -116,7 +121,7 @@ def compute_costs(option, shop):
         label = f'{item} (giảm {percent}%: {parts})' if percent else f'{item} ({parts})'
         cost.update(item=label, amount_vnd=amount, basis='ESTIMATE')
         offer = percent or re.search(r'giam|uu dai|khuyen mai', fold(item)) and price < shop.get('price', 0)
-        if offer and days > 1:
+        if offer and days > 1 and price:
             option.setdefault('_discounts', []).append((f'{percent}%' if percent else money(price), price, quantity))
         changes.append(f'{item}: Python computed {money(amount)}')
     names = {}
@@ -174,7 +179,10 @@ def plan_figures(option, shop, target):
 def problems(option, shop, target, cap, handoff):
     """Numeric contradictions worth the single repair, as instructions with Python's own figures."""
     figures, found = plan_figures(option, shop, target), []
-    if cap is not None and figures['total'] > cap:
+    if cap == 0 and figures['total'] > 0:
+        found.append(f"The budget is 0 but the selected option costs {money(figures['total'])}. Keep only free work the shop does itself, "
+                     'every line with unit_price_vnd 0, and change the plan text to match.')
+    elif cap is not None and figures['total'] > cap:
         rows = '; '.join(f"{c['item']} = {money(c['amount_vnd'])}" for c in option['costs'] if c.get('amount_vnd') is not None)
         found.append(f"The selected option costs {money(figures['total'])} but the budget is {money(cap)}. Computed lines: {rows}. "
                      'Reduce quantities, days or lines so the total is at most 90% of the budget, and change the plan text to match.')
@@ -193,6 +201,127 @@ def problems(option, shop, target, cap, handoff):
         start, end = shop['window']
         found.append(f"The plan mentions {', '.join(late)}, but the goal is {start}h-{end}h. Posts and ads must run before or during that slot.")
     return found
+
+
+def _plain(text):
+    return unicodedata.normalize('NFC', text or '').casefold()
+
+
+def _offers(text):
+    return bool(_OFFER.search(_plain(text))) and not _NO_OFFER.search(_plain(text))
+
+
+def unfunded_offers(option, handoff):
+    """Discounts and gifts in a plan whose budget is 0: they cost the shop money although the model priced them at 0."""
+    lines = [c['item'] for c in option.get('costs') or [] if _offers(c.get('item'))]
+    text = [s for s in _sentences(handoff + '\n' + (option.get('approach') or '')) if _offers(s)]
+    return lines + text
+
+
+def _sentences(text):
+    return [s.strip() for s in re.split(r'(?<=[.!?;])\s+|\n+', text or '') if s.strip()]
+
+
+def mentions_offer(text):
+    return _offers(text)
+
+
+def without_offers(option, handoff):
+    """Last attempt only: the plan without its unfunded offers. Returns the remaining plan text."""
+    kept = [c for c in option['costs'] if not _offers(c.get('item'))]
+    if not kept:
+        return None
+    option['costs'] = kept
+    names = [_FORMULA.sub('', c['item']).split(' - mục đích')[0].strip() for c in kept]
+    summary = 'Chỉ gồm việc quán tự làm, không chi tiền mặt: ' + '; '.join(names) + '.'
+    if _offers(option.get('approach')):
+        option['approach'] = summary
+    lines = []
+    for line in handoff.splitlines():
+        rest = [s for s in _sentences(line) if not _offers(s)]
+        if rest or not line.strip():
+            lines.append(' '.join(rest))
+    return '\n'.join(lines).strip() or summary
+
+
+def text_numbers(text):
+    """The shop's figures from one free-text message (see shop_numbers)."""
+    rows = []
+    for clause in re.split(r'[\n;]|,\s+|\.\s+|(?i:\s+và\s+)', text or ''):
+        clause = re.sub(r'^\s*(?:\d{1,2}[.)]|[-*•])\s*', '', clause).strip()
+        if clause:
+            rows.append({'origin': 'USER', 'name': clause, 'value': clause})
+    found = shop_numbers({'information': rows})
+    period = re.search(r'\btrong (?:vong )?(\d+) (ngay|tuan|thang)\b', fold(text))
+    if period:
+        found.setdefault('days', int(period[1]) * {'ngay': 1, 'tuan': 7, 'thang': 30}[period[2]])
+    return found
+
+
+_OTHER_MONEY = re.compile(r'ngan sach|gia von|gia ban|doanh thu|loi nhuan|moi ly|mot ly|/ly')
+_REPEATED = re.compile(r'\b(?:moi|mot|/) ?(?:ngay|tuan|thang|bai|buoi|nguoi|click|luot)\b|\bx\b|/(?:ngay|tuan|thang|bai|buoi)')
+
+
+def proposal_costs(text):
+    """(item, amount) for each expense the user states once in their own proposal. Unit prices are left out: nobody multiplies them here."""
+    rows = []
+    for clause in re.split(r'[\n;]|,\s+|\.\s+|(?i:\s+và\s+)', text or ''):
+        found = [m for m in _AMOUNT.finditer(clause) if not re.match(r'khách|ly|lượt|người', m['unit'], re.IGNORECASE)]
+        if len(found) != 1 or _OTHER_MONEY.search(fold(clause)) or _REPEATED.search(fold(clause)):
+            continue
+        item = re.sub(r'\s+(?:với\s+)?(?:có\s+)?(?:mức\s+)?(?:giá|phí|chi phí|hết|tốn|là)\s*$', '', clause[:found[0].start()].strip(' :-'), flags=re.IGNORECASE)
+        item = re.sub(r'^(?:tôi|mình|quán|chúng tôi)?\s*(?:đang\s+)?(?:định|muốn|dự định|dự kiến|tính|sẽ)?\s*', '', item, flags=re.IGNORECASE).strip()
+        amount = _value(found[0])
+        if len(item) >= 3 and amount:
+            rows.append((item[0].upper() + item[1:], int(amount)))
+    return rows
+
+
+def _value(match):
+    from .product_output import numbers
+    unit = match['unit'].split()[0] if match['unit'].split() else ''
+    unit = re.match(r'triệu|nghìn|ngàn|k', unit, re.IGNORECASE)
+    found = [n for kind, n in numbers(match['n'] + (' ' + unit.group() if unit else '')) if kind == '']
+    return float(found[0]) if len(found) == 1 else None
+
+
+def review_lines(payload):
+    """Python's figures for the reviewer. A plan already carries its own; a user's proposal gets them here."""
+    proposal = payload.get('user_proposal') or {}
+    if 'strategy' in (payload.get('prior_results') or {}) or not proposal:
+        return []
+    shop = {**text_numbers(proposal.get('text')), **shop_numbers(payload)}
+    option, cap = {'costs': proposal.get('costs') or []}, payload.get('budget_vnd')
+    total, lines = total_of(option), []
+    if not total:
+        return []
+    if cap is not None:
+        lines.append(f'Phương án tốn {money(total)}, ' + (f'vượt ngân sách {money(cap)} là {money(total - cap)}.' if total > cap
+                                                         else f'nằm trong ngân sách {money(cap)}.'))
+    lines += [x for x in figure_lines(option, shop, None) if not x.startswith('Sau ')]  # A trial rule belongs to a plan, not to this question.
+    needed = plan_figures(option, shop, None).get('needed')
+    if needed:
+        lines.append(f"Muốn vậy cần khoảng {needed} khách mỗi ngày, hiện nay {shop['customers']}.")
+    return lines
+
+
+def without_unproven_figures(text, known):
+    """Profit, loss and break-even sentences without a figure that neither the user nor Python supplied."""
+    changed = 0
+
+    def check(match):
+        nonlocal changed
+        value = _value(match)
+        if value is None or any(abs(value - n) <= max(n, 1) * 0.02 for n in known):
+            return match.group()
+        changed += 1
+        people = re.match(r'khách|ly|lượt|người', match['unit'], re.IGNORECASE)
+        if people:
+            return 'đủ ' + people.group().lower()
+        before = _plain(match.string[:match.start()]).rstrip()
+        return '' if re.search(r'(?:lỗ|lãi|lợi nhuận)$', before) else 'một khoản chưa tính được'
+    parts = [_AMOUNT.sub(check, s) if _CONCLUSION.search(_plain(s)) else s for s in re.split(r'(?<=[.!?;])(\s+)', text or '')]
+    return (re.sub(r'\s+([.,;])', r'\1', re.sub(r' {2,}', ' ', ''.join(parts))).strip(), changed) if changed else (text, 0)
 
 
 def hint(payload):
@@ -229,6 +358,8 @@ def figure_lines(option, shop, target):
         if figures.get('cups_per_day'):
             text += f" trong {shop['days']} ngày, tức khoảng {figures['cups_per_day']} ly mỗi ngày"
         lines.append(text + ' (giả định mỗi khách mới mua một ly).')
+    if not figures['total'] and option.get('costs') and all(c.get('amount_vnd') == 0 for c in option['costs']):
+        lines.append('Kế hoạch không chi tiền mặt nên không có khoản nào phải bù; cái giá là thời gian của quán.')
     capacity, needed = shop.get('capacity'), figures.get('needed')
     if capacity and needed and needed > capacity:
         lines.append(f'Mức này vượt sức phục vụ {capacity} khách, nên chưa thể bù chi phí trong thời gian đã nêu.')

@@ -15,3 +15,5 @@ Use REVISION_REQUIRED only for a fault that the plan can fix now; use a non-bloc
 condition for a risk the owner can manage. A forecast nobody can know yet (ad prices, conversion,
 customer response) is a condition to measure, not missing_information. Each risk needs a cause specific to this shop and a
 mitigation the owner can do.
+Do not calculate profit, loss or break-even yourself: quote the figures the application gives, or describe the risk without
+a figure. For the user's own proposal say first whether it fits the budget, then name a cheaper way to reach the same goal.

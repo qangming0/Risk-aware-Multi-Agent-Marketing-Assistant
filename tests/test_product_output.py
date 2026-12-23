@@ -172,7 +172,7 @@ def test_every_failed_rule_has_an_instruction(monkeypatch, tmp_path):
 
 def test_failure_message_does_not_ask_for_what_the_user_gave(monkeypatch, tmp_path):
     def broken(o):
-        o['mode'] = 'CLARIFY'
+        o['tasks'] = []  # DELEGATE without work: nothing here may choose the work instead.
     state = run(monkeypatch, tmp_path, GroqLikeWire(CoordinatorDecisionV2=broken))
     assert state.outcome == 'PARTIAL' and 'ngân sách' not in state.response and 'không phải do thông tin bạn đưa' in state.response
 

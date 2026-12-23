@@ -194,6 +194,30 @@ def bind_user_facts(output, payload, *, last_attempt):
     return changes
 
 
+def _tasks_and_mode(output, payload):
+    """Tasks and mode must agree. The selected work decides; nothing is selected here that the Coordinator did not select."""
+    tasks, missing, changes = output.get('tasks'), output.get('missing_information'), []
+    if not isinstance(tasks, list) or not isinstance(missing, list) or any(not isinstance(i, dict) for i in missing):
+        return []
+    if output.get('mode') == 'DELEGATE' and not tasks and payload.get('pending_tasks'):
+        # This message answers the team's question about work that is already chosen.
+        output['tasks'] = tasks = json.loads(json.dumps(payload['pending_tasks']))
+        changes.append('Tasks of the waiting request kept: the message only answers its question')
+    if tasks and output.get('mode') in ('DIRECT', 'CLARIFY') and output.get('scope') != 'OUT_OF_SCOPE':
+        output['mode'] = 'DELEGATE'
+        changes.append('Mode set to DELEGATE because tasks were selected')
+    blocking = [i for i in missing if i.get('impact') == 'BLOCKING']
+    if tasks and output.get('mode') == 'DELEGATE' and blocking:
+        # The app shows a draft and asks its own questions, so an open point does not cancel the selected work.
+        for item in blocking:
+            item['impact'] = 'CONDITIONAL'
+        changes.append('Blocking gap next to selected tasks kept as a conditional gap')
+    if output.get('mode') == 'DELEGATE' and not tasks and blocking and str(output.get('question') or '').strip():
+        output['mode'] = 'CLARIFY'
+        changes.append('Question without tasks set to CLARIFY')
+    return changes
+
+
 def _question_only_when_clarifying(output):
     """A question next to delegated work does not block it: keep it as open information."""
     question, missing = output.get('question'), output.get('missing_information')
@@ -363,6 +387,17 @@ def _plan_numbers(output, payload, last_attempt):
         elif over and option['feasibility'] == 'FEASIBLE':
             option['feasibility'] = 'CONDITIONAL'
     if selected:
+        offers = plan_numbers.unfunded_offers(selected, output['handoff']) if cap == 0 else []
+        if offers and not last_attempt:
+            raise OutputRuleError([(['plan'], 'zero_budget',
+                'The budget is 0. A discount, gift or voucher costs the shop money, so it cannot be a free line. Remove every such offer from '
+                'costs, approach and handoff, and plan only free work: posts, a handwritten sign, asking regulars to bring friends, partners nearby.')])
+        rest = plan_numbers.without_offers(selected, output['handoff']) if offers else None
+        if rest:
+            output['handoff'] = rest
+            for rows, key in ((output['plan'], 'unknowns'), (output, 'assumptions')):
+                rows[key] = [r for r in rows[key] if not plan_numbers.mentions_offer(r)]  # About offers that are no longer in the plan.
+            changes.append(f'{len(offers)} unfunded offer(s) removed from a plan with budget 0')
         known = 'cups' in plan_numbers.plan_figures(selected, shop, target)
         handoff, removed = plan_numbers.without_owned_numbers(output['handoff'], known)
         approach, more = plan_numbers.without_owned_numbers(selected['approach'], known)
@@ -373,6 +408,8 @@ def _plan_numbers(output, payload, last_attempt):
         if removed:
             changes.append(f'{removed} sentence(s) with the model\'s own totals, profit or stop rule replaced by Python figures')
         lines = plan_numbers.figure_lines(selected, shop, target)
+        if rest:
+            lines.append('Đã bỏ phần giảm giá, quà tặng mà AI đề xuất, vì ngân sách là 0 đồng.')
         late = plan_numbers.outside_window(handoff + ' ' + selected['approach'], shop.get('window'))
         if late:
             note = (f"Kế hoạch nhắc khung giờ {', '.join(late)}, ngoài khung mục tiêu {shop['window'][0]}h-{shop['window'][1]}h; "
@@ -467,6 +504,24 @@ def _review_action(output, payload):
     return [] if action == before else ['Incomplete review action reduced to ' + action['kind']]
 
 
+def _checked_figures(output, payload):
+    """Python's figures next to a review of the user's own proposal, and no profit or loss figure that nobody can trace."""
+    lines = plan_numbers.review_lines(payload)
+    source = json.dumps({k: payload.get(k) for k in ('information', 'constraints', 'budget_vnd', 'prior_results', 'user_proposal', 'evidence',
+                                                      'financial_context', 'revision_context')}, ensure_ascii=False) + ' ' + ' '.join(lines)
+    known = {float(n) for unit, n in numbers(source) if unit == ''}
+    changed = 0
+    places = [(output, 'handoff'), *((i, k) for i in output['issues'] for k in ('impact', 'correction')),
+              *((r, k) for r in output['risks'] for k in ('issue', 'mitigation'))]
+    for row, key in places:
+        text, count = plan_numbers.without_unproven_figures(row[key], known)
+        if count and len(text) >= 3:
+            row[key], changed = text, changed + count
+    if lines:
+        output['handoff'] += '\n\nPhép tính của hệ thống:\n' + '\n'.join('- ' + x for x in lines)
+    return [f'{changed} profit or loss figure(s) without a source removed'] if changed else []
+
+
 def _risk(output, payload, last_attempt=False):
     """The runtime knows which proposal is under review, so it binds owner, issue IDs and consequences itself.
 
@@ -493,6 +548,11 @@ def _risk(output, payload, last_attempt=False):
         if not set(issue['evidence_refs']) <= set(evidence):
             issue['evidence_refs'] = [r for r in issue['evidence_refs'] if r in evidence]
             changes.append('Citation of an unavailable source removed')
+    proposal = payload.get('user_proposal') or {}
+    own = {c['amount_vnd'] for c in proposal.get('costs') or [] if c.get('amount_vnd')} if 'strategy' not in prior else set()
+    if any(c['amount_vnd'] in own for c in output['new_cost_items']):
+        output['new_cost_items'] = [c for c in output['new_cost_items'] if c['amount_vnd'] not in own]
+        changes.append('Cost of the user proposal repeated as a new cost dropped')
     planned = {c['item'].casefold() for r in prior.values() if isinstance(r, dict) for c in r.get('costs') or []}
     extra = [c for c in output['new_cost_items'] if c['item'].casefold() not in planned]
     if len(extra) != len(output['new_cost_items']):
@@ -501,6 +561,7 @@ def _risk(output, payload, last_attempt=False):
     stated = {(c['item'], c['amount_vnd']) for r in prior.values() if isinstance(r, dict) for c in r.get('costs') or [] if c['basis'] == 'USER_STATED'}
     if _estimate_unproven_costs(extra, lambda c: (c['item'], c['amount_vnd']) in stated):
         changes.append('USER_STATED reviewer cost without a user statement lowered to ESTIMATE')
+    changes += _checked_figures(output, payload)
     changes += _review_action(output, payload)
 
     accepted = output['verdict'] in ('ACCEPTABLE', 'ACCEPTABLE_WITH_CONDITIONS')
@@ -513,6 +574,17 @@ def _risk(output, payload, last_attempt=False):
         _unique_ids(issues)
         output.update(verdict='REVISION_REQUIRED', revision=None)
         changes.append('Plan over the budget: revision required')
+    elif not owners and own and cap is not None and total > cap:
+        # The question was whether this proposal is affordable. It is not, whatever else is still unknown.
+        output['limitations'] += [*output['missing_information'], *output['unsupported_claims']]
+        output.update(verdict='NOT_RECOMMENDED', missing_information=[], unsupported_claims=[], incomplete_action=None, revision=None)
+        for issue in issues:
+            issue['blocking'] = False
+        for row in output['constraints']:
+            if row['status'] == 'FAIL':
+                output['limitations'].append(row['constraint'])
+        output['constraints'] = [row for row in output['constraints'] if row['status'] != 'FAIL']
+        changes.append('User proposal over the budget: NOT_RECOMMENDED')
     elif accepted:
         unknown = [c['item'] for c in extra if c['amount_vnd'] is None] + list(financial.get('unknown_items') or [])
         if owners and (output['revision'] or any(i['blocking'] for i in issues)):
@@ -671,7 +743,7 @@ def prepare_output(schema_name, output, payload, *, last_attempt=False):
     if not isinstance(output, dict):
         return []
     if schema_name == 'CoordinatorDecisionV2':
-        return bind_user_facts(output, payload, last_attempt=last_attempt) + _plan_uses_research(output) + _question_only_when_clarifying(output)
+        return bind_user_facts(output, payload, last_attempt=last_attempt) + _tasks_and_mode(output, payload) + _plan_uses_research(output) + _question_only_when_clarifying(output)
     changes = ['MEDIUM/MODERATE spelling matched to the schema'] if _synonyms(output) else []
     handler = _HANDLERS.get(schema_name)
     if handler:

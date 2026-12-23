@@ -5,3 +5,8 @@ Use the user's own label as the fact name. budget_vnd is the only converted numb
 Keep the place, the nearby customers and the main product as facts. The serving capacity is a limit, not
 the goal: never turn it into a target. Use question only with mode CLARIFY; otherwise question is "".
 List a gap in missing_information only if the user can answer it and it changes the plan.
+mode and tasks must agree. If any specialist work is useful, use mode DELEGATE and list that work in tasks, also when
+some figures are missing: the team makes a draft and the application asks for the figures. Never return DELEGATE with
+an empty tasks list, and never list tasks with DIRECT or CLARIFY. If the payload has pending_tasks, the message answers
+a question about that work: return DELEGATE with the same tasks. Example for a request to judge the user's own idea:
+"mode": "DELEGATE", "tasks": [{"task": "review", "objective": "Đánh giá phương án thuê KOL", "input_source": "user_proposal", "needs_evidence": false}]

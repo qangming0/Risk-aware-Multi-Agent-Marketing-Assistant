@@ -371,6 +371,8 @@ class Engine:
                     payload['previous_brief'] = {'goal':previous.analysis.goal, 'budget_vnd':previous.analysis.budget_vnd,
                         'constraints':previous.analysis.constraints,
                         'facts':[i.model_dump(mode='json') for i in previous.analysis.information if i.value and i.origin=='USER']}
+                if s.product.get('answer_to') and (previous.coordinator_decision or {}).get('tasks'):
+                    payload['pending_tasks'] = previous.coordinator_decision['tasks']
                 if s.mode == 'mock':
                     from .supervisor import mock_supervisor
                     self.ledger.logical_call(payload)
@@ -391,7 +393,12 @@ class Engine:
                 for target in plan.deferred_reviews:
                     self.event(s, 'REVIEW_DEFERRED', 'system', target)
                 if 'user_proposal' in plan.inputs.values():
-                    s.user_proposal = AgentResult(text=q, costs=[Cost(item='Chi phí phương án người dùng chưa có dữ liệu cấu trúc')])
+                    stated = []
+                    if self.product_rules:
+                        from .plan_numbers import proposal_costs
+                        stated = [Cost(item=item, amount_vnd=amount, basis='USER_STATED') for item, amount in proposal_costs(self._effective_query(s))]
+                    s.user_proposal = AgentResult(text=self._effective_query(s) if self.product_rules else q, costs=stated or [Cost(item='Chi phí phương án bạn đưa ra, chưa nêu số tiền'
+                        if self.product_rules else 'Chi phí phương án người dùng chưa có dữ liệu cấu trúc')])
                 if previous and Box.STRATEGY in previous.results and Box.STRATEGY in [r.box for r in s.analysis.boxes if r.necessity==Need.REQUIRED]:
                     s.revision_context[Box.STRATEGY] = [{'requester':'user', 'feedback':q,
                         'previous_result':previous.results[Box.STRATEGY].model_dump(mode='json'), 'review':None}]
@@ -655,7 +662,7 @@ class Engine:
 
     def product_wait(self, s, review_result, ask=False):
         """Stop as WAITING when material gaps remain on a budget plan (product rules only)."""
-        from .product import collect_gaps, is_forecast, missing_core, questions_for, waiting_response, CORE_LABELS
+        from .product import collect_gaps, is_forecast, missing_core, owner_knows, questions_for, waiting_response, CORE_LABELS
         effective = self._effective_query(s)
         core = missing_core(s, effective)
         gaps = collect_gaps(self, s, review_result)
@@ -663,7 +670,7 @@ class Engine:
             gaps = list(dict.fromkeys([*review_result.review.missing_information, *gaps]))
         strategy = s.results.get(Box.STRATEGY)
         costs = {c.item for r in (strategy, review_result) if r for c in r.costs}
-        measure = [g for g in gaps if g not in costs and is_forecast(g)]
+        measure = [g for g in gaps if g not in costs and (is_forecast(g) or not core and not owner_knows(g))]
         if measure:
             # Market forecasts are measured during the trial; asking the owner for them cannot help.
             s.product['measure'] = list(dict.fromkeys([*s.product.get('measure', []), *measure]))
@@ -682,11 +689,11 @@ class Engine:
             # One question round per request: remaining gaps stay visible as unconfirmed.
             s.product['unconfirmed'] = list(dict.fromkeys([*s.product.get('unconfirmed', []), *gaps]))
             return False
-        questions = questions_for(core, gaps)
+        questions = questions_for(core, gaps, effective)
         if not questions:
             s.product['unconfirmed'] = list(dict.fromkeys([*s.product.get('unconfirmed', []), *gaps]))
             return False
-        s.product.update(pending=True, questions=questions,
+        s.product.update(pending=True, poster=s.statuses.get(Box.IMAGE) in (Status.PENDING, Status.WAITING), questions=questions,
                          original_query=s.product.get('original_query') or s.query)
         for box in (Box.CONTENT, Box.IMAGE):
             if s.statuses.get(box) == Status.PENDING:
@@ -1015,7 +1022,8 @@ class Engine:
             incomplete.extend('Chưa review đối tượng: '+t for t in dict.fromkeys(s.unreviewed_targets))
         s.financial = self.financial_assessment(s)
         if s.financial:
-            if s.financial.feasibility == 'OVER_CAP':
+            own_proposal = self.product_rules and s.review_target == 'user_proposal' and Box.STRATEGY not in s.results
+            if s.financial.feasibility == 'OVER_CAP' and not own_proposal:  # There, being over the budget is the answer itself.
                 incomplete.append('budget_violation')
                 self.event(s, 'VALIDATION_FAILED', detail='Budget violation')
             if s.financial.unknown_items:
@@ -1110,7 +1118,8 @@ class Engine:
             s.product['technical_response'] = redact(s.response)
             s.response = owner_answer(s, direct_text)
         # Financial turns use deterministic aggregation, never an unchecked LLM rewrite.
-        if s.mode == 'live' and unique and not s.financial and not incomplete and not any(r.assessment for r in unique):
+        if s.mode == 'live' and unique and not s.financial and not incomplete and not any(r.assessment for r in unique) and not (
+                self.product_rules and len(unique) == 1 and unique[0].creative):  # One caption needs no summary of itself.
             try:
                 summary = self.structured('You are Coordinator. Synthesize specialist findings in Vietnamese. Preserve limitations; introduce no new facts, numbers, URLs or promises. Advisory only. Return AgentResult JSON.',
                                           {'goal':s.analysis.goal,'findings':parts,'incomplete':incomplete}, AgentResult)
