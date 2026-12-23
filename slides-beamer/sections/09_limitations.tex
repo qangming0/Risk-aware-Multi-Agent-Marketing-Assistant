@@ -11,15 +11,7 @@
         \footnotesize Vòng đầu 391/393 điểm tối đa. Chấm lại 3 tiêu chí: $\kappa$ 0,42--0,67; bỏ 5 output theo quy tắc còn 0,28--0,40.
       \end{alertblock}
       \begin{alertblock}{3. Bản demo $\neq$ runtime đã đo}
-        \footnotesize CaféCrew \code{522a513} (cây mã = \code{684f011}) khác \code{9061450}/\code{4e9be3b}. Live 23/12 chỉ là \textbf{quan sát nhỏ}.
-      \end{alertblock}
-      \begin{alertblock}{4. Lỗi live còn mở (lần 9)}
-        \footnotesize
-        \begin{itemize}
-          \item Yêu cầu nhiều bước hỏi lại số liệu đã cho
-          \item Khoản chi cộng hai lần $\to$ sai ``vượt ngân sách'' (1 lần)
-          \item Caption lộ giá vốn/ngân sách; rủi ro chung chung
-        \end{itemize}
+        \footnotesize \code{522a513} (= \code{684f011}) khác \code{9061450}/\code{4e9be3b}; live 23/12: \textbf{quan sát nhỏ}.
       \end{alertblock}
     \end{column}
     \begin{column}{0.46\textwidth}
@@ -29,12 +21,15 @@
           \item 6 ca × 3 cấu hình, \textbf{mỗi tổ hợp 1 lần}, thứ tự cố định
           \item Cùng model; ca đã biết trước, ``held-out'' không blind
           \item Fixture viết để kích hoạt cơ chế; evidence cục bộ mô phỏng
-          \item Thực nghiệm không bao phủ product rules và đường live của bản demo
+          \item Không bao phủ product rules, live của bản demo
         \end{itemize}
       \end{block}
+      \begin{alertblock}{4. Lỗi live còn mở (lần 9)}
+        \scriptsize Hỏi lại số đã cho; chi cộng hai lần (sai ``vượt ngân sách''); caption lộ giá vốn.
+      \end{alertblock}
     \end{column}
   \end{columns}
-  \src{KNOWN\_ISSUES.md; SYS09\_SCHEMA\_FAILURE\_NOTE.md §4; human-audit-summary.json; docs/report/06 §6.10--6.10.1, 07 §7.1, §7.4}
+  \src{KNOWN\_ISSUES.md; SYS09 note §4; human-audit-summary.json; báo cáo §6.10.1, §7.1, §7.4; REPORT-run9}
   \note{
   Ba giới hạn cụ thể cần nói thẳng. Một: SYS09 live chưa chạy lại; bản sửa chỉ đổi thông
   báo, nguyên nhân HTTP 400 chưa biết; Supervisor-v2 chưa được kiểm trên SYS09 với model thật. Hai: điểm của người tập trung ở mức tối đa, kể cả với

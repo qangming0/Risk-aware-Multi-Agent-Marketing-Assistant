@@ -1,8 +1,8 @@
 {
   "archive": "output/submission/CS311_Final_Submission.zip",
-  "sha256": "876c6079758de617272e834c0250c3e93e0aa1f35d564a090bc8c49a04335dc0",
-  "size_bytes": 10468481,
-  "file_count": 514,
+  "sha256": "4a91d174668ca1cb167df0f0ca10adf4424ca5826299047301bf49a6a0a3dfcb",
+  "size_bytes": 10609654,
+  "file_count": 531,
   "internal_manifest": "CS311/MANIFEST.json",
   "all_file_hashes_verified": true,
   "excluded_private": [
@@ -11,7 +11,7 @@
   ],
   "runtime_matches_tested_snapshot": true,
   "runtime_changed_from_previous_release": true,
-  "tested_source": "2e9ebb1f1ad5fbbb658eec846d24ba044d80ae8a",
+  "tested_source": "ffc59768346d4ad1dbfc3c6c26319eb85338444b",
   "post_gate_tooling_delta": {
     "scope": "Packaging tooling only (not imported by the app or tests); every other gated source object is unchanged.",
     "paths": {}

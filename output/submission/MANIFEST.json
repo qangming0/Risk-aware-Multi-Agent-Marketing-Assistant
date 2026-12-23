@@ -1,20 +1,27 @@
 {
   "format": "CS311-review-submission-v3",
-  "source_base_commit": "1e3967072339c6811fbb8369e4b866171aada11e",
+  "source_base_commit": "e3ab3ff391f48ccdc2253c415121b9c6d08c9999",
   "runtime_verification_source": {
-    "head": "0a9f66f93748b92ef2df87e85167cf656ad43e1d",
-    "staged_tree": "2e9ebb1f1ad5fbbb658eec846d24ba044d80ae8a",
-    "merges": {
-      "docs/human-reeval-agreement (fast-forward)": "44057075cb8b3564bc69368730a34f13b1a3d6e3",
-      "CaféCrew demo version (merge commit)": "49e647bc71cc9e1091146d7090433b096ca430f0",
-      "merged_ui_tip": "303e64ad61ad0dc53113bd44a7ffc8ffd1919ac3"
-    },
+    "head": "fd0d345c09215ff977d011c96b2632fca637f2cb",
+    "staged_tree": "ffc59768346d4ad1dbfc3c6c26319eb85338444b",
+    "branch_tip": "522a513c009d1159f0341c683f683bbc06f10ed2",
+    "branch_tip_note": "origin/feature/final-integration at 522a513 (revert of b165fa1; tree identical to 684f011). head adds only the docs commit that preserves the run 7-10 reports.",
+    "commits_since_starting_checkpoint": [
+      "48fd7f0 feat(demo): recorded Live turns, honest Mock review, model choice",
+      "7f0b12c fix(live): run 9 answer-logic patch",
+      "684f011 docs: selected live examples",
+      "b165fa1 fix(live): run 10 five-agent patch",
+      "522a513 Revert b165fa1 (tree identical to 684f011)",
+      "fd0d345 docs: preserve run 8/9 reports beside the selected live examples"
+    ],
     "runtime_commits_since_starting_checkpoint": [
-      "merge of 303e64a (feature/ui-redesign; tree identical to 19d5275cb57d1b66c6dc7785e99d6f1e3396db22)"
+      "48fd7f0",
+      "7f0b12c",
+      "b165fa1 (reverted by 522a513)"
     ],
     "source_objects": {
       ".streamlit/config.toml": "adba15c54231e87c08dcaf68dddafb68349acda0",
-      "app.py": "7216700c9e53d9bcf76adeece2942fe5fac43c4e",
+      "app.py": "da0d43a3ae68d8ef42cd43c47a317e81d34abb03",
       "app_supervisor.py": "d7c4f80323e3687294cccab40ad13f3e5ec8bd24",
       "cli.py": "5a1e017aad629f0a0f719a44d62ae4d466959919",
       "evaluation/README.md": "3ded0993566bc68822275d49fc8e65b8a06447dc",
@@ -370,29 +377,30 @@
       "marketing_team/coordinator.py": "f115cce9328fcccee07e16fcef4a20b808ec5094",
       "marketing_team/creative.py": "054c257470c6607ba00011b82dbd0e6b1881b6d7",
       "marketing_team/decisions.py": "f188382a8da844d367a4ddfc8daa6b7862e2a9a9",
-      "marketing_team/engine.py": "c7efe3f755d0be7f818f31c0d5ebc0b563dbe906",
+      "marketing_team/engine.py": "04239d37aa6cf3d53c46fd14d3ed27e9b6086c4e",
       "marketing_team/external_tools.py": "463d1e82ba1a1f215b9e24737f0a1739f4812258",
       "marketing_team/grounding.py": "20c4aa2f1004a9ec2770da1fb96964681e643b6f",
       "marketing_team/images.py": "9d4c7e0a332a65495919fe135903e08618ee1d79",
-      "marketing_team/live_config.py": "784e28f0cc32dfe0c49ec8ce58320ebb2053ae84",
+      "marketing_team/live_config.py": "16747894b74108be19b1b9725926bee0f1e7e303",
+      "marketing_team/mock_demo.py": "ed39f69507ec037300b802549d88c6f501479b5f",
       "marketing_team/models.py": "4bc53c34b7f5159b71fc2afc7d0c4f51ac562808",
       "marketing_team/owner_answer.py": "a490a24bf1d01da7450ff2bc7658b3cdeff6c95b",
-      "marketing_team/plan_numbers.py": "7593d849528cad4dd2d059231a6e56df49fd555f",
+      "marketing_team/plan_numbers.py": "cccaf6a5a1c63608e7a65421d410bb454aad6b29",
       "marketing_team/policy.py": "d541ec17800643c596e5d0963541448e17cb7d0b",
-      "marketing_team/pricing.py": "a12b52e434d90b03864ceb74dae405db6f63d9b4",
-      "marketing_team/product.py": "27696d5d41489d714cd20e53327869abd1d0a940",
-      "marketing_team/product_output.py": "00bb30b36cc974788e54885cf985096bb0740281",
+      "marketing_team/pricing.py": "9920fc0f6a050fa91209896f8857b7af7038d43d",
+      "marketing_team/product.py": "026eaef4dee8cbcd235def30136a07d763bd74d6",
+      "marketing_team/product_output.py": "d20c5e11a883fb55dd89eac8b170e92a3ac99cbe",
       "marketing_team/prompts/coordinator_guided_v2.txt": "bb6ecdaa05c4b04228ea3b78a6828c26e27c184b",
       "marketing_team/prompts/coordinator_supervisor_v2.txt": "24b40be5b92ddb84bbdda32de1dbf8e85c86052a",
       "marketing_team/prompts/creative_contract_v2.txt": "3d5ca9c29bab07678d8111b8957ec300921391db",
       "marketing_team/prompts/creative_contract_v3.txt": "1d90c4d88908f66973eedcce392d2408f6622006",
       "marketing_team/prompts/creative_decision_v1.txt": "56e979b95f4b9e01d60379295195d50d45dc4339",
       "marketing_team/prompts/creative_v1.txt": "a2eddc8d0a8b4833ce4585ea77c96efa1b3e47c6",
-      "marketing_team/prompts/product_coordinator_v1.txt": "da9b245333f9d749c1344c9c2ca1925db27c4792",
+      "marketing_team/prompts/product_coordinator_v1.txt": "210980c3d8472b169adb1148a70e70db59f4b529",
       "marketing_team/prompts/product_creative_v1.txt": "c5beb6e521a2b27ee8a627527ec228e3cd5d8676",
       "marketing_team/prompts/product_research_v1.txt": "d6607ab837727a514d7d13ba16cfa1c3eb4013d7",
-      "marketing_team/prompts/product_risk_cost_v1.txt": "c20866f9f6848b945a843c78397f57177fde642b",
-      "marketing_team/prompts/product_strategy_v1.txt": "dab290764582eb3f2781241fb61ab6f1895590bd",
+      "marketing_team/prompts/product_risk_cost_v1.txt": "0e553bae956dbcaf58616af5a64f742f97739b9d",
+      "marketing_team/prompts/product_strategy_v1.txt": "1ebb20705cbd623db3f469743ae8ca56bb1fe1a9",
       "marketing_team/prompts/research_plan_v1.txt": "9329db719f1988bcebee8608c94132c6895a601b",
       "marketing_team/prompts/research_synthesis_v1.txt": "d960833902271c1ce499661da144492c3c67caca",
       "marketing_team/prompts/risk_cost_context_v2.txt": "aa882bed0b7ba9489f77280068bc6abc7069f8f2",
@@ -401,7 +409,7 @@
       "marketing_team/prompts/strategy_contract_v2.txt": "07b3b1b0be283831d561fac28886d89cade258ea",
       "marketing_team/prompts/strategy_decision_v1.txt": "079e7bf9586ad2d5511cdcae3da5a589fca5461f",
       "marketing_team/prompts/strategy_v1.txt": "fee227b7fd7799a3f3999d201191bdb23be89c05",
-      "marketing_team/providers.py": "4872a99a0602209fe14d2c9a9a54f4a458f1ef46",
+      "marketing_team/providers.py": "2bddce40844a72320209648202956b41d2ccb2fa",
       "marketing_team/research.py": "1154292c9ebb53f9aeee805790e3ce5450a346a9",
       "marketing_team/research_fixtures.py": "de93da0b5c56f845445c37db690f6f0d83a6e741",
       "marketing_team/resources.py": "4fe81f2ac685db6900f899086eaa1fde08a06324",
@@ -422,7 +430,7 @@
       "scripts/build_task_c_report.py": "3d3bc75f02e1dbb747575197b37d383ca304ccb4",
       "scripts/capture-ui.mjs": "b41075d2bb2cc997b387e10d53f58a24d1e09a6c",
       "scripts/export_design_tokens.py": "768414fb5f2715bcfb6586a23405b500e715ed63",
-      "scripts/live_agent_check.py": "02942274960106785480988672e66537219c0a00",
+      "scripts/live_agent_check.py": "3e7567bf30d53f042f02deda7cebc64ac512119c",
       "scripts/offline_validate.py": "e46a23c7810efa41423f09482b07b8933999b406",
       "scripts/package_final_submission.py": "3457e20f4267a0f3fd2781323d4dbae8bc88167c",
       "scripts/render_final_presentation_preview.py": "7c48bd0ce82e320f84718af5f6ed497364c7a49c",
@@ -459,6 +467,7 @@
       "tests/fixtures/sys09_supervisor_historical_analysis.json": "22def716cb2b040750b08ede81c623522b76ebaf",
       "tests/fixtures/system/sys02-live-context.json": "f0885e2ed4785fee38ef0cfebf7780950dd6c9d0",
       "tests/test_analysis_failure_messages.py": "69c0c3a7a1a677653fceed25766dd526a1856d80",
+      "tests/test_answer_logic.py": "64c4ba1cca93e66c8476c6709f63dfa9499a9a01",
       "tests/test_answer_shape.py": "f5c7f22489444986f05cd60c0eb20dfbc49f8b16",
       "tests/test_contract_repair.py": "6e5d927eb35bc9bb570a24acf402a4490914d8b8",
       "tests/test_controlled_search.py": "da67e86f3012fb5f6c43c957fb2f9822ea2ab24c",
@@ -482,14 +491,15 @@
       "tests/test_integration_resources.py": "5468eb3dd9bbcf1dfc49a42dea25f1bd6953a191",
       "tests/test_live_infrastructure.py": "764273fe47c9ded318ef0d752cb6525eb7ac2bfd",
       "tests/test_live_locking.py": "d9cf6925dd8129eeafd0c9fe1feaf3734bd4e3f4",
-      "tests/test_live_product.py": "d9d14a3e10325fdb467405fe95d8aa59888ed811",
+      "tests/test_live_product.py": "79afe510473ca802d0b944d6a54d8c06392ac651",
       "tests/test_live_recovery.py": "8dc7f2c43193b0664e4d140ddfb73a3b2ae87d76",
       "tests/test_live_reliability.py": "fe26199a35a5510950cab13dac6fed8b1cbaff0e",
       "tests/test_live_resume_review.py": "99ef79986d3349f4904642783f8852a2c4c3c912",
       "tests/test_live_safety.py": "e9dfb777530efbb424778d97720c644944c089b7",
+      "tests/test_mock_and_queries.py": "3bd6742c877939aedbd60978a82b1641c632170f",
       "tests/test_phase7e_readiness.py": "96f3dd057445395d67f84946bbe3b38c2c47d6d8",
       "tests/test_presentation.py": "dacff6056fd687a7df893a09ddbf77f1c2e4c9c3",
-      "tests/test_product_output.py": "6510cf0db520429ba765db535d417dde973d63ea",
+      "tests/test_product_output.py": "492bb45ba8fe8397114acffa79d61950bc2cc9ea",
       "tests/test_research.py": "aaca9b6271a5cbcb7ff71b8ef7bf3408d0b7d131",
       "tests/test_research_best_effort.py": "46377f3f56ae7c7d59a8180b9fd53dec1fa6c7e3",
       "tests/test_review_agent.py": "0d2bd53122629bc0e5256f0df99387ea81841c2e",
@@ -522,22 +532,24 @@
       "ui/assets/scenes/neighbourhood.svg": "3d69703b3d87185d0fe7c7505f321075af480246",
       "ui/assets/scenes/new-drink.svg": "3133d3112787eefe331de395e200adc83fabecf5",
       "ui/assets/scenes/plan.svg": "98239ed2527da6be16fa2f61811a3a80103d5c41",
-      "ui/live.py": "5480535bd78a3984d6ef4fc3a652f8c6dec270b0",
-      "ui/presentation.py": "cee3c92be9b119351ad6304d85a7a8e8a5bcc4c4",
-      "ui/response.py": "992dcdb77b9a4709ebadc6051ea8e736d5cb9f09",
+      "ui/live.py": "44bb269c9bfe03f5cfca07050d2c713694295607",
+      "ui/presentation.py": "756116e541ce3fb921c94e079cb7cd0b73be5c66",
+      "ui/recordings.py": "19cd91a6bd794cc77b49355636085f65bddba628",
+      "ui/response.py": "43b2f440bdc28f9f0ec3e1482bf75329250b3934",
+      "ui/scroll.py": "b095aee5b733fa69c347869fbfec569784dae835",
       "ui/theme.py": "bb245e5fae86c66fdc40a0102b98b963af07960c",
       "ui/workspace.css": "ded65f9bafa999fb98e5faadfa0a13ef641191ce"
     },
     "runtime_trees": {
-      "marketing_team": "63f7224af7550afc5caf6c9f085ae599153bc172",
+      "marketing_team": "dfcf5ac136d46ee2dc8846109b623c0d4c79288b",
       "evaluation": "dbecd3740f486bd68e2e05f5407b302233580bfc",
-      "tests": "5a881bbc9fddaa4ebb20eda6d6b7cd23230e9524",
-      "ui": "7997f6c83b04823037858d86fcbada21969e03de",
-      "scripts": "d4a0ac617858746b5c34ea62c51d3bddd42ed4a1"
+      "tests": "1f4f6b11d25d88fc0c68663a6a2c83b197cdf39f",
+      "ui": "90de2cc6b222e383b21787f3d015a52c6d009bfd",
+      "scripts": "f093abb412aceb97b75533e7376df22674d2e1a1"
     },
-    "tested_content_identity": "Gates ran on the worktree at the head above; uncommitted changes at gate time were documentation and Beamer sources only (docs/, slides-beamer/, README.md), none of the source_objects.",
+    "tested_content_identity": "Gates ran on the worktree at the head above; uncommitted changes at gate time were documentation and Beamer sources only (docs/, slides-beamer/, README.md), none of the source_objects. staged_tree is that worktree state (tracked plus new non-ignored files) plus the byte-identical archive of the previous record.",
     "post_gate_tooling_delta": {
-      "scope": "Only scripts/package_final_submission.py may differ after the gate (packaging tooling, not imported by the app or tests). Its allow-list change was committed before the gate, so tested_blob equals current_blob.",
+      "scope": "Only scripts/package_final_submission.py may differ after the gate (packaging tooling, not imported by the app or tests). It is unchanged in this session, so tested_blob equals current_blob.",
       "paths": {
         "scripts/package_final_submission.py": {
           "tested_blob": "3457e20f4267a0f3fd2781323d4dbae8bc88167c",
@@ -564,8 +576,8 @@
     {
       "path": ".env.example",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 1299,
-      "sha256": "534a39b910b8848b58bfad53531165fa01881df0b0abe8de89ab0bd2ff40d828"
+      "size_bytes": 1410,
+      "sha256": "556f61284148cd37965d1916fba882bb844206518de52caf8cb176e3d6f3fa84"
     },
     {
       "path": ".gitattributes",
@@ -588,14 +600,14 @@
     {
       "path": "README.md",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 11271,
-      "sha256": "4f35b65f4cb41c77cd22a46c85b4e0d2b411b14b92461b4318e8c8483fce3428"
+      "size_bytes": 12440,
+      "sha256": "0999c97e18a69ccd1089e29ae2801dabea19571b9078916997aa38b79fde8eab"
     },
     {
       "path": "app.py",
       "purpose": "application source",
-      "size_bytes": 12662,
-      "sha256": "e87c409572c29afcf49066b220923362de4cc03e5395b8d2561ff078f311f680"
+      "size_bytes": 14348,
+      "sha256": "78c82361849601956f9c762d32ed67529a8568c5f9b503090c7fc66d99fa0e9d"
     },
     {
       "path": "app_supervisor.py",
@@ -642,14 +654,14 @@
     {
       "path": "docs/final-integration/DEFENSE_QA.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 10937,
-      "sha256": "3ea6c9e991d8a321da14b90ad66a8d790878de3eaec6ccb29a663bc84d38c5d5"
+      "size_bytes": 14966,
+      "sha256": "e5b368ec55157a34e87e512b28e360527ff75b3cc5bf6acbd75e602fb421e74a"
     },
     {
       "path": "docs/final-integration/FINAL_ACCEPTANCE_PROPOSAL.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 6422,
-      "sha256": "9b5dd1f771527fb58cf466d928e40bf690e18dfbf70f33ed55e44be5d9513074"
+      "size_bytes": 7548,
+      "sha256": "5940433254c940e4e617ec301b898dacf7763d153cb02c6cbe7a297cd0400e58"
     },
     {
       "path": "docs/final-integration/FINAL_AGENT_TECHNICAL_REVIEW.md",
@@ -660,8 +672,8 @@
     {
       "path": "docs/final-integration/FINAL_DEMO_GUIDE.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 10115,
-      "sha256": "8864f94cb530442280aeb1074ac8eee73b7f243043aadc3e7ae2b7c86ea48fd3"
+      "size_bytes": 15149,
+      "sha256": "4ccde71244aba827d015d4596789d2bb0f20262814d9a649054a32a6f57e0ea6"
     },
     {
       "path": "docs/final-integration/FINAL_EXPERIMENT_EVIDENCE_REVIEW.md",
@@ -684,14 +696,14 @@
     {
       "path": "docs/final-integration/KNOWN_ISSUES.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 12340,
-      "sha256": "f223bcf6ba577f8c02a3e519840f9f9cb04494b6c9a85f15b862776e1f62b687"
+      "size_bytes": 15568,
+      "sha256": "b0fc08bc8171e403c8d3086a0eac645614aef9278c2efbb3b274eab3da139c6e"
     },
     {
       "path": "docs/final-integration/MASTER_TASK_TRACKER.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 82878,
-      "sha256": "4ae44952bf45c7ebbe793857581e5a2c290fcea00fcef9bda2efb786059bf3a6"
+      "size_bytes": 85088,
+      "sha256": "2c4ee5b52930fcf304834ca5b26f0d65922893a626c3626cc1cfce0e4388ac3d"
     },
     {
       "path": "docs/final-integration/PHASE_01_BASELINE.md",
@@ -972,8 +984,8 @@
     {
       "path": "docs/final-integration/evidence-final/current-source-verification.json",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 61255,
-      "sha256": "3bab915cfe0811f714cd08e8ecaebe922ee9eb2c50f3daea03a398f261c87e6f"
+      "size_bytes": 64732,
+      "sha256": "ef4643750a99a0b9286cac71bd36e8e48adcdaf13b92a08c66b0a17724c54256"
     },
     {
       "path": "docs/final-integration/evidence-final/experiment-summary.json",
@@ -1012,6 +1024,12 @@
       "sha256": "b267acf699777e92b62847f201b66c1d6255ea25098114354cf8aaa29aa909ee"
     },
     {
+      "path": "docs/final-integration/evidence-final/finalization-20261223/source-verification-cafecrew-merge-aa3fcd7.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 61255,
+      "sha256": "3bab915cfe0811f714cd08e8ecaebe922ee9eb2c50f3daea03a398f261c87e6f"
+    },
+    {
       "path": "docs/final-integration/evidence-final/finalization-20261223/source-verification-phase5-20261217.json",
       "purpose": "documentation and shareable deliverable",
       "size_bytes": 41361,
@@ -1022,6 +1040,12 @@
       "purpose": "documentation and shareable deliverable",
       "size_bytes": 1102,
       "sha256": "f9fc64c61690eca07933c475d66af9fea93005d4c66f6e1f50411021cf0c7987"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/live-cafecrew-20261223/NOTES.md",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 399,
+      "sha256": "8bea660baf5af539426dd09f606f10c45524f917b2b587e61165103ea68886af"
     },
     {
       "path": "docs/final-integration/evidence-final/live-cafecrew-20261223/README.md",
@@ -1036,10 +1060,70 @@
       "sha256": "86882ba2cdcd98b13cc860b07d70f76066629f22d597731225c058029c1b0887"
     },
     {
+      "path": "docs/final-integration/evidence-final/live-cafecrew-20261223/REPORT-run7-64aed4d-reverted.md",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 44150,
+      "sha256": "ac9e72a8ced283963bc157b9976cff0b691892a2874c7adf9d36357d5a5dea50"
+    },
+    {
       "path": "docs/final-integration/evidence-final/live-cafecrew-20261223/best-live-trace-run6-run3.json",
       "purpose": "documentation and shareable deliverable",
       "size_bytes": 178220,
       "sha256": "1c8c620c9a4fd4f115deae0edfaa39af4a7c17c4a059d2b259971d471cb22902"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/live-queries/README-runs.md",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 2609,
+      "sha256": "f24e8c0d37983d12053e796cac8957a15b3741bac8b2301d179ece84f3220c14"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/live-queries/README.md",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 7432,
+      "sha256": "a9f4fc35256a84b32b7937349799ae0133fd373dedd1b2b58fbc93cd87cadcc0"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/live-queries/REPORT-run10-b165fa1-reverted.md",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 26247,
+      "sha256": "114e86355561c1f6c8e02830381166496918929f59e1b98fa9b9d8726ca4ba83"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/live-queries/REPORT-run8-48fd7f0.md",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 24480,
+      "sha256": "d7d03a222431268c9d83a20cd60d9deb3efc29ad139d15ba53acbc4c777376e6"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/live-queries/REPORT-run9-7f0b12c.md",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 36092,
+      "sha256": "71899c4e07c29b6aa1f48519128df3f1de5184ec75a04fc01fc27135de2ea4e7"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/live-queries/trace-gpt-oss-120b-query1-turn1.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 31813,
+      "sha256": "d320e2de092b8098d95ba4984d5860f55062ce174f1983cb40466ddc11b92ace"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/live-queries/trace-gpt-oss-120b-query2-turn1.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 104520,
+      "sha256": "11e08824732e8435d87a3b12583eb8ed89e9814e734b9396027c910334894bb2"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/live-queries/trace-gpt-oss-120b-query4-turn1.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 52265,
+      "sha256": "c54004cf8fa57824820c56e30829c25f94af904699393c5ccb22ec4782d9d8ab"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/live-queries/trace-gpt-oss-120b-query5-turn1.json",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 77026,
+      "sha256": "576a8cca45503186932f522666f84142c92ed8aeeb263b17a65a1fa18d08ea04"
     },
     {
       "path": "docs/final-integration/evidence-final/per-case-comparison.csv",
@@ -1122,8 +1206,8 @@
     {
       "path": "docs/report/03_SYSTEM_ARCHITECTURE.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 35714,
-      "sha256": "44d2490898359d026ff2f4e1fcaafb75de90c9b25bb02fe1e1443db63298b43f"
+      "size_bytes": 37574,
+      "sha256": "abbbd6f5f8b710d10795d3cc3ed6f9b1fd83ca309d829664f65d384c18d11dd4"
     },
     {
       "path": "docs/report/04_AGENT_DESIGN_AND_COLLABORATION.md",
@@ -1140,14 +1224,14 @@
     {
       "path": "docs/report/06_RESULTS_DISCUSSION.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 30433,
-      "sha256": "b55e8adf7dd5d6abea3f9a27d09d6b4e0ba0646b9550d887926ede6dc7234bef"
+      "size_bytes": 30474,
+      "sha256": "b0ca6cd0ab3360a830869cdcb96e73224db369224f8b8252b28f9b27f2730ffc"
     },
     {
       "path": "docs/report/07_CONCLUSION.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 10052,
-      "sha256": "38b80e64addbc5849a1baa2035652704880856ef86306c717c7b4d47e8d4c818"
+      "size_bytes": 15144,
+      "sha256": "7648dcf93b6827e495a2915f61f8a52c1f8c7ae3fda8cfd7d8994445c06315c3"
     },
     {
       "path": "docs/report/C05_SOURCE_CHECK.md",
@@ -2652,8 +2736,8 @@
     {
       "path": "marketing_team/engine.py",
       "purpose": "application source",
-      "size_bytes": 73536,
-      "sha256": "47e090fd5c4f4af7d91177f5eac41571991671e8be3a220424209f8f877fc0f3"
+      "size_bytes": 74887,
+      "sha256": "742e70782eb6e404bc3aac4284779dd7aabf7734800b7479d14aaf9ae9e39621"
     },
     {
       "path": "marketing_team/external_tools.py",
@@ -2676,8 +2760,14 @@
     {
       "path": "marketing_team/live_config.py",
       "purpose": "application source",
-      "size_bytes": 18451,
-      "sha256": "48b3519337be11f28fdda7cca061ff433170f82e6b3dc3f76fd107f01da35699"
+      "size_bytes": 19504,
+      "sha256": "e88d8d9780229325b80574222e088b022265db58d4fe54fa4f00664186152667"
+    },
+    {
+      "path": "marketing_team/mock_demo.py",
+      "purpose": "application source",
+      "size_bytes": 4769,
+      "sha256": "b577f73c7803661ecbe391276f98da27f8f0c207d350b3f281cfd256f57035bf"
     },
     {
       "path": "marketing_team/models.py",
@@ -2694,8 +2784,8 @@
     {
       "path": "marketing_team/plan_numbers.py",
       "purpose": "application source",
-      "size_bytes": 14068,
-      "sha256": "9175bc752fb7a2c4f0850aacbc179b3c2e977c1ac656faed0be14272cde34e48"
+      "size_bytes": 21417,
+      "sha256": "a2216a10897757caddcab9c888403d5f1629318ed15f7bc666dedd49e5fa1982"
     },
     {
       "path": "marketing_team/policy.py",
@@ -2706,20 +2796,20 @@
     {
       "path": "marketing_team/pricing.py",
       "purpose": "application source",
-      "size_bytes": 6491,
-      "sha256": "e42ee35a2b0a4a3a7bc4918071a1119893c5b41d6e3ab9c5497eed90cfd58b62"
+      "size_bytes": 6853,
+      "sha256": "6b740b6171122ea7937b48fc52955b79a2fb4a0852b80febdd803c556f36842c"
     },
     {
       "path": "marketing_team/product.py",
       "purpose": "application source",
-      "size_bytes": 10657,
-      "sha256": "5990b56b670b6c429e612d63296b9cfadd7042ca204a6a6eba3bb7ae751ed51a"
+      "size_bytes": 11791,
+      "sha256": "95daf8da9849a608faa810465c003c57fc32d2cae4a3d7e73b31ad439ffabbd2"
     },
     {
       "path": "marketing_team/product_output.py",
       "purpose": "application source",
-      "size_bytes": 40469,
-      "sha256": "fbff8c2bff9ab6d95e2b0f86316a8cea589d569c0f5e175324fa0395c67059df"
+      "size_bytes": 46732,
+      "sha256": "0228211ec8d1acb44e85cbf42bb4bc3bc6a40e6b0c0c910e82fcac1f9e07395f"
     },
     {
       "path": "marketing_team/prompts/coordinator_guided_v2.txt",
@@ -2760,8 +2850,8 @@
     {
       "path": "marketing_team/prompts/product_coordinator_v1.txt",
       "purpose": "application source",
-      "size_bytes": 627,
-      "sha256": "1e7927a92f778fb7d96a5bf4a55b6af6ed6ea94e0705255c8c19a395c10486e1"
+      "size_bytes": 1259,
+      "sha256": "ac609ae802d39c419920d20bebefaac36385d4b477cfd68d7638fb67dc82bfb2"
     },
     {
       "path": "marketing_team/prompts/product_creative_v1.txt",
@@ -2778,14 +2868,14 @@
     {
       "path": "marketing_team/prompts/product_risk_cost_v1.txt",
       "purpose": "application source",
-      "size_bytes": 1513,
-      "sha256": "8f02994d3938cb0cc526ae0941788f6c15b921727ecc3f95f429507e9543de5d"
+      "size_bytes": 1761,
+      "sha256": "bed2d5eb5b4c9dda9c95646fbc2880e80c8b9a3ba1eed6d44bdaaf39a45fd8bc"
     },
     {
       "path": "marketing_team/prompts/product_strategy_v1.txt",
       "purpose": "application source",
-      "size_bytes": 2113,
-      "sha256": "615c2b9e953502e16bb525eb2b28d507299acae3f73598e37e71fcca80c33d11"
+      "size_bytes": 2389,
+      "sha256": "564f4638585c4e6d6d6feaa0eb4d2920f847ac053f4b887b9e9664769c831a1a"
     },
     {
       "path": "marketing_team/prompts/research_plan_v1.txt",
@@ -2838,8 +2928,8 @@
     {
       "path": "marketing_team/providers.py",
       "purpose": "application source",
-      "size_bytes": 64755,
-      "sha256": "0beacaee77ea393d44ceb193624eb653ac4fd90089e82dfd26b83654e5b264de"
+      "size_bytes": 65790,
+      "sha256": "857ce5e2c0ef13b82db28b400c10bef66737daeed28fef1c26ab45ae672e13b4"
     },
     {
       "path": "marketing_team/research.py",
@@ -2904,14 +2994,14 @@
     {
       "path": "output/pdf/CS311_Report_Review.pdf",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 2418058,
-      "sha256": "ed92e753f180a875838f3e1d4549a18f6f53fe1b835bdfdff45324791013d991"
+      "size_bytes": 2423364,
+      "sha256": "1b5f32c3c38c6421a5f4b5ae82afe3f24cb8d2d4877d902d303fd0dccfbd8a9a"
     },
     {
       "path": "output/pdf/build-validation.json",
       "purpose": "documentation and shareable deliverable",
       "size_bytes": 923,
-      "sha256": "f884d7ed947f14a72711e267f1a20c7c06f145884614c3ee2e40ca5ba21a1ae5"
+      "sha256": "496f57324707c0bad88444a67c4dfd371b44154642c356ab865225f921a1a91e"
     },
     {
       "path": "output/presentation/CS311_Final_Presentation.pdf",
@@ -3012,8 +3102,8 @@
     {
       "path": "scripts/live_agent_check.py",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 42165,
-      "sha256": "832290ae8a7eb0e3c017c7bf67dcf84f8ed91694ded92f8c2430ab855e72002f"
+      "size_bytes": 56198,
+      "sha256": "f6cb57844d7738728782d9279ea5561663705042d5553a5c81d1b440761ef255"
     },
     {
       "path": "scripts/offline_validate.py",
@@ -3144,8 +3234,8 @@
     {
       "path": "slides-beamer/main.pdf",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 507152,
-      "sha256": "32ba56caa3fc8c7ee55f6d2b11ecc3c939df883432606aaf82236d4972ed9a4c"
+      "size_bytes": 507551,
+      "sha256": "1c26d44aba4f31e01fd2323c9dad247e2c31a8f598a9ba92b178bbc9b33d00be"
     },
     {
       "path": "static/fonts/BeVietnamPro-Bold.ttf",
@@ -3236,6 +3326,12 @@
       "purpose": "evaluation/test reproducibility",
       "size_bytes": 5733,
       "sha256": "d2aaec14ee382b5ad998f5163858b8a5144cb3a69ebb8a6ad1a8e2bb831e6981"
+    },
+    {
+      "path": "tests/test_answer_logic.py",
+      "purpose": "evaluation/test reproducibility",
+      "size_bytes": 12288,
+      "sha256": "547d427831e9d233114b1fbda67e7873ff04789f5cfa7ba43b403c5a95ada072"
     },
     {
       "path": "tests/test_answer_shape.py",
@@ -3378,8 +3474,8 @@
     {
       "path": "tests/test_live_product.py",
       "purpose": "evaluation/test reproducibility",
-      "size_bytes": 30899,
-      "sha256": "6cd5e72bb05364fd6e6fa0970aed8b06ce2176acf89ace18a2bd3730d5d2bb8e"
+      "size_bytes": 30973,
+      "sha256": "565eb62e7bb5c0d5973483ff52a85282eea4d71997d452c2bc4363ea6d1a8577"
     },
     {
       "path": "tests/test_live_recovery.py",
@@ -3406,6 +3502,12 @@
       "sha256": "083d2dd61bd61e43cfb89ce30bb6e4fe4bdcb2c40fb71c1d37461fb65c9dac60"
     },
     {
+      "path": "tests/test_mock_and_queries.py",
+      "purpose": "evaluation/test reproducibility",
+      "size_bytes": 9610,
+      "sha256": "a70dd5d79907d9176f961e2345f6b83af3cdf23c685fa0a3f167469bd3408bbd"
+    },
+    {
       "path": "tests/test_phase7e_readiness.py",
       "purpose": "evaluation/test reproducibility",
       "size_bytes": 10209,
@@ -3420,8 +3522,8 @@
     {
       "path": "tests/test_product_output.py",
       "purpose": "evaluation/test reproducibility",
-      "size_bytes": 12464,
-      "sha256": "6691cfa3bac1da46a2b731bf1b4cbc35cfe469655f3d052f6305ab51180520b1"
+      "size_bytes": 12526,
+      "sha256": "c22d05274908daf9dc853a019dd3e81652354169e602ddf7d3c8dc2d9a4a44d4"
     },
     {
       "path": "tests/test_research.py",
@@ -3618,20 +3720,32 @@
     {
       "path": "ui/live.py",
       "purpose": "application source",
-      "size_bytes": 5839,
-      "sha256": "82cf3b98053c576626140012bf17968b3a87de590dbfab1731f1c789eeb70b7a"
+      "size_bytes": 5972,
+      "sha256": "634ef29f2bb30e63d66e602b8eae093d6ece050b6745418c8c8953234dbf726e"
     },
     {
       "path": "ui/presentation.py",
       "purpose": "application source",
-      "size_bytes": 37919,
-      "sha256": "46775e6a22e72572a6667e46207699f9d8a77f811198652e847ea8ad40e0bed6"
+      "size_bytes": 38027,
+      "sha256": "5524d7929058e53026a1a74831651277f0593ecaa925a5ec33f6e0e526659417"
+    },
+    {
+      "path": "ui/recordings.py",
+      "purpose": "application source",
+      "size_bytes": 1728,
+      "sha256": "9ab0bf00577ea07ae06bee08a8e42073801ccb68dd81ec5322da9a40e5cb3401"
     },
     {
       "path": "ui/response.py",
       "purpose": "application source",
-      "size_bytes": 9747,
-      "sha256": "840e11c369f6a02342aa24d778c28801b7cb1512f292021f798f25632b1a3351"
+      "size_bytes": 9798,
+      "sha256": "59c0d844be4447b44e893a1a0520e9c75879ff6e304c05dc08aec9124318bdce"
+    },
+    {
+      "path": "ui/scroll.py",
+      "purpose": "application source",
+      "size_bytes": 1611,
+      "sha256": "5e071a0f227f221d032b1e848de1d7aeb118f70bc47960eaf9cf63b7a9f604a7"
     },
     {
       "path": "ui/theme.py",
