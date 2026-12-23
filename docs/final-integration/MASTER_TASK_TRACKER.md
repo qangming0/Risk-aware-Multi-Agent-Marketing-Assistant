@@ -1,11 +1,21 @@
 # Master task tracker — 19 original tasks
 
 
+## 23/12/2026, tối: tài liệu cập nhật lên đầu nhánh `522a513` (Phiên 2b, không gọi live)
+
+- Sau Phiên 2 (`e3ab3ff`), nhánh có thêm: `48fd7f0` (tự cuộn tới câu trả lời, Mock review trung thực, xem bản ghi các lượt Live, chọn mô hình), `7f0b12c` (bản vá lần 9), `684f011` (4 câu trả lời thật được chọn trong [evidence-final/live-queries/](evidence-final/live-queries/README.md)), `b165fa1` (bản vá lần 10) và `522a513` (revert `b165fa1`; cây code giống `684f011`).
+- Kết quả lần 10: **QUAY LẠI**. Lượt cuối của cả hai cuộc trò chuyện yêu cầu 3 thành PARTIAL (lần 9: COMPLETE), nên bản vá bị hoàn tác theo quy tắc đặt trước. Yêu cầu 3 không có ví dụ, là điểm yếu đã biết và không dùng khi demo Live; các lỗi lần 9 vẫn được coi là còn mở.
+- Mô hình demo: `openai/gpt-oss-120b` trên Groq, giữ sau khi so với `qwen/qwen3.8-27b` ở lần 9 (17 so với 16 câu CÓ; 4/5 so với 2/5 yêu cầu đạt mọi kiểm tra tự động).
+- Báo cáo lần 7, 8, 9, 10 được chép nguyên văn vào `evidence-final/live-cafecrew-20261223/` và `evidence-final/live-queries/` (kèm `README-runs.md`, `NOTES.md`); bản sao trace ở `~/CS311-demo-backup/`.
+- Hướng demo: Live trước, bản ghi các lượt chạy AI thật làm dự phòng, Mock chỉ là chế độ kiểm thử offline. Cập nhật §3.13, §7.1, §7.4, demo guide, Beamer (08, 09, ghi chú 03), Q&A 35–40, README, KNOWN_ISSUES, FINAL_ACCEPTANCE_PROPOSAL.
+- Gate offline: 292 test mục tiêu đạt; toàn bộ 1212 tests + 4 subtests đạt; ma trận 22/22 jobs đạt; 0 truy cập mạng ngoài; tài sản được bảo vệ khớp hash; Python 3.14.7. Record mới: [current-source-verification.json](evidence-final/current-source-verification.json); record cũ giữ nguyên ở `evidence-final/finalization-20261223/source-verification-cafecrew-merge-aa3fcd7.json`.
+- Không đổi số liệu hay bảng Chương 6. Bản demo khác runtime đã đo (`9061450`, `4e9be3b`). Merge vào main vẫn chờ nhóm quyết định.
+
 ## 23/12/2026: hợp nhất bản demo CaféCrew và kết quả chấm lại
 
 - `feature/final-integration` fast-forward tới `docs/human-reeval-agreement` (`4405707`: §6.10.1, Bảng 6.8), rồi merge bản demo CaféCrew `303e64a` (revert của `64aed4d`; cây mã giống `19d5275`) bằng merge commit. Không có xung đột.
 - Kappa kiểm lại từ `evaluation/task_c/supervisor-v2/results/primary2/scores-anonymized.jsonl`: factual_grounding 0.567, decision_quality 0.417, constraint_compliance 0.667 (khớp).
-- Bằng chứng live 23/12 được lưu ở [evidence-final/live-cafecrew-20261223/](evidence-final/live-cafecrew-20261223/README.md): bản ghi dự phòng run 6 run 3 và báo cáo run 6. Báo cáo run 7 chỉ có trong bản sao lưu ngoài repo.
+- Bằng chứng live 23/12 được lưu ở [evidence-final/live-cafecrew-20261223/](evidence-final/live-cafecrew-20261223/README.md): bản ghi dự phòng run 6 run 3 và báo cáo run 6. Báo cáo run 7 lúc đó chỉ có trong bản sao lưu ngoài repo (đã thêm vào repo tối 23/12).
 - `scripts/package_final_submission.py`: allow-list thêm `.streamlit/`, `static/`, `docs/ui/` và `slides-beamer/main.pdf`.
 - Báo cáo: §3.13 mới, §7.4 cập nhật, thêm một câu về giới hạn hiệu lực ở cuối Chương 6 (không đổi số liệu hay bảng). Cập nhật demo guide, Beamer, Q&A 29–34, README, KNOWN_ISSUES.
 - Gate offline: 258 test mục tiêu đạt; toàn bộ 1178 tests + 4 subtests đạt; ma trận 22/22 jobs đạt; 0 truy cập mạng ngoài; tài sản được bảo vệ khớp hash; Python 3.14.7. Record: [current-source-verification.json](evidence-final/current-source-verification.json).

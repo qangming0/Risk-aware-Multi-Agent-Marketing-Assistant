@@ -50,8 +50,8 @@
   phải agent. Coordinator là agent LLM duy nhất quyết định \emph{chọn task nào} ở mức
   ngữ nghĩa, trả về CoordinatorDecisionV2. Engine lập lịch bốn chuyên gia, chạy tuần tự
   trong cùng process, trao đổi qua Shared State — không có chat tự do giữa các model.
-  Policy và ResourceLedger áp trần mọi bước. Provider layer dùng chung: Mock để demo,
-  Groq và Gemini cho live. Mũi tên đỏ: Risk \& Cost có thể yêu cầu Strategy sửa — tối đa
+  Policy và ResourceLedger áp trần mọi bước. Provider layer dùng chung: Mock cho kiểm thử offline,
+  Groq (openai/gpt-oss-120b) cho demo live, Gemini cho thực nghiệm live ở Chương 6. Mũi tên đỏ: Risk \& Cost có thể yêu cầu Strategy sửa — tối đa
   một lần.
   }
 \end{frame}

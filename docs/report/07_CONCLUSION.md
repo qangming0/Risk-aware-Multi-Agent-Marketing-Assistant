@@ -10,6 +10,8 @@ External validity: 16 case tổng hợp và một development holdout nhỏ khô
 
 Giới hạn kết luận nằm ở cỡ mẫu nhỏ, mỗi tổ hợp chỉ chạy một lần và điểm chấm tập trung ở mức tối đa. Khi một cấu hình dừng để hỏi thêm, nó tiêu thụ ít tài nguyên hơn nhưng chưa giải quyết trọn vẹn yêu cầu. So sánh số token cần xét cả trạng thái kết thúc và nội dung được trả về.
 
+Các lần chạy live của bản demo CaféCrew (mục 3.13, 7.4) chỉ là quan sát nhỏ: vài cuộc trò chuyện trên một mô hình, trên mã khác runtime đã đo, và bốn câu trả lời thật được chọn làm ví dụ minh họa theo một quy tắc ghi sẵn. Chúng không phải dữ liệu thực nghiệm, không thay đổi số liệu nào ở Chương 6, và vẫn còn các lỗi nội dung được liệt kê ở mục 7.4.
+
 ## 7.2. Hướng phát triển
 
 Hai thành viên nên rà lại ba phản hồi báo lỗi, thống nhất cách dùng mức 0 và N/A, rồi lưu riêng mọi điều chỉnh để đối chiếu với phiếu ban đầu. Vòng thực nghiệm tiếp theo nên cung cấp câu trả lời chuẩn hóa cho câu hỏi làm rõ, sau đó đo tổng chi phí đến khi có đề xuất. Cần lặp lại từng ca để kiểm tra độ ổn định.
@@ -25,7 +27,29 @@ Về kỹ thuật, cần xác minh quy trình phối hợp của năm agent khi 
 
 ## 7.4. Trạng thái bàn giao release candidate
 
-**Cập nhật 23/12/2026.** Bản demo là CaféCrew (mục 3.13), runtime `303e64a`, có cây mã giống `19d5275`. Bản này khác các runtime đã đo trong thực nghiệm: thực nghiệm C chạy trên `9061450`, gate finalization chạy trên `4e9be3b`. Số liệu ở Chương 6, các bảng và điểm chấm của người giữ nguyên. Gate offline sau khi hợp nhất bản demo: 258 test mục tiêu đạt; toàn bộ 1178 tests + 4 subtests đạt; ma trận 22/22 jobs đạt; 0 truy cập mạng ngoài; tài sản được bảo vệ khớp hash; Python 3.14.7. Không có truy cập mạng ngoài và không có live API call trong lần kiểm này.
+**Cập nhật 23/12/2026, tối.** Bản demo là CaféCrew (mục 3.13), runtime `522a513`, có cây mã giống `684f011` (bản lần 9 `7f0b12c` cộng bốn bản ghi ví dụ). Bản này khác các runtime đã đo trong thực nghiệm (thực nghiệm C trên `9061450`, gate finalization trên `4e9be3b`) và khác `303e64a`, bản dùng cho quan sát live chiều 23/12. Số liệu ở Chương 6, các bảng và điểm chấm của người giữ nguyên. Gate offline trên runtime này cùng bản cập nhật tài liệu: 292 test mục tiêu đạt; toàn bộ 1212 tests + 4 subtests đạt; ma trận 22/22 jobs đạt; 0 truy cập mạng ngoài; tài sản được bảo vệ khớp hash; Python 3.14.7. Không có live API call trong lần kiểm này.
+
+Độ tin cậy live, quan sát nhỏ trên Groq `openai/gpt-oss-120b` cùng Tavily, không phải kết quả thực nghiệm và không so sánh với Chương 6:
+
+- Lần 6–7 (một kịch bản quán cà phê muối, chiều 23/12): trên bản `19d5275`, 3/3 lượt chạy đủ năm agent nhưng cả ba kết thúc PARTIAL, chủ yếu vì phần nghiên cứu chỉ hoàn thành một phần. Một biến thể sửa sau đó chỉ đạt 2/3 lượt đủ năm agent nên đã được hoàn tác (`docs/final-integration/evidence-final/live-cafecrew-20261223/`).
+- Lần 9 (năm yêu cầu khác nhau, bản `7f0b12c`): gpt-oss-120b đạt mọi kiểm tra tự động ở 4/5 yêu cầu (caption; kế hoạch 0 đồng ở Đà Lạt; đánh giá phương án thuê KOL; hỏi lại khi thiếu số liệu). Yêu cầu trà sữa nhiều bước vẫn hỏi lại khi đã đủ số liệu, ở cả lần đầu lẫn lần chạy lại. Bốn câu trả lời thật được chọn làm ví dụ minh họa theo quy tắc ghi trong `docs/final-integration/evidence-final/live-queries/README.md`; yêu cầu trà sữa không có ví dụ.
+- Lần 10 (chỉ yêu cầu trà sữa, hai cuộc trò chuyện): một bản vá thử (`b165fa1`) làm mất lỗi đếm tổng hai lần, lỗi lộ giá vốn/ngân sách trong caption và câu hỏi lại về giá vốn/giá bán, nhưng lượt cuối của cả hai cuộc đều dừng ở PARTIAL trong khi lần 9 là COMPLETE. Theo quy tắc đặt trước, bản vá đã được hoàn tác (`522a513`); vì vậy các lỗi của lần 9 dưới đây vẫn được coi là còn mở.
+
+Báo cáo đầy đủ của lần 7–10 được lưu nguyên văn cạnh các bản ghi (`live-queries/README-runs.md`).
+
+Chấm lại của người: đã có cho ba tiêu chí chính (mục 6.10.1, Bảng 6.8), κ 0,42–0,67. Bước hòa giải bất đồng và việc chấm lại tám tiêu chí phụ chưa làm.
+
+Các điểm còn mở của bản demo (danh sách đầy đủ ở `docs/final-integration/KNOWN_ISSUES.md`):
+
+- Yêu cầu nhiều bước có thể hỏi lại số liệu người dùng đã cho (lần 9: hỏi lại giá vốn và giá bán dù tin nhắn đã ghi), và có lúc ghép một ghi chú nội bộ thành câu hỏi sai ngữ pháp.
+- Khoản chi của Strategy có thể bị Creative chép lại với tên khác và bị cộng hai lần; một lần chạy ở lần 9 vì vậy ghi sai "Tổng chi đang vượt ngân sách" (8,4 triệu so với trần 12 triệu) và lượt thành PARTIAL.
+- Caption có thể để lộ giá vốn, ngân sách hoặc một câu tiếng Anh thừa.
+- Khi giảm ngân sách, model có thể đưa các khoản phải trả tiền về 0 đ thay vì phân bổ lại, và để dư phần lớn ngân sách.
+- Trong một lần chạy, điều kiện của Risk & Cost gợi ý "khuyến mãi nhỏ" và "thêm nhân viên" dù người dùng đã nêu ngân sách 0 đồng và chỉ có hai người; phần rủi ro thường chung chung, không dùng số của tin nhắn.
+- Mô hình so sánh `qwen/qwen3.8-27b` có lượt Strategy không chọn phương án nên Risk & Cost bị chặn, và có văn bản lẫn chữ nước ngoài; đây là một lý do không chọn nó.
+- Các điểm cũ vẫn mở: phần nghiên cứu live thường chỉ hoàn thành một phần; Creative có thể bị bộ kiểm tra từ chối (`claim_span`, `user_fact_provenance`); Risk & Cost có thể vẫn kết luận REVISION_REQUIRED sau một vòng sửa; bản ghi dự phòng chiều 23/12 có kết quả PARTIAL, giảm giá cho 40 ly mỗi ngày (bằng số khách hiện nay) và một ngưỡng phi thực tế 0,5 khách mỗi lượt bấm.
+
+**Snapshot 23/12/2026, chiều (giữ nguyên để đối chiếu).** Bản demo là CaféCrew (mục 3.13), runtime `303e64a`, có cây mã giống `19d5275`. Bản này khác các runtime đã đo trong thực nghiệm: thực nghiệm C chạy trên `9061450`, gate finalization chạy trên `4e9be3b`. Số liệu ở Chương 6, các bảng và điểm chấm của người giữ nguyên. Gate offline sau khi hợp nhất bản demo: 258 test mục tiêu đạt; toàn bộ 1178 tests + 4 subtests đạt; ma trận 22/22 jobs đạt; 0 truy cập mạng ngoài; tài sản được bảo vệ khớp hash; Python 3.14.7. Không có truy cập mạng ngoài và không có live API call trong lần kiểm này.
 
 Quan sát live nhỏ trên một kịch bản (Groq `openai/gpt-oss-120b` cùng Tavily, 23/12/2026): trên bản demo đã chốt, 3/3 lượt chạy đủ cả năm agent nhưng cả ba đều kết thúc PARTIAL, chủ yếu vì phần nghiên cứu chỉ hoàn thành một phần, và hai trong ba lượt phải hỏi lại người dùng một lần trước khi đi tiếp. Một biến thể sửa sau đó chỉ đạt 2/3 lượt đủ năm agent (Creative bị bộ kiểm tra từ chối hai lần trong một lượt), nên đã được hoàn tác. Đây không phải kết quả thực nghiệm và không được so sánh với Chương 6. Bản ghi và báo cáo nằm trong `docs/final-integration/evidence-final/live-cafecrew-20261223/`.
 

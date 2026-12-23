@@ -1,22 +1,12 @@
-# Kịch bản demo cuối: CaféCrew, Mock trước, Live khi sẵn sàng
+# Kịch bản demo cuối: CaféCrew, Live trước, bản ghi dự phòng, Mock là đường kiểm thử
 
-Bản demo là CaféCrew, runtime `303e64a` (cây mã giống `19d5275`). Nó **khác các runtime đã đo trong Chương 6** (thực nghiệm C trên `9061450`, gate finalization trên `4e9be3b`). Khi trình bày, giữ ba loại bằng chứng tách nhau: cơ chế phần mềm (Mock, test, matrix), quan sát live nhỏ ngày 23/12 và điểm chấm của người. Kết quả gate offline mới nhất nằm trong `docs/final-integration/evidence-final/current-source-verification.json`. Đừng dùng số test như điểm trí tuệ.
+Bản demo là CaféCrew, runtime `522a513` (đầu nhánh `feature/final-integration`; cây mã giống `684f011`, tức bản lần 9 `7f0b12c` cộng bốn bản ghi ví dụ). Nó **khác các runtime đã đo trong Chương 6** (thực nghiệm C trên `9061450`, gate finalization trên `4e9be3b`) và khác `303e64a` dùng cho quan sát live chiều 23/12. Khi trình bày, giữ ba loại bằng chứng tách nhau: cơ chế phần mềm (test, matrix, Mock), quan sát live nhỏ ngày 23/12 và điểm chấm của người. Kết quả gate offline mới nhất nằm trong `docs/final-integration/evidence-final/current-source-verification.json`. Đừng dùng số test như điểm trí tuệ.
 
-**Chế độ thử (Mock) là mô phỏng:** dữ liệu cố định, có nhãn `[Mock]`, không phải AI thật. Ảnh Mock là ảnh minh họa do Pillow tạo.
+**Nguyên tắc:** Mock không chứng minh cách agent suy luận. Buổi demo mở đầu bằng **Live** với `openai/gpt-oss-120b` trên Groq. Nếu Live không dùng được, mở **bản ghi các lượt chạy AI thật** (không gọi API). **Mock** chỉ dùng khi cả hai cách trên đều hỏng, và phải giới thiệu là "chế độ kiểm thử offline, không chứng minh khả năng của agent".
 
 ## Khởi chạy
 
 Chạy từ thư mục gốc repository với venv `.venv` (README).
-
-Mock, không cần key (mặc định):
-
-```bash
-.venv/bin/python -m streamlit run app_supervisor.py
-```
-
-```powershell
-.venv\Scripts\python.exe -m streamlit run app_supervisor.py
-```
 
 Live (Groq cho chữ, Tavily cho tìm kiếm): sao `.env.example` thành `.env` ở máy mình, điền key, rồi chạy:
 
@@ -28,12 +18,16 @@ scripts/run_live.sh
 scripts\run_live.ps1
 ```
 
-Script chỉ in tên biến kèm có/TRỐNG, không in giá trị. **Không bao giờ mở `.env` hay hiện key trên màn hình chiếu.** `.env` đã nằm trong gitignore và không có trong ZIP nộp.
+Script chỉ in tên biến kèm có/TRỐNG, không in giá trị. **Không bao giờ mở `.env` hay hiện key trên màn hình chiếu.** `.env` đã nằm trong gitignore và không có trong ZIP nộp. Mô hình mặc định là `GROQ_MODEL=openai/gpt-oss-120b` (xem `.env.example`).
 
-CLI dự phòng (chỉ Mock, không bật product rules nên kết quả khác giao diện một chút):
+Không có key (chỉ bản ghi và Mock):
 
 ```bash
-.venv/bin/python cli.py 'Viết caption giới thiệu cà phê' --coordinator-interface supervisor-v2 --json
+.venv/bin/python -m streamlit run app_supervisor.py
+```
+
+```powershell
+.venv\Scripts\python.exe -m streamlit run app_supervisor.py
 ```
 
 ## Giao diện cần biết
@@ -44,7 +38,76 @@ CLI dự phòng (chỉ Mock, không bật product rules nên kết quả khác g
 - Công tắc **Xem đội ngũ làm gì** mở bảng **Đội ngũ đã làm gì**, gồm các tab **Yêu cầu / Tiến trình / Sản phẩm**, các mục **Xem dữ liệu kỹ thuật · phân tích & giả định**, **Nhật ký đầy đủ** và nút **Tải execution trace JSON**.
 - Ở Live, mỗi câu trả lời có dòng chi phí của lượt đó, và ô nhập hiện chi phí dự kiến của lượt tiếp theo.
 
-## Kịch bản 5–7 phút (Mock)
+- Màn hình trống có mục **Xem bản ghi các lượt chạy AI thật (không gọi API)**. Mỗi nút là một bản ghi, ghi đầu câu yêu cầu và tên mô hình. Khi mở, câu trả lời có khung **Bản ghi một lượt chạy AI thật**: "không phải đang chạy trực tiếp và không gọi API lúc này".
+
+## Thứ tự trên sân khấu
+
+### 1. Live với `openai/gpt-oss-120b` (mở đầu)
+
+Điều kiện: khối **AI thật sẵn sàng chưa** ghi "Có key" cho Chữ (Groq) và Tìm kiếm (Tavily), và chi phí đã dùng trong phiên còn dưới giới hạn. Mỗi câu trả lời Live có dòng chi phí của lượt đó.
+
+Chọn các yêu cầu đã đạt mọi kiểm tra tự động ở lần 9 (bản ghi tương ứng nằm trong `docs/final-integration/evidence-final/live-queries/`). Dán nguyên văn:
+
+| Thứ tự | Yêu cầu (nguyên văn) | Điều nên thấy (lần 9) | Thời gian, tiền chữ Groq ở lần 9 |
+|---|---|---|---|
+| a | Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1. Không nhắc giá, không cần kế hoạch. | COMPLETE, chỉ Coordinator và Creative làm việc, không giá, không kế hoạch | khoảng 6 giây, 76 đ |
+| b | Quán cà phê của tôi ở Đà Lạt muốn tăng khách buổi sáng từ 7h đến 9h trong 3 tuần. Ngân sách marketing 0 đồng, chỉ có tôi và một nhân viên. Giá vốn mỗi ly 10.000 đồng, giá bán 28.000 đồng, hiện có khoảng 25 khách mỗi buổi sáng, phục vụ tối đa 60 khách. Hãy lập kế hoạch và đánh giá rủi ro. | COMPLETE, Coordinator, Strategy, Risk & Cost; mọi khoản 0 đ, "Tổng: 0 đ", không giảm giá hay quà tặng | khoảng 16–24 giây, 215–257 đ |
+| c | Ngân sách marketing của tôi tối đa 5 triệu đồng. Tôi định thuê một KOL giá 8 triệu đồng để quảng bá cà phê trứng trong 1 tuần. Giá vốn mỗi ly 18.000 đồng, giá bán 50.000 đồng, hiện có khoảng 30 khách mỗi ngày. Chỉ đánh giá rủi ro và chi phí của phương án này. | COMPLETE, chỉ Coordinator và Risk & Cost; vượt ngân sách 3.000.000 đ, cần 250 ly trong 7 ngày, "Kết luận: không nên làm." | khoảng 6 giây, 101 đ |
+| d | Lập kế hoạch marketing ngân sách 5 triệu đồng cho quán cà phê của tôi. | WAITING: hỏi giá vốn, giá bán và số khách mỗi ngày, kèm bản nháp chưa duyệt | khoảng 16 giây, 181 đ |
+
+Câu trả lời thật có thể khác lần 9. Nếu kết quả khác, nói đúng điều mình thấy; không chạy lại chỉ để lấy kết quả đẹp. Dự trù thời gian như cột trên, cộng thêm vài giây chờ hạn mức Groq; một lượt đủ năm agent (yêu cầu dài có nghiên cứu, kế hoạch, rủi ro và caption) mất khoảng 45–140 giây.
+
+**Không dùng yêu cầu 3 (trà sữa ở Cần Thơ, đổi ngân sách 12 → 4 triệu) khi demo Live.** Đây là điểm yếu đã biết: ở lần 9 nó vẫn hỏi lại số liệu đã có, và một lần ghi sai "Tổng chi đang vượt ngân sách". Bản vá thử ở lần 10 đã bị hoàn tác vì lượt cuối của cả hai cuộc trò chuyện thành PARTIAL. Yêu cầu này không có bản ghi ví dụ.
+
+### 2. Dự phòng: "Xem bản ghi các lượt chạy AI thật"
+
+Dùng khi Live lỗi, chậm quá khoảng 60 giây ở yêu cầu ngắn, hoặc khối sẵn sàng không OK. Mở mục **Xem bản ghi các lượt chạy AI thật (không gọi API)** trên màn hình trống, chọn bản ghi tương ứng với yêu cầu định trình bày. **Nói to:** "Đây là bản ghi một lượt chạy thật đã lưu, bây giờ không gọi API."
+
+- Bốn bản ghi `trace-gpt-oss-120b-query1/2/4/5-turn1.json`: câu trả lời thật của lần 9 (mã `7f0b12c`), là ví dụ minh họa được chọn theo quy tắc trong `live-queries/README.md`, không phải số liệu thực nghiệm.
+- Bản ghi chiều 23/12 (`live-cafecrew-20261223/best-live-trace-run6-run3.json`, quán cà phê muối, mã `19d5275`): nói rõ ba điều: kết quả PARTIAL; giảm giá cho 40 ly mỗi ngày, bằng số khách hiện nay; có ngưỡng phi thực tế 0,5 khách mỗi lượt bấm.
+
+Bản sao các báo cáo và trace có ở `~/CS311-demo-backup/` (không commit).
+
+### 3. Mock, chỉ khi cả Live lẫn bản ghi đều hỏng
+
+Mở **Cài đặt nâng cao**, chuyển **Chạy bằng** sang "Chế độ thử (miễn phí, mô phỏng)". Giới thiệu: **"Đây là chế độ kiểm thử offline, không chứng minh khả năng của agent."** Câu nhận xét là câu mẫu có nhãn `[Mock]`; chỉ phép tính lãi gộp, hòa vốn và tổng chi là tính từ số mình nhập. Đi theo Phụ lục A.
+
+## Câu nói trung thực
+
+Về độ tin cậy live (quan sát nhỏ, không phải kết quả thực nghiệm, không so sánh với Chương 6):
+
+> Chiều 23/12, trên một kịch bản quán cà phê muối, 3/3 lượt chạy đủ cả năm agent nhưng cả ba kết thúc PARTIAL, chủ yếu vì phần nghiên cứu chỉ hoàn thành một phần; một biến thể sửa sau đó chỉ đạt 2/3 nên đã được hoàn tác. Tối 23/12, trên năm yêu cầu khác nhau, gpt-oss-120b đạt mọi kiểm tra tự động ở 4/5 yêu cầu; yêu cầu trà sữa nhiều bước vẫn hỏi lại khi đã đủ số liệu. Một bản vá thử cho yêu cầu đó làm lượt cuối thành PARTIAL nên cũng đã được hoàn tác.
+
+Về mô hình:
+
+> Chúng tôi giữ `openai/gpt-oss-120b` sau khi so với `qwen/qwen3.8-27b` trên năm yêu cầu, theo quy tắc đặt trước khi đọc câu trả lời. Đây là quan sát để chọn mô hình, không phải benchmark.
+
+Về Mock:
+
+> Mock là chế độ kiểm thử offline. Nó cho thấy luồng phần mềm, phép tính và các cổng kiểm tra, không cho thấy agent suy luận tốt hay dở.
+
+## Lỗi đã biết và giới hạn
+
+- Live (lần 9, còn mở): yêu cầu nhiều bước có thể hỏi lại số liệu đã cho; khoản chi có thể bị cộng hai lần, dẫn tới dòng sai "Tổng chi đang vượt ngân sách"; caption có thể lộ giá vốn hoặc ngân sách; khi giảm ngân sách, model có thể đưa khoản trả tiền về 0 đ; phần rủi ro thường chung chung.
+- Live (cũ, còn mở): phần nghiên cứu thường chỉ hoàn thành một phần; Creative có thể bị bộ kiểm tra từ chối; Risk & Cost có thể vẫn kết luận REVISION_REQUIRED sau một vòng sửa. Xem `docs/final-integration/KNOWN_ISSUES.md`.
+- Mock: lỗi cũ "lượt 2 triệu vẫn sinh ảnh" không xuất hiện trong giao diện `app_supervisor.py`, vì product rules chỉ tạo poster sau khi người dùng trả lời. Lỗi này vẫn còn trên đường CLI và Mock lịch sử (không có product rules).
+- Mock: chặn ngân sách chỉ đọc cách viết rõ ràng; câu có nhiều mức ngân sách cho kết quả PARTIAL. Đây không phải phân tích tài chính tổng quát.
+- SYS09 lịch sử: thông báo lỗi Coordinator nay nêu đúng loại lỗi; nếu được hỏi, dùng [SYS09_SCHEMA_FAILURE_NOTE.md](SYS09_SCHEMA_FAILURE_NOTE.md).
+- Slide bảo vệ là `slides-beamer/main.pdf`. Deck PPTX cũ đã được thay thế, không dùng cho buổi bảo vệ.
+
+## Dự phòng và troubleshooting
+
+- Trang không lên: kiểm interpreter `.venv` và đúng file `app_supervisor.py`.
+- Mất mạng: bản ghi và Mock chạy hoàn toàn trên máy. Có ảnh chụp giao diện trong `docs/ui/screenshots/`.
+- Trace không tải được: chụp màn hình bảng **Đội ngũ đã làm gì**; không nói là đã tải thành công.
+- Máy khác bản đã chốt: ghi SHA và giới hạn; không dùng kết quả lịch sử như vừa chạy.
+- Không đổi provider hoặc model trên sân khấu để che lỗi.
+
+## Checklist người trình bày
+
+Trước buổi: dùng PDF theo `output/pdf/build-validation.json` và `slides-beamer/main.pdf`; với `.env` của mình, chạy thử 1–2 lượt Live (Groq trừ tiền thật, khoảng 100–260 đ cho mỗi yêu cầu ngắn ở bảng trên); mở thử một bản ghi; luyện chuyển sang Mock. Trong buổi: nói rõ bằng chứng phần mềm, quan sát live và điểm chấm của người là ba thứ khác nhau. Sau buổi: lưu nhận xét; merge vào main là quyết định của nhóm.
+
+## Phụ lục A. Kịch bản Mock (đường kiểm thử offline)
 
 Đã kiểm offline với `Engine(product_rules=True)` và MockProvider ngày 23/12/2026 (cùng đường chạy với Mock của `app_supervisor.py`).
 
@@ -62,37 +125,8 @@ CLI dự phòng (chỉ Mock, không bật product rules nên kết quả khác g
 
 Lưu ý ở bước 2: nếu trả lời "không có số liệu", các lượt ngân sách sau lại hỏi lần nữa. Vì vậy hãy trả lời bằng số như bước 2b.
 
-Nếu chạy Live một lượt đầy đủ (bước 2 với câu hỏi chi tiết), hãy dự trù **khoảng 45–55 giây** cho mỗi lượt, cộng thêm thời gian nếu ứng dụng hỏi lại.
+CLI dự phòng (chỉ Mock, không bật product rules nên kết quả khác giao diện một chút):
 
-## Quy tắc quyết định trên sân khấu
-
-1. Chỉ dùng **Live** khi khối **AI thật sẵn sàng chưa** ghi "Có key" cho Chữ (Groq) và Tìm kiếm (Tavily), và chi phí của phiên còn dưới giới hạn. Nếu không, dùng **Mock**.
-2. Nếu một lượt Live lỗi, chậm quá khoảng 60 giây, hoặc dừng ở PARTIAL khó giải thích: mở **Cài đặt nâng cao**, chuyển **Chạy bằng** sang "Chế độ thử (miễn phí, mô phỏng)" và đi tiếp kịch bản Mock.
-3. Nếu cần cho thấy một lượt live: mở bản ghi dự phòng `docs/final-integration/evidence-final/live-cafecrew-20261223/best-live-trace-run6-run3.json` (bản sao cũng có ở `~/CS311-demo-backup/`). Gọi nó đúng là **"bản ghi một lượt chạy thật, kết quả PARTIAL"**, không phải chạy trực tiếp, và nói rõ:
-   - đây là bản ghi của một lượt chạy Groq thật, kết quả PARTIAL;
-   - giảm giá cho 40 ly mỗi ngày, bằng số khách hiện nay;
-   - có ngưỡng phi thực tế 0,5 khách mỗi lượt bấm.
-4. Không gọi thêm lượt Live chỉ để "lấy kết quả đẹp". Không đổi provider hoặc model để che lỗi.
-
-Câu nói trung thực về độ tin cậy live:
-
-> Quan sát nhỏ trên một kịch bản (Groq, 23/12/2026): trên bản demo đã chốt, 3/3 lượt chạy đủ cả năm agent nhưng cả ba đều kết thúc PARTIAL, chủ yếu vì phần nghiên cứu chỉ hoàn thành một phần, và hai trong ba lượt phải hỏi lại người dùng một lần trước khi đi tiếp; một biến thể sửa sau đó chỉ đạt 2/3 lượt đủ năm agent (Creative bị bộ kiểm tra từ chối hai lần trong một lượt) nên đã được hoàn tác. Đây không phải kết quả thực nghiệm và không được so sánh với Chương 6.
-
-## Lỗi đã biết và giới hạn
-
-- Mock: lỗi cũ "lượt 2 triệu vẫn sinh ảnh" không xuất hiện trong giao diện `app_supervisor.py`, vì product rules chỉ tạo poster sau khi người dùng trả lời. Lỗi này vẫn còn trên đường CLI và Mock lịch sử (không có product rules), xem KNOWN_ISSUES.
-- Mock: chặn ngân sách chỉ đọc cách viết rõ ràng; câu có nhiều mức ngân sách cho kết quả PARTIAL. Đây không phải phân tích tài chính tổng quát.
-- Live: phần nghiên cứu thường chỉ hoàn thành một phần; Creative có thể bị bộ kiểm tra từ chối; Risk & Cost có thể vẫn kết luận REVISION_REQUIRED sau một vòng sửa. Xem `docs/final-integration/KNOWN_ISSUES.md`.
-- SYS09 lịch sử: thông báo lỗi Coordinator nay nêu đúng loại lỗi; nếu được hỏi, dùng [SYS09_SCHEMA_FAILURE_NOTE.md](SYS09_SCHEMA_FAILURE_NOTE.md).
-- Slide bảo vệ là `slides-beamer/main.pdf`. Deck PPTX cũ đã được thay thế, không dùng cho buổi bảo vệ.
-
-## Dự phòng và troubleshooting
-
-- Trang không lên: kiểm interpreter `.venv` và đúng file `app_supervisor.py`.
-- Mất mạng: Mock chạy hoàn toàn trên máy. Có ảnh chụp giao diện mới trong `docs/ui/screenshots/`.
-- Trace không tải được: chụp màn hình bảng **Đội ngũ đã làm gì**; không nói là đã tải thành công.
-- Máy khác bản đã chốt: ghi SHA và giới hạn; không dùng kết quả lịch sử như vừa chạy.
-
-## Checklist người trình bày
-
-Trước buổi: dùng PDF theo `output/pdf/build-validation.json` và `slides-beamer/main.pdf`; chạy thử Mock trọn kịch bản; nếu định dùng Live, thử đúng một lượt với `.env` của mình (Groq trừ tiền thật, khoảng 1.500–1.800 đ một lượt) và luyện chuyển sang Mock. Trong buổi: nói rõ bằng chứng phần mềm, quan sát live và điểm chấm của người là ba thứ khác nhau. Sau buổi: lưu nhận xét; merge vào main là quyết định của nhóm.
+```bash
+.venv/bin/python cli.py 'Viết caption giới thiệu cà phê' --coordinator-interface supervisor-v2 --json
+```

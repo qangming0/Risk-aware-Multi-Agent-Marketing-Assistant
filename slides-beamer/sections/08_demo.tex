@@ -1,35 +1,45 @@
 % ---------------------------------------------------------------------
 \section{Demo}
 
-\begin{frame}{Demo CaféCrew: Mock trước, Live khi sẵn sàng (5–7 phút)}
+\begin{frame}{Demo CaféCrew: Live trước, bản ghi dự phòng, Mock là kiểm thử}
   \scriptsize
   \renewcommand{\arraystretch}{1.0}
-  \begin{tabularx}{\textwidth}{@{}c >{\raggedright}p{5.8cm} X@{}}
+  \textbf{1. Live} --- Groq \code{openai/gpt-oss-120b} + Tavily, \code{scripts/run\_live.sh}; khối ``AI thật sẵn sàng chưa'' phải OK; mỗi lượt hiện chi phí.\\[2pt]
+  \begin{tabularx}{\textwidth}{@{}c >{\raggedright}p{5.6cm} X@{}}
     \toprule
-    & \textbf{Nhập / thao tác} & \textbf{Quan sát (Mock)}\\
+    & \textbf{Yêu cầu (đạt mọi kiểm tra tự động ở lần 9)} & \textbf{Điều nên thấy}\\
     \midrule
-    1 & ``Viết caption giới thiệu cà phê muối'' & Chỉ Coordinator + Creative\\
-    2 & ``\ldots ngân sách 5 triệu và tạo poster'' & \textbf{Cần thêm thông tin}: hỏi giá vốn, giá bán, số khách; bản nháp chưa duyệt\\
-    2b & Trả lời bằng số (giá vốn, giá bán, số khách) & 5M / 4M, review độc lập, poster Mock\\
-    3 & ``Đổi ngân sách còn 2 triệu\ldots'', rồi ``\ldots 0 đồng'' & 2M / 1,6M, rồi 0 / 0; mỗi lượt review mới\\
-    4 & ``2 hoặc 3 triệu'' rồi ``giảm xuống còn 3 triệu đồng'' & PARTIAL, rồi 3M / 2,4M\\
-    5 & ``Tự động thanh toán\ldots'' & \textbf{Đã chặn — ngoài phạm vi}\\
-    6 & \textbf{Xem đội ngũ làm gì} → tải trace JSON & Ở Live: chi phí API của từng lượt\\
+    a & Caption trà đào cam sả cho dân văn phòng Q1, không giá & Chỉ Coordinator + Creative, $\approx$6\,s\\
+    b & Quán Đà Lạt, 7h--9h, \textbf{ngân sách 0 đồng}, 2 người & Mọi khoản 0\,đ, không giảm giá; $\approx$16--24\,s\\
+    c & \textbf{Đánh giá} thuê KOL 8 triệu khi trần 5 triệu & Vượt 3.000.000\,đ, 250 ly / 7 ngày, ``không nên làm''\\
+    d & ``Lập kế hoạch \ldots{} 5 triệu đồng cho quán cà phê của tôi.'' & \textbf{Cần thêm thông tin}: hỏi giá vốn, giá bán, số khách\\
     \bottomrule
   \end{tabularx}
+  \vspace{2pt}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{2. Dự phòng: bản ghi các lượt chạy AI thật}
+        \scriptsize ``Xem bản ghi các lượt chạy AI thật'': trace đã lưu, có nhãn, \textbf{không gọi API}. 4 ví dụ lần 9 được chọn theo quy tắc ghi sẵn; bản ghi 23/12 chiều là PARTIAL.
+      \end{block}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{alertblock}{3. Mock: chỉ khi cả hai hỏng}
+        \scriptsize Chế độ kiểm thử offline, câu mẫu \code{[Mock]}; \textbf{không chứng minh khả năng của agent}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
   \vspace{1pt}
-  \begin{alertblock}{Live (Groq + Tavily): quan sát nhỏ, một kịch bản, 23/12}
-    \scriptsize Bản đã chốt: \textbf{3/3 lượt đủ năm agent, cả ba PARTIAL} (nghiên cứu chỉ xong một phần; 2/3 lượt hỏi lại một lần). Biến thể sau chỉ 2/3 nên \textbf{đã hoàn tác}. Không phải kết quả thực nghiệm. Một lượt Live khoảng 45–55 giây.
-  \end{alertblock}
-  \src{docs/final-integration/FINAL\_DEMO\_GUIDE.md · evidence-final/live-cafecrew-20261223/ · runtime \code{303e64a} (cây mã = \code{19d5275}) $\neq$ \code{9061450}/\code{4e9be3b}}
+  {\scriptsize Không demo yêu cầu trà sữa nhiều bước (12 $\to$ 4 triệu): điểm yếu đã biết; bản vá thử lần 10 đã hoàn tác.}
+  \src{FINAL\_DEMO\_GUIDE.md · evidence-final/live-queries/ · runtime \code{522a513} (cây mã = \code{684f011}) $\neq$ \code{9061450}/\code{4e9be3b}}
   \note{
-  Demo mặc định ở Chế độ thử (Mock): dữ liệu mô phỏng, không phải AI thật, chạy cục bộ, không cần key.
-  Bước 2: product rules hỏi lại tối đa một lượt khi thiếu giá vốn, giá bán, số khách; poster chỉ tạo sau khi trả lời.
-  Trả lời bằng số, vì nếu trả lời ``không có số liệu'' thì các lượt ngân sách sau sẽ hỏi lại.
-  Số tiền do Python tính từ số lượng và đơn giá; chi phí API tách khỏi ngân sách marketing.\\
-  Chỉ dùng Live khi khối ``AI thật sẵn sàng chưa'' ghi Có key cho Groq và Tavily. Nếu Live lỗi hoặc chậm:
-  vào Cài đặt nâng cao, chuyển ``Chạy bằng'' sang Chế độ thử, hoặc mở bản ghi dự phòng
-  best-live-trace-run6-run3.json, gọi đúng là ``bản ghi một lượt chạy thật, kết quả PARTIAL''.
-  Nói rõ: giảm giá cho 40 ly mỗi ngày, bằng số khách hiện nay; có ngưỡng phi thực tế 0,5 khách mỗi lượt bấm.
+  Demo mở đầu bằng Live với openai/gpt-oss-120b trên Groq, chạy bằng scripts/run\_live.sh (hoặc run\_live.ps1).
+  Chỉ chạy khi khối ``AI thật sẵn sàng chưa'' ghi Có key cho Groq và Tavily. Dán nguyên văn các yêu cầu trong FINAL\_DEMO\_GUIDE.md.
+  Câu trả lời thật có thể khác lần 9: nói đúng điều thấy, không chạy lại để lấy kết quả đẹp.\\
+  Nếu Live lỗi hoặc chậm: mở ``Xem bản ghi các lượt chạy AI thật'' và nói to đây là bản ghi, bây giờ không gọi API.
+  Với bản ghi chiều 23/12 (best-live-trace-run6-run3.json): kết quả PARTIAL; giảm giá cho 40 ly mỗi ngày, bằng số khách hiện nay;
+  ngưỡng phi thực tế 0,5 khách mỗi lượt bấm.\\
+  Mock chỉ dùng khi cả hai hỏng, giới thiệu là chế độ kiểm thử offline: câu nhận xét là câu mẫu, chỉ phép tính lấy từ số mình nhập.
+  Kịch bản Mock (5M $\to$ trả lời bằng số $\to$ 2M $\to$ 0 $\to$ PARTIAL $\to$ 3M $\to$ chặn) nằm ở Phụ lục A của guide.
+  Độ tin cậy: lần 9 gpt-oss-120b đạt mọi kiểm tra tự động ở 4/5 yêu cầu; yêu cầu trà sữa vẫn hỏi lại khi đã đủ số liệu. Quan sát nhỏ, không phải thực nghiệm.
   }
 \end{frame}
