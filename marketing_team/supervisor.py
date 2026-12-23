@@ -85,11 +85,11 @@ class CoordinatorDecisionV2(Contract):
 def explicit_budget(query):
     """Read only literal budget assignments, never quotes/prices or task routing.
 
-    Supported: ngân sách [marketing] [của tôi] [còn/là/mới/tối đa/giảm xuống còn] NUMBER triệu/tr/đồng/VND.
+    Supported: ngân sách [marketing] [của tôi] [còn/là/mới/tối đa/giảm xuống còn] NUMBER triệu/tr/nghìn/ngàn/k/đồng/VND.
     Multiple assignments or an immediate range/alternative require clarification.
     Historical queries are deliberately excluded.
     """
-    money = r'(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(triệu(?:\s+đồng)?|tr\b|đồng|vnd\b|vnđ\b|đ\b|₫)'
+    money = r'(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(triệu(?:\s+đồng)?|tr\b|nghìn(?:\s+đồng)?|ngàn(?:\s+đồng)?|k\b|đồng|vnd\b|vnđ\b|đ\b|₫)'
     assignment = r'ngân\s+sách(?:\s+marketing)?\s*(?:của\s+tôi\s*)?(?:(?:giảm\s+xuống\s+còn|còn|là|mới|tối đa)\s*)?[:=]?\s*' + money
     matches = list(re.finditer(assignment, query, re.IGNORECASE))
     if not matches:
@@ -105,6 +105,10 @@ def explicit_budget(query):
     value, unit = match.groups()
     if unit.casefold().split()[0] in ('triệu', 'tr'):
         amount = Decimal(value.replace(',', '.')) * 1000000
+    elif unit.casefold().split()[0] in ('nghìn', 'ngàn', 'k'):
+        if not re.fullmatch(r'\d+(?:[.,]\d+)?', value):
+            raise ValueError('Current thousand-unit budget must be a plain number')
+        amount = Decimal(value.replace(',', '.')) * 1000
     else:
         if not re.fullmatch(r'\d+|\d{1,3}(?:[.,]\d{3})+', value):
             raise ValueError('Current VND budget must be a whole amount')
