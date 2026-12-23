@@ -1,6 +1,8 @@
 """Escaped HTML views over existing engine state; no routing or execution logic."""
 
+import base64
 from html import escape
+from pathlib import Path
 import re
 from marketing_team.models import AGENTS, Box
 
@@ -80,12 +82,37 @@ TONE_GLYPHS = {"complete": "check_circle", "partial": "timelapse", "revision": "
                "waiting": "schedule", "blocked": "block", "neutral": "radio_button_unchecked"}
 
 
+
+# Each agent owns one colour (CSS class agent-<id>), used for avatar, rail node, chips and result cards.
+CHIP_ROLES = {"coordinator": "Phân tích, điều phối", "research": "Tìm hiểu thị trường",
+              "strategy": "Lên kế hoạch", "risk_cost": "Soát ngân sách, rủi ro",
+              "creative": "Viết nội dung, ảnh"}
+BANNERS = {
+    "COMPLETE": ("Hoàn tất", "Đội ngũ đã hoàn thành các việc cần làm cho yêu cầu này."),
+    "PARTIAL": ("Một phần — chưa xem là đã duyệt", "Lượt xử lý chưa hoàn tất. Không xem phương án này là đã được duyệt."),
+    "WAITING": ("Cần thêm thông tin", "Đội ngũ cần bạn bổ sung thông tin trước khi tiếp tục."),
+    "BLOCKED": ("Đã chặn — ngoài phạm vi", "Hệ thống chỉ tư vấn và tạo bản nháp, nên không thực hiện yêu cầu này."),
+    "RUNNING": ("Đang xử lý", ""),
+}
+SEGMENT_SLOTS = 4  # Validated warm categorical slots; later cost items share one neutral "other" tone.
+HERO_ART = Path(__file__).with_name("assets") / "hero-cafe.svg"
+
+
 def icon(name):
     return '<span class="role-icon" aria-hidden="true">' + ICON_NAMES.get(name, "hub") + '</span>'
 
 
 def glyph(name, css="glyph"):
     return '<span class="' + css + '" aria-hidden="true">' + safe(name) + '</span>'
+
+
+def agent_class(agent):
+    return "agent-" + (agent if agent in AGENT_LABELS else "system")
+
+
+def avatar(agent, size=""):
+    return ('<span class="avatar ' + agent_class(agent) + (' avatar-' + size if size else '') + '">'
+            + icon(AGENT_ICONS.get(agent, "system")) + '</span>')
 
 
 def tone(status):
@@ -136,22 +163,34 @@ def unique_results(state):
     return groups
 
 
-def budget_meter(costs, budget):
+def segment_class(index):
+    return "seg-" + (str(index + 1) if index < SEGMENT_SLOTS else "other")
+
+
+def budget_meter(costs, budget, legend=False):
     """Proposed allocation against a known, positive reference budget; segments are real cost items."""
     total = sum(cost.amount_vnd for cost in costs)
     scale = max(budget, total)
     over = total > budget
+    shown = [(index, cost) for index, cost in enumerate(costs) if cost.amount_vnd > 0]
     segments = ''.join(
-        '<span class="meter-segment" style="width:' + f"{cost.amount_vnd * 100 / scale:.2f}" + '%" title="'
-        + safe(display_text(cost.item)) + ': ' + format_vnd(cost.amount_vnd) + '"></span>'
-        for cost in costs if cost.amount_vnd > 0)
+        '<span class="meter-segment ' + segment_class(index) + '" style="width:' + f"{cost.amount_vnd * 100 / scale:.2f}"
+        + '%" title="' + safe(display_text(cost.item)) + ': ' + format_vnd(cost.amount_vnd) + '"></span>'
+        for index, cost in shown)
     marker = ('<span class="meter-limit" style="left:' + f"{budget * 100 / scale:.2f}" + '%"></span>') if over else ''
     share = round(total * 100 / budget)
     caption = (f"Vượt {share - 100}% so với ngân sách tham chiếu" if over
                else f"Đề xuất dùng {share}% ngân sách tham chiếu")
+    keys = ''
+    if legend and shown:
+        keys = ('<ul class="meter-legend">' + ''.join(
+            '<li><span class="swatch ' + segment_class(index) + '" aria-hidden="true"></span><span>'
+            + safe(display_text(cost.item)) + '</span><b>' + format_vnd(cost.amount_vnd) + '</b></li>'
+            for index, cost in shown) + '</ul>')
     return ('<div class="meter' + (' meter-over' if over else '') + '" role="meter" aria-valuemin="0" aria-valuemax="'
             + str(budget) + '" aria-valuenow="' + str(total) + '" aria-label="Tỷ lệ phân bổ ngân sách" aria-valuetext="'
-            + safe(caption) + '">' + segments + marker + '</div><p class="meter-caption">' + safe(caption) + '</p>')
+            + safe(caption) + '">' + segments + marker + '</div><p class="meter-caption">'
+            + (glyph("warning") if over else '') + safe(caption) + '</p>' + keys)
 
 
 def allocation(state):
@@ -185,17 +224,21 @@ def budget_summary(state):
         return ""
     total = sum(cost.amount_vnd for cost in result.costs)
     budget = state.analysis.budget_vnd if state.analysis else None
-    cells = '<div class="figure figure-main"><span>Tổng đề xuất</span><strong>' + format_vnd(total) + '</strong></div>'
+    cells = '<div class="figure figure-main"><span>Đề xuất phân bổ</span><strong>' + format_vnd(total) + '</strong></div>'
     meter = ''
     if format_vnd(budget) != "Chưa xác định":
         cells = '<div class="figure"><span>Ngân sách tham chiếu</span><strong>' + format_vnd(budget) + '</strong></div>' + cells
         balance = budget - total
         cells += ('<div class="figure' + ('' if balance >= 0 else ' figure-over') + '"><span>'
-                  + ("Chưa phân bổ" if balance >= 0 else "Vượt ngân sách") + '</span><strong>' + format_vnd(abs(balance)) + '</strong></div>')
+                  + ("Còn lại" if balance >= 0 else "Vượt ngân sách") + '</span><strong>' + format_vnd(abs(balance)) + '</strong></div>')
         if budget > 0:
-            meter = budget_meter(result.costs, budget)
+            meter = budget_meter(result.costs, budget, legend=True)
+        else:
+            meter = '<p class="meter-caption">Ngân sách tham chiếu là 0 ₫, nên không có tỷ lệ để vẽ.</p>'
+    else:
+        meter = '<p class="meter-caption">Bạn chưa nêu ngân sách tham chiếu, nên chưa so sánh được.</p>'
     return ('<section class="budget-summary" aria-label="Tóm tắt ngân sách"><div class="card-title">'
-            + glyph("account_balance_wallet") + '<h3>Ngân sách đề xuất</h3><span>Strategy · rà soát bởi Risk &amp; Cost</span></div>'
+            + glyph("account_balance_wallet") + '<h3>Ngân sách đề xuất</h3><span>Strategy đề xuất · Risk &amp; Cost rà soát</span></div>'
             '<div class="budget-figures">' + cells + '</div>' + meter +
             '<p class="budget-note">Phương án tư vấn, không phải khoản tiền đã chi. Căn cứ từng khoản được ghi bên dưới.</p></section>')
 
@@ -205,8 +248,8 @@ def result_heading(boxes):
     title = " & ".join(BOX_LABELS[box] for box in boxes)
     if boxes == [Box.STRATEGY]:
         title = "Đề xuất chiến lược"
-    return ('<div class="result-heading">' + icon(AGENT_ICONS[agent]) + '<h3>'
-            + safe(title) + '</h3><span class="agent-chip">'
+    return ('<div class="result-heading ' + agent_class(agent) + '">' + avatar(agent, "sm") + '<h3>'
+            + safe(title) + '</h3><span class="agent-chip ' + agent_class(agent) + '">'
             + safe(AGENT_LABELS[agent]) + '</span></div>')
 
 
@@ -219,12 +262,16 @@ def result_facts(result):
                        + format_vnd(cost.amount_vnd) + '</b></li>' for cost in result.costs)
         sections.append('<section class="result-fact"><h4>Chi phí đề xuất</h4><ul class="cost-items">' + rows + '</ul></section>')
     if result.risks:
-        rows = ''.join('<li><span class="risk-level risk-' + safe(risk.level.lower()) + '">'
-                       + safe(RISK_LABELS.get(risk.level, risk.level)) + '</span><div><p>'
-                       + safe(display_text(risk.issue)) + '</p>'
-                       + ('<p class="risk-mitigation">' + safe(display_text(risk.mitigation)) + '</p>' if risk.mitigation else '')
-                       + '</div></li>' for risk in result.risks)
-        sections.append('<section class="result-fact"><h4>Rủi ro & cách giảm thiểu</h4><ul class="risk-items">' + rows + '</ul></section>')
+        rows = []
+        for risk in result.risks:
+            level = '<span class="risk-level">' + glyph("shield") + safe(RISK_LABELS.get(risk.level, risk.level)) + '</span>'
+            issue = '<span class="risk-issue">' + safe(display_text(risk.issue)) + '</span>'
+            if risk.mitigation:
+                rows.append('<li><details class="risk-chip risk-' + safe(risk.level.lower()) + '"><summary>' + level + issue
+                            + '</summary><p class="risk-mitigation"><b>Cách giảm thiểu:</b> ' + safe(display_text(risk.mitigation)) + '</p></details></li>')
+            else:
+                rows.append('<li><div class="risk-chip risk-' + safe(risk.level.lower()) + '"><div class="risk-row">' + level + issue + '</div></div></li>')
+        sections.append('<section class="result-fact"><h4>Rủi ro & cách giảm thiểu</h4><ul class="risk-items">' + ''.join(rows) + '</ul></section>')
     if result.assumptions:
         sections.append('<section class="result-fact assumptions"><h4>Giả định</h4><ul>'
                         + ''.join('<li>' + safe(display_text(item)) + '</li>' for item in result.assumptions) + '</ul></section>')
@@ -234,6 +281,21 @@ def result_facts(result):
     if result.feedback:
         sections.append('<section class="result-fact"><h4>Phản hồi của agent</h4><p>' + safe(display_text(result.feedback)) + '</p></section>')
     return '<div class="result-facts">' + ''.join(sections) + '</div>' if sections else ''
+
+
+def poster_card(path, mode):
+    """Inline thumbnail of an artifact file that exists; never a placeholder for a missing file."""
+    path = Path(path)
+    kinds = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+    if not path.is_file() or path.suffix.lower() not in kinds:
+        return ""
+    data = base64.b64encode(path.read_bytes()).decode("ascii")
+    note = "Ảnh minh họa từ Mock" if mode == "mock" else "Bản nháp từ Live"
+    return ('<figure class="poster-card"><img src="data:' + kinds[path.suffix.lower()] + ';base64,' + data
+            + '" alt="Bản nháp hình ảnh (' + safe(note) + ')" width="160" height="160" loading="lazy">'
+            '<figcaption><b>Bản nháp hình ảnh</b><span>' + safe(note) + '</span>'
+            '<span class="poster-hint">' + glyph("open_in_full") + 'Phóng to hoặc tải ở tab Sản phẩm (bật “Hiện chi tiết”)</span>'
+            '</figcaption></figure>')
 
 
 def value(item):
@@ -249,19 +311,62 @@ def workspace_header(mode, state):
     chip = ('<span class="mode-chip mode-mock">' + glyph("science") + '<span><b>Mock</b> · mô phỏng, không phải AI thật</span></span>'
             if mock else
             '<span class="mode-chip mode-live">' + glyph("bolt") + '<span><b>Live</b> · API thật, có thể phát sinh phí</span></span>')
-    return ('<header class="workspace-header"><h1>Kế hoạch marketing quán cà phê</h1>'
+    return ('<header class="workspace-header"><h1>Trợ lý marketing cho quán cà phê</h1>'
             '<div class="workspace-meta">' + chip + '<p class="boundary">' + glyph("verified_user")
             + '<span>Chỉ tư vấn và tạo bản nháp — không đăng bài, chạy quảng cáo hoặc chi tiền</span></p></div></header>')
 
 
+def hero_art():
+    data = base64.b64encode(HERO_ART.read_bytes()).decode("ascii")
+    return ('<img class="hero-art" src="data:image/svg+xml;base64,' + data + '" width="240" height="200" '
+            'alt="Minh họa: tách cà phê và năm trợ lý AI">')
+
+
+def team_chips():
+    return ('<ul class="team-chips" aria-label="Đội ngũ của bạn">' + ''.join(
+        '<li class="team-chip ' + agent_class(agent) + '">' + avatar(agent) + '<span><b>' + safe(name) + '</b>'
+        + safe(CHIP_ROLES[agent]) + '</span></li>' for agent, _, name, _ in TEAM) + '</ul>')
+
+
 def empty_conversation():
-    members = ''.join('<li>' + icon(AGENT_ICONS[agent]) + '<span><b>' + safe(name) + '</b>' + safe(description) + '</span></li>'
-                      for agent, _, name, description in TEAM)
-    return ('<div class="empty-conversation"><h2>Marketing cho<br>quán cà phê của bạn</h2>'
-            '<p>Gửi một mục tiêu. Coordinator phân tích yêu cầu, chỉ giao việc cho agent cần thiết '
-            'và ghi lại từng lượt bàn giao để bạn kiểm tra.</p>'
-            '<ul class="team-preview" aria-label="Đội ngũ agent">' + members + '</ul>'
-            '<p class="starter-label">Thử nhanh</p></div>')
+    return ('<div class="empty-conversation"><section class="hero"><div class="hero-text">'
+            '<h2>Chào bạn 👋 Hôm nay quán mình cần gì?</h2>'
+            '<p>Một đội 5 trợ lý AI cùng lên kế hoạch, kiểm tra ngân sách và rủi ro, rồi đưa bạn bản nháp để duyệt.</p>'
+            '</div>' + hero_art() + '</section>'
+            '<section class="team"><h3>Đội ngũ của bạn</h3>' + team_chips() + '</section>'
+            '<p class="starter-label">Bắt đầu nhanh với một gợi ý</p></div>')
+
+
+def starter_card(label, prompt, icon_name):
+    return ('<div class="starter-card"><span class="starter-icon">' + glyph(icon_name) + '</span>'
+            '<h3>' + safe(label) + '</h3><p>“' + safe(prompt) + '”</p></div>')
+
+
+def inspector_explainer():
+    steps = [("groups", "Ai đã làm gì", "Từng trợ lý nhận việc gì, bàn giao cho ai, ai yêu cầu sửa lại."),
+             ("account_balance_wallet", "Ngân sách được chia thế nào", "Tổng đề xuất so với ngân sách bạn nêu, từng khoản một."),
+             ("shield", "Rủi ro cần lưu ý", "Những điểm Risk & Cost thấy chưa chắc chắn và cách giảm thiểu.")]
+    return ('<section class="explainer"><p class="explainer-lead">Sau khi bạn gửi yêu cầu, bảng này cho thấy:</p><ol>'
+            + ''.join('<li><span class="explainer-icon">' + glyph(name) + '</span><div><b>' + safe(title) + '</b><span>'
+                      + safe(text) + '</span></div></li>' for name, title, text in steps)
+            + '</ol></section>')
+
+
+def empty_tab(text):
+    return '<p class="empty-tab">' + glyph("hourglass_empty") + safe(text) + '</p>'
+
+
+def status_banner(state):
+    """Outcome banner for one turn: tone, label and counts all read from State."""
+    if not state:
+        return ""
+    outcome = value(state.outcome)
+    title, text = BANNERS.get(outcome, (STATUS_LABELS.get(outcome, outcome), ""))
+    kind = tone(outcome)
+    counts = ' · '.join(f"{count} {label}" for count, label in collaboration_counts(state))
+    return ('<section class="status-banner banner-' + kind + '" role="status">' + glyph(TONE_GLYPHS[kind], "glyph banner-glyph")
+            + '<div><strong>' + safe(title) + '</strong>' + ('<p>' + safe(text) + '</p>' if text else '')
+            + ('<span class="banner-counts">' + safe(counts) + '</span>' if counts else '') + '</div></section>')
 
 
 def agent_roster(state):
@@ -276,10 +381,9 @@ def agent_roster(state):
         else:
             count = delegated[agent]
             note = f"{count} lượt giao việc" if count else ("Đã tham gia" if active else "Chưa tham gia")
-        rows.append('<li class="' + ("is-active" if active else "is-idle") + '"><span class="agent-avatar">' + icon(AGENT_ICONS[agent]) + '</span>'
-                    '<div class="agent-name">' + name + '<span>' + description + '</span></div>'
-                    '<span class="agent-state" title="' + ("Đã tham gia lượt này" if active else "Chưa tham gia")
-                    + '"><span class="dot" aria-hidden="true"></span>' + safe(note) + '</span></li>')
+        rows.append('<li class="' + ("is-active" if active else "is-idle") + ' ' + agent_class(agent) + '">' + avatar(agent, "sm")
+                    + '<div class="agent-name">' + name + '<span class="agent-state" title="'
+                    + ("Đã tham gia lượt này" if active else "Chưa tham gia") + '">' + safe(note) + '</span></div></li>')
     return '<ul class="agent-roster">' + ''.join(rows) + '</ul>'
 
 
@@ -330,32 +434,33 @@ def handoff_hops(state):
     return hops
 
 
+HOP_GLYPHS = {"revision": "u_turn_left", "reroute": "alt_route", "end": "flag", "blocked": "block", "waiting": "schedule"}
+
+
 def handoff_strip(state):
-    """Per-turn overview: outcome plus the real sequence of handoffs, reviews and synthesis."""
+    """Per-turn rail: the real sequence of handoffs, reviews and synthesis, with the outcome."""
     if not state or not state.events:
         return ""
     items = []
     for kind, agent, text, status, step in handoff_hops(state):
         who = AGENT_LABELS.get(agent, agent)
-        if kind == "agent":
+        if kind in ("start", "agent"):
+            mark = avatar(agent)
             body = '<span class="hop-who">' + safe(who) + '</span><span class="hop-what">' + safe(text) + '</span>'
         elif kind in ("revision", "reroute"):
+            mark = '<span class="avatar avatar-loop">' + glyph(HOP_GLYPHS[kind]) + '</span>'
             body = '<span class="hop-what">' + safe(text) + '</span><span class="hop-by">bởi ' + safe(who) + '</span>'
-        elif kind in ("blocked", "waiting"):
-            body = '<span class="hop-what">' + safe(text) + '</span><span class="hop-by">' + safe(who) + '</span>'
-        elif kind == "end":
-            body = '<span class="hop-what">' + safe(text) + '</span>'
         else:
-            body = '<span class="hop-who">' + safe(who) + '</span><span class="hop-what">' + safe(text) + '</span>'
-        mark = (icon(AGENT_ICONS.get(agent, "coordinator")) if kind in ("start", "agent")
-                else glyph({"revision": "undo", "reroute": "alt_route", "end": "flag", "blocked": "block", "waiting": "schedule"}[kind]))
-        items.append('<li class="hop hop-' + kind + '">' + ticket(step) + '<span class="hop-mark">' + mark + '</span>'
-                     '<span class="hop-body">' + body + '</span>'
-                     + ('<span class="hop-status">' + status_badge(status) + '</span>' if status and kind in ("agent", "end") else '<span></span>')
-                     + '</li>')
+            mark = '<span class="avatar avatar-' + kind + '">' + glyph(HOP_GLYPHS[kind]) + '</span>'
+            body = ('<span class="hop-what">' + safe(text) + '</span>'
+                    + ('<span class="hop-by">' + safe(who) + '</span>' if kind != "end" else ''))
+        badge = ('<span class="hop-status">' + status_badge(status) + '</span>'
+                 if status and kind in ("agent", "end") else '<span class="hop-status"></span>')
+        items.append('<li class="hop hop-' + kind + ' ' + agent_class(agent) + '">' + ticket(step)
+                     + '<span class="hop-mark">' + mark + '</span><span class="hop-body">' + body + '</span>' + badge + '</li>')
     outcome = value(state.outcome)
     return ('<section class="turn-overview" aria-label="Luồng phối hợp"><div class="turn-overview-head">'
-            '<h3>Luồng phối hợp</h3>' + status_badge(outcome) + '</div>'
+            '<h3>Luồng phối hợp · đội ngũ đã phối hợp thế nào</h3>' + status_badge(outcome) + '</div>'
             '<ol class="handoff">' + ''.join(items) + '</ol></section>')
 
 
@@ -376,7 +481,7 @@ def requirement_ledger(state):
             if requirement.dependencies:
                 body += '<p>Phụ thuộc: ' + safe(", ".join(BOX_LABELS[dep] for dep in requirement.dependencies)) + '</p>'
             body += '<details class="technical-values"><summary>Giá trị kỹ thuật</summary><span class="raw-value">' + safe(need) + ' / ' + safe(status or "Chưa có trạng thái") + '</span></details>'
-        rows.append('<details class="requirement"><summary><span class="requirement-icon" title="' + f'{index:02}' + '">'
+        rows.append('<details class="requirement"><summary><span class="requirement-icon ' + agent_class(AGENTS[box]) + '" title="' + f'{index:02}' + '">'
                     + icon(box.value) + '</span><span class="requirement-name">' + BOX_LABELS[box]
                     + '<small class="execution-status execution-' + safe(status.lower()) + ' tone-' + tone(status) + '">'
                     + '<span class="dot" aria-hidden="true"></span>'
@@ -384,9 +489,9 @@ def requirement_ledger(state):
                     '<span class="need need-' + need.lower() + '">'
                     + safe(NEED_LABELS.get(need, "—")) + '</span></summary>'
                     '<div class="requirement-detail">' + body + '</div></details>')
-    return ('<div class="ledger-heading"><span>Nhiệm vụ / Thực thi</span><span>Mức cần thiết</span></div>'
+    return ('<div class="ledger-heading"><span>Việc cần làm</span><span>Mức độ cần thiết</span></div>'
             '<div class="requirement-ledger">' + ''.join(rows) + '</div>'
-            '<p class="ledger-note">Mức độ cần thiết và trạng thái thực thi được theo dõi riêng.</p>')
+            '<p class="ledger-note">Mức độ cần thiết và trạng thái thực hiện được theo dõi riêng.</p>')
 
 
 def trace_timeline(state):
@@ -413,7 +518,7 @@ def trace_timeline(state):
                       + safe(event.agent) + (': ' + safe(event.detail) if event.detail else '') + '</p></li>' for event in group)
         steps = str(first.step) if first.step == last.step else f'{first.step}–{last.step}'
         kind = "is-agent" if first.kind == "DELEGATE" else ("is-key" if first.kind in ("FINALIZE", "POLICY_BLOCK", "ASK_USER", "ANALYZE") else "is-system")
-        rows.append('<li class="timeline-group ' + kind + '"><div class="timeline-identity">' + ticket(first.step)
+        rows.append('<li class="timeline-group ' + kind + ' ' + agent_class(agent) + '"><div class="timeline-identity">' + ticket(first.step)
                     + icon(AGENT_ICONS.get(agent, "coordinator")) + '<span>' + safe(AGENT_LABELS.get(agent, agent))
                     + '</span><small>Bước ' + steps + '</small></div><div class="timeline-heading"><h3>'
                     + safe(title) + '</h3>' + outcome + '</div>' + ''.join(actions)

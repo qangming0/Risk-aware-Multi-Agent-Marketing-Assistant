@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" width="240" height="200" role="img" aria-label="Tách cà phê và năm trợ lý AI">
+  <!-- Hand-drawn hero for the CS311 workspace: a coffee cup with steam, the five agents around it. -->
+  <circle cx="120" cy="118" r="78" fill="#F3E9DC"/>
+  <g stroke="#D9C7B2" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round" fill="none">
+    <path d="M44 96 Q80 104 96 124"/>
+    <path d="M72 58 Q96 82 104 112"/>
+    <path d="M196 96 Q160 104 144 124"/>
+    <path d="M168 58 Q144 82 136 112"/>
+  </g>
+  <!-- steam -->
+  <g stroke="#BFA88F" stroke-width="3.5" stroke-linecap="round" fill="none">
+    <path d="M106 102 C100 92 112 86 106 74"/>
+    <path d="M120 100 C114 88 128 82 120 66"/>
+    <path d="M134 102 C128 92 140 86 134 74"/>
+  </g>
+  <!-- saucer, cup, coffee -->
+  <ellipse cx="120" cy="166" rx="56" ry="9" fill="#E8DCCB"/>
+  <ellipse cx="120" cy="163" rx="40" ry="6" fill="#D9C7B2"/>
+  <path d="M156 124 c18 0 18 26 -2 26" fill="none" stroke="#A85E2B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M82 112 h76 l-6 42 a10 10 0 0 1 -10 9 h-44 a10 10 0 0 1 -10 -9 z" fill="#C8743A"/>
+  <path d="M86 132 h68" stroke="#A85E2B" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+  <ellipse cx="120" cy="112" rx="38" ry="7" fill="#7B4B2A"/>
+  <ellipse cx="114" cy="111" rx="12" ry="2.5" fill="#9C6A47"/>
+  <!-- Coordinator: coffee, hub -->
+  <circle cx="120" cy="30" r="19" fill="#7B4B2A"/>
+  <g stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" fill="#FFFFFF">
+    <path d="M120 30 L120 20 M120 30 L111 36 M120 30 L129 36"/>
+    <circle cx="120" cy="30" r="3.4"/><circle cx="120" cy="19" r="2.6"/><circle cx="110" cy="37" r="2.6"/><circle cx="130" cy="37" r="2.6"/>
+  </g>
+  <!-- Research: teal, magnifier -->
+  <circle cx="62" cy="50" r="19" fill="#2B7A8C"/>
+  <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none">
+    <circle cx="59" cy="47" r="7"/><path d="M64 52 L70 58"/>
+  </g>
+  <!-- Strategy: green, rising bars -->
+  <circle cx="178" cy="50" r="19" fill="#3F7D4E"/>
+  <g fill="#FFFFFF">
+    <rect x="169" y="51" width="4.5" height="8" rx="1.5"/><rect x="176" y="46" width="4.5" height="13" rx="1.5"/><rect x="183" y="40" width="4.5" height="19" rx="1.5"/>
+  </g>
+  <!-- Risk & Cost: rust, shield with check -->
+  <circle cx="30" cy="100" r="19" fill="#C2410C"/>
+  <path d="M30 88 l9 3.5 v6.5 c0 6 -4 10 -9 12 c-5 -2 -9 -6 -9 -12 v-6.5 z" fill="#FFFFFF"/>
+  <path d="M26 99 l3 3 l5 -6" stroke="#C2410C" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Creative: berry, pencil -->
+  <circle cx="210" cy="100" r="19" fill="#B83280"/>
+  <g transform="rotate(-45 210 100)">
+    <rect x="202" y="96.5" width="14" height="7" rx="1.5" fill="#FFFFFF"/>
+    <path d="M216 96.5 l5 3.5 l-5 3.5 z" fill="#FFFFFF"/>
+    <rect x="199" y="96.5" width="3" height="7" rx="1" fill="#F6C9E1"/>
+  </g>
+</svg>
