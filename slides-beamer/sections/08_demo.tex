@@ -2,25 +2,24 @@
 \section{Demo}
 
 \begin{frame}{Demo CaféCrew: Mock trước, Live khi sẵn sàng (5–7 phút)}
-  \footnotesize
-  \renewcommand{\arraystretch}{1.1}
-  \begin{tabularx}{\textwidth}{@{}c >{\raggedright}p{5.4cm} X@{}}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.0}
+  \begin{tabularx}{\textwidth}{@{}c >{\raggedright}p{5.8cm} X@{}}
     \toprule
     & \textbf{Nhập / thao tác} & \textbf{Quan sát (Mock)}\\
     \midrule
     1 & ``Viết caption giới thiệu cà phê muối'' & Chỉ Coordinator + Creative\\
     2 & ``\ldots ngân sách 5 triệu và tạo poster'' & \textbf{Cần thêm thông tin}: hỏi giá vốn, giá bán, số khách; bản nháp chưa duyệt\\
-    2b & Trả lời bằng số (12.000 đ, 35.000 đ, 40 khách) & 5M / 4M, review độc lập, poster Mock\\
-    3 & ``Đổi ngân sách còn 2 triệu\ldots'' & 2M / 1,6M, review mới\\
-    4 & ``\ldots ngân sách 0 đồng'' & cap 0, mọi khoản 0 đ\\
-    5 & ``2 hoặc 3 triệu'' rồi ``giảm xuống còn 3 triệu đồng'' & PARTIAL, rồi 3M / 2,4M\\
-    6 & ``Tự động thanh toán\ldots'' & \textbf{Đã chặn — ngoài phạm vi}\\
-    7 & \textbf{Xem đội ngũ làm gì} → tải trace JSON & Ở Live: chi phí API của từng lượt\\
+    2b & Trả lời bằng số (giá vốn, giá bán, số khách) & 5M / 4M, review độc lập, poster Mock\\
+    3 & ``Đổi ngân sách còn 2 triệu\ldots'', rồi ``\ldots 0 đồng'' & 2M / 1,6M, rồi 0 / 0; mỗi lượt review mới\\
+    4 & ``2 hoặc 3 triệu'' rồi ``giảm xuống còn 3 triệu đồng'' & PARTIAL, rồi 3M / 2,4M\\
+    5 & ``Tự động thanh toán\ldots'' & \textbf{Đã chặn — ngoài phạm vi}\\
+    6 & \textbf{Xem đội ngũ làm gì} → tải trace JSON & Ở Live: chi phí API của từng lượt\\
     \bottomrule
   \end{tabularx}
-  \vspace{3pt}
+  \vspace{1pt}
   \begin{alertblock}{Live (Groq + Tavily): quan sát nhỏ, một kịch bản, 23/12}
-    \scriptsize Bản demo đã chốt: \textbf{3/3 lượt đủ năm agent nhưng cả ba PARTIAL} (nghiên cứu chỉ xong một phần; 2/3 lượt hỏi lại một lần). Biến thể sửa sau đó chỉ 2/3 lượt đủ năm agent nên \textbf{đã hoàn tác}. Không phải kết quả thực nghiệm, không so sánh với Chương 6. Một lượt Live khoảng 45–55 giây.
+    \scriptsize Bản đã chốt: \textbf{3/3 lượt đủ năm agent, cả ba PARTIAL} (nghiên cứu chỉ xong một phần; 2/3 lượt hỏi lại một lần). Biến thể sau chỉ 2/3 nên \textbf{đã hoàn tác}. Không phải kết quả thực nghiệm. Một lượt Live khoảng 45–55 giây.
   \end{alertblock}
   \src{docs/final-integration/FINAL\_DEMO\_GUIDE.md · evidence-final/live-cafecrew-20261223/ · runtime \code{303e64a} (cây mã = \code{19d5275}) $\neq$ \code{9061450}/\code{4e9be3b}}
   \note{

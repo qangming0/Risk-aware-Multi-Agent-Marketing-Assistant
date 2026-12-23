@@ -1,8 +1,8 @@
 {
   "archive": "output/submission/CS311_Final_Submission.zip",
-  "sha256": "71662cab56b5f2b6cee595b02f14987506ce3c93c3f7983d35fb3c4055412143",
-  "size_bytes": 9162334,
-  "file_count": 458,
+  "sha256": "876c6079758de617272e834c0250c3e93e0aa1f35d564a090bc8c49a04335dc0",
+  "size_bytes": 10468481,
+  "file_count": 514,
   "internal_manifest": "CS311/MANIFEST.json",
   "all_file_hashes_verified": true,
   "excluded_private": [
@@ -11,14 +11,9 @@
   ],
   "runtime_matches_tested_snapshot": true,
   "runtime_changed_from_previous_release": true,
-  "tested_source": "d50a186729b25f1c1d12e71806a37f952a626c63",
+  "tested_source": "2e9ebb1f1ad5fbbb658eec846d24ba044d80ae8a",
   "post_gate_tooling_delta": {
     "scope": "Packaging tooling only (not imported by the app or tests); every other gated source object is unchanged.",
-    "paths": {
-      "scripts/package_final_submission.py": {
-        "tested_blob": "f0457f78dff7b5f356bf5ee74ee4452a9662c70e",
-        "current_blob": "be36e01187b2c9f81412d5ea75587fbf19f1e2a3"
-      }
-    }
+    "paths": {}
   }
 }
