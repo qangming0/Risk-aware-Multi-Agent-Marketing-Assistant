@@ -15,7 +15,8 @@ một lần tự sửa khi sai cấu trúc hoặc sai số, quy tắc hỏi số
 .venv/bin/python -m evaluation.threeway.run sim   --output artifacts/threeway-sim          # giả lập, 0 đ
 .venv/bin/python -m evaluation.threeway.run pilot --output artifacts/threeway-pilot --env-file ../cs311_baseline/.env --confirm-paid
 .venv/bin/python -m evaluation.threeway.run lock  --output artifacts/threeway-main --wording proposed --follow-up yes
-.venv/bin/python -m evaluation.threeway.run main  --output artifacts/threeway-main --env-file ../cs311_baseline/.env --confirm-paid
+.venv/bin/python -m evaluation.threeway.run main  --output artifacts/threeway-main --env-file ../cs311_baseline/.env --confirm-paid --detach
+.venv/bin/python -m evaluation.threeway.run status --output artifacts/threeway-main
 .venv/bin/python -m evaluation.threeway.score form   --output artifacts/threeway-main
 .venv/bin/python -m evaluation.threeway.score result --output artifacts/threeway-main --marks cham-diem.json
 ```
@@ -25,4 +26,4 @@ một lần tự sửa khi sai cấu trúc hoặc sai số, quy tắc hỏi số
 - Kết quả so sánh trọn hai hệ thống. Nó không cho biết riêng agent nào hay riêng vòng sửa đóng góp bao nhiêu; số lượt C có sửa chỉ để mô tả.
 - Bộ lọc của app xóa số tiền lãi mà nó không truy được nguồn, kể cả số đúng. Tình huống 5 vì vậy được chấm bằng tỉ lệ phần trăm.
 - Phiếu chấm giấu tên cách làm, nhưng bố cục có thể gợi ý, ví dụ kết luận "cần điều chỉnh" không bao giờ có ở A.
-- Lượt hỏng do key, hạn mức hoặc mất mạng được chạy lại một lần và giữ cả hai. Lượt AI trả lời sai cấu trúc vẫn tính 5 lỗi.
+- Lượt hỏng do key, hạn mức, mất mạng hoặc máy tắt giữa chừng được chạy lại từ đầu và giữ mọi bản ghi. Lượt đã có kết quả không bao giờ chạy lại. Lượt AI trả lời sai cấu trúc vẫn tính 5 lỗi.

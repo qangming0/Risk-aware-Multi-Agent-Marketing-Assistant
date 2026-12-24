@@ -164,8 +164,75 @@ def test_pilot_path_with_a_stand_in_for_the_real_api(monkeypatch, tmp_path):
     assert [r['arm'] for r in runs] == ['C', 'C', 'C', 'A', 'A', 'C'] and all(r['vnd'] > 0 for r in runs)
     assert runs[-1]['revisions_done'] == 1 and runs[-1]['turns'][0]['verdicts'][0] == 'REVISION_REQUIRED'
     assert 'Vòng sửa tự nhiên' in (tmp_path / 'pilot' / 'PILOT_REPORT.md').read_text(encoding='utf-8')
+    names.clear()
+    assert run.main(['pilot', '--output', str(tmp_path / 'pilot'), '--confirm-paid']) == 0 and not names
+    assert run.main(['pilot', '--output', str(tmp_path / 'part'), '--only', 'P-4', 'P-5', '--confirm-paid']) == 0
+    assert [r['arm'] for r in json.loads((tmp_path / 'part' / 'runs.json').read_text(encoding='utf-8'))] == ['A', 'A']
     with pytest.raises(SystemExit):
         run.main(['pilot', '--output', str(tmp_path / 'other')])
+
+
+def test_reply_to_a_question_is_true_whatever_was_asked_and_the_app_understands_it():
+    from marketing_team.product import says_no_data
+    assert says_no_data(DATA['follow_up']) and 'Ngoài những gì đã viết' in DATA['follow_up']
+
+
+KILLED = """
+import os, sys
+from evaluation.threeway import fake, run
+class Dies(fake.Fake):
+    def RiskDecisionV1(self, body):
+        os.kill(os.getpid(), 9)
+run.fake_transport = lambda transport, case: Dies(transport, case)
+run.main(['sim', '--output', sys.argv[1]])
+"""
+
+
+def test_killed_process_resumes_without_repeating_finished_runs(tmp_path, monkeypatch):
+    import subprocess
+    import sys
+    for name in ('LLM_PROVIDER', 'GROQ_MODEL', 'IMAGE_PROVIDER', 'GROQ_API_KEY'):
+        monkeypatch.setenv(name, '')
+    folder = tmp_path / 'killed'
+    done = subprocess.run([sys.executable, '-c', KILLED, str(folder)], cwd=run.ROOT, capture_output=True, timeout=60)
+    assert done.returncode == -9 and (folder / 'open-run.json').exists()
+    before = json.loads((folder / 'runs.json').read_text(encoding='utf-8')) if (folder / 'runs.json').exists() else []
+    assert run.main(['status', '--output', str(folder)]) == 1
+    plan = json.loads((folder / 'plan.json').read_text(encoding='utf-8'))
+    prepare = dict(wording='proposed', follow_up=DATA['follow_up'], total_vnd=0)
+    monkeypatch.setenv('GROQ_API_KEY', 'offline-fixture')
+    monkeypatch.setenv('LLM_PROVIDER', 'groq')
+    runs, stop = run.execute(plan, CASES, folder, False, **prepare)
+    cut = [r for r in runs if r['infrastructure'] == run.CUT_OFF]
+    assert not stop and len(cut) == 1 and len(runs) == 49 and runs[:len(before)] == before
+    assert len(run.last_attempts(runs)) == 48 and not any(r['infrastructure'] for r in run.last_attempts(runs))
+    assert run.main(['status', '--output', str(folder)]) == 0
+    assert run.execute(plan, CASES, folder, False, **prepare)[0] == runs
+
+
+def test_cost_of_a_cut_off_run_still_counts(tmp_path):
+    run.write(tmp_path / 'open-run.json', dict(code='K1', case='T1', arm='A', repeat=1, attempt=1, real=True, vnd=100))
+    runs = run.recover(tmp_path, [])
+    assert runs[0]['vnd'] == 100 + run.IN_FLIGHT_VND and not (tmp_path / 'open-run.json').exists()
+    assert 'bị ngắt' in run.pilot_report(runs, '')
+
+
+def test_files_changed_during_the_runs_stop_the_rest(tmp_path):
+    plan = [dict(code='K1', case='T1', arm='A', repeat=1)]
+    runs, stop = run.execute(plan, CASES, tmp_path, False, wording='proposed', follow_up=None, total_vnd=0, unchanged=lambda: False)
+    assert not runs and stop
+
+
+def test_second_command_on_the_same_folder_is_refused(tmp_path):
+    import fcntl
+    folder = tmp_path / 'locked'
+    assert run.main(['lock', '--output', str(folder), '--wording', 'proposed', '--follow-up', 'yes']) == 0
+    with pytest.MonkeyPatch.context() as patch, open(folder / 'runner.lock', 'a') as handle:
+        for name, value in dict(GROQ_API_KEY='stand-in-key-123', LLM_PROVIDER='', GROQ_MODEL='', IMAGE_PROVIDER='').items():
+            patch.setenv(name, value)
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        assert run.main(['status', '--output', str(folder)]) == 3
+        assert run.main(['main', '--output', str(folder), '--confirm-paid']) == 2
 
 
 def cost(item, amount):

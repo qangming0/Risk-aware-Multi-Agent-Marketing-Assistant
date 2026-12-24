@@ -3,16 +3,23 @@
   sim    Every AI answer is a fixed fake. No key, no network, 0 đ. Tests the machinery, says nothing about quality.
   pilot  Real AI on three other cases (P1 to P3). Never scored. Shows whether both setups work and how often C revises.
   lock   Freezes cases, answer key, prompts, code and run order before the real runs.
-  main   The 48 locked runs. Can be stopped and started again; finished runs are never repeated.
+  main   The 48 locked runs.
+  status How far a folder is. No key, no network.
+
+--detach starts the runs in their own process, which goes on when the terminal or the coding agent closes.
+pilot and main can be stopped and started again with the same command: a finished run is never repeated, a run that was cut off
+starts over as a new attempt, and what it had already cost still counts against the cap.
 
 A = one agent. C = five agents, full. (B, five agents without the revision round, was dropped before any scored run.)
 Same model, same limits, no web search in both. Real calls need --confirm-paid.
 """
 import argparse
+import fcntl
 import hashlib
 import json
 import os
 import random
+import shutil
 import subprocess
 import sys
 import time
@@ -34,7 +41,9 @@ REPEATS = 3
 SEED = 20261224
 SCHEMAS = {'SingleDecisionV1', 'CoordinatorDecisionV2', 'StrategyDecisionV1', 'RiskDecisionV1', 'CreativeDecisionV1', 'AgentResult'}
 RUN_CAPS = dict(requests=30, tokens=400000, searches=0, vnd=3000)
-TOTAL_VND = {'pilot': 10000, 'main': 140000}
+CUT_OFF = 'interrupted'
+IN_FLIGHT_VND = 250  # At most this much for a request whose answer never arrived.
+TOTAL_VND = {'pilot': 5000, 'main': 140000}
 # Not an answer of the AI: the key, the quota or the connection failed. Such a run is repeated once and both are kept.
 INFRASTRUCTURE = (*live.HARD_STOPS, 'network')
 PILOT = [('P1', 'C'), ('P2', 'C'), ('P3', 'C'), ('P1', 'A'), ('P2', 'A')]
@@ -157,10 +166,39 @@ def write(path, value):
     temporary.replace(path)
 
 
-def execute(plan, by_id, folder, real, *, wording, follow_up, total_vnd):
+class Meter:
+    """Notes on disk what the current run has cost so far, so a killed process cannot lose it."""
+
+    def __init__(self, post, transport, path, entry):
+        self.post, self.transport, self.path, self.entry = post, transport, path, entry
+        write(path, {**entry, 'vnd': 0})
+
+    def __call__(self, url, key, payload):
+        try:
+            return self.post(url, key, payload)
+        finally:
+            write(self.path, {**self.entry, 'vnd': round(self.transport.vnd, 1)})
+
+
+def recover(folder, runs):
+    """A run that was open when the process died becomes a recorded attempt without an answer."""
+    path = folder / 'open-run.json'
+    if not path.exists():
+        return runs
+    entry = json.loads(path.read_text(encoding='utf-8'))
+    if not any((r['code'], r['attempt']) == (entry['code'], entry['attempt']) for r in runs):
+        runs.append({**entry, 'vnd': entry['vnd'] + (IN_FLIGHT_VND if entry['real'] else 0), 'turns': [], 'answer': '', 'costs': [], 'has_plan': False,
+                     'answered': False, 'infrastructure': CUT_OFF, 'seconds': 0, 'requests': 0, 'revisions_done': 0, 'revisions_asked': 0})
+        write(folder / 'runs.json', runs)
+        print(f"{entry['code']}: lần trước bị ngắt giữa chừng, chạy lại từ đầu lượt này")
+    path.unlink()
+    return runs
+
+
+def execute(plan, by_id, folder, real, *, wording, follow_up, total_vnd, unchanged=lambda: True):
     """Run what is not finished yet. Every attempt stays on disk."""
     original, store = providers.post, folder / 'runs.json'
-    runs = json.loads(store.read_text(encoding='utf-8')) if store.exists() else []
+    runs = recover(folder, json.loads(store.read_text(encoding='utf-8')) if store.exists() else [])
     finished = {r['code'] for r in runs if not r['infrastructure']}
     stop = ''
     try:
@@ -169,17 +207,22 @@ def execute(plan, by_id, folder, real, *, wording, follow_up, total_vnd):
                 continue
             for _ in range(2):
                 spent = sum(r['vnd'] for r in runs)
-                if spent + RUN_CAPS['vnd'] > total_vnd:
+                if real and spent + RUN_CAPS['vnd'] > total_vnd:
                     stop = f'sắp chạm trần {total_vnd} đ'
+                    break
+                if not unchanged():
+                    stop = 'file đã khóa bị đổi trong lúc chạy'
                     break
                 attempt = 1 + sum(r['code'] == row['code'] for r in runs)
                 transport = live.Transport(RUN_CAPS, original)
                 transport.real = set(SCHEMAS) if real else set()
-                providers.post = (SeededFault(transport) if row['code'] == SEEDED else transport) if real else fake_transport(transport, by_id[row['case']])
+                post = (SeededFault(transport) if row['code'] == SEEDED else transport) if real else fake_transport(transport, by_id[row['case']])
+                providers.post = Meter(post, transport, folder / 'open-run.json', {**row, 'attempt': attempt, 'real': real})
                 run = run_one(by_id[row['case']], row['arm'], folder / 'traces' / f"{row['code']}-{attempt}", transport,
                               wording=wording, follow_up=follow_up)
                 runs.append({**row, **run, 'attempt': attempt})
                 write(store, runs)
+                (folder / 'open-run.json').unlink(missing_ok=True)
                 print(f"{number}/{len(plan)} {row['code']}: {run['turns'][-1]['outcome']} · {run['requests']} request · {round(run['vnd'])} đ"
                       + (f" · hỏng do {run['infrastructure']}" if run['infrastructure'] else ''), flush=True)
                 if run['infrastructure'] in live.HARD_STOPS:
@@ -212,6 +255,9 @@ def pilot_report(runs, stop):
     lines = ['# Chạy thử AI thật (không tính điểm)', '', '| Mã | Tình huống | Cách | Kết quả | Kết luận của Risk & Cost | Yêu cầu sửa | Đã sửa | Request | Giây | đ |',
              '|---|---|---|---|---|---|---|---|---|---|']
     for r in runs:
+        if not r['turns']:
+            lines.append(f"| {r['code']} | {r['case']} | {r['arm']} | bị ngắt, đã chạy lại | - | - | - | - | - | {round(r['vnd'])} |")
+            continue
         verdicts = ' → '.join(v or '-' for t in r['turns'] for v in t['verdicts']) or '-'
         lines.append(f"| {r['code']} | {r['case']} | {r['arm']} | {r['turns'][-1]['outcome']} | {verdicts} | {r['revisions_asked']} | "
                      f"{r['revisions_done']} | {r['requests']} | {r['seconds']} | {round(r['vnd'])} |")
@@ -242,20 +288,55 @@ def key_leaked(folder):
     return len(key) >= 8 and any(key in p.read_text(encoding='utf-8', errors='ignore') for p in folder.rglob('*') if p.is_file())
 
 
+def detach(arguments, folder):
+    """Same command in a new session, away from the terminal or coding agent that started it."""
+    folder.mkdir(parents=True, exist_ok=True)
+    awake = [shutil.which('caffeinate'), '-i'] if shutil.which('caffeinate') else []  # macOS: do not sleep during the runs.
+    with open(folder / 'run.log', 'a', encoding='utf-8') as log:
+        process = subprocess.Popen([*awake, sys.executable, '-u', '-m', 'evaluation.threeway.run', *arguments], cwd=ROOT, stdin=subprocess.DEVNULL,
+                                   stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+    print(f'Đang chạy nền (pid {process.pid}). Xem tiến độ bằng lệnh status; nhật ký ở {folder / "run.log"}')
+    return 0
+
+
+def status(folder):
+    """0 finished, 3 still running, 1 stopped before the end."""
+    def read(name, empty):
+        return json.loads((folder / name).read_text(encoding='utf-8')) if (folder / name).exists() else empty
+    runs, plan = read('runs.json', []), read('plan.json', [])
+    done = [r for r in last_attempts(runs) if not r['infrastructure']]
+    with open(folder / 'runner.lock', 'a') as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            running = False
+        except BlockingIOError:
+            running = True
+    finished = bool(plan) and len(done) == len(plan) and not running
+    print(f"{'ĐANG CHẠY' if running else 'XONG' if finished else 'ĐÃ DỪNG, chạy lại đúng lệnh cũ để tiếp tục'}: {len(done)}/{len(plan)} lượt, "
+          f"khoảng {round(sum(r['vnd'] for r in runs))} đ, {sum(r['infrastructure'] == CUT_OFF for r in runs)} lần bị ngắt")
+    return 3 if running else 0 if finished else 1
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('mode', choices=['sim', 'pilot', 'lock', 'main'])
-    parser.add_argument('--output', type=Path, required=True, help='sim, pilot, lock: a new folder. main: the locked folder')
+    parser.add_argument('mode', choices=['sim', 'pilot', 'lock', 'main', 'status'])
+    parser.add_argument('--output', type=Path, required=True, help='sim, lock: a new folder. pilot: new, or its own folder to go on. main: the locked folder')
     parser.add_argument('--env-file')
     parser.add_argument('--confirm-paid', action='store_true')
     parser.add_argument('--wording', choices=['original', 'proposed'], help='lock: wording of cases 4 and 7')
     parser.add_argument('--follow-up', choices=['yes', 'no'], help='lock: answer once when the AI asks back')
+    parser.add_argument('--only', nargs='+', default=[], help='pilot: run only these codes, for example P-4 P-5')
+    parser.add_argument('--detach', action='store_true', help='pilot, main: go on when the terminal closes')
+    argv = sys.argv[1:] if argv is None else list(argv)
     args = parser.parse_args(argv)
     data, folder = load_cases(), args.output.resolve()
     real = args.mode in ('pilot', 'main')
     if real and not args.confirm_paid:
         parser.error('Chế độ này gọi AI có tính phí; thêm --confirm-paid')
-    if args.mode != 'main' and folder.exists():
+    if args.mode == 'status':
+        return status(folder)
+    own = args.mode == 'main' or args.mode == 'pilot' and (folder / 'run.log').exists() | (folder / 'plan.json').exists()
+    if folder.exists() and not own:
         parser.error('Thư mục kết quả đã tồn tại')
     if args.mode == 'lock':
         if not args.wording or not args.follow_up:
@@ -266,9 +347,11 @@ def main(argv=None):
                                          follow_up=args.follow_up == 'yes', files=digest(), schedule=schedule(data['cases'])))
         print('Đã khóa: ' + str(folder / 'lock.json'))
         return 0
+    unchanged = lambda: True  # noqa: E731
     if args.mode == 'main':
         lock = json.loads((folder / 'lock.json').read_text(encoding='utf-8'))
         now = digest()
+        unchanged = lambda: digest() == lock['files']  # noqa: E731
         changed = sorted(k for k in {*lock['files'], *now} if lock['files'].get(k) != now.get(k))
         if changed:
             print('Không chạy: các file sau đã đổi sau khi khóa: ' + ', '.join(changed))
@@ -277,21 +360,33 @@ def main(argv=None):
         wording, follow_up = lock['wording'], data['follow_up'] if lock['follow_up'] else None
     elif args.mode == 'pilot':
         plan, by_id = [dict(code=f'P-{n}', case=c, arm=a, repeat=1) for n, (c, a) in enumerate([*PILOT, ('P1', 'C')], 1)], {c['id']: c for c in data['pilot']}
+        if set(args.only) - {r['code'] for r in plan}:
+            parser.error('--only có mã không tồn tại')
+        plan = [r for r in plan if not args.only or r['code'] in args.only]
         wording, follow_up = 'original', data['follow_up']
     else:
         plan, by_id = schedule(data['cases']), {c['id']: c for c in data['cases']}
         wording, follow_up = args.wording or 'proposed', None if args.follow_up == 'no' else data['follow_up']
     if not prepare_environment(args.env_file, real):
         return 2
+    if args.detach and real:
+        return detach([a for a in argv if a != '--detach'], folder)
     folder.mkdir(parents=True, exist_ok=True)
-    runs, stop = execute(plan, by_id, folder, real, wording=wording, follow_up=follow_up, total_vnd=TOTAL_VND.get(args.mode, 10 ** 9))
-    if args.mode == 'pilot':
-        (folder / 'PILOT_REPORT.md').write_text(pilot_report(runs, stop), encoding='utf-8')
-    leaked = real and key_leaked(folder)
-    done = [r for r in last_attempts(runs) if not r['infrastructure']]
-    print(f"Xong {len(done)}/{len(plan)} lượt, khoảng {round(sum(r['vnd'] for r in runs))} đ" + (f'. Dừng: {stop}' if stop else ''))
-    if real:
-        print('Quét key trong kết quả: ' + ('NOT CLEAN' if leaked else 'CLEAN'))
+    with open(folder / 'runner.lock', 'a') as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)  # Released by the system when the process ends, however it ends.
+        except BlockingIOError:
+            print('Không chạy: thư mục này đang có một lệnh khác chạy')
+            return 2
+        write(folder / 'plan.json', plan)
+        runs, stop = execute(plan, by_id, folder, real, wording=wording, follow_up=follow_up, total_vnd=TOTAL_VND.get(args.mode, 0), unchanged=unchanged)
+        if args.mode == 'pilot':
+            (folder / 'PILOT_REPORT.md').write_text(pilot_report(runs, stop), encoding='utf-8')
+        leaked = real and key_leaked(folder)
+        done = [r for r in last_attempts(runs) if not r['infrastructure']]
+        print(f"Xong {len(done)}/{len(plan)} lượt, khoảng {round(sum(r['vnd'] for r in runs))} đ" + (f'. Dừng: {stop}' if stop else ''))
+        if real:
+            print('Quét key trong kết quả: ' + ('NOT CLEAN' if leaked else 'CLEAN'))
     return 0 if len(done) == len(plan) and not leaked else 1
 
 
