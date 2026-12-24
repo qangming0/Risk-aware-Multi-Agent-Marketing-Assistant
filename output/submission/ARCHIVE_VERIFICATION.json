@@ -1,8 +1,8 @@
 {
   "archive": "output/submission/CS311_Final_Submission.zip",
-  "sha256": "4c36c8b45a84e9da6fd17a2d63d73abedd840f933ef1b44505b9159785ccb9b7",
-  "size_bytes": 10114631,
-  "file_count": 537,
+  "sha256": "eed8c2a1a6d1b733b02352dd28b577f08c6276374bf8e96081d0bcb799ee0135",
+  "size_bytes": 10175664,
+  "file_count": 544,
   "internal_manifest": "CS311/MANIFEST.json",
   "all_file_hashes_verified": true,
   "excluded_private": [
@@ -17,7 +17,7 @@
     "paths": {
       "scripts/build_task_c_report.py": {
         "tested_blob": "3d3bc75f02e1dbb747575197b37d383ca304ccb4",
-        "current_blob": "8649139d66c1418b224d85f579c935d48ef82b87"
+        "current_blob": "d04a1fd00b988cbcb279239b18c4f98dacfc9d5e"
       },
       "scripts/package_final_submission.py": {
         "tested_blob": "3457e20f4267a0f3fd2781323d4dbae8bc88167c",
