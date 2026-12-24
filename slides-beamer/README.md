@@ -2,7 +2,7 @@
 
 Bộ slide LaTeX Beamer tiếng Việt, khổ 16:9, theme metropolis, 22 trang PDF (bìa, mục lục, 19 slide nội dung, slide cảm ơn). Slide nội dung nào cũng có lời nói trong `\note{...}`.
 
-Đây là slide dùng cho buổi bảo vệ. Deck PPTX cũ trong `output/presentation/` không dùng nữa. Cập nhật 24/12/2026: viết lại cho ngắn và dễ hiểu, đưa thực nghiệm 48 lượt vào làm kết quả chính, chụp lại ảnh giao diện CaféCrew.
+Đây là slide dùng cho buổi bảo vệ. Deck PPTX cũ đã được bỏ ngày 24/12/2026. Cập nhật 24/12/2026: viết lại cho ngắn và dễ hiểu, đưa thực nghiệm 48 lượt vào làm kết quả chính, chụp lại ảnh giao diện CaféCrew.
 
 ## Dàn ý
 

@@ -1,8 +1,8 @@
 {
   "archive": "output/submission/CS311_Final_Submission.zip",
-  "sha256": "eed8c2a1a6d1b733b02352dd28b577f08c6276374bf8e96081d0bcb799ee0135",
-  "size_bytes": 10175664,
-  "file_count": 544,
+  "sha256": "b60df38e7efc36a4c0554d4fe0a6f49159ff5328f35a3316a427634f5286d026",
+  "size_bytes": 8145160,
+  "file_count": 513,
   "internal_manifest": "CS311/MANIFEST.json",
   "all_file_hashes_verified": true,
   "excluded_private": [
@@ -13,15 +13,27 @@
   "runtime_changed_from_previous_release": true,
   "tested_source": "ffc59768346d4ad1dbfc3c6c26319eb85338444b",
   "post_gate_tooling_delta": {
-    "scope": "Packaging and report-building tooling only (not imported by the app or tests); every other gated source object is unchanged.",
+    "scope": "Packaging,report and old-deck tooling only (not imported by the app or tests);current_blob null means the file was deleted; every other gated source object is unchanged.",
     "paths": {
+      "scripts/build_final_figures.py": {
+        "tested_blob": "1333b51895649e1c3042db9045dc988a916d2b2e",
+        "current_blob": null
+      },
+      "scripts/build_final_presentation.py": {
+        "tested_blob": "4764a63f75fd0ede99c8b941f38be8aa01fc48cc",
+        "current_blob": null
+      },
       "scripts/build_task_c_report.py": {
         "tested_blob": "3d3bc75f02e1dbb747575197b37d383ca304ccb4",
         "current_blob": "d04a1fd00b988cbcb279239b18c4f98dacfc9d5e"
       },
       "scripts/package_final_submission.py": {
         "tested_blob": "3457e20f4267a0f3fd2781323d4dbae8bc88167c",
-        "current_blob": "fffd97d023eb660a05600e15ed686624fb42ba20"
+        "current_blob": "fc26ce4c7f0ef232fa35aa305504119675c7790a"
+      },
+      "scripts/render_final_presentation_preview.py": {
+        "tested_blob": "7c48bd0ce82e320f84718af5f6ed497364c7a49c",
+        "current_blob": null
       }
     }
   }

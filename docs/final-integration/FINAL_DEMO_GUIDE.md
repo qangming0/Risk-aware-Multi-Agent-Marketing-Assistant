@@ -98,7 +98,7 @@ Về Mock:
 - Mock: lỗi cũ "lượt 2 triệu vẫn sinh ảnh" không xuất hiện trong giao diện `app_supervisor.py`, vì product rules chỉ tạo poster sau khi người dùng trả lời. Lỗi này vẫn còn trên đường CLI và Mock lịch sử (không có product rules).
 - Mock: chặn ngân sách chỉ đọc cách viết rõ ràng; câu có nhiều mức ngân sách cho kết quả PARTIAL. Đây không phải phân tích tài chính tổng quát.
 - SYS09 lịch sử: thông báo lỗi Coordinator nay nêu đúng loại lỗi; nếu được hỏi, dùng [SYS09_SCHEMA_FAILURE_NOTE.md](SYS09_SCHEMA_FAILURE_NOTE.md).
-- Slide bảo vệ là `slides-beamer/main.pdf`. Deck PPTX cũ đã được thay thế, không dùng cho buổi bảo vệ.
+- Slide bảo vệ là `slides-beamer/main.pdf`. Deck PPTX cũ đã được bỏ.
 
 ## Dự phòng và troubleshooting
 

@@ -7,6 +7,7 @@
 - Vẽ lại sơ đồ bằng tiếng Việt, chụp lại ảnh giao diện CaféCrew ([ghi chú](evidence-final/finalization-20261224/NOTES.md)). Sửa kịch bản demo cho khớp giao diện.
 - Không đổi mã chạy hay bài kiểm thử.
 - Đưa thực nghiệm 48 lượt (một agent 37 lỗi, năm agent 66 lỗi) vào làm kết quả chính, dữ liệu ở [threeway-20261224](evidence-final/threeway-20261224/README.md). Các đợt 18 lượt chuyển thành phần thử ban đầu. Đính chính lý do giảm từ 42 xuống 18 lượt (mục 5.4 của báo cáo).
+- Bỏ deck PPTX cũ 16 slide cùng lời nói, hình và script chỉ phục vụ deck đó. Không xóa bằng chứng thực nghiệm hay điểm chấm.
 
 
 ## 23/12/2026, tối: tài liệu cập nhật lên đầu nhánh `522a513` (Phiên 2b, không gọi live)

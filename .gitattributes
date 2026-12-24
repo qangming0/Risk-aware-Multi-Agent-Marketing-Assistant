@@ -12,6 +12,4 @@ evaluation/task_c/supervisor-v2/cham-trac-nghiem.html text eol=lf
 output/pdf/CS311_Report_Review.pdf binary
 
 # Final shareable binary deliverables
-output/presentation/*.pdf binary
-output/presentation/*.pptx binary
 output/submission/*.zip binary

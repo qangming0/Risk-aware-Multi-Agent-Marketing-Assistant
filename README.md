@@ -76,14 +76,15 @@ Single giữ SingleDecision;Static và Agentic có thể dùng cùng compact int
 | `evaluation/`, `tests/` | Canonical protocols,fixtures,identity/accounting và regressions |
 | `docs/final-integration/README.md` | Index hiện hành:setup,evidence,human gates,proposal |
 | `docs/report/`, `output/pdf/` | Academic sources và PDF/build metadata |
-| `output/presentation/`, `output/evaluation/` | Editable deck/source-layout preview,response-only re-evaluation form |
+| `slides-beamer/` | Slide bảo vệ (`main.pdf`) và mã nguồn LaTeX |
+| `output/evaluation/` | Response-only re-evaluation form |
 | `output/submission/` | Review ZIP,per-file checksum manifest và archive verification |
-| `scripts/` | Validation/report/figure/presentation/package tooling |
+| `scripts/` | Validation/report/package tooling |
 | `docs/releases/`, `docs/development/`, historical handovers | Dated evidence;không phải hướng dẫn product hiện hành |
 | `.agents/`, `.taste-skill/`, `.hallmark/`, `skills-lock.json` | Vendor design tooling, không cần cho app; từ 18/12/2026 không còn track (bản lưu local ngoài repo). `package.json`/`package-lock.json` vẫn track vì `scripts/capture-ui.mjs` cần Playwright |
 | `artifacts/` | Phần lớn local ignored evidence/ledger/build logs;vài tracked files là historical research evidence,không phải cache để xóa |
 
-[Demo/defense guide](docs/final-integration/FINAL_DEMO_GUIDE.md),[40 Q&A](docs/final-integration/DEFENSE_QA.md),[build reproducibility](docs/final-integration/BUILD_REPRODUCIBILITY.md). Optional builds dùng `requirements-deliverables.txt` riêng;Task C có pin lịch sử trong `requirements-task-c.txt`,không thay pin đó bằng version mới.
+[Demo/defense guide](docs/final-integration/FINAL_DEMO_GUIDE.md),[47 Q&A](docs/final-integration/DEFENSE_QA.md),[build reproducibility](docs/final-integration/BUILD_REPRODUCIBILITY.md). Optional builds dùng `requirements-deliverables.txt` riêng;Task C có pin lịch sử trong `requirements-task-c.txt`,không thay pin đó bằng version mới.
 
 ## Evidence và giới hạn
 
@@ -92,7 +93,7 @@ Single giữ SingleDecision;Static và Agentic có thể dùng cùng compact int
 - 391/393 human scores ở mức tối đa,kể cả error-only outputs:không hỗ trợ ranking đáng tin. Genuine calibrated re-evaluation vẫn HUMAN_REQUIRED;không dùng AI thay người chấm.
 - Raw C archive chưa có trong các project artifact locations đã kiểm:NOT_AVAILABLE. Có summary/forms và transfer manifest;không dựng archive thay thế.
 - Evidence IDs hợp lệ không chứng minh entailment,freshness hay credibility. Cached real leads và synthetic fixtures được ghi riêng;không claim fresh web-search quality từ local cache.
-- Slide bảo vệ là `slides-beamer/main.pdf`. Deck PPTX cũ trong `output/presentation/` được giữ để tham khảo, nhưng **superseded by slides-beamer/main.pdf for the defense**; PPTX đã render bằng LibreOffice Impress 24.2.7, PowerPoint chưa kiểm.
+- Slide bảo vệ là `slides-beamer/main.pdf`. Deck PPTX cũ 16 slide đã được bỏ ngày 24/12/2026.
 - Gate hiện hành (23/12/2026, tối, runtime `522a513` cùng bản cập nhật tài liệu): 292 test mục tiêu đạt; toàn bộ 1212 tests + 4 subtests đạt; ma trận 22/22 jobs đạt; 0 truy cập mạng ngoài; tài sản được bảo vệ khớp hash; Python 3.14.7. Xem `docs/final-integration/evidence-final/current-source-verification.json`.
 - Gate trước đó sau khi hợp nhất CaféCrew (23/12/2026, chiều, runtime `303e64a`): 258 test mục tiêu đạt; toàn bộ 1178 tests + 4 subtests đạt; ma trận 22/22 jobs đạt; 0 truy cập mạng ngoài; tài sản được bảo vệ khớp hash; Python 3.14.7 (bản ghi lưu ở `evidence-final/finalization-20261223/source-verification-cafecrew-merge-aa3fcd7.json`).
 - Gate trước đó (17/12/2026, runtime `4e9be3b`, chạy lại sau khi thêm `default_timeout=30` cho AppTest trong `tests/test_supervisor_ui.py`; Python 3.14.7, offline): 1014 tests + 4 subtests, 22/22 jobs, 0 external network, 0 live API call. Open items gồm lượt follow-up “Đổi ngân sách còn 2 triệu…” vẫn sinh ảnh trong Mock và SYS09 live chưa chạy lại: xem [KNOWN_ISSUES](docs/final-integration/KNOWN_ISSUES.md) và [SYS09 note](docs/final-integration/SYS09_SCHEMA_FAILURE_NOTE.md).

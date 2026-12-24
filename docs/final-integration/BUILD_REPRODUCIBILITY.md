@@ -7,14 +7,11 @@ Documentation tooling is optional and separate from the app. `requirements-deliv
 ```bash
 python -m pip install -r requirements-deliverables.txt
 python scripts/build_task_c_report.py
-python scripts/build_final_figures.py --only 11-budget-followup
-python scripts/build_final_presentation.py
-python scripts/render_final_presentation_preview.py
 ```
 
-The report builder accepts Arial(arial.ttf/arialbd.ttf) or DejaVu Sans(DejaVuSans.ttf/DejaVuSans-Bold.ttf). Linux defaults to /usr/share/fonts/truetype/dejavu;Windows to C:/Windows/Fonts. --font-dir remains explicit for other installations. Vietnamese coverage is required;the report template is retained. The report charts are drawn from the committed result files at build time; the historical chart PNG is left untouched. Diagrams 3-1, 3-2, 3-3 and 4-1 come from `docs/report/figures/generate_figures.py` (SVG); their PNG files were rendered from the SVG with headless Chrome, so render them again after editing a diagram. Slides: `cd slides-beamer && latexmk -xelatex main.tex`. Do not rebuild unaffected figures/decks merely to refresh timestamps.
+The report builder accepts Arial(arial.ttf/arialbd.ttf) or DejaVu Sans(DejaVuSans.ttf/DejaVuSans-Bold.ttf). Linux defaults to /usr/share/fonts/truetype/dejavu;Windows to C:/Windows/Fonts. --font-dir remains explicit for other installations. Vietnamese coverage is required;the report template is retained. The report charts are drawn from the committed result files at build time. Diagrams 3-1, 3-2, 3-3 and 4-1 come from `docs/report/figures/generate_figures.py` (SVG); their PNG files were rendered from the SVG with headless Chrome, so render them again after editing a diagram. Slides: `cd slides-beamer && latexmk -xelatex main.tex`. Do not rebuild unaffected figures/decks merely to refresh timestamps.
 
-PresentationPDF is explicitly a source-layout preview. The PPTX itself has been rendered with LibreOffice Impress 24.2.7 (headless PDF export, 16/16 slides checked, no broken layout); Microsoft PowerPoint has not been tested. Earlier notes that Impress was absent are historical.
+The old 16-slide PPTX deck, its speaking script, its figures and its three build scripts were removed on 24/12/2026. They remain in the git history. The defense slides are `slides-beamer/main.pdf`.
 
 Submission ZIP is assembled from an explicit source/docs/summary allowlist plus protected dependencies,not the filesystem wholesale. It excludes secrets,envs,caches,rawhumanprivate mappings,unnecessarylogs andduplicate UIreview archives. The manifest lists every includedfile,size,purpose,SHA256. Archive is outside its selected inputtree andnever includes itself. MissingCarchives are listed as external dependencies,not fabricated replacements.
 

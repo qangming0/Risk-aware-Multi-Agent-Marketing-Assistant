@@ -15,7 +15,7 @@ Use the root [README](../../README.md) for the recommended product setup and Moc
 | Agent mechanisms/failure analysis | [FINAL_AGENT_TECHNICAL_REVIEW.md](FINAL_AGENT_TECHNICAL_REVIEW.md),source-specific findings |
 | Historical C results | [FINAL_EXPERIMENT_EVIDENCE_REVIEW.md](FINAL_EXPERIMENT_EVIDENCE_REVIEW.md),runtime9061450 |
 | Human review | [HUMAN_EVALUATION_AUDIT.md](HUMAN_EVALUATION_AUDIT.md),[response-only form](../../output/evaluation/CS311_Response_Only_Reevaluation.html) |
-| Presentation/defense | [PRESENTATION_SCRIPT.md](PRESENTATION_SCRIPT.md),[DEFENSE_QA.md](DEFENSE_QA.md),`output/presentation/EXPORT_STATUS.md` |
+| Presentation/defense | `slides-beamer/main.pdf`,[slide sources](../../slides-beamer/README.md),[DEFENSE_QA.md](DEFENSE_QA.md) |
 | Submission | `output/submission/MANIFEST.json`,`ARCHIVE_VERIFICATION.json`,ZIP |
 | Main acceptance procedure | [FINAL_ACCEPTANCE_PROPOSAL.md](FINAL_ACCEPTANCE_PROPOSAL.md),proposal only |
 
