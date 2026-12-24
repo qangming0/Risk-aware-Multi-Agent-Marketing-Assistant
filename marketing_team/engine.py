@@ -662,12 +662,16 @@ class Engine:
 
     def product_wait(self, s, review_result, ask=False):
         """Stop as WAITING when material gaps remain on a budget plan (product rules only)."""
-        from .product import collect_gaps, is_forecast, missing_core, owner_knows, questions_for, waiting_response, CORE_LABELS
+        from .product import already_answered, collect_gaps, is_forecast, missing_core, owner_knows, questions_for, waiting_response, CORE_LABELS
+        from .plan_numbers import stated_prices
         effective = self._effective_query(s)
         core = missing_core(s, effective)
         gaps = collect_gaps(self, s, review_result)
         if ask and review_result.review:
             gaps = list(dict.fromkeys([*review_result.review.missing_information, *gaps]))
+        # A figure the user already gave is not a gap, whichever agent asks for it.
+        known = stated_prices([i.model_dump() for i in s.analysis.information]) if s.analysis else set()
+        gaps = [g for g in gaps if not already_answered(g, known)]
         strategy = s.results.get(Box.STRATEGY)
         costs = {c.item for r in (strategy, review_result) if r for c in r.costs}
         measure = [g for g in gaps if g not in costs and (is_forecast(g) or not core and not owner_knows(g))]
@@ -877,7 +881,9 @@ class Engine:
             revision_boxes = set(group) | (relevant if agent == 'risk_cost' else set())
             payload['revision_context'] = [c for b in revision_boxes for c in s.revision_context.get(b, [])]
             if agent == 'risk_cost':
-                from .review import review_identity
+                from .review import earlier_corrections, review_identity
+                if self.product_rules:
+                    payload['revision_context'] = earlier_corrections(payload['revision_context'])
                 payload['proposal_id'] = review_identity(s)
             if agent == 'creative':
                 from .creative import upstream_ids

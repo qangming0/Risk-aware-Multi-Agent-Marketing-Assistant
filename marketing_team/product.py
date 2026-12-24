@@ -27,6 +27,10 @@ CORE_FACTS = [
     ('customers', re.compile(r'\d[\d.,]*\s*(?:khach|luot khach|nguoi)\b|\d+\s*customers?'),
      'Hiện nay mỗi buổi chiều quán có khoảng bao nhiêu khách?'),
 ]
+# How a question names these figures, and the words around them that ask for nothing else. Any other word makes it a different question.
+_PRICE_NAMES = {'unit_cost': r'gia von(?: nguyen lieu)?', 'price': r'gia ban'}
+_ASKING = set('moi mot ly hien nay tai dang la bao nhieu khoang cua quan ban co the hay xin vui long cho biet cung cap them ro thong tin ve va '
+              'chua khong duoc xac dinh minh cu so lieu cu the'.split())
 UNSTATED_CONDITIONS = 'Điều kiện để chấp nhận phương án chưa được nêu rõ'
 # Nobody can know these before the trial, so the owner is not asked; they are listed as things to measure.
 FORECAST = re.compile(r'\b(?:cpc|cpm|cpa|ctr)\b|chuyen doi|phan hoi|ty le (?:click|tuong tac|quay lai)|toi uu|'
@@ -95,6 +99,16 @@ def collect_gaps(engine, state, review_result):
     if review_result and review_result.assessment == 'ACCEPTABLE_WITH_CONDITIONS' and not stated_conditions(state, review_result):
         material.append(UNSTATED_CONDITIONS)
     return list(dict.fromkeys(g.strip() for g in material if g and g.strip()))
+
+
+def already_answered(question, known):
+    """True when a question or gap is only about a unit cost or selling price that the user already stated."""
+    text, asked = fold(question), set()
+    for key, pattern in _PRICE_NAMES.items():
+        text, count = re.subn(r'\b(?:' + pattern + r')\b', ' ', text)
+        if count:
+            asked.add(key)
+    return bool(asked) and asked <= set(known) and set(re.findall(r'\w+', text)) <= _ASKING
 
 
 def is_forecast(gap):

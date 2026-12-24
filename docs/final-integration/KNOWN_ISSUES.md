@@ -1,5 +1,12 @@
 # Known issues and deferred work
 
+## 24/12/2026: hai lỗi đã sửa trên nhánh `experiment/three-way-20261224`, chưa đưa vào bản demo
+
+| Issue | Evidence/state | Follow-up |
+|---|---|---|
+| Lần kiểm tra thứ hai lặp lại nhận xét về kế hoạch cũ | Lượt thử P-6: kế hoạch đã về 0 đ nhưng Risk & Cost vẫn nêu 1.260.000 đ và tờ rơi. Payload lần hai chứa nguyên bản kiểm tra cũ | Chỉ gửi mã và yêu cầu sửa cũ. Đã kiểm bằng dữ liệu giả lập; cần lượt AI thật để biết mô hình còn lặp hay không |
+| Hỏi lại giá vốn, giá bán đã có | Lượt thử P-2 và lần 9 | Cho Risk & Cost sửa một lần, sau đó bỏ câu hỏi. Chưa xử lý câu hỏi lại về số khách và chi phí khác |
+
 ## 23/12/2026, tối: lỗi live còn mở trên bản demo (runtime `522a513`, cây mã = `684f011`)
 
 Nguồn: [báo cáo lần 9](evidence-final/live-queries/REPORT-run9-7f0b12c.md) mục 6 và [báo cáo lần 10](evidence-final/live-queries/REPORT-run10-b165fa1-reverted.md). Quan sát nhỏ trên năm yêu cầu với Groq `openai/gpt-oss-120b`, không phải benchmark. Bản vá thử ở lần 10 (`b165fa1`) đã bị hoàn tác bằng `522a513`, nên mọi lỗi lần 9 dưới đây vẫn được coi là còn mở trên bản demo.

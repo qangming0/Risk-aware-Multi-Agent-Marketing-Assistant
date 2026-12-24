@@ -7,6 +7,15 @@ def proposal_identity(result):
     return hashlib.sha256(result.model_dump_json(exclude={'artifact_path'}).encode()).hexdigest()
 
 
+def earlier_corrections(records):
+    """An earlier review as the next review needs it: what was asked for, without the replaced plan, its costs, totals or verdict."""
+    note = ('These corrections were asked for on an earlier plan that has since been replaced. Judge only the current plan in prior_results. '
+            'List the IDs it now meets in addressed_issue_ids. Repeat an issue only if the current plan still has it, using the current figures.')
+    return [{'requester': r.get('requester'), 'note': note, 'review': {'issues': [
+        {k: i.get(k) for k in ('id', 'proposal_element', 'correction')} for i in r['review'].get('issues', [])]}}
+        if r.get('review') else r for r in records]
+
+
 def review_identity(state):
     if state.supervisor_mode:
         if state.review_target == 'user_proposal':

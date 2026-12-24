@@ -207,3 +207,70 @@ def test_a_long_plan_and_review_still_leave_room_for_a_creative_repair(monkeypat
     assert all(r['completion_cap'] >= 2300 for r in state.telemetry['provider_records'])
     sent = json.loads(wire.requests[-1]['messages'][1]['content'])['prior_results']
     assert [i['correction'] for i in sent['risk']['review']['issues']] == ['Giới hạn 50 suất mỗi ngày và dừng khi hết khoản này'] * 4
+
+
+def test_second_review_sees_the_corrections_but_not_the_replaced_plan(monkeypatch, tmp_path):
+    def risk(o):
+        if wire.names.count('RiskDecisionV1') > 1:
+            return
+        o['issues'][0].update(blocking=True, severity='HIGH', impact='Chi 4.321.000 đ là quá cao', correction='Bỏ khoản in ấn')
+        o.update(verdict='REVISION_REQUIRED', revision=dict(target='strategy', issue_ids=['R1'], required_correction='Bỏ khoản in ấn'))
+    wire = GroqLikeWire(RiskDecisionV1=risk)
+    monkeypatch.setattr('marketing_team.live_config.GROQ_LOW_TPM', 0)  # A paid key: nothing is trimmed for size.
+    state = run(monkeypatch, tmp_path, wire)
+    names = [r['response_format']['json_schema']['name'] for r in wire.requests]
+    reviews = [json.loads(r['messages'][1]['content']) for r, n in zip(wire.requests, names) if n == 'RiskDecisionV1']
+    revised = [json.loads(r['messages'][1]['content']) for r, n in zip(wire.requests, names) if n == 'StrategyDecisionV1'][-1]
+    record, = reviews[-1]['revision_context']
+    issue, = record['review'].pop('issues')
+    assert issue.keys() == {'id', 'proposal_element', 'correction'} and issue['id'] == 'R1' and record['review'] == {}
+    assert '4.321.000' not in json.dumps(reviews[-1], ensure_ascii=False) and 'previous_result' not in record
+    # Strategy still gets the whole review, and the Engine still knows the earlier issue IDs.
+    assert '4.321.000' in json.dumps(revised, ensure_ascii=False) and state.outcome == 'COMPLETE'
+    assert state.revision_context[Box.STRATEGY][0]['review']['verdict'] == 'REVISION_REQUIRED'
+
+
+def test_a_change_the_user_asked_for_still_reaches_the_reviewer():
+    from marketing_team.review import earlier_corrections
+    record = dict(requester='user', feedback='Giảm ngân sách còn 2 triệu', previous_result={'text': 'x'}, review=None)
+    assert earlier_corrections([record]) == [record]
+
+
+@pytest.mark.parametrize('question,known,expected', [
+    ('Giá vốn mỗi ly hiện nay là bao nhiêu?', {'unit_cost'}, True), ('Giá vốn và giá bán mỗi ly là bao nhiêu?', {'unit_cost', 'price'}, True),
+    ('Giá vốn mỗi ly chưa rõ', {'unit_cost'}, True), ('Giá vốn mỗi ly hiện nay là bao nhiêu?', {'price'}, False),
+    ('Giá vốn và giá bán mỗi ly là bao nhiêu?', {'price'}, False), ('Giá vốn của trà đào là bao nhiêu?', {'unit_cost'}, False),
+    ('Giá vốn mỗi ly khi mua sỉ là bao nhiêu?', {'unit_cost'}, False), ('Giá bán buổi tối là bao nhiêu?', {'price'}, False),
+    ('Số khách buổi tối là bao nhiêu?', {'unit_cost', 'price'}, False), ('Giá thuê loa là bao nhiêu?', {'unit_cost', 'price'}, False)])
+def test_only_a_question_about_nothing_but_a_known_price_is_answered(question, known, expected):
+    from marketing_team.product import already_answered
+    assert already_answered(question, known) is expected
+
+
+def test_two_products_with_their_own_unit_cost_can_still_be_asked_about():
+    from marketing_team.plan_numbers import stated_prices
+    row = lambda name, value, origin='USER': dict(name=name, value=value, origin=origin)  # noqa: E731
+    assert stated_prices([row('Giá vốn trà đào', '9.000 đồng'), row('Giá vốn cà phê', '12.000 đồng'), row('Giá bán', '35.000 đồng')]) == {'price'}
+    assert stated_prices([row('Giá vốn', 'chưa biết'), row('Giá bán', '35.000 đồng', 'ASSUMPTION')]) == set()
+
+
+@pytest.mark.parametrize('question,times,reviews,outcome', [
+    ('Giá vốn mỗi ly hiện nay là bao nhiêu?', 1, 2, 'COMPLETE'),   # Repaired: the review is finished with the stated figure.
+    ('Giá vốn mỗi ly hiện nay là bao nhiêu?', 9, 2, 'PARTIAL'),    # Still asked: unfinished review, never shown as accepted.
+    ('Chi phí thuê mặt bằng hiện nay của quán là bao nhiêu?', 9, 1, 'WAITING')])
+def test_a_reviewer_question_reaches_the_user_only_when_it_is_open(monkeypatch, tmp_path, question, times, reviews, outcome):
+    def risk(o):
+        if wire.names.count('RiskDecisionV1') <= times:
+            o.update(verdict='INSUFFICIENT_INFORMATION', missing_information=[question], issues=[], revision=None,
+                     incomplete_action=dict(kind='ASK_USER', message=question, requests=[]))
+    wire = GroqLikeWire(RiskDecisionV1=risk)
+    state = run(monkeypatch, tmp_path, wire)
+    assert (wire.names.count('RiskDecisionV1'), state.outcome) == (reviews, outcome)
+    assert ('Giá vốn mỗi ly hiện nay là bao nhiêu' in state.response) is False
+
+
+def test_a_known_price_listed_as_unknown_by_strategy_is_not_asked(monkeypatch, tmp_path):
+    def strategy(o):
+        o['plan']['unknowns'] = ['Giá vốn mỗi ly hiện nay là bao nhiêu?']
+    state = run(monkeypatch, tmp_path, GroqLikeWire(StrategyDecisionV1=strategy))
+    assert state.outcome == 'COMPLETE' and not state.product.get('questions')

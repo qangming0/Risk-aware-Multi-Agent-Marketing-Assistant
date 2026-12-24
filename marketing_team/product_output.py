@@ -14,7 +14,7 @@ import re
 
 from . import plan_numbers
 from .grounding import monetary_value, normalized
-from .product import fold
+from .product import already_answered, fold
 
 _NUMBER = re.compile(r'(\d{1,2})\s*(?:h|:)\s*(\d{2})(?!\d)'
                      r'|(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(%|trieu\b|tr\b|nghin\b|ngan\b|k\b|million\b|thousand\b)?')
@@ -522,6 +522,22 @@ def _checked_figures(output, payload):
     return [f'{changed} profit or loss figure(s) without a source removed'] if changed else []
 
 
+def _known_prices(output, payload, last_attempt):
+    """The reviewer may not ask for a unit cost or selling price that the payload already holds."""
+    known, action = plan_numbers.stated_prices(payload.get('information')), output['incomplete_action']
+    open_points = [m for m in output['missing_information'] if not already_answered(m, known)]
+    asked = bool(action and action['kind'] == 'ASK_USER' and already_answered(action['message'], known))
+    if len(open_points) == len(output['missing_information']) and not asked:
+        return []
+    if not open_points and not last_attempt:
+        raise OutputRuleError([(['missing_information'], 'already_answered',
+            'The user already stated the unit cost or selling price you ask for; it is in information. Use it and finish the review.')])
+    output['missing_information'] = open_points
+    if asked:
+        action['message'] = ''
+    return ['Question about a price the user already gave dropped']
+
+
 def _risk(output, payload, last_attempt=False):
     """The runtime knows which proposal is under review, so it binds owner, issue IDs and consequences itself.
 
@@ -562,6 +578,7 @@ def _risk(output, payload, last_attempt=False):
     if _estimate_unproven_costs(extra, lambda c: (c['item'], c['amount_vnd']) in stated):
         changes.append('USER_STATED reviewer cost without a user statement lowered to ESTIMATE')
     changes += _checked_figures(output, payload)
+    changes += _known_prices(output, payload, last_attempt)
     changes += _review_action(output, payload)
 
     accepted = output['verdict'] in ('ACCEPTABLE', 'ACCEPTABLE_WITH_CONDITIONS')

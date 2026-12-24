@@ -83,6 +83,13 @@ def shop_numbers(payload):
     return found
 
 
+def stated_prices(information):
+    """Which of unit cost and selling price the user stated exactly once. Several of one kind may belong to different products."""
+    facts = [(fold(i.get('name')), fold(str(i['value']))) for i in information or [] if i.get('origin') == 'USER' and i.get('value')]
+    values = {key: [value for name, value in facts if re.search(pattern, name)] for key, pattern in (('unit_cost', r'gia von'), ('price', r'gia ban'))}
+    return {key for key, found in values.items() if len(found) == 1 and re.search(r'\d', found[0])}
+
+
 def _whole(value):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or value != value or value < 0:
         return None
