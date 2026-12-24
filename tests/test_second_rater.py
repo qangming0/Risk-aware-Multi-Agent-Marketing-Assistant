@@ -42,12 +42,20 @@ def test_agreement_is_counted_and_official_files_stay(folder):
     names = [i['code'] for i in again.make_form(folder)]
     before = {p.name: p.read_bytes() for p in folder.glob('*.*')}
     marks = {n: dict.fromkeys(ITEMS, 0) for n in names}
-    marks['B01']['Rủi ro'] = 1
+    marks['B01'].update({'Rủi ro': 1, 'level': {'Rủi ro': 'nặng'}})
     given = {'id': again.read(folder / 'cham-lai/ma.json')['id'], 'marks': marks}
     (folder / 'cham-lai/cham-lai.json').write_text(json.dumps(given), encoding='utf-8')
     table, differ = again.make_result(folder, folder / 'cham-lai/cham-lai.json')
     assert (table[0]['same'], table[0]['marks']) == (23, 24) and [(d['name'], d['item']) for d in differ] == [('B01', 'Rủi ro')]
     assert before == {p.name: p.read_bytes() for p in folder.glob('*.*')}
+    levels = again.read(folder / 'cham-lai/do-khop.json')['levels']
+    assert levels[differ[0]['arm']] == {'nhẹ': 0, 'nặng': 1} and sum(sum(v.values()) for v in levels.values()) == 1
+    assert 'thêm sau khi đã có kết quả chính thức' in (folder / 'cham-lai/DO_KHOP.md').read_text(encoding='utf-8')
+    del marks['B01']['level']
+    (folder / 'cham-lai/cham-lai.json').write_text(json.dumps(given), encoding='utf-8')
+    with pytest.raises(SystemExit, match='B01 chưa chấm mức'):
+        again.make_result(folder, folder / 'cham-lai/cham-lai.json')
+    marks['B01']['level'] = {'Rủi ro': 'nặng'}
     del marks['B02']['Dữ kiện']
     (folder / 'cham-lai/cham-lai.json').write_text(json.dumps(given), encoding='utf-8')
     with pytest.raises(SystemExit, match='B02 chưa chấm'):

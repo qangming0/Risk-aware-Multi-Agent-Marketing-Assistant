@@ -6,6 +6,8 @@
 The 12 answers are drawn with a fixed seed, never by looking at the first marks: six of each setup, all eight cases.
 They get new codes, because the first codes are already published next to their setup.
 The official result stays as it is, whatever the second marks say.
+The second rater also calls each error minor or serious. This was added on 24/12/2026 after the official result was known,
+so it is a side analysis and the report says so.
 """
 import argparse
 import hashlib
@@ -18,6 +20,7 @@ from evaluation.threeway.score import ITEMS
 
 SEED = 20261225
 PER_ARM = 6
+LEVELS = ('nhẹ', 'nặng')
 
 
 def read(path):
@@ -65,8 +68,7 @@ def make_form(folder):
     items = [{**by_code[code], 'code': name} for name, code in names.items()]
     identity = hashlib.sha256(json.dumps(items, ensure_ascii=False).encode()).hexdigest()[:12]
     data = json.dumps({'id': identity, 'items': items}, ensure_ascii=False).replace('<', '\\u003c')
-    page = (Path(__file__).parent / 'threeway' / 'form.html').read_text(encoding='utf-8')
-    page = page.replace('/*DATA*/null', data).replace("a.download='cham-diem.json'", "a.download='cham-lai.json'")
+    page = Path(__file__).with_name('second_rater.html').read_text(encoding='utf-8').replace('/*DATA*/null', data)
     target.mkdir()
     (target / 'phieu-cham-lai.html').write_text(page, encoding='utf-8')
     write(target / 'ma.json', {'id': identity, 'first_id': first['id'], 'codes': names})
@@ -94,7 +96,10 @@ def make_result(folder, marks_file):
             pair = first['marks'].get(code, {}).get(item), second['marks'].get(name, {}).get(item)
             if any(v not in (0, 1) for v in pair):
                 raise SystemExit(f'Câu {name} chưa chấm: {item}')
-            rows.append(dict(name=name, code=code, arm=arm[code], item=item, first=pair[0], second=pair[1]))
+            level = (second['marks'][name].get('level') or {}).get(item) if pair[1] else None
+            if pair[1] and level not in LEVELS:
+                raise SystemExit(f'Câu {name} chưa chấm mức nhẹ hoặc nặng: {item}')
+            rows.append(dict(name=name, code=code, arm=arm[code], item=item, first=pair[0], second=pair[1], level=level))
 
     def line(label, part):
         pairs = [(r['first'], r['second']) for r in part]
@@ -104,13 +109,19 @@ def make_result(folder, marks_file):
     table = [line('Tất cả', rows)] + [line(i, part) for i in ITEMS if (part := [r for r in rows if r['item'] == i])]
     table += [line('Cách ' + a, [r for r in rows if r['arm'] == a]) for a in ARMS]
     differ = [r for r in rows if r['first'] != r['second']]
-    write(folder / 'cham-lai/do-khop.json', dict(table=table, differ=differ))
+    levels = {a: {v: sum(r['arm'] == a and r['level'] == v for r in rows) for v in LEVELS} for a in ARMS}
+    write(folder / 'cham-lai/do-khop.json', dict(table=table, differ=differ, levels=levels))
     lines = ['# Độ khớp giữa hai người chấm', '', f"{len(key['codes'])} câu, {len(rows)} mục được cả hai người chấm. Kết quả chính thức không đổi.", '',
              '| Nhóm | Số mục | Chấm giống nhau | Tỉ lệ | Kappa | Lỗi, người 1 | Lỗi, người 2 |', '|---|---|---|---|---|---|---|']
     lines += [f"| {t['label']} | {t['marks']} | {t['same']} | {100 * t['same'] / t['marks']:.0f}% | {'không tính được' if t['kappa'] is None else t['kappa']} | "
               f"{t['first']} | {t['second']} |" for t in table]
-    lines += ['', '## Các mục chấm khác nhau', '', '| Câu | Mã cũ | Cách | Mục | Người 1 | Người 2 |', '|---|---|---|---|---|---|']
-    lines += [f"| {r['name']} | {r['code']} | {r['arm']} | {r['item']} | {r['first']} | {r['second']} |" for r in differ] + ['']
+    lines += ['', '## Lỗi nhẹ và lỗi nặng (phân tích phụ)', '',
+              'Phần này được thêm sau khi đã có kết quả chính thức, chỉ dựa trên người chấm thứ hai và không thay điểm chính thức.',
+              'Mẫu chỉ gồm câu có trả lời, nên không có các lượt không ra câu trả lời. Lỗi mục Tiền do máy chấm cũng không được phân mức.', '',
+              f'| Cách ({PER_ARM} câu mỗi cách) | Lỗi nhẹ | Lỗi nặng | Số câu có lỗi nặng |', '|---|---|---|---|']
+    lines += [f"| {a} | {levels[a]['nhẹ']} | {levels[a]['nặng']} | {len({r['name'] for r in rows if r['arm'] == a and r['level'] == 'nặng'})} |" for a in ARMS]
+    lines += ['', '## Các mục chấm khác nhau', '', '| Câu | Mã cũ | Cách | Mục | Người 1 | Người 2 | Mức, người 2 |', '|---|---|---|---|---|---|---|']
+    lines += [f"| {r['name']} | {r['code']} | {r['arm']} | {r['item']} | {r['first']} | {r['second']} | {r['level'] or '-'} |" for r in differ] + ['']
     (folder / 'cham-lai/DO_KHOP.md').write_text('\n'.join(lines), encoding='utf-8')
     return table, differ
 

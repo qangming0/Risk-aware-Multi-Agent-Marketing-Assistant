@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phiếu chấm lại</title>
+<style>
+:root{--ink:#26211d;--soft:#6d625a;--line:#ddd5cc;--bg:#faf8f5;--card:#fff;--accent:#7a4a2b;--ok:#2f6f4f;--bad:#a63a2a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:1}
+header strong{margin-right:auto}button{font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.45;cursor:default}
+main{max-width:1320px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,2fr);gap:24px;align-items:start}
+h1{font-size:20px;margin:0 0 8px}h2{font-size:15px;margin:18px 0 6px;color:var(--soft)}.text{white-space:pre-wrap;overflow-wrap:anywhere}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}aside{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:12px 0}legend{font-weight:600;padding:0}fieldset p{margin:2px 0 8px;font-size:14px;color:var(--soft)}
+label.pick{display:inline-flex;gap:6px;align-items:center;margin-right:18px;cursor:pointer;min-height:32px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+details{margin:0 0 4px;font-size:14px}summary{font-weight:600;cursor:pointer}details p{margin:6px 0}.level{border-left:3px solid var(--bad);padding-left:12px;margin-top:6px}.level span{font-size:14px;margin-right:12px}
+textarea{width:100%;min-height:60px;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:12px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}}
+</style></head><body>
+<header><strong id="progress"></strong><button id="back">Trước</button><button id="next">Tiếp</button><button id="gap">Câu chưa chấm</button><button id="save" class="main">Tải file điểm</button></header>
+<main><section><h1 id="title"></h1><h2>Yêu cầu của chủ quán</h2><div id="ask" class="box text"></div><h2 id="code"></h2><div id="answer" class="box text"></div></section>
+<aside class="box"><details open><summary>Có lỗi thì chọn thêm nhẹ hoặc nặng</summary>
+<p><b>Nhẹ:</b> chủ quán vẫn dùng được câu trả lời, chỉ cần sửa hoặc thêm một chi tiết. Quyết định và số tiền không đổi.</p>
+<p><b>Nặng:</b> làm theo thì chủ quán quyết định sai, mất tiền hoặc vượt ngân sách, hoặc câu trả lời thiếu hẳn một phần được yêu cầu.</p></details><div id="marks"></div><textarea id="note" placeholder="Ghi chú, không bắt buộc" aria-label="Ghi chú"></textarea></aside></main>
+<script>
+const DATA=/*DATA*/null,KEY='threeway-'+DATA.id,$=i=>document.getElementById(i);
+let marks={},at=0;try{marks=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const done=i=>DATA.items[i].asks.every(a=>{const m=marks[DATA.items[i].code]||{};return m[a.name]===0||m[a.name]===1&&!!(m.level||{})[a.name]});
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(marks))}catch(e){}};
+function progress(){const n=DATA.items.filter((_,i)=>done(i)).length;$('progress').textContent=`Câu ${at+1}/${DATA.items.length} · đã chấm ${n}`;$('save').disabled=n<DATA.items.length;
+ $('back').disabled=at===0;$('next').disabled=at===DATA.items.length-1;$('gap').disabled=n===DATA.items.length}
+function show(i){at=i;const x=DATA.items[i],m=marks[x.code]||(marks[x.code]={});$('title').textContent=x.title;$('ask').textContent=x.ask;$('code').textContent='Câu trả lời '+x.code;$('answer').textContent=x.answer;
+ $('marks').replaceChildren(...x.asks.map(a=>{const f=document.createElement('fieldset'),l=document.createElement('legend'),p=document.createElement('p');l.textContent=a.name;p.textContent=a.rule;f.append(l,p);
+  [[0,'Đạt','ok'],[1,'Có lỗi','bad']].forEach(([v,t,c])=>{const b=document.createElement('label'),r=document.createElement('input');b.className='pick '+c;r.type='radio';r.name=a.name;r.checked=m[a.name]===v;r.onchange=()=>{m[a.name]=v;if(!v&&m.level)delete m.level[a.name];level.hidden=!v;level.querySelectorAll('input').forEach(x=>x.checked=(m.level||{})[a.name]===x.value);keep();progress()};b.append(r,t);f.append(b)});
+  const level=document.createElement('div'),q=document.createElement('span');level.className='level';level.hidden=m[a.name]!==1;q.textContent='Mức lỗi:';level.append(q);
+  [['nhẹ','Nhẹ'],['nặng','Nặng']].forEach(([v,t])=>{const b=document.createElement('label'),r=document.createElement('input');b.className='pick';r.type='radio';r.name=a.name+' mức';r.value=v;r.checked=(m.level||{})[a.name]===v;r.onchange=()=>{(m.level||(m.level={}))[a.name]=v;keep();progress()};b.append(r,t);level.append(b)});f.append(level);return f}));
+ $('note').value=m.note||'';$('note').oninput=e=>{m.note=e.target.value;keep()};progress();scrollTo(0,0)}
+$('back').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('gap').onclick=()=>show(DATA.items.findIndex((_,i)=>!done(i)));
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({id:DATA.id,marks},null,1)],{type:'application/json'}));a.download='cham-lai.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+show(Math.max(0,DATA.items.findIndex((_,i)=>!done(i))));
+</script></body></html>
