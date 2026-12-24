@@ -10,11 +10,20 @@ DATA = run.load_cases()
 CASES = {c['id']: c for c in DATA['cases']}
 
 
+@pytest.fixture(autouse=True)
+def fresh_rate_limit(monkeypatch):
+    # Other tests leave a low reported limit in this process, which would make these wait for real.
+    monkeypatch.setattr(run.live_config, '_RECENT_REQUESTS', [])
+    monkeypatch.setattr(run.live_config, '_KNOWN_LIMIT', {})
+
+
 @pytest.fixture(scope='module')
 def simulated(tmp_path_factory):
     with pytest.MonkeyPatch.context() as patch:
         for name in ('LLM_PROVIDER', 'GROQ_MODEL', 'IMAGE_PROVIDER', 'GROQ_API_KEY'):
             patch.setenv(name, '')
+        patch.setattr(run.live_config, '_RECENT_REQUESTS', [])
+        patch.setattr(run.live_config, '_KNOWN_LIMIT', {})
         folder = tmp_path_factory.mktemp('threeway') / 'sim'
         assert run.main(['sim', '--output', str(folder)]) == 0
         yield folder, json.loads((folder / 'runs.json').read_text(encoding='utf-8'))
