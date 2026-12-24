@@ -1,50 +1,161 @@
 % ---------------------------------------------------------------------
 \section{Thực nghiệm và kết quả}
 
-% Dữ liệu: bản sao nguyên văn của evaluation/task_c/summary.csv và
-% evaluation/task_c/supervisor-v2/results/comparison.csv (xem data/).
+% Dữ liệu chạy giả lập: bản sao nguyên văn của evaluation/task_c/summary.csv.
+% Dữ liệu thực nghiệm chính: docs/final-integration/evidence-final/threeway-20261224/.
 \pgfplotstableread[col sep=comma]{data/task-c-offline-summary.csv}\taskCtable
-\pgfplotstableread[col sep=comma]{data/supervisor-v2-comparison.csv}\svtable
-\pgfplotsset{
-  discard if not/.style 2 args={
-    y filter/.append code={%
-      \getthisrow{#1}\tempa\edef\tempb{#2}%
-      \ifx\tempa\tempb\else\def\pgfmathresult{nan}\fi}},
-}
 
-\begin{frame}{Nhóm so sánh ba cách làm}
+\begin{frame}{Thực nghiệm chính: một agent và năm agent}
   \centering
-  \begin{tikzpicture}[scale=0.95, transform shape, cfg/.style={box,text width=4.0cm,minimum height=1.5cm,font=\small}]
-    \node[cfg, draw=cSingle, fill=cSingle!12] at (0,0) {\textbf{Single}\\Một agent làm tất cả};
-    \node[cfg, draw=cStatic, fill=cStatic!12] at (4.9,0) {\textbf{Static}\\Nhiều agent, kế hoạch cố định từ đầu};
-    \node[cfg, draw=cAgentic, fill=cAgentic!12] at (9.8,0) {\textbf{Agentic}\\Nhiều agent, được hỗ trợ và sửa cho nhau};
+  \begin{tikzpicture}[scale=0.95, transform shape, cfg/.style={box,text width=5.4cm,minimum height=1.3cm,font=\small}]
+    \node[cfg, draw=cStatic, fill=cStatic!12] at (0,0) {\textbf{A: một agent}\\Tự lập kế hoạch, tự kiểm tra};
+    \node[cfg, draw=cAgentic, fill=cAgentic!12] at (7.2,0) {\textbf{C: năm agent}\\Chia việc, kiểm tra và sửa cho nhau};
   \end{tikzpicture}
   \medskip
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \begin{block}{Chạy giả lập (12/12/2026)}
+      \begin{block}{Cách chạy (24/12/2026)}
         \small
         \begin{itemize}
-          \item 16 tình huống, câu trả lời soạn sẵn
-          \item 9 lần chạy, tổng \textbf{144 lượt}
+          \item 8 tình huống × 2 cách × 3 lần = \textbf{48 lượt}
+          \item Cùng mô hình \code{gpt-oss-120b}, cùng giới hạn
+          \item Tắt tìm kiếm web ở cả hai cách
         \end{itemize}
       \end{block}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{block}{Chạy AI thật (16/12/2026)}
+      \begin{block}{Cách chấm}
         \small
         \begin{itemize}
-          \item 6 tình huống × 3 cách = \textbf{18 lượt}
-          \item Gemini 3.1 Flash-Lite, mỗi lượt chạy 1 lần
+          \item 5 mục: Tiền, Dữ kiện, Rủi ro, Kết luận, Đúng việc
+          \item Sai mục nào tính \textbf{1 lỗi}
+          \item Không ra câu trả lời: \textbf{5 lỗi}
         \end{itemize}
       \end{block}
     \end{column}
   \end{columns}
-  \src{Báo cáo, mục 5.2 và 5.3}
+  \smallskip
+  {\small Đề, đáp án và luật thắng thua được \textbf{khóa trước khi chạy}. Phiếu chấm giấu tên cách làm.}
+  \src{Báo cáo, mục 5.2}
   \note{
-  Ba cách làm nhận cùng thông tin và cùng giới hạn. Phần giả lập chạy ba cấu hình với hai kiểu giới hạn, cộng thêm ba lần tắt từng cơ chế.\\
-  Phần chạy thật ban đầu dự định 42 lượt bằng Groq, nhưng bị giới hạn hạn mức nên nhóm giảm còn 18 lượt và chuyển sang Gemini. Nguồn tham khảo là giả lập. Mỗi tình huống chỉ chạy một lần, theo thứ tự cố định, nên đây là điểm yếu của thực nghiệm.\\
-  Mock là chế độ kiểm thử không gọi AI. Demo hôm nay mở đầu bằng AI thật.
+  Tám tình huống gồm lập kế hoạch 5 triệu, thiếu báo giá, ngân sách 0 đồng, thuê KOL vượt ngân sách, giảm giá 25\%, dữ liệu trái ngược, giảm ngân sách giữa chừng và chiến dịch hai giai đoạn.\\
+  Luật chốt trước: một cách tốt hơn khi tổng lỗi ít hơn và số tình huống thắng nhiều hơn số thua ít nhất 3.\\
+  Nhóm nói thẳng: sau khi chạy thử và trước khi khóa, nhóm đã sửa hai lỗi của cách năm agent. Hai chỗ sửa này chỉ giúp cách năm agent. Cách B, năm agent tắt vòng sửa, đã bỏ trước khi chạy tính điểm.\\
+  Thực nghiệm chạy trên commit 83cd552, khác bản demo 522a513.
+  }
+\end{frame}
+
+\begin{frame}{Kết quả: một agent ít lỗi hơn}
+  \begin{columns}[c]
+    \begin{column}{0.57\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[
+          xbar, width=0.80\linewidth, height=6.3cm, bar width=5pt,
+          xmin=0, xmax=17, xtick={0,5,10,15}, ytick={1,...,8}, y dir=reverse,
+          ymin=0.4, ymax=8.6, axis x line*=bottom, axis y line*=left,
+          yticklabels={Đủ dữ liệu,Thiếu báo giá,Ngân sách 0 đồng,Thuê KOL,Giảm giá 25\%,Dữ liệu trái ngược,Giảm ngân sách,Hai giai đoạn},
+          yticklabel style={font=\scriptsize}, xticklabel style={font=\scriptsize},
+          xlabel={\scriptsize số lỗi (từ 0 đến 15)},
+          nodes near coords, nodes near coords style={font=\tiny, text=black},
+          legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=2, draw=none},
+          area legend,
+        ]
+          \addplot[fill=cStatic,draw=none,bar shift=2.7pt]  coordinates {(5,1) (3,2) (5,3) (0,4) (1,5) (5,6) (7,7) (11,8)};
+          \addplot[fill=cAgentic,draw=none,bar shift=-2.7pt] coordinates {(4,1) (9,2) (7,3) (7,4) (15,5) (7,6) (9,7) (8,8)};
+          \legend{Một agent,Năm agent}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \small
+      \renewcommand{\arraystretch}{1.25}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        & \textbf{Một} & \textbf{Năm}\\
+        \midrule
+        \textbf{Tổng lỗi} & \textbf{37} & \textbf{66}\\
+        Tình huống thắng & 6 & 2\\
+        Không ra câu trả lời & 0 & 4\\
+        Tiền mỗi lượt & 122 đ & 401 đ\\
+        Thời gian & 7 giây & 21 giây\\
+        \bottomrule
+      \end{tabular}
+
+      \medskip
+      Trong 8 tình huống này, \alert{một agent tốt hơn} và rẻ hơn khoảng 3 lần.
+    \end{column}
+  \end{columns}
+  \src{Báo cáo, mục 6.1 và 6.3}
+  \note{
+  Khoảng hai phần ba số câu có trả lời, 30 trên 44, chỉ mắc từ 0 đến 2 lỗi trên 5 mục. Tuy vậy, năm agent mắc nhiều lỗi hơn một agent, 66 so với 37, một phần đáng kể do 4 lượt không ra được câu trả lời.\\
+  Chia theo cách làm: một agent có 17/24 câu từ 0 đến 2 lỗi; năm agent có 13/20 câu có trả lời, hoặc 13/24 nếu tính cả 4 lượt hỏng.\\
+  Năm agent ít lỗi hơn ở tình huống 1 và 8. Chênh lệch nhỏ nên chưa kết luận được gì từ hai tình huống này.
+  }
+\end{frame}
+
+\begin{frame}{Vì sao năm agent nhiều lỗi hơn?}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{4 lượt không ra câu trả lời}
+        \small Tính 20 trên 66 lỗi. Có 2 lượt AI đã tính đúng nhưng bộ kiểm tra của hệ thống từ chối.
+      \end{alertblock}
+      \begin{alertblock}{Giao việc thiếu}
+        \small Câu thuê KOL: chỉ đánh giá KOL 9 triệu, không chọn phương án thay thế.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Dừng khi chưa xong}
+        \small 15/20 câu trả lời ghi ``Kết quả chưa hoàn tất''. Một agent: 8/24 câu.
+      \end{alertblock}
+      \begin{alertblock}{Vòng sửa ít giúp được}
+        \small Chỉ 4/24 lượt có sửa kế hoạch, 1 lượt hoàn thành sau khi sửa.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \medskip
+  \textbf{Bài học:} mỗi agent thêm vào là thêm một lần bàn giao và một chỗ có thể hỏng.
+  \src{Báo cáo, mục 6.2}
+  \note{
+  Ở câu giảm giá 25\%, cả ba lượt của năm agent đều hỏng. Trong nhật ký của hai lượt, AI đã tính đúng là lãi gộp còn 40\% và chỉ nên giảm khoảng 18\%, nhưng câu trả lời bị chặn. Nhật ký không ghi rõ lý do. Đây là lỗi hệ thống của nhóm.\\
+  Bốn lượt hỏng không phải lý do duy nhất. Chỉ tính các câu có trả lời thì năm agent trung bình 2,3 lỗi, một agent 1,5 lỗi.
+  }
+\end{frame}
+
+\begin{frame}{Điểm chấm đáng tin đến đâu?}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \small
+      \textbf{AI (Claude) chấm lần hai, để tham khảo}\\[4pt]
+      \renewcommand{\arraystretch}{1.25}
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        & Người chấm & AI chấm\\
+        \midrule
+        Lỗi của một agent & 37 & 35\\
+        Lỗi của năm agent & 66 & 64\\
+        Năm agent thắng / thua & 2 / 6 & 2 / 6\\
+        \bottomrule
+      \end{tabular}\\[6pt]
+      Kết luận chung giống nhau.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{alertblock}{Từng mục thì chưa ổn định}
+        \small
+        \begin{itemize}
+          \item Chỉ trùng \textbf{119/187} mục (63,6\%)
+          \item Mức đồng ý $\kappa$ = 0,26
+          \item Mới có \textbf{một} người chấm
+        \end{itemize}
+      \end{alertblock}
+      {\small Vì vậy nhóm tin kết luận chung hơn các con số của từng mục.}
+    \end{column}
+  \end{columns}
+  \src{Báo cáo, mục 6.4}
+  \note{
+  AI chấm lần hai không phải người chấm thứ hai. Phần này thêm sau khi đã có kết quả chính và không thay điểm chính. Claude cũng giúp làm thực nghiệm nên không hoàn toàn khách quan.\\
+  Kappa là mức đồng ý sau khi trừ phần trùng do ngẫu nhiên, càng gần 1 càng đồng ý. Nhóm đặt mức 70\% trước khi chấm lại, kết quả thấp hơn mức này.\\
+  Nếu thầy hỏi lỗi nặng nhẹ: theo AI, một agent có 29 lỗi nhẹ và 6 lỗi nặng; năm agent có 16 lỗi nhẹ và 26 lỗi nặng, chưa tính 4 lượt hỏng. Phần này chỉ do AI chấm.
   }
 \end{frame}
 
@@ -102,122 +213,46 @@
   \end{columns}
   \vspace{-2pt}
   {\footnotesize\alert{Lưu ý:} câu trả lời soạn sẵn, nên kết quả chỉ cho thấy \textbf{cơ chế hoạt động}, không cho thấy AI giỏi hơn.}
-  \src{Báo cáo, mục 6.1 và 6.2}
+  \src{Báo cáo, mục 6.5 và 6.6}
   \note{
+  Đây là phần thử cơ chế, dùng 16 tình huống và câu trả lời soạn sẵn, tổng 144 lượt. Static là nhiều agent theo kế hoạch cố định.\\
   Cả 9 lần chạy đều đạt 16/16 kết quả mong đợi. PARTIAL, WAITING hay BLOCKED cũng có thể là đáp án đúng của một tình huống. ``Bằng nhau'' và ``mặc định'' là hai kiểu giới hạn tài nguyên, kết quả giống nhau.\\
   Tắt xin hỗ trợ thì còn 9 lượt COMPLETE, SYS08 chưa xong. Tắt góp ý chéo còn 8, SYS09 và SYS16 chưa xong. Tắt tìm kiếm bổ sung còn 9, SYS13 chưa xong.\\
   Đây là câu trả lời cho RQ2, nhưng mới ở mức giả lập.
   }
 \end{frame}
 
-\begin{frame}{Kết quả chạy AI thật: 18 lượt}
-  \begin{columns}[c]
-    \begin{column}{0.40\textwidth}
-      \centering
-      \begin{tikzpicture}
-        \begin{axis}[
-          ybar stacked, width=0.95\linewidth, height=3.9cm, bar width=16pt,
-          ymin=0, ymax=6.01, ytick={0,2,4,6}, ylabel={\scriptsize số lượt (trên 6)},
-          symbolic x coords={Single,Static,Agentic}, xtick=data,
-          xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
-          legend style={font=\tiny, at={(0.5,1.06)}, anchor=south, legend columns=3, draw=none},
-          area legend, enlarge x limits=0.25,
-        ]
-          \addplot[fill=cComplete,draw=none] coordinates {(Single,0) (Static,2) (Agentic,0)};
-          \addplot[fill=cPartial,draw=none]  coordinates {(Single,6) (Static,3) (Agentic,4)};
-          \addplot[fill=cWaiting,draw=none]  coordinates {(Single,0) (Static,1) (Agentic,2)};
-          \legend{COMPLETE,PARTIAL,WAITING}
-        \end{axis}
-      \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.56\textwidth}
-      \centering
-      \begin{tikzpicture}
-        \begin{axis}[
-          ybar, width=0.98\linewidth, height=4.1cm, bar width=4.5pt,
-          ymin=0, ymax=28000, ylabel={\scriptsize token mỗi tình huống},
-          symbolic x coords={SYS09,SYS02,SYS05,SYS07,SYS11,SYS16}, xtick=data,
-          xticklabel style={font=\tiny}, yticklabel style={font=\tiny},
-          scaled y ticks=false,
-          yticklabel={\pgfmathprintnumber[1000 sep={.}]{\tick}},
-          legend style={font=\tiny, at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.8, text opacity=1},
-          area legend, unbounded coords=discard, enlarge x limits=0.1,
-        ]
-          \addplot[fill=cSingle,draw=none,discard if not={configuration}{single}]
-            table[x=case,y=tokens]{\svtable};
-          \addplot[fill=cStatic,draw=none,discard if not={configuration}{static}]
-            table[x=case,y=tokens]{\svtable};
-          \addplot[fill=cAgentic,draw=none,discard if not={configuration}{agentic}]
-            table[x=case,y=tokens]{\svtable};
-          \legend{Single,Static,Agentic}
-        \end{axis}
-      \end{tikzpicture}
-    \end{column}
-  \end{columns}
+\begin{frame}{Các đợt thử trước đó}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \small
-      \begin{itemize}
-        \item \textbf{11/18} lượt chạy xong
-        \item Chỉ \textbf{2} câu COMPLETE, 13 PARTIAL, 3 WAITING
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \small
-      \begin{itemize}
-        \item Agentic tốn nhiều nhất: \textbf{58.742} token
-        \item Riêng SYS11 chiếm \textbf{44,4\%} số token của Agentic
-      \end{itemize}
-    \end{column}
-  \end{columns}
-  \smallskip
-  {\small Mỗi cách chỉ có 6 lượt nên \alert{chưa kết luận được cách nào tốt hơn}.}
-  \src{Báo cáo, mục 6.9}
-  \note{
-  ``Chạy xong'' nghĩa là quy trình không bị dừng giữa chừng, khác với COMPLETE là giải quyết trọn vẹn yêu cầu. Single chạy xong 6/6 nhưng cả sáu câu đều PARTIAL. Hai câu COMPLETE đều của Static, ở SYS02 và SYS11.\\
-  Tổng token là 143.164: Single 45.360, Static 39.062, Agentic 58.742. Static ít nhất một phần vì có ba lượt dừng sớm.\\
-  Ở SYS11, Agentic chuyển thêm việc cho Creative, Creative sai cả hai lần nên tốn 26.064 token.\\
-  Có 16 lần phải sửa kết quả: 9 lần thành công, 7 lần vẫn lỗi.
-  }
-\end{frame}
-
-\begin{frame}{Hai thành viên chấm điểm}
-  \begin{columns}[T]
-    \begin{column}{0.44\textwidth}
-      \begin{alertblock}{Vòng 1: điểm quá cao}
+      \begin{block}{18 lượt với Gemini (16/12/2026)}
         \small
         \begin{itemize}
-          \item \textbf{391/393} điểm ở mức tối đa
-          \item Cả 3 câu chỉ báo lỗi cũng được điểm tối đa về mức hữu ích
+          \item 6 tình huống, mỗi cách chạy 1 lần
+          \item Chạy xong: Single \textbf{6/6}, Static 3/6, Agentic 2/6
+          \item Chỉ \textbf{2/18} câu trả lời trọn vẹn
+          \item Agentic tốn nhiều token nhất
         \end{itemize}
-      \end{alertblock}
-      {\small Vì vậy nhóm chấm lại ba tiêu chí chính, chỉ nhìn câu trả lời.}
+      \end{block}
     \end{column}
-    \begin{column}{0.54\textwidth}
-      \small
-      \textbf{Vòng 2: mức đồng ý giữa hai người ($\kappa$)}\\[4pt]
-      \renewcommand{\arraystretch}{1.25}
-      \begin{tabular}{@{}lcc@{}}
-        \toprule
-        Tiêu chí & Tất cả & Bỏ 6 câu dễ chấm\\
-        \midrule
-        Căn cứ dữ kiện & 0,57 & 0,24\\
-        Chất lượng quyết định & 0,42 & 0,22\\
-        Tuân thủ ràng buộc & 0,67 & $-$0,07\\
-        \midrule
-        Gộp lại & 0,59 & 0,31\\
-        \bottomrule
-      \end{tabular}\\[4pt]
-      {\footnotesize 6 câu dễ chấm: 3 câu báo lỗi và 3 câu hỏi lại.}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Hai thành viên chấm}
+        \small
+        \begin{itemize}
+          \item Vòng 1: \textbf{391/393} điểm tối đa, kể cả câu báo lỗi
+          \item Vòng 2: $\kappa$ từ 0,42 đến 0,67
+          \item Bỏ 6 câu dễ chấm thì $\kappa$ gộp còn 0,31
+        \end{itemize}
+      \end{block}
     \end{column}
   \end{columns}
   \medskip
-  Hai người chưa đồng ý đủ cao, nên \alert{nhóm không dùng điểm để xếp hạng}.
-  \src{Báo cáo, mục 6.10}
+  \textbf{Nhóm rút kinh nghiệm cho thực nghiệm chính:} chạy 3 lần, xáo thứ tự, viết đáp án trước, chấm có lỗi hay không.
+  \src{Báo cáo, mục 6.9 và 6.10}
   \note{
-  Kappa là mức đồng ý giữa hai người chấm sau khi trừ phần trùng do ngẫu nhiên. Càng gần 1 thì càng đồng ý.\\
-  Vòng đầu hai người trùng 193/195 cặp, nhưng vì gần như cho điểm tối đa hết. Ở vòng hai, câu báo lỗi được chấm 0. Người B chấm chặt hơn người A ở phần chất lượng quyết định.\\
-  Quy tắc cho 6 câu đặc biệt được thống nhất sau khi chấm, và năm dòng của người A đã được sửa theo quy tắc. Nếu chỉ bỏ năm dòng này thì kappa còn 0,28 đến 0,40. Số cặp ít nên sai số lớn. Hai người chưa ngồi lại để thống nhất các điểm lệch.
+  Kế hoạch đầu là 42 lượt bằng Groq. Ngày 13/12 tài khoản chỉ được 8.000 token mỗi phút nên nhóm rút còn 18 lượt và chuyển sang Gemini. Đến 15/12 hạn mức Groq đã cao hơn, nhưng đợt 16/12 vẫn giữ 6 tình huống và Gemini để so với đợt đầu.\\
+  Tổng token là 143.164: Single 45.360, Static 39.062, Agentic 58.742. Có 2 câu COMPLETE, 13 PARTIAL, 3 WAITING.\\
+  Sáu câu dễ chấm là 3 câu báo lỗi và 3 câu hỏi lại. Đợt này ít dữ liệu nên nhóm không dùng để xếp hạng.
   }
 \end{frame}
 
@@ -257,7 +292,7 @@
     \item Đã thử lại trên Chrome ngày 24/12: 5 bản ghi và 8 bước Mock
     \item \alert{Kiểm thử đạt không có nghĩa là AI trả lời hay}
   \end{itemize}
-  \src{Báo cáo, Bảng 6.9}
+  \src{Báo cáo, Bảng 6.12}
   \note{
   Mỗi mốc còn có thêm 4 bài kiểm thử con. Các bài này kiểm tra mẫu dữ liệu, thứ tự chạy, giới hạn, ngân sách và giao diện.\\
   Lỗi ngân sách 0 đồng từng lọt qua toàn bộ kiểm thử và chỉ được phát hiện khi thử trên trình duyệt. Vì vậy nhóm không dùng số bài kiểm thử làm điểm chất lượng.

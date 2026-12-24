@@ -1,5 +1,17 @@
 # Known issues and deferred work
 
+## 24/12/2026: lỗi của cách năm agent thấy trong thực nghiệm chính (`83cd552`)
+
+Nguồn: [threeway-20261224](evidence-final/threeway-20261224/README.md). Chưa sửa.
+
+| Issue | Evidence/state | Follow-up |
+|---|---|---|
+| Bộ kiểm tra từ chối câu trả lời thẳng của Coordinator | K754, K729 (giảm giá 25%): nội dung tính đúng nhưng bị từ chối 2 lần, trace chỉ ghi `value_error` | Ghi rõ lý do từ chối, tìm nguyên nhân |
+| Chuỗi rỗng trong `constraints` làm hỏng Risk & Cost | K135 | Cân nhắc bỏ qua phần tử rỗng |
+| Groq HTTP 400 `json_validate_failed` ở Strategy | K472, lượt giảm ngân sách | Ghi nhận |
+| Câu cần so sánh phương án nhưng câu trả lời chỉ có phần rủi ro | Cả 3 lượt tình huống 4 và 3 lượt tình huống 6 | Xem lại cách Coordinator giao việc |
+| Risk & Cost lặp lại ý của kế hoạch cũ | K885, dù đã sửa ở `5fcd60c` | Ghi nhận |
+
 ## 23/12/2026, tối: lỗi live còn mở trên bản demo (runtime `522a513`, cây mã = `684f011`)
 
 Nguồn: [báo cáo lần 9](evidence-final/live-queries/REPORT-run9-7f0b12c.md) mục 6 và [báo cáo lần 10](evidence-final/live-queries/REPORT-run10-b165fa1-reverted.md). Quan sát nhỏ trên năm yêu cầu với Groq `openai/gpt-oss-120b`, không phải benchmark. Bản vá thử ở lần 10 (`b165fa1`) đã bị hoàn tác bằng `522a513`, nên mọi lỗi lần 9 dưới đây vẫn được coi là còn mở trên bản demo.

@@ -1,6 +1,8 @@
-# Câu hỏi bảo vệ — 40 câu
+# Câu hỏi bảo vệ — 47 câu
 
 Các trả lời dưới đây bám evidence hiện có. Không thay human acceptance hoặc dữ liệu gốc.
+
+> **Cập nhật 24/12/2026:** kết quả chính của báo cáo là thực nghiệm 48 lượt, xem câu 41–47 ở cuối. Các câu 10, 11, 13, 14, 18, 20, 24 và 26 nói về đợt thử 18 lượt ngày 16/12.
 
 1. **Vì sao Multi-Agent thay Single-Agent?** Để phân tách nhiệm vụ, proposal, review và evidence handoff, giúp quan sát phối hợp. Đây là giả thuyết nghiên cứu; kết quả chưa chứng minh chất lượng tốt hơn Single.
 
@@ -85,3 +87,19 @@ Các trả lời dưới đây bám evidence hiện có. Không thay human accep
 39. **"Bản ghi các lượt chạy AI thật" là gì?** Là trace JSON của các lượt Live đã chạy, lưu trong `evidence-final/live-cafecrew-20261223/` và `evidence-final/live-queries/`. Ứng dụng đọc lại và hiện câu trả lời như lúc chạy, có khung "Bản ghi một lượt chạy AI thật", không gọi API (`ui/recordings.py`). Khi dùng, người trình bày nói rõ đó là bản ghi. Bản ghi chiều 23/12 là PARTIAL, có giảm giá cho 40 ly mỗi ngày và một ngưỡng 0,5 khách mỗi lượt bấm.
 
 40. **Các con số lần 9 có thể đưa vào Chương 6 không?** Không. Đó là quan sát nhỏ trên năm yêu cầu, chạy trên mã khác runtime đã đo, chỉ có một lượt chấm và không có người chấm độc lập. Chúng chỉ dùng để chọn mô hình, chọn ví dụ và nêu lỗi còn mở (mục 7.2).
+
+## Bổ sung 24/12/2026: thực nghiệm chính
+
+41. **Kết quả chính là gì?** Trên 8 tình huống, mỗi tình huống 3 lần, một agent có 37 lỗi, năm agent có 66 lỗi. Năm agent thắng 2, thua 6. Theo luật chốt trước khi chạy, một agent tốt hơn trong 8 tình huống này.
+
+42. **Vậy đồ án làm năm agent để làm gì?** Mục tiêu là tìm hiểu các agent phối hợp thế nào, không phải chứng minh nhiều agent luôn thắng. Thực nghiệm chỉ ra chỗ hỏng cụ thể: 4 lượt không ra câu trả lời, giao việc thiếu ở câu thuê KOL, dừng khi chưa xong. Khoảng hai phần ba số câu có trả lời (30/44) chỉ mắc từ 0 đến 2 lỗi.
+
+43. **Nhóm có sửa hệ thống để lấy kết quả đẹp không?** Nhóm sửa hai lỗi của cách năm agent sau khi chạy thử, trước khi khóa đề, và ghi rõ trong báo cáo. Hai chỗ sửa chỉ giúp cách năm agent, nhưng cách này vẫn thua. Sau khi khóa thì không sửa code, đề hay điểm.
+
+44. **Nếu bỏ tình huống 5 thì sao?** Năm agent còn 51 lỗi, một agent còn 36 lỗi, nên vẫn cùng hướng. Đây chỉ là con số đọc kèm; luật đã khóa không cho bỏ tình huống nào.
+
+45. **Một người chấm thì có tin được không?** Đây là hạn chế lớn. Phiếu giấu tên cách làm và có đáp án viết trước. AI (Claude) chấm lại cho tổng gần giống (35 và 64), nhưng chỉ trùng 119/187 mục (63,6%), κ 0,26. Vì vậy điểm từng mục chưa ổn định, và AI không phải người chấm thứ hai.
+
+46. **Vì sao trước đây giảm từ 42 xuống 18 lượt?** Ngày 13/12 tài khoản Groq chỉ được 8.000 token mỗi phút, chạy thử bị chặn và nhiều kết quả phải sửa, nên nhóm thu gọn và chuyển sang Gemini. Đến 15/12 hạn mức đã là 250.000 token mỗi phút; đợt 16/12 vẫn giữ sáu tình huống để so với đợt đầu.
+
+47. **Kết quả này có áp dụng cho bản demo không?** Không áp dụng trực tiếp. Thực nghiệm chạy trên `83cd552`, có thêm hai sửa lỗi so với bản demo `522a513`, và tắt tìm web.

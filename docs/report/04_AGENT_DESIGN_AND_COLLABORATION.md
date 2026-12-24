@@ -89,7 +89,7 @@ Nhật ký cho biết việc nào được chọn, agent nào đã chạy, góp 
 
 ## 4.7. Những điều chưa kiểm chứng được
 
-- Vòng sửa kế hoạch mới được kiểm tra đầy đủ bằng dữ liệu giả lập. Trong đợt so sánh ở Chương 6, nhóm chưa có lượt chạy thật nào hoàn tất trọn vòng này.
+- Vòng sửa kế hoạch hoạt động đúng với dữ liệu giả lập. Với mô hình thật, vòng này xuất hiện ở 4 trên 24 lượt của thực nghiệm chính và chỉ 1 lượt hoàn thành sau khi sửa (mục 6.2).
 - Hệ thống so các thông tin được dẫn nguồn với đoạn trích theo từng chữ. Cách này không phát hiện được câu diễn đạt lại sai ý.
 - Giới hạn số lần sửa giúp hệ thống dừng, nhưng không bảo đảm kết quả cuối là tốt nhất.
 

@@ -2,15 +2,15 @@
 
 ## 7.1. Hạn chế
 
-**Về thực nghiệm.** Mỗi cấu hình chỉ có sáu tình huống và mỗi tình huống chỉ chạy một lần, theo thứ tự cố định. Dữ liệu do nhóm tự soạn, nguồn tham khảo là giả lập. Người soạn cũng biết trước tình huống, kể cả bốn tình huống để riêng.
+**Về thực nghiệm chính.** Thực nghiệm chỉ có 8 tình huống do nhóm soạn, một mô hình và một người chấm trong nhóm. Mỗi lỗi tính 1 điểm bất kể nặng nhẹ. Khi AI chấm lại, tổng lỗi gần giống nhưng chỉ 63,6% số mục trùng với người chấm, nên điểm từng mục chưa ổn định. Tìm kiếm web bị tắt nên Research gần như không tham gia. Hai lỗi của cách năm agent được sửa sau khi chạy thử, trước khi khóa đề.
 
-**Về chấm điểm.** Chỉ có hai người chấm và cả hai đều là thành viên nhóm. Vòng đầu cho điểm quá cao, kể cả với câu báo lỗi. Vòng sau có κ từ 0,42 đến 0,67, nhưng giảm rõ khi bỏ các câu dễ chấm. Nhóm chưa thống nhất các điểm lệch và chưa chấm lại tám tiêu chí phụ.
+**Về các đợt thử ban đầu.** Mỗi cấu hình chỉ có sáu tình huống, chạy một lần, theo thứ tự cố định, với nguồn tham khảo giả lập. Hai người chấm đều là thành viên nhóm. Vòng đầu cho điểm quá cao, kể cả với câu báo lỗi. Vòng sau có κ từ 0,42 đến 0,67, nhưng giảm rõ khi bỏ các câu dễ chấm. Nhóm không dùng các đợt này để xếp hạng.
 
 **Về hệ thống.** Kết quả đúng mẫu và đúng ngân sách vẫn có thể là lời khuyên kém. Các agent dùng chung mô hình nên có thể cùng sai. Nhóm chưa có chủ quán nào dùng thử và chưa đo hiệu quả kinh doanh.
 
 ## 7.2. Bản demo hiện tại
 
-Bản demo dùng mã nguồn `522a513`. Ngày 23/12/2026, nhóm chạy thử với `gpt-oss-120b` trên Groq và Tavily. Đây là quan sát nhỏ, không thuộc thực nghiệm ở Chương 6.
+Bản demo dùng mã nguồn `522a513`. Ngày 23/12/2026, nhóm chạy thử với `gpt-oss-120b` trên Groq và Tavily. Đây là quan sát nhỏ, không thuộc thực nghiệm ở Chương 6. Bản này chưa có hai sửa lỗi của nhánh thực nghiệm (mục 5.2).
 
 - **Một kịch bản cần đủ năm agent:** cả 3 lượt đều chạy đủ năm agent, nhưng cả 3 đều dừng ở PARTIAL, chủ yếu vì Research chỉ tìm được một phần thông tin.
 - **Năm yêu cầu khác nhau:** 4/5 yêu cầu qua hết kiểm tra tự động, gồm viết caption, kế hoạch 0 đồng, đánh giá việc thuê KOL và hỏi lại khi thiếu số liệu. Yêu cầu về quán trà sữa nhiều bước chưa đạt.
@@ -30,17 +30,17 @@ Danh sách đầy đủ nằm trong `docs/final-integration/KNOWN_ISSUES.md`.
 
 ## 7.3. Hướng phát triển
 
-- Thống nhất các điểm chấm lệch, chốt quy tắc trước khi chấm và chấm nốt tám tiêu chí phụ. Nên có thêm người chấm ngoài nhóm.
-- Chạy mỗi tình huống nhiều lần và đổi thứ tự ba cấu hình.
-- Soạn sẵn câu trả lời cho các câu hỏi lại, để đo chi phí đến khi có đề xuất cuối cùng.
-- Kiểm tra vòng hỗ trợ và vòng sửa với mô hình thật. Chạy lại SYS09 và lưu nội dung lỗi.
-- Sửa các lỗi của bản demo ở mục 7.2, trước hết là lỗi hỏi lại và lỗi cộng hai lần.
+- Sửa các lỗi làm mất câu trả lời: ghi rõ lý do khi bộ kiểm tra từ chối, và vẫn đưa cho người dùng phần đã làm được.
+- Sửa cách Coordinator giao việc, để yêu cầu cần so sánh phương án luôn có Strategy tham gia.
+- Thử cách kết hợp: việc đơn giản dùng một agent, việc nhiều phần mới dùng nhiều agent.
+- Đưa hai sửa lỗi của nhánh thực nghiệm vào bản demo và sửa các lỗi ở mục 7.2.
+- Chạy lại với tình huống mới, có bật tìm kiếm web, thêm người chấm ngoài nhóm và phân biệt lỗi nặng với lỗi nhẹ.
 - Cho một vài chủ quán dùng thử và góp ý.
 
 ## 7.4. Kết luận
 
 Nhóm đã xây dựng được một trợ lý marketing gồm năm agent cho quán cà phê nhỏ. Hệ thống biết chọn agent theo yêu cầu, tách việc đề xuất khỏi việc kiểm tra, tính tiền bằng Python và dừng trong giới hạn. Khi có lỗi, hệ thống ghi là chưa hoàn thành thay vì giấu đi.
 
-Trong môi trường giả lập, các cơ chế hỗ trợ và sửa kế hoạch hoạt động đúng thiết kế. Khi chạy với mô hình thật, 9 trong 16 lần sửa thành công, 7 lượt vẫn dừng sớm và chỉ 2 trên 18 câu trả lời hoàn thành trọn vẹn. Nhóm chưa có đủ bằng chứng để nói Agentic tốt hơn Single hay Static.
+Khi chạy giả lập, các cơ chế hỗ trợ và sửa kế hoạch hoạt động đúng thiết kế. Khi chạy với AI thật trên 8 tình huống, năm agent mắc 66 lỗi, một agent mắc 37 lỗi, và năm agent tốn gấp khoảng ba lần. Trong phạm vi này, một agent là lựa chọn tốt hơn.
 
-Bài học lớn nhất của nhóm là thêm agent không tự làm kết quả tốt hơn. Phần khó nằm ở việc bàn giao giữa các agent, kiểm tra kết quả và cách chấm điểm. Đây là những phần nhóm sẽ ưu tiên nếu làm tiếp.
+Bài học lớn nhất của nhóm là thêm agent không tự làm kết quả tốt hơn. Mỗi agent thêm vào là thêm một lần bàn giao và một chỗ có thể hỏng. Muốn nhiều agent có ích thì phải làm tốt việc giao việc, kiểm tra kết quả và xử lý khi một bước bị lỗi. Đây là những phần nhóm sẽ ưu tiên nếu làm tiếp.

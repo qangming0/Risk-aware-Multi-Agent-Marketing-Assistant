@@ -35,6 +35,10 @@ Nhóm đặt ra ba câu hỏi:
 
 ## 1.4. Kết quả đạt được và phạm vi
 
-Nhóm đã làm được một ứng dụng chạy được, một bộ tình huống thử nghiệm, phiếu chấm điểm và các kết quả so sánh ba cấu hình. Kết quả hiện có **chưa** cho thấy nhiều agent tốt hơn một agent, và nhóm cũng chưa đo hiệu quả kinh doanh.
+Nhóm đã xây dựng được một ứng dụng gồm năm agent biết chia việc, hỏi lại khi thiếu thông tin và kiểm tra ngân sách. Khi chạy giả lập, tắt từng cơ chế hỗ trợ, góp ý hoặc tìm bổ sung đều làm giảm số tình huống hoàn thành, từ 10 xuống còn 8 hoặc 9 trên 16.
 
-Đồ án chỉ xét quán cà phê nhỏ, với các tình huống do nhóm tự soạn. Nhóm chưa thử tại quán thật.
+Với AI thật, nhóm so sánh một agent và năm agent trên 8 tình huống, mỗi tình huống chạy 3 lần. Khoảng hai phần ba số câu có trả lời (30/44) chỉ mắc từ 0 đến 2 lỗi trên 5 mục. Tuy vậy, năm agent mắc nhiều lỗi hơn một agent (66 so với 37), một phần đáng kể do 4 lượt không ra được câu trả lời. Theo luật chấm đã chốt trước khi chạy, một agent làm tốt hơn trong 8 tình huống này. Năm agent cũng tốn tiền và thời gian gấp khoảng ba lần.
+
+Kết quả này không như nhóm mong đợi, nhưng nó cho thấy khi thêm agent thì lỗi phát sinh ở đâu. Mục 6.2 và 6.4 trình bày phần này.
+
+Đồ án chỉ xét quán cà phê nhỏ, với các tình huống do nhóm tự soạn. Nhóm chưa thử tại quán thật nên chưa đo được hiệu quả kinh doanh.

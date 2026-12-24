@@ -93,11 +93,36 @@ def error_chart():
     return hbar_chart([(label, n, str(n)) for label, n in rows], 16)
 
 
+def threeway_chart():
+    path = ROOT / 'docs/final-integration/evidence-final/threeway-20261224/runs.csv'
+    totals = Counter()
+    with path.open(encoding='utf8', newline='') as stream:
+        for row in csv.DictReader(stream):
+            totals[row['case'], row['setup']] += int(row['errors'])
+    names = ['1. Đủ dữ liệu', '2. Thiếu báo giá', '3. Ngân sách 0 đồng', '4. Thuê KOL', '5. Giảm giá 25%',
+             '6. Dữ liệu trái ngược', '7. Giảm ngân sách', '8. Hai giai đoạn']
+    canvas = Drawing(475, 27 * len(names) + 24)
+    setups = (('A', 'Một agent', '#33658a'), ('C', 'Năm agent', '#c2703d'))
+    for j, (_, label, fill) in enumerate(setups):
+        canvas.add(Rect(130 + 100 * j, 27 * len(names) + 8, 10, 10, fillColor=colors.HexColor(fill), strokeColor=None))
+        canvas.add(String(146 + 100 * j, 27 * len(names) + 9, label, fontName='Report', fontSize=9))
+    for i, name in enumerate(names):
+        y = 27 * (len(names) - 1 - i) + 2
+        canvas.add(String(0, y + 8, name, fontName='Report', fontSize=9))
+        for j, (setup, _, fill) in enumerate(setups):
+            value = totals[f'T{i + 1}', setup]
+            low = y + 11 * (1 - j)
+            canvas.add(Rect(130, low, 20 * value, 10, fillColor=colors.HexColor(fill), strokeColor=None))
+            canvas.add(String(135 + 20 * value, low + 2, str(value), fontName='ReportBold', fontSize=8))
+    return canvas
+
+
 CHARTS = {
-    'offline': ('Hình 6.1 — Số tình huống COMPLETE khi chạy giả lập với giới hạn bằng nhau', offline_chart),
-    'supervisor': ('Hình 6.2 — Trạng thái của 18 câu trả lời trong đợt Supervisor v2', supervisor_chart),
-    'tokens': ('Hình 6.3 — Tổng số token của từng cấu hình', token_chart),
-    'errors': ('Hình 6.4 — Các loại lỗi trong 23 kết quả không qua kiểm tra', error_chart),
+    'threeway': ('Hình 6.1 — Số lỗi theo tình huống (mỗi cách từ 0 đến 15 lỗi, ít hơn là tốt hơn)', threeway_chart),
+    'offline': ('Hình 6.2 — Số tình huống COMPLETE khi chạy giả lập với giới hạn bằng nhau', offline_chart),
+    'supervisor': ('Hình 6.3 — Trạng thái của 18 câu trả lời trong đợt Supervisor v2', supervisor_chart),
+    'tokens': ('Hình 6.4 — Tổng số token của từng cấu hình trong đợt Supervisor v2', token_chart),
+    'errors': ('Hình 6.5 — Các loại lỗi trong 23 kết quả không qua kiểm tra của đợt Supervisor v2', error_chart),
 }
 
 
@@ -160,8 +185,9 @@ def main():
              Spacer(1, 54), Paragraph('Thành phố Hồ Chí Minh, tháng 12 năm 2026', center),
              PageBreak(), Paragraph('Tóm tắt', chapter),
              Paragraph('Nhóm xây dựng một trợ lý marketing cho quán cà phê nhỏ, gồm năm AI agent: Coordinator, Research, Strategy, Risk &amp; Cost và Creative. Mục tiêu là tìm hiểu cách các agent chia việc, kiểm tra lẫn nhau và xử lý rủi ro về chi phí. Phần tính tiền và điều phối do Python thực hiện.', body),
-             Paragraph('Nhóm so sánh ba cách làm: một agent (Single), nhiều agent theo quy trình cố định (Static) và nhiều agent có thể hỗ trợ, góp ý cho nhau (Agentic). Trong 144 lượt giả lập, các cơ chế phối hợp hoạt động đúng thiết kế. Trong đợt chạy chính với Gemini 3.1 Flash-Lite, 11 trên 18 lượt chạy xong; có 2 câu trả lời hoàn chỉnh, 13 câu hoàn thành một phần và 3 câu chờ người dùng bổ sung. Đợt này dùng 60 yêu cầu và 143.164 token.', body),
-             Paragraph('Hai thành viên chấm 18 câu trả lời. Vòng đầu có 391 trên 393 điểm ở mức tối đa, kể cả cho câu báo lỗi, nên nhóm chấm lại ba tiêu chí chính. Mức đồng ý ở vòng sau là κ 0,42–0,67. Dữ liệu còn ít nên nhóm chưa kết luận được cách nào tốt hơn.', body),
+             Paragraph('Nhóm chạy giả lập 144 lượt để thử các cơ chế phối hợp, và các cơ chế này hoạt động đúng thiết kế. Với AI thật, nhóm so sánh một agent và năm agent trên 8 tình huống, mỗi tình huống chạy 3 lần, tổng cộng 48 lượt với mô hình gpt-oss-120b. Đề, đáp án và luật so sánh được chốt trước khi chạy. Người chấm không biết câu nào của cách nào.', body),
+             Paragraph('Khoảng hai phần ba số câu có trả lời (30/44) chỉ mắc từ 0 đến 2 lỗi trên 5 mục. Tuy vậy, năm agent mắc nhiều lỗi hơn một agent (66 so với 37), một phần đáng kể do 4 lượt không ra được câu trả lời. Năm agent cũng tốn tiền và thời gian gấp khoảng ba lần. Như vậy, trong 8 tình huống này, một agent làm tốt hơn.', body),
+             Paragraph('Kết quả chỉ dựa trên 8 tình huống, một mô hình và một người chấm. Báo cáo phân tích các lỗi của cách năm agent, chủ yếu là không ra được câu trả lời, giao việc thiếu và dừng khi chưa xong.', body),
              Paragraph('Từ khóa: AI agent, nhiều agent, kiểm soát ngân sách, quản lý rủi ro, đánh giá LLM.', body),
              PageBreak(), Paragraph('Mục lục', chapter)]
     toc = TableOfContents()

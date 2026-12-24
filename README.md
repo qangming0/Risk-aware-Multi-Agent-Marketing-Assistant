@@ -40,7 +40,7 @@ Nhập lần lượt: `Lập kế hoạch marketing ngân sách 5 triệu và t�
 
 ## Bản demo CaféCrew: Live, bản ghi và Mock
 
-`app_supervisor.py` là giao diện CaféCrew (runtime `522a513`, cây mã giống `684f011`). Bản này **khác các runtime đã đo ở Chương 6** (`9061450`, `4e9be3b`), và các số liệu thực nghiệm giữ nguyên. Giao diện chỉ đổi phần hiển thị, xem [design system](docs/ui/DESIGN_SYSTEM.md). Ứng dụng bật product rules: hỏi lại tối đa một lượt khi thiếu giá vốn, giá bán hoặc số khách; số tiền do Python tính; chi phí API của từng lượt và giới hạn chi tiêu API của phiên tách khỏi ngân sách marketing. Thứ tự demo: Live trước, bản ghi dự phòng, Mock cuối cùng ([demo guide](docs/final-integration/FINAL_DEMO_GUIDE.md)).
+`app_supervisor.py` là giao diện CaféCrew (runtime `522a513`, cây mã giống `684f011`). Bản này **khác các runtime đã đo ở Chương 6** (`83cd552`, `9061450`, `4e9be3b`), và các số liệu thực nghiệm giữ nguyên. Giao diện chỉ đổi phần hiển thị, xem [design system](docs/ui/DESIGN_SYSTEM.md). Ứng dụng bật product rules: hỏi lại tối đa một lượt khi thiếu giá vốn, giá bán hoặc số khách; số tiền do Python tính; chi phí API của từng lượt và giới hạn chi tiêu API của phiên tách khỏi ngân sách marketing. Thứ tự demo: Live trước, bản ghi dự phòng, Mock cuối cùng ([demo guide](docs/final-integration/FINAL_DEMO_GUIDE.md)).
 
 - Live (Groq `openai/gpt-oss-120b` cho chữ, Tavily cho tìm kiếm, ảnh theo `IMAGE_PROVIDER`): sao `.env.example` thành `.env` ở máy mình rồi chạy `scripts/run_live.sh` (Windows `scripts\run_live.ps1`). Script chỉ in tên biến và có/TRỐNG, không in giá trị. Groq trừ tiền thật.
 - Bản ghi các lượt chạy AI thật (không cần key, không gọi API): `.venv/bin/python -m streamlit run app_supervisor.py`, rồi mở mục "Xem bản ghi các lượt chạy AI thật" trên màn hình trống.
@@ -87,6 +87,7 @@ Single giữ SingleDecision;Static và Agentic có thể dùng cùng compact int
 
 ## Evidence và giới hạn
 
+- Thực nghiệm chính (24/12/2026, nhánh `experiment/three-way-20261224`, `83cd552`): 8 tình huống × 2 cách × 3 lần; một agent 37 lỗi, năm agent 66 lỗi. Xem [dữ liệu](docs/final-integration/evidence-final/threeway-20261224/README.md).
 - Historical C Supervisor experiment dùng runtime9061450:18runs,11execution-completed,2COMPLETE/13PARTIAL/3WAITING,60requests,16repairs,143164tokens. Không gán cho source consolidated.
 - 391/393 human scores ở mức tối đa,kể cả error-only outputs:không hỗ trợ ranking đáng tin. Genuine calibrated re-evaluation vẫn HUMAN_REQUIRED;không dùng AI thay người chấm.
 - Raw C archive chưa có trong các project artifact locations đã kiểm:NOT_AVAILABLE. Có summary/forms và transfer manifest;không dựng archive thay thế.

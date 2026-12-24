@@ -82,11 +82,11 @@ COMPLETE chỉ có nghĩa là hệ thống chạy xong. Nó không bảo đảm 
 
 ## 3.7. Mô hình và công cụ
 
-Nhóm dùng hai dịch vụ mô hình khi chạy thật. Các đợt thực nghiệm so sánh ở Chương 6 dùng Gemini 3.1 Flash-Lite. Bản demo dùng `openai/gpt-oss-120b` trên Groq. Khi một dịch vụ bị lỗi, hệ thống báo lỗi chứ không tự chuyển sang dịch vụ khác.
+Nhóm dùng hai dịch vụ mô hình khi chạy thật. Thực nghiệm chính ở Chương 6 và bản demo dùng `openai/gpt-oss-120b` trên Groq. Các đợt so sánh ban đầu dùng Gemini 3.1 Flash-Lite. Khi một dịch vụ bị lỗi, hệ thống báo lỗi chứ không tự chuyển sang dịch vụ khác.
 
 Mô hình phải trả kết quả đúng mẫu JSON. Nếu sai mẫu, hệ thống cho sửa tối đa một lần. Lỗi mạng hoặc lỗi key thì không sửa kiểu này.
 
-Research tìm thông tin qua Tavily và chỉ đọc các đoạn trích ngắn, không đọc cả trang web. Trong thực nghiệm so sánh, nhóm dùng nguồn giả lập có sẵn để ba cấu hình nhận cùng dữ liệu. Việc tạo ảnh là tùy chọn; nếu tạo ảnh lỗi thì hệ thống vẫn giữ phần chữ.
+Research tìm thông tin qua Tavily và chỉ đọc các đoạn trích ngắn, không đọc cả trang web. Trong các đợt so sánh ban đầu, nhóm dùng nguồn giả lập có sẵn để ba cấu hình nhận cùng dữ liệu. Trong thực nghiệm chính, nhóm tắt tìm kiếm web. Việc tạo ảnh là tùy chọn; nếu tạo ảnh lỗi thì hệ thống vẫn giữ phần chữ.
 
 Chế độ Mock trả về câu mẫu theo luật có sẵn và không gọi mô hình. Mock giúp kiểm tra phần mềm, không cho biết agent suy luận tốt hay dở.
 
@@ -147,4 +147,4 @@ Các điểm chính của bản demo:
 
 Nhóm chọn `gpt-oss-120b` sau khi thử cùng `qwen/qwen3.8-27b` trên năm yêu cầu. Kiểm tra tự động cho kết quả 4/5 so với 2/5. Đây chỉ là phép thử nhỏ để chọn mô hình.
 
-Bản demo dùng mã nguồn `522a513`, mới hơn các bản đã đo ở Chương 6 (`9061450` và `4e9be3b`). Vì vậy số liệu ở Chương 6 không dùng để đánh giá bản demo.
+Bản demo dùng mã nguồn `522a513`. Thực nghiệm chính chạy trên bản `83cd552`, tức là bản demo cộng thêm phần chạy thực nghiệm và hai sửa lỗi (mục 5.2). Các đợt thử ban đầu chạy trên bản cũ hơn (`9061450`). Vì khác mã nguồn nên số liệu ở Chương 6 không phải là điểm của bản demo.

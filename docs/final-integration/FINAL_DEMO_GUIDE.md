@@ -2,7 +2,7 @@
 
 Thứ tự dùng: **AI thật (Live)** trước, nếu lỗi thì mở **bản ghi**, cuối cùng mới dùng **Mock**.
 
-- Bản demo là mã `522a513`, mới hơn bản đã đo trong Chương 6 (`9061450`). Không dùng số liệu Chương 6 để nói về bản demo.
+- Bản demo là mã `522a513`. Thực nghiệm chính trong Chương 6 chạy trên `83cd552`, có thêm hai sửa lỗi và tắt tìm web. Không dùng số liệu Chương 6 làm điểm của bản demo.
 - Mock là câu trả lời soạn sẵn để kiểm thử. Khi dùng phải nói rõ là Mock.
 - Số bài kiểm thử đạt không phải là điểm chất lượng của AI.
 

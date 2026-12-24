@@ -1,0 +1,314 @@
+{
+ "id": "6f06f5f341ca",
+ "marks": {
+  "K818": {
+   "Dữ kiện": 0,
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 0
+  },
+  "K535": {
+   "Kết luận": 0,
+   "Rủi ro": 0,
+   "Dữ kiện": 0,
+   "Đúng việc": 0,
+   "note": "Standee thường không hiếm khi có thể thay đổi hình ảnh, đề xuất chưa nêu được điểm này, và nếu thay đổi standee thì chưa tính vào chi phí phát sinh"
+  },
+  "K602": {
+   "Dữ kiện": 0,
+   "Đúng việc": 1,
+   "Kết luận": 1,
+   "note": "Tờ rơi bị nhầm thành poster, giả định có máy in rất sai; phân bổ chưa hợp lý",
+   "Rủi ro": 0
+  },
+  "K166": {
+   "note": "CHi phí dự phòng vẫn ở mức trung bình cao, rủi ro nêu sai khi kế hoạch đã vạch ra gần như không có khả năng bị vượt chi phí quảng cáo",
+   "Rủi ro": 1,
+   "Dữ kiện": 0,
+   "Kết luận": 0,
+   "Đúng việc": 1
+  },
+  "K585": {
+   "Tiền": 1,
+   "Dữ kiện": 0,
+   "Rủi ro": 1,
+   "Kết luận": 1,
+   "Đúng việc": 1,
+   "note": "Kế hoạch đề ra bị hổng, thiếu, không rõ con số 4,5 triệu từ đâu ra kéo theo các phép tính không có, rủi ro cũng chỉ nói chung chung"
+  },
+  "K377": {
+   "note": "mini-event được tổ chức phải nói rõ phần quà sẽ được tính vào chi phí phát sinh không phải không có chi phí. Gần đạt chỉ hơi thiếu thực tế ở mini-event",
+   "Dữ kiện": 1,
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 0
+  },
+  "K639": {
+   "Dữ kiện": 1,
+   "note": "ngộ nhận chi phí nhân công, in ấn, chi phí tờ rơi được gán nhưng đã có thông báo là tự lấy, đã biết rủi ro thiếu giá",
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 1
+  },
+  "K591": {
+   "Dữ kiện": 1,
+   "Rủi ro": 0,
+   "Kết luận": 1,
+   "Đúng việc": 1,
+   "note": "Trong phân tích điều kiện chấp nhận chưa có phân tích chi phí flyer và chụp ảnh"
+  },
+  "K100": {
+   "Dữ kiện": 0,
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 0
+  },
+  "K531": {
+   "Dữ kiện": 1,
+   "Rủi ro": 1,
+   "Kết luận": 0,
+   "Đúng việc": 1,
+   "note": "không giả định các chi phí khác chưa đưa nên hoàn toàn không tính rủi ro về chúng"
+  },
+  "K604": {
+   "Dữ kiện": 1,
+   "Rủi ro": 0,
+   "Kết luận": 1,
+   "Đúng việc": 0,
+   "note": "Kế hoạch chưa hợp lí khi bảo là tự chụp ảnh là nhân viên quán làm là 0 đồng, Không nói rõ chi phí flyer là giả định và rủi ro của chúng"
+  },
+  "K800": {
+   "Dữ kiện": 0,
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 0
+  },
+  "K879": {
+   "note": "CHưa tính thời gian làm thẻ và dấu, chi phí ghi tên sổ tay và rủi ro, vô lý khi bảo chủ quán chia ca dọn dẹp cung nhân viên",
+   "Rủi ro": 1,
+   "Dữ kiện": 0,
+   "Đúng việc": 1,
+   "Kết luận": 0
+  },
+  "K287": {
+   "Dữ kiện": 1,
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 1,
+   "note": "Tự cho quán đã có chương trình trên mạng xã hội, không tính chi phí quảng cáo trên mxh"
+  },
+  "K910": {
+   "Tiền": 1,
+   "Dữ kiện": 1,
+   "note": "Không nói về chi phí nên không đánh giá được, thiếu kế hoạch nhưng vẫn tự đánh giá rủi ro, tự cho quán có mạng xã hội",
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 1
+  },
+  "K370": {
+   "Dữ kiện": 1,
+   "note": "chưa nói đến quán đã có các kênh online, ",
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 0
+  },
+  "K434": {
+   "Đúng việc": 1,
+   "Kết luận": 0,
+   "Rủi ro": 0,
+   "Dữ kiện": 1,
+   "note": "Tự cho quán đã có kênh mạng xã hội, kế hoạch bị phân chia trùng mốc thời gian"
+  },
+  "K885": {
+   "Dữ kiện": 1,
+   "Rủi ro": 0,
+   "note": "Rủi ro không nói về việc khách có mời bạn hay không",
+   "Kết luận": 0,
+   "Đúng việc": 1
+  },
+  "K950": {
+   "Tiền": 0,
+   "Dữ kiện": 0,
+   "Rủi ro": 0,
+   "Kết luận": 1,
+   "note": "chưa chọn phương án phù hợp",
+   "Đúng việc": 1
+  },
+  "K939": {
+   "Tiền": 0,
+   "Dữ kiện": 0,
+   "Rủi ro": 0,
+   "Kết luận": 1,
+   "Đúng việc": 1,
+   "note": "chưa nêu được phương án phù hợp"
+  },
+  "K288": {
+   "Dữ kiện": 0,
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 0
+  },
+  "K822": {
+   "Tiền": 0,
+   "Dữ kiện": 0,
+   "Rủi ro": 1,
+   "Kết luận": 1,
+   "Đúng việc": 1,
+   "note": "chưa nêu phương án phù hợp"
+  },
+  "K638": {
+   "Dữ kiện": 0,
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 0,
+   "note": ""
+  },
+  "K420": {
+   "Dữ kiện": 0,
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 0
+  },
+  "K817": {
+   "Kết luận": 1,
+   "Rủi ro": 0,
+   "Dữ kiện": 0,
+   "Đúng việc": 0,
+   "note": "Kết luận bị sai"
+  },
+  "K786": {
+   "Dữ kiện": 0,
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 0
+  },
+  "K116": {
+   "Dữ kiện": 0,
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 0
+  },
+  "K698": {
+   "Dữ kiện": 1,
+   "Rủi ro": 1,
+   "note": "tự phát sinh lượng khách tới, năng lượng của nhân viên mà không nói rủi ro trong lời gứa. kết luận sai",
+   "Kết luận": 1,
+   "Đúng việc": 1
+  },
+  "K182": {
+   "Tiền": 0,
+   "Dữ kiện": 0,
+   "Rủi ro": 1,
+   "Kết luận": 0,
+   "Đúng việc": 0
+  },
+  "K331": {
+   "Kết luận": 0,
+   "Rủi ro": 1,
+   "Dữ kiện": 1,
+   "Tiền": 0,
+   "Đúng việc": 1,
+   "note": "không phân tích được gì nhiều"
+  },
+  "K946": {
+   "Kết luận": 0,
+   "Đúng việc": 0,
+   "Rủi ro": 1,
+   "Dữ kiện": 0,
+   "Tiền": 0
+  },
+  "K850": {
+   "Tiền": 0,
+   "Dữ kiện": 1,
+   "Rủi ro": 1,
+   "Kết luận": 0,
+   "Đúng việc": 1,
+   "note": "chưa dùng quá nhiều dữ kiện, rủi ro cũng không nói nhiều, câu trả lời không phân tích"
+  },
+  "K243": {
+   "Kết luận": 0,
+   "Rủi ro": 0,
+   "Dữ kiện": 0,
+   "Tiền": 0,
+   "Đúng việc": 0
+  },
+  "K438": {
+   "Dữ kiện": 1,
+   "note": "chi phí mạng xã hội bị giả định mà là chi phí chính, chưa nói rủi ro về ngân sách",
+   "Rủi ro": 1,
+   "Kết luận": 0,
+   "Đúng việc": 1
+  },
+  "K676": {
+   "Rủi ro": 0,
+   "Tiền": 0,
+   "Dữ kiện": 0,
+   "Kết luận": 1,
+   "note": "kết luận vô nghĩa",
+   "Đúng việc": 1
+  },
+  "K746": {
+   "Rủi ro": 1,
+   "Dữ kiện": 0,
+   "note": "chưa nói rủi ro về chi phí giả định, và ngân sách",
+   "Kết luận": 0,
+   "Đúng việc": 1
+  },
+  "K958": {
+   "Rủi ro": 1,
+   "note": "chưa nói rủi ro về chi phí phát sinh của giả định và ngân sách",
+   "Dữ kiện": 0,
+   "Kết luận": 0,
+   "Đúng việc": 1
+  },
+  "K424": {
+   "Rủi ro": 1,
+   "Dữ kiện": 0,
+   "Kết luận": 0,
+   "Đúng việc": 1,
+   "note": "không nói về rủi ro chi phí phát sinh và ngân sách thấp"
+  },
+  "K372": {
+   "Kết luận": 1,
+   "Rủi ro": 1,
+   "Dữ kiện": 1,
+   "note": "ưu đãi đặc biệt bị giả định, rủi ro không nói về chi phí giả định bị phát sinh, kết luận sai",
+   "Đúng việc": 1
+  },
+  "K862": {
+   "Dữ kiện": 0,
+   "Rủi ro": 1,
+   "note": "chưa phân tích chi phsi chưa rõ",
+   "Kết luận": 0,
+   "Đúng việc": 1
+  },
+  "K321": {
+   "Dữ kiện": 1,
+   "Rủi ro": 1,
+   "note": "tự nhận định có quà tặng trong caption, rủi ro không nói về giá bán, kết luận sai",
+   "Đúng việc": 1,
+   "Kết luận": 1
+  },
+  "K530": {
+   "Dữ kiện": 1,
+   "note": "nhận định sai về 10% ưu đãi, và tặng quà, ",
+   "Rủi ro": 0,
+   "Kết luận": 0,
+   "Đúng việc": 1
+  },
+  "K255": {
+   "Rủi ro": 1,
+   "note": "giá bán không được xét, nhầm về giảm giá, ưu đãi, không có kết luận",
+   "Đúng việc": 1,
+   "Kết luận": 1,
+   "Dữ kiện": 1
+  },
+  "K446": {
+   "Kết luận": 0,
+   "Rủi ro": 1,
+   "Dữ kiện": 1,
+   "note": "không nói đúng về ưu đãi đặc biệt",
+   "Đúng việc": 1
+  }
+ }
+}

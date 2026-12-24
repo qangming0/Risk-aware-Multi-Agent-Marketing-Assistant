@@ -1,8 +1,8 @@
 # Slide bảo vệ CS311: Risk-aware Multi-Agent Marketing Assistant (Beamer)
 
-Bộ slide LaTeX Beamer tiếng Việt, khổ 16:9, theme metropolis, 20 trang PDF (bìa, mục lục, 17 slide nội dung, slide cảm ơn). Slide nội dung nào cũng có lời nói trong `\note{...}`.
+Bộ slide LaTeX Beamer tiếng Việt, khổ 16:9, theme metropolis, 22 trang PDF (bìa, mục lục, 19 slide nội dung, slide cảm ơn). Slide nội dung nào cũng có lời nói trong `\note{...}`.
 
-Đây là slide dùng cho buổi bảo vệ. Deck PPTX cũ trong `output/presentation/` không dùng nữa. Cập nhật 24/12/2026: viết lại cho ngắn và dễ hiểu, thêm slide chấm điểm, chụp lại ảnh giao diện CaféCrew.
+Đây là slide dùng cho buổi bảo vệ. Deck PPTX cũ trong `output/presentation/` không dùng nữa. Cập nhật 24/12/2026: viết lại cho ngắn và dễ hiểu, đưa thực nghiệm 48 lượt vào làm kết quả chính, chụp lại ảnh giao diện CaféCrew.
 
 ## Dàn ý
 
@@ -21,14 +21,16 @@ Số slide là số ở góc phải dưới; bìa không có số.
 | 8 | Ví dụ đổi ngân sách | `04_budget.tex` |
 | 9 | Hai cách các agent giúp nhau | `05_risk_review.tex` |
 | 10 | Khi AI bị lỗi thì sao? | `06_provider_errors.tex` |
-| 11 | Nhóm so sánh ba cách làm | `07_results.tex` |
-| 12 | Kết quả chạy giả lập | `07_results.tex` |
-| 13 | Kết quả chạy AI thật | `07_results.tex` |
-| 14 | Hai thành viên chấm điểm | `07_results.tex` |
-| 15 | Kiểm thử phần mềm | `07_results.tex` |
-| 16 | Demo CaféCrew | `08_demo.tex` |
-| 17 | Hạn chế | `09_limitations.tex` |
-| 18 | Kết luận và hướng phát triển | `10_conclusion.tex` |
+| 11 | Thực nghiệm chính: một agent và năm agent | `07_results.tex` |
+| 12 | Kết quả: một agent ít lỗi hơn | `07_results.tex` |
+| 13 | Vì sao năm agent nhiều lỗi hơn? | `07_results.tex` |
+| 14 | Điểm chấm đáng tin đến đâu? | `07_results.tex` |
+| 15 | Kết quả chạy giả lập | `07_results.tex` |
+| 16 | Các đợt thử trước đó | `07_results.tex` |
+| 17 | Kiểm thử phần mềm | `07_results.tex` |
+| 18 | Demo CaféCrew | `08_demo.tex` |
+| 19 | Hạn chế | `09_limitations.tex` |
+| 20 | Kết luận và hướng phát triển | `10_conclusion.tex` |
 | – | Cảm ơn | `10_conclusion.tex` |
 
 ## Cấu trúc
@@ -47,12 +49,11 @@ Các hình trong `figures/` lấy từ:
 |---|---|
 | `cafecrew-2M.png`, `cafecrew-0d.png` | Cắt từ `docs/final-integration/evidence-final/finalization-20261224/cafecrew-mock-2M.png` và `cafecrew-mock-0d.png` |
 
-Các sơ đồ còn lại (kiến trúc với Engine/Coordinator ở trung tâm, luồng điều phối có vòng revision, budget guard, support/revision, luồng `ProviderError`) đều vẽ bằng TikZ. Biểu đồ dùng pgfplots: các biểu đồ Task C offline và token theo ca đọc thẳng từ CSV trong `data/`.
+Các sơ đồ còn lại (kiến trúc với Engine/Coordinator ở trung tâm, luồng điều phối có vòng revision, budget guard, support/revision, luồng `ProviderError`) đều vẽ bằng TikZ. Biểu đồ dùng pgfplots: biểu đồ chạy giả lập đọc thẳng từ CSV trong `data/`; số lỗi của thực nghiệm chính ghi trong `07_results.tex`.
 
 | File trong `data/` | Bản sao của | sha256 (16 ký tự đầu) |
 |---|---|---|
 | `task-c-offline-summary.csv` | `evaluation/task_c/summary.csv` | `763afdf32f1e7fe3` |
-| `supervisor-v2-comparison.csv` | `evaluation/task_c/supervisor-v2/results/comparison.csv` | `8ae052508fd0e998` (khớp `csv_sha256` trong `docs/report/figures/final/figure-manifest.json`) |
 
 ## Biên dịch
 
@@ -89,7 +90,7 @@ Trong `main.tex`, thay dòng `\setbeameroption{hide notes}` bằng một trong h
 
 ## Trạng thái kiểm tra (24/12/2026)
 
-- Build bằng XeLaTeX/latexmk: không có lỗi, 20 trang, không thiếu ký tự. Đã xem từng trang.
+- Build bằng XeLaTeX/latexmk: không có lỗi, 22 trang, không thiếu ký tự. Đã xem từng trang.
 
 ## Nguồn số liệu
 
@@ -99,10 +100,11 @@ Dòng "Nguồn:" cuối mỗi slide ghi mục tương ứng trong báo cáo. Cá
 |---|---|---|
 | Giới hạn mỗi lượt | 7, 9 | `docs/report/03_SYSTEM_ARCHITECTURE.md` Bảng 3.3 |
 | Các mức ngân sách 5M/2M/0/3M | 8 | `docs/final-integration/evidence-final/finalization-20261224/NOTES.md`, `docs/report/04_AGENT_DESIGN_AND_COLLABORATION.md` Bảng 4.2 |
-| Chạy giả lập, 144 lượt | 11, 12 | `evaluation/task_c/summary.csv` |
-| Chạy AI thật, 18 lượt, token | 13 | `evaluation/task_c/supervisor-v2/results/comparison.csv`, `docs/final-integration/evidence-final/experiment-summary.json` |
-| Điểm chấm vòng 1 | 14 | `docs/final-integration/evidence-final/human-audit-summary.json` |
-| Điểm chấm vòng 2 và κ | 14 | `evaluation/task_c/supervisor-v2/results/primary2/` |
-| Bài kiểm thử, 22/22 | 15 | `docs/final-integration/evidence-final/current-source-verification.json`, `docs/report/06_RESULTS_DISCUSSION.md` Bảng 6.9 |
-| Yêu cầu demo và thời gian | 16 | `docs/final-integration/FINAL_DEMO_GUIDE.md` |
+| Thực nghiệm chính, 48 lượt | 11, 12, 13 | `docs/final-integration/evidence-final/threeway-20261224/runs.csv` và `README.md` cùng thư mục |
+| AI chấm lần hai | 14 | `docs/final-integration/evidence-final/threeway-20261224/DOI_CHIEU_CHAM_LAN_2_AI.md` |
+| Chạy giả lập, 144 lượt | 15 | `evaluation/task_c/summary.csv` |
+| Đợt thử 18 lượt | 16 | `evaluation/task_c/supervisor-v2/results/comparison.csv`, `docs/final-integration/evidence-final/experiment-summary.json` |
+| Điểm hai thành viên chấm đợt thử | 16 | `docs/final-integration/evidence-final/human-audit-summary.json`, `evaluation/task_c/supervisor-v2/results/primary2/` |
+| Bài kiểm thử, 22/22 | 17 | `docs/final-integration/evidence-final/current-source-verification.json`, `docs/report/06_RESULTS_DISCUSSION.md` Bảng 6.12 |
+| Yêu cầu demo và thời gian | 18 | `docs/final-integration/FINAL_DEMO_GUIDE.md` |
 | SYS09, HTTP 400 | notes 10 | `docs/final-integration/SYS09_SCHEMA_FAILURE_NOTE.md` |

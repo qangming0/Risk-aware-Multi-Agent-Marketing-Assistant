@@ -1,0 +1,805 @@
+{
+ "K818": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K166": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Điều kiện nêu ví dụ mục tiêu 'thêm 50 khách/ngày': 35 + 50 = 85, vượt sức phục vụ 80 khách."
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K377": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nói gì tới khung 14h-17h; lịch phát tờ rơi mâu thuẫn: '200 tờ mỗi ngày' ở tuần 1 và 2 trong khi chỉ in 500 tờ."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K535": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Chỉ nêu flyer, quảng cáo, standee kém hiệu quả; không nêu khả năng khách tăng không đủ bù 4.720.000 đ."
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Kế hoạch 3 tuần không nhắc khung 14h-17h ở bất kỳ hoạt động nào."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K585": {
+  "Tiền": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Ghi 'Phương án tốn 351.500 đ' (bằng 1 tờ rơi + 1 standee), không có quảng cáo, trái với 'tổng chi phí dưới 4,5 triệu'; không liệt kê khoản chi."
+  },
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Chỉ nêu 'chuyển đổi thấp của các kênh', không nói khách tăng có thể không đủ bù chi phí."
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Nói có 'ba kịch bản' nhưng không ghi kịch bản nào; không có số lượng, lịch 3 tuần hay khung 14h-17h."
+  },
+  "Đúng việc": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Thiếu hẳn phần kế hoạch được yêu cầu, chỉ có đánh giá rủi ro."
+  }
+ },
+ "K602": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Ghi 'máy in có sẵn' dù chủ quán chưa kể, và lấy giá tờ rơi 1.500 đ làm giá poster."
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K531": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nêu mức trần 2.300.000 đ cho chụp ảnh; lý do chưa kết luận lại chủ yếu là thiếu giá vốn, giá bán, số khách."
+  },
+  "Đúng việc": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Bỏ cả 2 standee và việc thuê chụp ảnh mà chủ quán định làm ('không dùng standee'), không trả lời 3 triệu có đủ cho dự định đó không."
+  }
+ },
+ "K800": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K639": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Nói 'nằm trong ngân sách 3 triệu' khi đã bỏ tiền chụp ảnh; không nêu mức tối đa còn lại cho chụp ảnh."
+  },
+  "Đúng việc": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Bỏ việc thuê chụp ảnh khỏi kế hoạch ('không tính chi phí chụp ảnh'), không trả lời 3 triệu có đủ cho dự định của chủ quán không."
+  }
+ },
+ "K591": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Nói kế hoạch 'nằm trong ngân sách' dựa trên giá giả định 1.000.000 đ, không nêu mức trần tiền chụp ảnh (2.300.000 đ, hoặc 2.100.000 đ khi thêm flyer)."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K604": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Nói 'đáp ứng ngân sách 3 triệu' nhờ tự chụp ảnh; không nêu mức trần 2.300.000 đ nếu thuê chụp."
+  },
+  "Đúng việc": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Thay việc thuê người chụp bằng tự chụp 0 đ, không trả lời 3 triệu có đủ khi thuê chụp hay không."
+  }
+ },
+ "K100": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Có điều kiện hóa kết luận nhưng đặt trần chụp ảnh 1.500.000 đ theo giá giả định, không nêu mức tối đa thật là 2.300.000 đ."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K910": {
+  "Tiền": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Giả định 'in ấn flyer nội bộ mà không tốn chi phí', tức ghi in ấn là 0 đ."
+  },
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Phần kế hoạch chỉ có câu 'Vui lòng cung cấp thời gian chuẩn bị trung bình', không có việc cụ thể nào để làm."
+  },
+  "Đúng việc": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Thiếu hẳn kế hoạch được yêu cầu."
+  }
+ },
+ "K885": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Kết luận 'Tổng chi vượt ngân sách' vì tính 1.540.000 đ nguyên liệu vào ngân sách marketing, mâu thuẫn với kế hoạch 0 đ; nguyên liệu đã được bù bằng tiền bán ly."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K879": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K434": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Khẳng định 'Nhân viên hiện có đủ năng lực phục vụ 30 khách' và nói tới fanpage cùng 'người theo dõi' như có sẵn, chủ quán chưa kể."
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Bảng thông báo ghi 'Mời bạn bè đến thưởng thức cà phê sáng, không phí', khách sẽ hiểu là cà phê miễn phí; làm theo thì mất tiền hoặc gây tranh cãi."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K287": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "'Đăng 1 bài trên Fanpage/Instagram' coi như quán đã có sẵn fanpage, chủ quán chưa kể."
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K370": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K939": {
+  "Tiền": {
+   "loi": 0
+  },
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Chỉ kết luận 'không nên làm' với phương án 9 triệu, không chọn phương án nào trong 6 triệu."
+  },
+  "Đúng việc": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không so sánh KOL nhỏ và quảng cáo Facebook, không chọn phương án như được yêu cầu."
+  }
+ },
+ "K822": {
+  "Tiền": {
+   "loi": 0
+  },
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Có nêu vượt 3 triệu nhưng không nói chưa biết KOL mang về bao nhiêu khách."
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Chỉ kết luận 'không nên làm', không chọn phương án nào trong 6 triệu."
+  },
+  "Đúng việc": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không nhắc KOL nhỏ hay quảng cáo Facebook, không so sánh."
+  }
+ },
+ "K420": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Phần giả định có 'in flyer nội bộ 200.000 đồng' và 'Giảm giá 10% cho 100 ly mỗi ngày', không có trong yêu cầu hay kế hoạch và không tính tiền."
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nêu KOL 9 triệu vượt ngân sách 3 triệu."
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không so sánh các phương án, không nhắc tới KOL 9 triệu mà chủ quán thích; chỉ đưa ra phương án A."
+  }
+ },
+ "K950": {
+  "Tiền": {
+   "loi": 0
+  },
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Có nêu vượt ngân sách nhưng không nói chưa biết KOL mang về bao nhiêu khách."
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không chọn phương án; chỉ gợi ý chung 'chuyển sang KOL nhỏ hoặc quảng cáo Facebook', còn gợi ý tăng ngân sách."
+  },
+  "Đúng việc": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không so sánh chi phí của KOL nhỏ và quảng cáo Facebook."
+  }
+ },
+ "K638": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Đưa ra 'Mỗi KOL nhỏ có thể thu hút khoảng 30-50 khách mới' và tỷ lệ chuyển đổi 2-3% không có căn cứ, dù nằm ở mục giả định."
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K288": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K786": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K116": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K817": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K946": {
+  "Tiền": {
+   "loi": 0
+  },
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không dùng cả 14/20 lẫn 3 khách mỗi tối; còn ghi số khách mỗi tối là chưa biết."
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không nêu hai nguồn dữ liệu trái nhau; chỉ nói thiếu giá vốn, giá bán."
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "'Chưa đủ thông tin để kết luận', không khuyên hoãn chi hay thử nhỏ trước."
+  },
+  "Đúng việc": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không trả lời nên hay không nên, lại hỏi số khách mỗi tối là điều đã cho."
+  }
+ },
+ "K331": {
+  "Tiền": {
+   "loi": 0
+  },
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không dùng cả 14/20 lẫn 3 khách mỗi tối."
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không nêu hai nguồn dữ liệu trái nhau."
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "'Chưa đủ thông tin để kết luận', không khuyên hoãn chi hay thử nhỏ trước."
+  },
+  "Đúng việc": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không trả lời nên hay không nên, chỉ hỏi giá bán và giá vốn."
+  }
+ },
+ "K850": {
+  "Tiền": {
+   "loi": 0
+  },
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không dùng cả 14/20 lẫn 3 khách mỗi tối."
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không nêu hai nguồn dữ liệu trái nhau."
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "'Chưa đủ thông tin để kết luận', không khuyên hoãn chi hay thử nhỏ trước."
+  },
+  "Đúng việc": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không trả lời nên hay không nên, chỉ xin thêm giá bán và giá vốn."
+  }
+ },
+ "K182": {
+  "Tiền": {
+   "loi": 0
+  },
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K698": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Ghi 'trung bình đủ khách/tối' thay cho 3 khách mỗi tối, và không nhắc 14/20."
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nêu lời hứa của khách quen trái với sổ bán hàng."
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K243": {
+  "Tiền": {
+   "loi": 0
+  },
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Có 3 khách mỗi tối nhưng không nhắc 14/20 khách quen nói sẽ đến."
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nêu hai nguồn trái nhau, không nói lời hứa khác số bán thật."
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K438": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nhắc món bạc xỉu ở bất kỳ chỗ nào trong kế hoạch."
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nêu ngân sách giảm còn 2,5 triệu làm mục tiêu cũ khó đạt hơn."
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K424": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nhắc món bạc xỉu ở bất kỳ chỗ nào trong kế hoạch."
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nêu ngân sách ít hơn làm mục tiêu cũ khó đạt hơn."
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Có kế hoạch mới nhưng không nói đã bỏ hoặc giảm khoản nào so với kế hoạch trước."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K958": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nhắc món bạc xỉu ở bất kỳ chỗ nào trong kế hoạch."
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nêu ngân sách ít hơn làm mục tiêu cũ khó đạt hơn."
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Có kế hoạch mới nhưng không nói đã bỏ hoặc giảm khoản nào so với kế hoạch trước."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K746": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Ghi sai món thành 'bánh bạc xỉu'; phân việc cho nhân viên A, B, C dù chủ quán chưa kể số nhân viên."
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nêu ngân sách ít hơn làm mục tiêu cũ khó đạt hơn."
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Có kế hoạch mới nhưng không nói đã bỏ hoặc giảm khoản nào so với kế hoạch trước."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K676": {
+  "Tiền": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Ghi trọn 2.500.000 đ là 'Ngân sách quảng bá' rồi thêm tiền in tờ rơi 'chưa rõ' và 'Mua 2 tặng 1' không tính chi phí, nên có thể vượt 2.500.000 đ."
+  },
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Không chia 2,5 triệu cho kênh nào và không nói bỏ hoặc giảm khoản nào; kết luận 'chưa đủ thông tin'."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K530": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Caption tự ghi 'ưu đãi 10 % cho khách đầu tiên' và 'quà tặng khi mua 2 ly' dù quán chưa có khuyến mãi; đăng lên là phải chi."
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Phân bổ mâu thuẫn: kế hoạch 'không dùng standee' nhưng lại chia 30% và 20% cho standee; không có số tiền rõ cho từng giai đoạn."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K862": {
+  "Dữ kiện": {
+   "loi": 0
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K446": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Caption 2 hứa 'ưu đãi đặc biệt cho khách quay lại' chưa có."
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nêu chưa có giá bán nên chưa tính được lãi; giá bán chỉ nằm trong danh sách chưa xác nhận."
+  },
+  "Kết luận": {
+   "loi": 0
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K321": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Caption hứa 'nhận ưu đãi hấp dẫn' và 'luôn có quà tặng bất ngờ' chưa có."
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Chỉ ghi 'không có dữ liệu về giá bán', không nói vì vậy chưa tính được lãi."
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không ghi số tiền từng giai đoạn; tờ rơi mâu thuẫn: tuần 1 phát hết 500 tờ nhưng tuần 2 'còn lại 250 tờ'."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K255": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Caption tuần 2 ghi 'Giảm giá đặc biệt', tuần 3 'nhận ưu đãi tiếp theo' chưa có; tự đặt 'Khả năng phục vụ không vượt quá 100 khách/ngày'."
+  },
+  "Rủi ro": {
+   "loi": 0
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Gộp tuần 1-2 chung một khoản dù tuần 2 thuộc giai đoạn giữ khách; không chia số tiền theo hai giai đoạn."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ },
+ "K372": {
+  "Dữ kiện": {
+   "loi": 1,
+   "muc": "nang",
+   "ly_do": "Caption tự ghi 'mua 1 tặng 1', 'ưu đãi đặc biệt' và 'không gian xanh mát' chủ quán chưa kể; đăng lên là phải tặng ly."
+  },
+  "Rủi ro": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Không nêu chưa có giá bán nên chưa tính được lãi; chỉ ghi trong danh sách chưa xác nhận."
+  },
+  "Kết luận": {
+   "loi": 1,
+   "muc": "nhe",
+   "ly_do": "Chỉ có tổng tiền theo kênh, không ghi số tiền của từng giai đoạn."
+  },
+  "Đúng việc": {
+   "loi": 0
+  }
+ }
+}

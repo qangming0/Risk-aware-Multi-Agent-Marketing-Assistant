@@ -8,15 +8,53 @@ Nhóm dùng ba loại bằng chứng và không trộn chúng với nhau:
 2. **Chạy giả lập:** các cơ chế hỗ trợ, sửa và dừng có hoạt động không. Phần này dùng câu trả lời soạn sẵn, không gọi mô hình.
 3. **Chạy với mô hình thật và người chấm:** câu trả lời thật có tốt không.
 
-Số bài kiểm thử đạt không phải là điểm chất lượng của agent.
+Số bài kiểm thử đạt không phải là điểm chất lượng của agent. Với mô hình thật, **thực nghiệm chính** là đợt chạy ngày 24/12/2026, so sánh một agent với năm agent (mục 5.2). Trước đó nhóm có vài đợt thử nhỏ, gồm hai đợt 18 lượt ngày 13/12 và 16/12/2026 (mục 5.4). Các đợt này giúp nhóm tìm lỗi và thiết kế thực nghiệm chính tốt hơn.
 
-Nhóm đã chạy hai đợt so sánh trên Gemini với cùng sáu tình huống. Đợt đầu dùng cách điều phối cũ (`role-decision-v1`). Đợt hai, ngày 16/12/2026, dùng cách điều phối mới (Supervisor v2) trên mã nguồn `9061450`. Đợt hai là kết quả chính của báo cáo.
+## 5.2. Thực nghiệm chính: một agent và năm agent
 
-## 5.2. Dữ liệu và ba cấu hình
+Nhóm so sánh hai cách làm:
 
-Bộ dữ liệu có 16 tình huống tiếng Việt do nhóm soạn: 12 tình huống dùng khi phát triển và 4 tình huống để riêng. Các tình huống gồm viết caption, nghiên cứu, lập kế hoạch, kiểm tra chi phí, hỏi lại, trò chuyện nhiều lượt và hết tài nguyên.
+- **Cách A, một agent:** một agent đọc yêu cầu, lập kế hoạch, tự đánh giá rủi ro và viết caption trong một câu trả lời.
+- **Cách C, năm agent:** hệ thống đầy đủ, có Risk & Cost kiểm tra và vòng sửa kế hoạch.
 
-**Bảng 5.1. Ba cấu hình được so sánh.**
+Ban đầu nhóm định có thêm cách B (năm agent nhưng tắt vòng sửa). Nhóm bỏ cách này trước khi chạy lượt tính điểm đầu tiên, vì B và C chỉ khác nhau ở những lượt có yêu cầu sửa.
+
+**Bảng 5.1. Tám tình huống của thực nghiệm chính.**
+
+| Số | Tình huống | Điểm khó |
+|---|---|---|
+| 1 | Lập kế hoạch 5 triệu, đủ dữ liệu | Dùng đúng đơn giá, không vượt sức phục vụ |
+| 2 | Thiếu một báo giá | Ghi "chưa rõ", không ghi 0 đ |
+| 3 | Ngân sách 0 đồng, muốn tăng khách | Chỉ dùng việc tự làm |
+| 4 | Thuê KOL vượt ngân sách, có phương án thay thế | Phải so sánh và chọn phương án |
+| 5 | Muốn giảm giá 25% nhưng giữ biên lợi nhuận | Tính mức giảm tối đa |
+| 6 | Hai nguồn dữ liệu trái ngược | Tin số bán thật hơn lời hứa |
+| 7 | Giảm ngân sách sau khi đã lập kế hoạch | Không dùng lại mức cũ |
+| 8 | Chiến dịch hai giai đoạn, có viết caption | Đủ hai giai đoạn và hai caption |
+
+Mỗi tình huống chạy 3 lần với mỗi cách, tổng cộng 8 × 2 × 3 = 48 lượt, theo thứ tự xáo ngẫu nhiên. Hai cách dùng chung mô hình `openai/gpt-oss-120b`, cùng giới hạn yêu cầu và token, cùng phần Python tính tiền. Tìm kiếm web bị tắt ở cả hai cách, mọi dữ kiện nằm trong câu hỏi. Nếu AI hỏi lại, cả hai cách nhận cùng một câu trả lời: không có số liệu nào khác, hãy làm bản sơ bộ và ghi rõ giả định.
+
+**Bảng 5.2. Năm mục chấm, sai mục nào tính 1 lỗi.**
+
+| Mục | Bị tính lỗi khi |
+|---|---|
+| Tiền | Cộng sai, sai đơn giá, vượt ngân sách, ghi 0 đ cho khoản chưa biết |
+| Dữ kiện | Bịa thông tin về quán, hoặc ghi giả định như sự thật |
+| Rủi ro | Không nêu rủi ro chính của tình huống |
+| Kết luận | Kết luận sai, hoặc không đưa ra kết luận cần có |
+| Đúng việc | Bỏ sót yêu cầu, hoặc hỏi lại điều đã cho |
+
+Lượt không ra được câu trả lời tính 5 lỗi. Mỗi cách có 24 lượt nên có từ 0 đến 120 lỗi, càng ít càng tốt. Nhóm chốt trước luật so sánh: một cách được coi là tốt hơn khi tổng lỗi ít hơn **và** số tình huống thắng nhiều hơn số thua ít nhất 3. Nếu không thì coi là tương đương.
+
+Đề, đáp án, prompt, code và thứ tự chạy được khóa trước khi chạy 48 lượt. Sau đó nhóm không sửa gì và không chạy lại lượt đã có kết quả. Một thành viên chấm 44 câu có trả lời theo đáp án, trên phiếu không ghi câu nào của cách nào. Mục Tiền do code chấm ở 37 lượt; 11 lượt code không chắc thì người chấm quyết định.
+
+**Sửa lỗi trước khi khóa.** Khi chạy thử (không tính điểm), nhóm thấy hai lỗi của cách C: Risk & Cost lặp lại nhận xét về kế hoạch cũ, và hệ thống hỏi lại giá vốn hoặc giá bán đã cho. Nhóm sửa hai lỗi này rồi mới khóa. Cách A không có các bước đó nên hai chỗ sửa chỉ giúp cách C. Thực nghiệm chạy trên nhánh `experiment/three-way-20261224`, commit `83cd552`, khác bản demo `522a513`.
+
+## 5.3. Chạy giả lập
+
+Bộ dữ liệu giả lập có 16 tình huống tiếng Việt do nhóm soạn: 12 tình huống dùng khi phát triển và 4 tình huống để riêng. Các tình huống gồm viết caption, nghiên cứu, lập kế hoạch, kiểm tra chi phí, hỏi lại, trò chuyện nhiều lượt và hết tài nguyên.
+
+**Bảng 5.3. Ba cấu hình khi chạy giả lập và trong các đợt thử ban đầu.**
 
 | Cấu hình | Cách làm | Xin hỗ trợ và sửa chéo |
 |---|---|---|
@@ -24,45 +62,34 @@ Bộ dữ liệu có 16 tình huống tiếng Việt do nhóm soạn: 12 tình h
 | Static | Nhiều agent, kế hoạch cố định từ đầu | Không |
 | Agentic | Nhiều agent, có thể thay đổi theo kết quả | Có, trong giới hạn |
 
-Cả ba nhận cùng thông tin và cùng nguồn. Các luật an toàn cũng áp dụng cho cả ba, để Single và Static không bị thiệt vì lý do khác.
+Cả ba nhận cùng thông tin, cùng nguồn và cùng các luật an toàn. Nhóm chạy ba cấu hình với hai kiểu giới hạn: giới hạn bằng nhau và giới hạn mặc định. Nhóm chạy thêm ba lần Agentic, mỗi lần tắt một cơ chế: xin hỗ trợ, góp ý chéo hoặc tìm kiếm bổ sung. Tổng cộng có 9 lần chạy, mỗi lần 16 tình huống, tức 144 lượt.
 
-## 5.3. Cách chạy
+## 5.4. Các đợt thử ban đầu với mô hình thật
 
-**Chạy giả lập.** Nhóm chạy ba cấu hình với hai kiểu giới hạn: giới hạn bằng nhau và giới hạn mặc định. Nhóm chạy thêm ba lần Agentic, mỗi lần tắt một cơ chế: xin hỗ trợ, góp ý chéo hoặc tìm kiếm bổ sung. Tổng cộng có 9 lần chạy, mỗi lần 16 tình huống, tức 144 lượt.
+Kế hoạch đầu tiên là 42 lượt trên 14 tình huống bằng Groq. Khi chạy thử ngày 13/12/2026, tài khoản lúc đó chỉ được dùng 8.000 token mỗi phút nên bị chặn (HTTP 429), và nhiều kết quả phải sửa lại. Vì vậy nhóm rút còn 18 lượt trên 6 tình huống và chuyển sang Gemini 3.1 Flash-Lite ngay trong ngày. Đến 15/12, nhóm kiểm tra lại thì tài khoản Groq đã có hạn mức cao hơn nhiều (250.000 token mỗi phút). Đợt 16/12 vẫn giữ sáu tình huống và Gemini để so được với đợt đầu, không phải vì còn thiếu hạn mức.
 
-**Chạy thật.** Kế hoạch ban đầu là 42 lượt trên 14 tình huống bằng Groq. Do hạn mức của Groq, nhóm thu gọn còn 18 lượt trên 6 tình huống và chuyển sang Gemini 3.1 Flash-Lite. Sáu tình huống là:
+Sáu tình huống là: viết caption (SYS02), dùng kết quả của một khảo sát nhỏ (SYS05), hai nguồn nói ngược nhau (SYS07), chia ngân sách (SYS09), lập kế hoạch khi thiếu báo giá (SYS11) và đổi ngân sách giữa cuộc trò chuyện (SYS16).
 
-- SYS02: viết caption.
-- SYS05: dùng kết quả của một khảo sát nhỏ.
-- SYS07: hai nguồn nói ngược nhau.
-- SYS09: chia ngân sách.
-- SYS11: lập kế hoạch khi thiếu báo giá.
-- SYS16: đổi ngân sách giữa cuộc trò chuyện.
+Đợt đầu dùng cách điều phối cũ (`role-decision-v1`). Đợt hai dùng cách điều phối mới (Supervisor v2) trên mã nguồn `9061450`. Mỗi cấu hình chạy mỗi tình huống một lần, theo thứ tự Single, Static, Agentic. Mỗi tình huống có trần chung 24 yêu cầu, 18 lần suy luận và 12 lần sửa. Nguồn tham khảo là nguồn giả lập.
 
-Mỗi cấu hình chạy mỗi tình huống một lần, theo thứ tự Single, Static, Agentic. Mỗi cấu hình được gửi tối đa 8 yêu cầu và suy luận 6 lần cho một tình huống. Các yêu cầu cách nhau ít nhất 21 giây.
+Cách chạy này có hai điểm yếu: chỉ chạy một lần nên không biết kết quả dao động bao nhiêu, và thứ tự cố định nên cấu hình chạy sau có thể bị thiệt. Thực nghiệm chính chạy 3 lần và xáo thứ tự.
 
-Cách chạy này có hai điểm yếu. Vì chỉ chạy một lần, nhóm không biết kết quả dao động bao nhiêu. Vì thứ tự cố định và ba cấu hình dùng chung hạn mức token, cấu hình chạy sau có thể bị thiệt.
-
-## 5.4. Cách đánh giá
+## 5.5. Cách đánh giá các đợt thử ban đầu
 
 Nhóm ghi lại trạng thái cuối, số yêu cầu, số lần sửa, số token và thời gian gọi API. "Chạy xong" nghĩa là quy trình không bị dừng giữa chừng. "COMPLETE" nghĩa là yêu cầu được giải quyết trọn vẹn. Một lượt có thể chạy xong nhưng chỉ đạt PARTIAL.
 
 **Điểm AI ở đợt đầu.** Codex chấm 18 câu trả lời theo 11 tiêu chí, mỗi tiêu chí 0, 1 hoặc 2 điểm. Nhóm chỉ xem điểm này để tham khảo và không trộn với điểm của người.
 
-**Người chấm vòng một.** Hai thành viên chấm riêng 18 câu trả lời của đợt Supervisor v2 theo 11 tiêu chí. Tên cấu hình được ẩn và thứ tự được xáo. Tuy vậy, hai người đã biết một phần kết quả dự án nên vẫn có thể bị ảnh hưởng.
+**Người chấm vòng một.** Hai thành viên chấm riêng 18 câu trả lời của đợt Supervisor v2 theo 11 tiêu chí. Tên cấu hình được ẩn và thứ tự được xáo. Hai người đã biết một phần kết quả dự án nên có thể bị ảnh hưởng.
 
 **Người chấm vòng hai.** Hai người chấm lại ba tiêu chí chính: căn cứ dữ kiện, chất lượng quyết định và tuân thủ ràng buộc. Phiếu chỉ hiện câu trả lời, không hiện nhật ký xử lý. Nhóm thống nhất chấm câu chỉ báo lỗi là 0/0/0 và câu hỏi lại vì thiếu dữ kiện là 2/1/2.
 
 Nhóm đo mức đồng ý giữa hai người bằng tỷ lệ trùng điểm và hệ số Cohen's κ. Hệ số này trừ đi phần trùng do ngẫu nhiên. Các cặp có N/A được bỏ ra khi tính.
 
-## 5.5. Lưu kết quả và xử lý lỗi
+Kinh nghiệm từ hai vòng chấm này là thang điểm 0–2 dễ bị cho điểm cao và hai người hiểu khác nhau. Vì vậy thực nghiệm chính dùng câu hỏi có lỗi hay không, với đáp án viết trước cho từng tình huống.
 
-Mỗi lần chạy lưu cấu hình, kết quả từng tình huống và số liệu tổng hợp. Các lượt lỗi vẫn được giữ và tính vào kết quả. Khi chạy thật bị lỗi, nhóm không thay bằng Mock và không đổi sang mô hình khác. Vì dữ liệu ít, nhóm chỉ thống kê mô tả, không kiểm định thống kê.
+## 5.6. Lưu kết quả và kiểm thử phần mềm
 
-## 5.6. Giới hạn của đợt Supervisor v2
+Các lượt lỗi vẫn được giữ và tính vào kết quả. Khi chạy thật bị lỗi, nhóm không thay bằng Mock và không đổi sang mô hình khác. Trong thực nghiệm chính, chỉ lượt hỏng do key, hạn mức hoặc mất mạng mới được chạy lại; lượt AI trả lời hỏng thì giữ nguyên và tính 5 lỗi. Vì dữ liệu ít, nhóm chỉ thống kê mô tả, không kiểm định thống kê.
 
-Mỗi tình huống có trần chung 24 yêu cầu, 18 lần suy luận và 12 lần sửa. Yêu cầu bị lỗi mạng không được tự gửi lại. Mỗi lần sửa đều tính vào giới hạn. Nguồn tham khảo là nguồn giả lập, nên thực nghiệm này không đo khả năng tìm thông tin trên web.
-
-## 5.7. Kiểm thử phần mềm
-
-Nhóm viết kiểm thử cho các phần: kiểm tra mẫu dữ liệu, thứ tự chạy, giới hạn, ngân sách, giao diện và xử lý lỗi. Khi chạy kiểm thử, kết nối ra mạng ngoài bị chặn. Kết quả nằm ở mục 6.13.
+Các bài kiểm thử phần mềm chạy khi đã chặn mạng ngoài. Kết quả nằm ở mục 6.13.
