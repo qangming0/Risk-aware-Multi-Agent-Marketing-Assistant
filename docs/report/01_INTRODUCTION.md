@@ -1,25 +1,40 @@
-# Chương 1. Giới thiệu và bài toán
+# Chương 1. Giới thiệu đề tài
 
-## 1.1. Bối cảnh
+## 1.1. Lý do chọn đề tài
 
-Chủ quán cà phê thường diễn đạt nhu cầu marketing bằng yêu cầu ngắn: viết caption, tìm hiểu thị trường, cân nhắc khuyến mãi hoặc phân bổ ngân sách. Những yêu cầu này có mức độ rủi ro và lượng thông tin cần thiết khác nhau. Một caption có thể chỉ cần brief; một quyết định giảm giá cần giá vốn, biên lợi nhuận và điều kiện áp dụng. Hệ thống tư vấn phải nhận ra khi nào có thể trả lời, khi nào cần hỏi thêm và khi nào chỉ nên đưa ra kết luận có điều kiện.
+Chủ quán cà phê nhỏ thường tự làm marketing. Họ hay cần những việc như viết caption, tìm hiểu khách quanh quán, quyết định có nên giảm giá không, hoặc chia một khoản ngân sách vài triệu đồng. Các việc này không giống nhau về độ khó và độ rủi ro. Viết sai một caption thì sửa lại được, còn chia sai ngân sách hoặc giảm giá quá tay thì quán mất tiền thật.
 
-LLM tạo được văn bản trôi chảy nhưng có thể sinh thông tin lệch với đầu vào hoặc kiến thức có căn cứ [6]. Trong marketing, thông tin bịa về địa chỉ, giờ mở cửa, mức giá hoặc hiệu quả doanh thu có thể khiến một bản nháp trở nên khó sử dụng. Vì thế, mục tiêu của đồ án bao gồm chất lượng quyết định, khả năng truy vết và việc biểu đạt thông tin chưa biết.
+Các mô hình ngôn ngữ lớn (LLM) viết tiếng Việt khá tốt, nhưng có thể bịa thông tin [6]. Với quán cà phê, thông tin bịa có thể là địa chỉ, giờ mở cửa, giá bán hoặc hiệu quả quảng cáo. Vì vậy nhóm muốn làm một trợ lý biết khi nào trả lời được, khi nào phải hỏi lại, và nói rõ điều gì chưa biết.
 
-## 1.2. Phát biểu bài toán
+## 1.2. Bài toán
 
-Đầu vào gồm yêu cầu tiếng Việt, lịch sử hội thoại giới hạn, facts, constraints, ngân sách tùy chọn và evidence. Đầu ra là câu trả lời tư vấn hoặc sản phẩm nháp, trạng thái hoàn thành, những giả định/unknowns có liên quan và execution trace. Hệ thống không đăng bài, chạy quảng cáo, thanh toán hoặc gửi thông điệp ra bên ngoài.
+**Đầu vào** là một yêu cầu bằng tiếng Việt, có thể kèm vài lượt trò chuyện trước, thông tin về quán, ngân sách và các nguồn tham khảo.
 
-Yêu cầu kỹ thuật là ánh xạ mục tiêu sang công việc phù hợp; giữ dữ kiện người dùng và nguồn gốc evidence; kiểm tra ràng buộc tài chính bằng tính toán xác định; cho phép yêu cầu hỗ trợ hoặc sửa phương án; và dừng trong giới hạn tài nguyên. Không yêu cầu mọi lượt đều dùng đủ năm vai trò.
+**Đầu ra** là câu trả lời hoặc bản nháp, kèm trạng thái của lượt xử lý, các giả định, những điều chưa biết và nhật ký các bước hệ thống đã làm.
+
+Hệ thống cần làm được bốn việc:
+
+- Chọn đúng việc cần làm, không bắt mọi yêu cầu đi qua đủ năm agent.
+- Giữ đúng thông tin người dùng đã cho và ghi lại nguồn của thông tin tìm được.
+- Tính tiền bằng code Python, không để mô hình tự cộng.
+- Cho phép sửa phương án khi có vấn đề, nhưng phải dừng sau một số lần nhất định.
+
+Hệ thống chỉ tư vấn và tạo bản nháp. Nó không tự đăng bài, chạy quảng cáo, thanh toán hay nhắn tin cho khách.
 
 ## 1.3. Mục tiêu và câu hỏi nghiên cứu
 
-Đồ án xây dựng năm logical agents gồm Coordinator, Research, Strategy, Risk & Cost và Creative. Decision Model là logic Python điều phối, không phải agent thứ sáu. Các vai trò có thể dùng cùng một model; việc tách vai trò không bảo đảm lỗi độc lập.
+Mục tiêu chính của đồ án là tìm hiểu cách nhiều AI agent phối hợp với nhau. Marketing cho quán cà phê là bài toán để áp dụng. Nhóm xây dựng năm agent: Coordinator, Research, Strategy, Risk & Cost và Creative. Phần điều phối (Engine) viết bằng Python, không phải là agent thứ sáu. Năm agent có thể dùng chung một mô hình, nên chúng vẫn có thể mắc lỗi giống nhau.
 
-RQ1 hỏi liệu kiến trúc agentic có khác single/static về chất lượng quyết định, grounding và tuân thủ constraints khi dùng cùng trần tài nguyên. RQ2 xem vai trò của support và revision qua ablations. RQ3 xem trade-off giữa chất lượng với requests, tokens, latency và các failure modes. Trả lời RQ1/RQ3 cần live outputs và human review; fixture tests chỉ hỗ trợ kiểm chứng cơ chế cho RQ2.
+Nhóm đặt ra ba câu hỏi:
 
-## 1.4. Đóng góp và phạm vi kết luận
+- **RQ1:** Cách làm nhiều agent (Agentic) có cho câu trả lời khác gì so với một agent (Single) và quy trình cố định (Static), khi cả ba có cùng giới hạn tài nguyên?
+- **RQ2:** Việc xin hỗ trợ và sửa phương án giữa các agent có tác dụng gì? Nhóm thử tắt từng cơ chế để xem.
+- **RQ3:** Đổi lại, Agentic tốn thêm bao nhiêu lần gọi mô hình, token và thời gian, và hay gặp lỗi gì?
 
-Đầu ra kỹ thuật gồm prototype có typed contracts, bounded orchestration, evidence references, risk/cost review và bộ công cụ đánh giá có nhận diện nguồn dữ liệu. Đầu ra nghiên cứu hiện có là protocol so sánh, rubric, ma trận kiểm chứng offline và phân tích giới hạn của bằng chứng lịch sử. Báo cáo chưa xác lập rằng multi-agent vượt trội single agent hoặc cải thiện doanh thu thực tế.
+Để trả lời RQ1 và RQ3 cần chạy với mô hình thật và có người chấm. Các bài kiểm thử với dữ liệu giả lập chỉ giúp trả lời một phần RQ2.
 
-Phạm vi ứng dụng là tư vấn marketing quán cà phê với tình huống tổng hợp. Nhóm chưa triển khai thực địa hoặc đo doanh thu. Đợt chạy trên Gemini cho phép đối chiếu phản hồi và mức sử dụng tài nguyên. Hai thành viên đã chấm 18 phản hồi của đợt Supervisor v2. Điểm tập trung ở mức tối đa nên khó phân biệt chất lượng giữa các cấu hình.
+## 1.4. Kết quả đạt được và phạm vi
+
+Nhóm đã làm được một ứng dụng chạy được, một bộ tình huống thử nghiệm, phiếu chấm điểm và các kết quả so sánh ba cấu hình. Kết quả hiện có **chưa** cho thấy nhiều agent tốt hơn một agent, và nhóm cũng chưa đo hiệu quả kinh doanh.
+
+Đồ án chỉ xét quán cà phê nhỏ, với các tình huống do nhóm tự soạn. Nhóm chưa thử tại quán thật.

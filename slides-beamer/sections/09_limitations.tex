@@ -1,43 +1,39 @@
 % ---------------------------------------------------------------------
-\section{Giới hạn}
+\section{Hạn chế}
 
-\begin{frame}{Giới hạn}
+\begin{frame}{Hạn chế}
   \begin{columns}[T]
-    \begin{column}{0.50\textwidth}
-      \begin{alertblock}{1. SYS09 live chưa chạy lại}
-        \footnotesize \code{4e9be3b} chỉ sửa thông báo lỗi; nguyên nhân HTTP 400 \textbf{UNKNOWN}.
-      \end{alertblock}
-      \begin{alertblock}{2. Điểm người chấm: không xếp hạng}
-        \footnotesize Vòng đầu 391/393 điểm tối đa. Chấm lại 3 tiêu chí: $\kappa$ 0,42--0,67; bỏ 5 output theo quy tắc còn 0,28--0,40.
-      \end{alertblock}
-      \begin{alertblock}{3. Bản demo $\neq$ runtime đã đo}
-        \footnotesize \code{522a513} (= \code{684f011}) khác \code{9061450}/\code{4e9be3b}; live 23/12: \textbf{quan sát nhỏ}.
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Về thực nghiệm}
+        \small
+        \begin{itemize}
+          \item Mỗi cách chỉ có 6 tình huống, chạy 1 lần
+          \item Tình huống do nhóm tự soạn, nguồn là giả lập
+          \item Chỉ có 2 người chấm, đều trong nhóm
+          \item Chưa thử với chủ quán thật
+        \end{itemize}
       \end{alertblock}
     \end{column}
-    \begin{column}{0.46\textwidth}
-      \begin{block}{Threats to validity}
-        \footnotesize
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Về bản demo}
+        \small
         \begin{itemize}
-          \item 6 ca × 3 cấu hình, \textbf{mỗi tổ hợp 1 lần}, thứ tự cố định
-          \item Cùng model; ca đã biết trước, ``held-out'' không blind
-          \item Fixture viết để kích hoạt cơ chế; evidence cục bộ mô phỏng
-          \item Không bao phủ product rules, live của bản demo
+          \item Có lúc hỏi lại số liệu đã cho
+          \item Có lúc cộng một khoản chi hai lần
+          \item Caption có thể lộ giá vốn, ngân sách
+          \item Research thường chỉ xong một phần
         \end{itemize}
-      \end{block}
-      \begin{alertblock}{4. Lỗi live còn mở (lần 9)}
-        \scriptsize Hỏi lại số đã cho; chi cộng hai lần (sai ``vượt ngân sách''); caption lộ giá vốn.
       \end{alertblock}
     \end{column}
   \end{columns}
-  \src{KNOWN\_ISSUES.md; SYS09 note §4; human-audit-summary.json; báo cáo §6.10.1, §7.1, §7.4; REPORT-run9}
+  \medskip
+  \begin{block}{Cần phân biệt}
+    \small Bản demo mới hơn bản đã đo trong thực nghiệm, nên \textbf{không dùng số liệu thực nghiệm để đánh giá bản demo}.
+  \end{block}
+  \src{Báo cáo, mục 7.1 và 7.2}
   \note{
-  Ba giới hạn cụ thể cần nói thẳng. Một: SYS09 live chưa chạy lại; bản sửa chỉ đổi thông
-  báo, nguyên nhân HTTP 400 chưa biết; Supervisor-v2 chưa được kiểm trên SYS09 với model thật. Hai: điểm của người tập trung ở mức tối đa, kể cả với
-  ba phản hồi báo lỗi, nên không xếp hạng được — cần calibration và chấm lại độc lập. Ba: bản demo CaféCrew (522a513, cây mã như 684f011, tức bản lần 9) khác các runtime đã đo; quan sát live 23/12 (ba lượt trên một kịch bản, cả ba PARTIAL; năm yêu cầu ở lần 9, gpt-oss-120b đạt mọi kiểm tra tự động ở 4/5) không thuộc Chương 6. Bốn: lỗi live còn mở theo báo cáo lần 9: yêu cầu trà sữa nhiều bước hỏi lại giá vốn, giá bán đã cho; một lần khoản chi bị cộng hai lần nên ghi sai ``Tổng chi đang vượt ngân sách''; caption lộ giá vốn và ngân sách; khi giảm ngân sách model đưa khoản trả tiền về 0 đồng; rủi ro chung chung. Bản vá thử lần 10 đã hoàn tác vì lượt cuối thành PARTIAL. Lỗi Mock ``lượt 2 triệu vẫn sinh ảnh'' vẫn còn trên
-  đường CLI/Mock lịch sử, nhưng không xuất hiện trong giao diện app\_supervisor.py vì poster chỉ tạo sau khi trả lời.
-  Ngoài ra: cỡ mẫu nhỏ, mỗi tổ hợp một lần, thứ tự cố định, cùng model; raw archive chưa có
-  trong repo nên không phân tích nguyên nhân gốc từng lỗi; không có split token in/out và chi phí
-  tiền thật. Chi tiết human eval: 2 người × 18 phản hồi × 11 tiêu chí = 396 ô; 391/2/0 và 3
-  N/A; 193/195 cặp trùng (99,0\%), lệch TB 0,010; 3 phản hồi chỉ báo lỗi R08, R16, R17. Vòng chấm lại primary2 (3 tiêu chí chính, response-only): factual\_grounding $\kappa$=0,57 (17 cặp), decision\_quality 0,42 (18), constraint\_compliance 0,67 (14); weighted 0,71/0,59/0,76. Lệch chủ yếu ở decision\_quality (A cho 2, B cho 1); output 1a0199 lệch cả 3 tiêu chí; chưa adjudication.
+  Bản demo là mã 522a513. Thực nghiệm chạy trên 9061450.\\
+  Khi thử bản demo với AI thật ngày 23/12, 4/5 yêu cầu qua hết kiểm tra tự động. Với kịch bản cần đủ năm agent, cả 3 lượt đều chạy đủ năm agent nhưng đều dừng ở PARTIAL. Đây chỉ là quan sát nhỏ.\\
+  Các lỗi khác: khi giảm ngân sách, AI có thể ghi khoản phải trả tiền thành 0 đồng; phần rủi ro đôi khi chung chung. SYS09 chưa được chạy lại với AI thật. Dữ liệu thô của đợt thực nghiệm không còn trong kho mã nguồn nên chưa tìm được nguyên nhân gốc của từng lỗi.
   }
 \end{frame}

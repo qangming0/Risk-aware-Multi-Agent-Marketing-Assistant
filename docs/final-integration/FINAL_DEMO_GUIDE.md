@@ -1,8 +1,10 @@
-# Kịch bản demo cuối: CaféCrew, Live trước, bản ghi dự phòng, Mock là đường kiểm thử
+# Kịch bản demo CaféCrew
 
-Bản demo là CaféCrew, runtime `522a513` (đầu nhánh `feature/final-integration`; cây mã giống `684f011`, tức bản lần 9 `7f0b12c` cộng bốn bản ghi ví dụ). Nó **khác các runtime đã đo trong Chương 6** (thực nghiệm C trên `9061450`, gate finalization trên `4e9be3b`) và khác `303e64a` dùng cho quan sát live chiều 23/12. Khi trình bày, giữ ba loại bằng chứng tách nhau: cơ chế phần mềm (test, matrix, Mock), quan sát live nhỏ ngày 23/12 và điểm chấm của người. Kết quả gate offline mới nhất nằm trong `docs/final-integration/evidence-final/current-source-verification.json`. Đừng dùng số test như điểm trí tuệ.
+Thứ tự dùng: **AI thật (Live)** trước, nếu lỗi thì mở **bản ghi**, cuối cùng mới dùng **Mock**.
 
-**Nguyên tắc:** Mock không chứng minh cách agent suy luận. Buổi demo mở đầu bằng **Live** với `openai/gpt-oss-120b` trên Groq. Nếu Live không dùng được, mở **bản ghi các lượt chạy AI thật** (không gọi API). **Mock** chỉ dùng khi cả hai cách trên đều hỏng, và phải giới thiệu là "chế độ kiểm thử offline, không chứng minh khả năng của agent".
+- Bản demo là mã `522a513`, mới hơn bản đã đo trong Chương 6 (`9061450`). Không dùng số liệu Chương 6 để nói về bản demo.
+- Mock là câu trả lời soạn sẵn để kiểm thử. Khi dùng phải nói rõ là Mock.
+- Số bài kiểm thử đạt không phải là điểm chất lượng của AI.
 
 ## Khởi chạy
 
@@ -34,11 +36,13 @@ Không có key (chỉ bản ghi và Mock):
 
 - Thanh bên: **Cuộc trò chuyện mới**, danh sách **Đội ngũ của quán** (năm vai trò), ghi chú **Chỉ tư vấn và tạo bản nháp**, mục **Chế độ thử là gì?**, mục **Cài đặt nâng cao**.
 - Trong **Cài đặt nâng cao**: **Chạy bằng** gồm "Chế độ thử (miễn phí, mô phỏng)" và "AI thật (cần API, có thể tốn phí)". Đổi chế độ sẽ mở cuộc trò chuyện mới. Bên dưới là khối **AI thật sẵn sàng chưa**: Chữ (Groq), Tìm kiếm (Tavily), Ảnh, mỗi dòng ghi "Có key" hoặc "Chưa có key", kèm chi phí dự kiến/tối đa mỗi lượt và "Đã dùng trong phiên … / giới hạn …".
-- Màn hình trống có ba thẻ **Thử ngay →**: Viết nội dung, Lập kế hoạch, Nghiên cứu thị trường. Ô nhập có nhãn **Bạn cần đội ngũ làm gì?**.
+- Màn hình trống có ba thẻ **Thử ngay →**: "Viết bài giới thiệu món mới", "Kế hoạch tăng khách, 5 triệu", "Tìm hiểu khách quanh quán". Ô nhập có nhãn **Bạn cần đội ngũ làm gì?**.
 - Công tắc **Xem đội ngũ làm gì** mở bảng **Đội ngũ đã làm gì**, gồm các tab **Yêu cầu / Tiến trình / Sản phẩm**, các mục **Xem dữ liệu kỹ thuật · phân tích & giả định**, **Nhật ký đầy đủ** và nút **Tải execution trace JSON**.
 - Ở Live, mỗi câu trả lời có dòng chi phí của lượt đó, và ô nhập hiện chi phí dự kiến của lượt tiếp theo.
 
 - Màn hình trống có mục **Xem bản ghi các lượt chạy AI thật (không gọi API)**. Mỗi nút là một bản ghi, ghi đầu câu yêu cầu và tên mô hình. Khi mở, câu trả lời có khung **Bản ghi một lượt chạy AI thật**: "không phải đang chạy trực tiếp và không gọi API lúc này".
+- Lượt hoàn thành **không** hiện chữ COMPLETE; chỉ các lượt chờ thông tin, một phần và bị chặn mới có thanh trạng thái. Muốn chỉ cho thầy xem trạng thái thì mở trace JSON.
+- Nhãn **Chế độ thử** ở đầu trang vẫn hiện khi đang mở bản ghi. Nhãn này nói về chế độ của ô nhập, còn bản ghi là câu trả lời thật đã lưu.
 
 ## Thứ tự trên sân khấu
 
@@ -52,7 +56,7 @@ Chọn các yêu cầu đã đạt mọi kiểm tra tự động ở lần 9 (b�
 |---|---|---|---|
 | a | Viết một caption vui vẻ giới thiệu trà đào cam sả cho dân văn phòng ở Quận 1. Không nhắc giá, không cần kế hoạch. | COMPLETE, chỉ Coordinator và Creative làm việc, không giá, không kế hoạch | khoảng 6 giây, 76 đ |
 | b | Quán cà phê của tôi ở Đà Lạt muốn tăng khách buổi sáng từ 7h đến 9h trong 3 tuần. Ngân sách marketing 0 đồng, chỉ có tôi và một nhân viên. Giá vốn mỗi ly 10.000 đồng, giá bán 28.000 đồng, hiện có khoảng 25 khách mỗi buổi sáng, phục vụ tối đa 60 khách. Hãy lập kế hoạch và đánh giá rủi ro. | COMPLETE, Coordinator, Strategy, Risk & Cost; mọi khoản 0 đ, "Tổng: 0 đ", không giảm giá hay quà tặng | khoảng 16–24 giây, 215–257 đ |
-| c | Ngân sách marketing của tôi tối đa 5 triệu đồng. Tôi định thuê một KOL giá 8 triệu đồng để quảng bá cà phê trứng trong 1 tuần. Giá vốn mỗi ly 18.000 đồng, giá bán 50.000 đồng, hiện có khoảng 30 khách mỗi ngày. Chỉ đánh giá rủi ro và chi phí của phương án này. | COMPLETE, chỉ Coordinator và Risk & Cost; vượt ngân sách 3.000.000 đ, cần 250 ly trong 7 ngày, "Kết luận: không nên làm." | khoảng 6 giây, 101 đ |
+| c | Ngân sách marketing của tôi tối đa 5 triệu đồng. Tôi định thuê một KOL giá 8 triệu đồng để quảng bá cà phê trứng trong 1 tuần. Giá vốn mỗi ly 18.000 đồng, giá bán 50.000 đồng, hiện có khoảng 30 khách mỗi ngày. Chỉ đánh giá rủi ro và chi phí của phương án này. | COMPLETE, chỉ Coordinator và Risk & Cost; vượt ngân sách 3.000.000 đ, cần 250 ly trong 7 ngày, ghi **"Không khuyến nghị"** | khoảng 6 giây, 101 đ |
 | d | Lập kế hoạch marketing ngân sách 5 triệu đồng cho quán cà phê của tôi. | WAITING: hỏi giá vốn, giá bán và số khách mỗi ngày, kèm bản nháp chưa duyệt | khoảng 16 giây, 181 đ |
 
 Câu trả lời thật có thể khác lần 9. Nếu kết quả khác, nói đúng điều mình thấy; không chạy lại chỉ để lấy kết quả đẹp. Dự trù thời gian như cột trên, cộng thêm vài giây chờ hạn mức Groq; một lượt đủ năm agent (yêu cầu dài có nghiên cứu, kế hoạch, rủi ro và caption) mất khoảng 45–140 giây.
@@ -61,9 +65,10 @@ Câu trả lời thật có thể khác lần 9. Nếu kết quả khác, nói �
 
 ### 2. Dự phòng: "Xem bản ghi các lượt chạy AI thật"
 
-Dùng khi Live lỗi, chậm quá khoảng 60 giây ở yêu cầu ngắn, hoặc khối sẵn sàng không OK. Mở mục **Xem bản ghi các lượt chạy AI thật (không gọi API)** trên màn hình trống, chọn bản ghi tương ứng với yêu cầu định trình bày. **Nói to:** "Đây là bản ghi một lượt chạy thật đã lưu, bây giờ không gọi API."
+Dùng khi Live lỗi, chậm quá khoảng 60 giây ở yêu cầu ngắn, hoặc khối sẵn sàng không OK. Mở mục **Xem bản ghi các lượt chạy AI thật (không gọi API)** trên màn hình trống, chọn bản ghi tương ứng với yêu cầu định trình bày. Bản ghi đầu danh sách (quán ở Thủ Đức) là bản PARTIAL chiều 23/12, đừng bấm nhầm. **Nói to:** "Đây là bản ghi một lượt chạy thật đã lưu, bây giờ không gọi API."
 
 - Bốn bản ghi `trace-gpt-oss-120b-query1/2/4/5-turn1.json`: câu trả lời thật của lần 9 (mã `7f0b12c`), là ví dụ minh họa được chọn theo quy tắc trong `live-queries/README.md`, không phải số liệu thực nghiệm.
+- Bản ghi yêu cầu b (quán ở Đà Lạt, 0 đồng) có hai điểm yếu: chưa nêu mục tiêu số khách; cùng rủi ro quá tải nhưng Strategy ghi "Thấp" còn Risk & Cost ghi "Cao". Nếu thầy hỏi thì nói thẳng, đây cũng là ví dụ hai agent đánh giá khác nhau.
 - Bản ghi chiều 23/12 (`live-cafecrew-20261223/best-live-trace-run6-run3.json`, quán cà phê muối, mã `19d5275`): nói rõ ba điều: kết quả PARTIAL; giảm giá cho 40 ly mỗi ngày, bằng số khách hiện nay; có ngưỡng phi thực tế 0,5 khách mỗi lượt bấm.
 
 Bản sao các báo cáo và trace có ở `~/CS311-demo-backup/` (không commit).
@@ -80,7 +85,7 @@ Về độ tin cậy live (quan sát nhỏ, không phải kết quả thực ngh
 
 Về mô hình:
 
-> Chúng tôi giữ `openai/gpt-oss-120b` sau khi so với `qwen/qwen3.8-27b` trên năm yêu cầu, theo quy tắc đặt trước khi đọc câu trả lời. Đây là quan sát để chọn mô hình, không phải benchmark.
+> Nhóm giữ `openai/gpt-oss-120b` sau khi so với `qwen/qwen3.8-27b` trên năm yêu cầu, theo quy tắc đặt trước khi đọc câu trả lời. Đây là quan sát để chọn mô hình, không phải benchmark.
 
 Về Mock:
 
@@ -109,11 +114,11 @@ Trước buổi: dùng PDF theo `output/pdf/build-validation.json` và `slides-b
 
 ## Phụ lục A. Kịch bản Mock (đường kiểm thử offline)
 
-Đã kiểm offline với `Engine(product_rules=True)` và MockProvider ngày 23/12/2026 (cùng đường chạy với Mock của `app_supervisor.py`).
+Đã thử lại trên Chrome ngày 24/12/2026. Trước đó đã kiểm offline với `Engine(product_rules=True)` và MockProvider ngày 23/12/2026 (cùng đường chạy với Mock của `app_supervisor.py`).
 
 | Bước | Nhập / thao tác | Điều quan sát và lời nói |
 |---|---|---|
-| 1 | Thẻ "Viết nội dung" hoặc gõ "Viết caption giới thiệu cà phê muối" | COMPLETE, chỉ Coordinator và Creative làm việc: "không bắt mọi yêu cầu đi qua đủ năm vai trò". Có dòng "Cần bổ sung trước khi đăng" |
+| 1 | Gõ "Viết caption giới thiệu cà phê muối" | COMPLETE, chỉ Coordinator và Creative làm việc: "không bắt mọi yêu cầu đi qua đủ năm vai trò" |
 | 2 | "Lập kế hoạch marketing ngân sách 5 triệu và tạo poster" | Thanh trạng thái **Cần thêm thông tin** (WAITING): hỏi giá vốn, giá bán, số khách buổi chiều. Có "Bản nháp kế hoạch (chưa được duyệt)" gồm ba khoản 1,6 triệu + 1,4 triệu + 1 triệu, dự phòng 1 triệu. Poster chỉ được tạo sau khi trả lời: "không tốn chi phí tạo ảnh cho kế hoạch chưa duyệt" |
 | 2b | "Giá vốn mỗi ly 12.000 đồng, giá bán 35.000 đồng, hiện có khoảng 40 khách mỗi buổi chiều" | COMPLETE: tổng 4.000.000 đ, dự phòng 1.000.000 đ, đánh giá rủi ro độc lập "chấp nhận được nếu giữ đúng các điều kiện", có poster Mock. "Số tiền do Python tính, không do model viết" |
 | 3 | "Đổi ngân sách còn 2 triệu và lập kế hoạch" | COMPLETE: ngân sách 2 triệu, tổng 1.600.000 đ, đánh giá mới, không tạo ảnh. "Không giữ lại phê duyệt của kế hoạch cũ" |

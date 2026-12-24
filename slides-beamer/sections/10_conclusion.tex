@@ -1,52 +1,45 @@
 % ---------------------------------------------------------------------
-\section{Kết luận và hướng phát triển}
+\section{Kết luận}
 
 \begin{frame}{Kết luận và hướng phát triển}
   \begin{columns}[T]
     \begin{column}{0.50\textwidth}
-      \begin{exampleblock}{Đóng góp}
+      \begin{exampleblock}{Nhóm đã làm được}
         \small
         \begin{itemize}
-          \item Prototype 5 vai trò, Supervisor nhẹ, typed shared state
-          \item Phản biện độc lập; tiền do Python; mỗi vòng cộng tác tối đa 1 lần
-          \item Lỗi luôn $\Rightarrow$ PARTIAL, không COMPLETE giả
+          \item Ứng dụng năm agent, gọi agent theo yêu cầu
+          \item Người lập kế hoạch không tự duyệt kế hoạch
+          \item Python tính tiền, quy trình luôn có điểm dừng
+          \item Chưa xong thì ghi rõ là chưa xong
         \end{itemize}
       \end{exampleblock}
-      {\footnotesize\alert{Không} tuyên bố Agentic tốt hơn Single/Static: RQ1 chưa xếp hạng
-      được; RQ2 có bằng chứng cơ chế; RQ3 Static rẻ nhất nhưng dừng sớm.}
     \end{column}
     \begin{column}{0.46\textwidth}
-      \begin{block}{Hướng phát triển}
+      \begin{block}{Nếu làm tiếp}
         \small
         \begin{itemize}
-          \item Chấm lại có calibration; lặp lại từng ca
-          \item Xác minh live support / revision; chạy lại SYS09, lưu body lỗi
-          \item Sửa Mock router kế thừa yêu cầu ảnh
+          \item Chạy mỗi tình huống nhiều lần
+          \item Thống nhất điểm lệch, thêm người chấm
+          \item Sửa lỗi hỏi lại và lỗi cộng hai lần
+          \item Cho chủ quán dùng thử
         \end{itemize}
       \end{block}
     \end{column}
   \end{columns}
-  \src{docs/report/06 §6.11; 07\_CONCLUSION.md §7.2–7.5; KNOWN\_ISSUES.md}
+  \medskip
+  \textbf{Trả lời ba câu hỏi:}
+  {\small
+  \begin{itemize}
+    \item RQ1: \alert{chưa đủ bằng chứng} để nói nhiều agent tốt hơn.
+    \item RQ2: hỗ trợ và sửa có tác dụng khi chạy giả lập, chưa rõ với AI thật.
+    \item RQ3: Agentic tốn nhiều token nhất. Static tốn ít nhất nhưng hay dừng sớm.
+  \end{itemize}}
+  \src{Báo cáo, mục 6.11, 7.3 và 7.4}
   \note{
-  Đóng góp chính là kiến trúc nhẹ, các cơ chế có giới hạn, thông báo đúng loại lỗi, và bộ công
-  cụ đánh giá giữ evidence — kể cả kết quả âm.\\
-  RQ1 chưa trả lời được vì thang điểm người không phân biệt (điểm tập trung ở mức tối đa). RQ2:
-  tắt từng cơ chế làm đổi kết quả mô phỏng; cần thêm bằng chứng vòng sửa chéo live. RQ3: Static
-  ít token nhất nhưng 3 lượt bị gián đoạn; chưa kết luận chất lượng trên mỗi token. Đợt
-  Supervisor v2: 9/16 lần sửa giúp vượt kiểm tra nhưng 7 vẫn dừng sớm — ưu tiên lỗi điều phối và
-  bàn giao trước khi tăng ngân sách gọi model.\\
-  Hướng phát triển — đánh giá: chấm lại response-only, hiệu chỉnh 0 vs N/A, trích dẫn cho điểm,
-  hai người chấm độc lập rồi adjudication riêng; lặp lại mỗi ca; cung cấp câu trả lời chuẩn cho
-  câu hỏi làm rõ để đo tổng chi phí đến khi có đề xuất. Kỹ thuật: xác minh live đầy đủ 5 vai
-  trò; chạy lại SYS09 có phê duyệt và lưu body lỗi; sửa Mock router; kiểm độ mới của nguồn web;
-  thu hồi raw archive Task C. Live mới chỉ chạy khi có protocol và phê duyệt riêng.
+  Bài học lớn nhất của nhóm là thêm agent không tự làm kết quả tốt hơn. Phần khó là bàn giao giữa các agent, kiểm tra kết quả và chấm điểm cho đúng.
   }
 \end{frame}
 
 \begin{frame}[standout]
-  Xin cảm ơn thầy và các bạn!
-  \note{
-  Kết thúc. Gợi ý thảo luận: vì sao scheduler xác định vẫn giữ quyết định ngữ nghĩa của
-  agent; chi phí thêm vai trò có đáng không; cần evidence nào trước khi đưa claim mạnh hơn.
-  }
+  Cảm ơn thầy và các bạn đã lắng nghe!
 \end{frame}

@@ -1,43 +1,40 @@
-# Chương 2. Công trình liên quan
+# Chương 2. Các nghiên cứu liên quan
 
-## 2.1. Reasoning kết hợp công cụ
+## 2.1. Mô hình ngôn ngữ kết hợp công cụ
 
-ReAct kết hợp các bước reasoning và action, cho phép cập nhật kế hoạch dựa trên quan sát từ môi trường [1]. Đồ án vận dụng ý tưởng hành động có phản hồi ở mức planning, tool results và structured decisions. Không tái lập benchmark ReAct; public trace lưu quyết định và lý do ngắn, không cần lưu private reasoning của provider.
+ReAct [1] cho mô hình vừa suy luận vừa hành động, rồi dùng kết quả quan sát được để quyết định bước tiếp theo. Nhóm dùng ý tưởng này khi cho agent lập kế hoạch, gọi công cụ tìm kiếm và đọc kết quả. Nhóm không chạy lại bộ thử nghiệm của ReAct.
 
-Toolformer nghiên cứu việc huấn luyện mô hình chọn lúc gọi API, chọn đối số và sử dụng kết quả công cụ [5]. Trong đồ án, tool usage được hướng dẫn bằng prompt và hạn chế bằng runtime policy; không có bước huấn luyện self-supervised tương đương Toolformer. Vì vậy đóng góp nằm ở tích hợp và kiểm soát thực thi, không ở phương pháp học tool-use mới.
+Toolformer [5] huấn luyện mô hình để tự biết lúc nào nên gọi công cụ. Đồ án không huấn luyện mô hình. Nhóm hướng dẫn mô hình bằng prompt và dùng code để giới hạn công cụ nào được gọi.
 
-## 2.2. Reflection và cộng tác nhiều vai trò
+## 2.2. Tự sửa lỗi và phối hợp nhiều agent
 
-Reflexion sử dụng phản hồi bằng ngôn ngữ và episodic memory để cải thiện quyết định qua các lần thử mà không cập nhật trọng số [2]. Hệ thống hiện tại có self-assessment và revision theo review trong một lượt; chưa có bộ nhớ reflection xuyên nhiều nhiệm vụ tương đương Reflexion. Một lần sửa có thể sửa đúng hoặc gây lỗi mới, cần kiểm tra bằng output và re-review.
+Reflexion [2] cho mô hình tự nhận xét bằng lời rồi dùng nhận xét đó ở lần thử sau. Trong đồ án, agent cũng có bước tự đánh giá và sửa theo góp ý, nhưng chỉ trong một lượt trả lời. Hệ thống chưa nhớ bài học từ các lượt cũ.
 
-AutoGen cung cấp hạ tầng xây dựng ứng dụng qua hội thoại giữa các agents, với các kết hợp LLM, công cụ và con người [3]. Đồ án dùng engine Python tuần tự, typed shared state và dependency graph trong một process. Đây là lựa chọn giảm độ phức tạp triển khai và làm rõ ranh giới quyết định so với cơ chế hội thoại tổng quát; không phải kết quả thực nghiệm chứng minh ưu thế so với AutoGen.
+AutoGen [3] cho nhiều agent trò chuyện với nhau để giải quyết công việc. Nhóm chọn cách đơn giản hơn: các agent không nói chuyện trực tiếp mà đọc và ghi vào một vùng dữ liệu chung, chạy lần lượt theo thứ tự do code quyết định. Cách này dễ theo dõi và dễ kiểm tra hơn, nhưng nhóm chưa so sánh với AutoGen bằng thực nghiệm.
 
-## 2.3. Hallucination và đánh giá agents
+## 2.3. Thông tin bịa và cách đánh giá agent
 
-Khảo sát của Zhang và cộng sự hệ thống hóa hallucination, các hướng phát hiện, giải thích và giảm thiểu [6]. Đồ án tập trung vào invented business facts, unsupported claims và citation mismatch. Kiểm tra evidence ID chỉ chứng minh nguồn có trong tập; xác định nguồn có hỗ trợ phát biểu vẫn cần đánh giá ngữ nghĩa.
+Zhang và cộng sự [6] tổng hợp các dạng thông tin bịa của LLM và cách giảm. Đồ án tập trung vào ba dạng hay gặp trong marketing: bịa thông tin về quán, nói điều không có căn cứ và dẫn sai nguồn. Hệ thống kiểm tra được nguồn có tồn tại hay không, nhưng chưa kiểm tra được nguồn đó có thật sự nói đúng ý được trích.
 
-AgentBench đánh giá reasoning và decision-making trong tám môi trường tương tác, đồng thời phân tích lỗi của LLM agents [4]. Điều này gợi ý đánh giá cả chuỗi quyết định và failures thay vì chỉ độ hợp lệ JSON. Bộ case của đồ án nhỏ, tự biên soạn, domain hẹp và không dùng các môi trường AgentBench; không so sánh trực tiếp điểm số giữa hai bộ.
+AgentBench [4] đánh giá agent trong tám môi trường tương tác và phân tích các lỗi thường gặp. Từ đó nhóm rút ra rằng nên xem cả quá trình xử lý và các lỗi, không chỉ nhìn câu trả lời cuối. Bộ tình huống của nhóm nhỏ và chỉ về quán cà phê, nên không so điểm trực tiếp với AgentBench.
 
-## 2.4. Vị trí của đồ án
+## 2.4. So sánh với đồ án
 
-| Công trình | Cơ chế liên quan | Khác biệt của đồ án |
+**Bảng 2.1. Đồ án so với các công trình liên quan.**
+
+| Công trình | Ý tưởng liên quan | Đồ án làm khác thế nào |
 |---|---|---|
-| ReAct [1] | Reasoning/action dựa trên quan sát | Typed decisions và guardrails trong marketing |
-| Reflexion [2] | Phản hồi bằng ngôn ngữ | Revision giới hạn trong lượt, chưa có episodic learning |
-| AutoGen [3] | Hội thoại nhiều agents | Engine tuần tự và dependency graph |
-| AgentBench [4] | Đánh giá agent trong môi trường tương tác | Case tiếng Việt nhỏ, chưa blind độc lập |
-| Toolformer [5] | Học sử dụng API | Prompt/policy orchestration, không huấn luyện model |
-| Hallucination survey [6] | Phân loại và giảm hallucination | Grounding claims và unknowns trong domain hẹp |
+| ReAct [1] | Suy luận xen kẽ hành động | Quyết định theo mẫu có sẵn, có code kiểm tra |
+| Reflexion [2] | Tự nhận xét để làm tốt hơn | Chỉ sửa trong một lượt, chưa nhớ lâu dài |
+| AutoGen [3] | Nhiều agent trò chuyện | Agent chạy lần lượt, trao đổi qua dữ liệu chung |
+| AgentBench [4] | Đánh giá agent theo môi trường | Bộ tình huống tiếng Việt nhỏ do nhóm soạn |
+| Toolformer [5] | Mô hình học cách dùng công cụ | Dùng prompt và luật, không huấn luyện |
+| Khảo sát về thông tin bịa [6] | Phân loại và giảm thông tin bịa | Kiểm tra nguồn và ghi rõ điều chưa biết |
 
-## 2.5. Hệ quả đối với thiết kế phép đo
+## 2.5. Điều nhóm áp dụng khi đánh giá
 
-Trong phân tích lỗi, Yao và cộng sự ghi nhận hiện tượng lặp lại hành động cũ khi mô hình không tìm được bước tiếp theo [1, tr. 6]. Shinn và cộng sự lưu ý rằng phản hồi bằng ngôn ngữ vẫn có thể dẫn tới phương án cục bộ chưa tối ưu [2, mục 5]. Vì vậy, khi một agent yêu cầu sửa, nhóm lưu cả lỗi đầu tiên, thông tin mới nhận được và trạng thái sau sửa. Một phản hồi qua kiểm tra định dạng vẫn cần được đối chiếu với vấn đề ban đầu.
+Yao và cộng sự thấy rằng mô hình có lúc lặp lại hành động cũ khi không biết làm gì tiếp [1, tr. 6]. Shinn và cộng sự cũng lưu ý rằng góp ý bằng lời vẫn có thể dẫn đến phương án chưa tốt [2, mục 5]. Vì vậy, khi có agent yêu cầu sửa, nhóm lưu lại lỗi ban đầu, góp ý và kết quả sau khi sửa để đối chiếu.
 
-Ví dụ truy xuất tài liệu trong AutoGen tách vai trò tìm nguồn khỏi vai trò trả lời [3, tr. 6]. Toolformer nêu giới hạn khi từng lời gọi công cụ được tạo độc lập và thiếu ví dụ dùng kết quả công cụ này làm đầu vào cho công cụ khác [5, mục 7]. Với SYS09, phép kiểm tra tương ứng là theo dõi xem báo giá trong bằng chứng có đi vào khoản chi mà Strategy đề xuất và Risk & Cost kiểm tra hay không. Việc tìm lại cùng một đoạn văn nhiều lần không tạo thêm nguồn độc lập.
+Ví dụ hỏi đáp trên tài liệu của AutoGen tách việc tìm nguồn khỏi việc trả lời [3, tr. 6]. Toolformer thì gặp khó khi kết quả của công cụ này phải làm đầu vào cho công cụ khác [5, mục 7]. Nhóm kiểm tra điều tương tự ở tình huống SYS09: báo giá tìm được có đi vào khoản chi của Strategy và phần rà soát của Risk & Cost hay không.
 
-Zhang và cộng sự phân biệt câu trả lời mơ hồ với phát biểu sai sự thật [6, bảng 2]. Khi chấm kế hoạch ngân sách, thiếu giải thích cho chi phí ảnh hưởng đến tính hữu ích. Nếu câu trả lời gán mức giá cho một nguồn không chứa con số ấy, người chấm cần ghi riêng lỗi sử dụng bằng chứng. Cách phân loại này cho phép hai câu trả lời cùng có trạng thái PARTIAL nhận nhận xét khác nhau.
-
-
-## 2.6. Phạm vi rà soát nguồn
-
-Bản hoàn tất đối chiếu sáu reference với C05_SOURCE_CHECK.md và danh mục đã có; không thêm tài liệu hay suy hiệu quả của framework khác sang đồ án. Biên bản C05 xác nhận metadata/abstract, không thay systematic review hoặc xác minh độc lập mọi trích dẫn theo trang. Các so sánh ở đây dùng để định vị cơ chế; kết quả thực nghiệm chỉ lấy từ artifacts của nhóm.
+Câu trả lời mơ hồ khác với câu trả lời sai sự thật [6, bảng 2]. Khi chấm, nhóm tách hai loại lỗi này: thiếu giải thích cho chi phí thì kém hữu ích, còn gán một mức giá cho nguồn không có con số đó là lỗi dùng nguồn.

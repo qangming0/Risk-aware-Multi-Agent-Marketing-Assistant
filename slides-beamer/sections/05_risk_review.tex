@@ -1,58 +1,44 @@
 % ---------------------------------------------------------------------
-\section{Quản lý rủi ro, phản biện và revision}
+\section{Các agent phối hợp}
 
-\begin{frame}{Rủi ro, phản biện và tự đánh giá}
+\begin{frame}{Hai cách các agent giúp nhau}
   \centering
-  \begin{tikzpicture}[scale=0.72, transform shape]
-    \node[agent] (s) at (0,0) {\textbf{Strategy}\\{\scriptsize / Risk / Creative}};
-    \node[core, minimum width=2.6cm] (e) at (4.2,0) {\textbf{Engine}};
-    \node[agent] (r) at (8.4,0) {\textbf{Research}};
-    \node[agent] (rc) at (4.2,-2.3) {\textbf{Risk \& Cost}};
-    \draw[arr] (s.north east) to[out=25,in=155] node[lbl,above]{\code{NEED\_SUPPORT}} (e.north west);
-    \draw[arr] (e.north east) to[out=25,in=155] node[lbl,above]{validate target} (r.north west);
-    \draw[arr] (r.south west) to[out=-155,in=-25] node[lbl,below]{evidence} (e.south east);
-    \draw[arr] (e.south west) to[out=-155,in=-25] node[lbl,below,pos=0.55]{support context} (s.south east);
-    \draw[arr, color=accent] (rc.west) -| node[lbl,pos=0.25,below]{\code{NEED\_REVISION}} (s.south);
-    \draw[arr, color=accent] (s.south) ++(0.4,0) |- node[lbl,pos=0.75,above]{proposal V2} (rc.north west);
-  \end{tikzpicture}\\[2pt]
-  {\footnotesize Mỗi vòng tối đa \textbf{1} lần; hết trần $\Rightarrow$ PARTIAL / WAITING}
-  \smallskip
+  \begin{tikzpicture}[scale=0.88, transform shape]
+    \node[agent, minimum width=3.4cm] (s) at (0,0) {\textbf{Agent thiếu thông tin}};
+    \node[core, minimum width=3.0cm] (e) at (5.2,0) {\textbf{Engine} kiểm tra};
+    \node[agent, minimum width=3.0cm] (r) at (10.2,0) {\textbf{Research} tìm thêm};
+    \draw[arr] (s) -- node[lbl,above]{xin hỗ trợ} (e);
+    \draw[arr] (e) -- (r);
+    \draw[arr] (r.south) -- ++(0,-0.45) -| node[lbl,pos=0.25,below]{kết quả tìm được} (s.south);
+    \node[agent, minimum width=3.4cm] (st) at (0,-2.5) {\textbf{Strategy} lập kế hoạch};
+    \node[agent, minimum width=3.0cm] (rc) at (5.2,-2.5) {\textbf{Risk \& Cost} kiểm tra};
+    \node[box, fill=softgray, minimum width=3.0cm, minimum height=0.9cm] (ok) at (10.2,-2.5) {Đạt: làm bước tiếp};
+    \draw[arr] (st) -- (rc); \draw[arr] (rc) -- (ok);
+    \draw[arr, color=accent] (rc.south) -- ++(0,-0.45) -| node[lbl,pos=0.25,below]{yêu cầu sửa} (st.south);
+  \end{tikzpicture}
+  \medskip
 
-  \raggedright
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
       \small
       \begin{itemize}
-        \item \textbf{Phản biện độc lập:} Risk \& Cost tách khỏi Strategy, bắt buộc khi có
-              rủi ro tài chính
-        \item \textbf{Grounding:} evidence IDs; claim chưa có nguồn $\rightarrow$ placeholder
+        \item Mỗi cách chỉ được dùng \textbf{một lần} trong một lượt
+        \item Hết lần mà chưa đạt thì không ghi là hoàn thành
       \end{itemize}
     \end{column}
     \begin{column}{0.48\textwidth}
       \small
       \begin{itemize}
-        \item \textbf{Tự đánh giá:} refine Strategy 2 · Creative 1 · Risk \& Cost 0
-        \item Refine lỗi $\Rightarrow$ giữ \textbf{bản nháp hợp lệ cuối}, PARTIAL
+        \item Kế hoạch có chi phí thì \textbf{bắt buộc} được kiểm tra
+        \item \alert{Hạn chế:} có nguồn chưa chắc nguồn nói đúng ý đó
       \end{itemize}
     \end{column}
   \end{columns}
-  {\footnotesize\alert{Giới hạn:} ID hợp lệ không chứng minh nguồn hỗ trợ claim; cùng model nên
-  lỗi có thể tương quan.}
-  \src{docs/report/03\_SYSTEM\_ARCHITECTURE.md §3.4, Bảng 3.3; 04\_AGENT\_DESIGN §4.5.1–4.5.3, §4.7}
+  \src{Báo cáo, mục 4.5}
   \note{
-  \textbf{Support:} một specialist có thể xin Research bổ sung với mục tiêu và lý do cụ thể;
-  Engine kiểm target và graph ứng viên rồi mới chạy Research, sau đó chuyển evidence, report,
-  limitations vào payload. Tối đa một round, không recursive delegation.\\
-  \textbf{Revision:} Risk \& Cost nhận đúng proposal hiện tại cùng financial context do Python
-  dựng, trả verdict + issues + correction hoặc NEED\_REVISION(Strategy). Strategy sửa một lần,
-  review lại. Review gắn proposal identity (hash). Không cố tình làm sai proposal để kích hoạt
-  sửa. Hết trần mà chưa đủ căn cứ thì trả PARTIAL/WAITING — không thể có vòng lặp vô hạn.\\
-  \textbf{Tự đánh giá:} Strategy refine tối đa 2, Creative 1, Risk \& Cost 0 (reviewer không tự
-  sửa chính mình). Creative trả self-assessment, placeholders, declared claims; ảnh lỗi thì giữ
-  text. Refinement không phải tự học.\\
-  \textbf{Grounding:} typed contracts, evidence IDs, provenance/context guards, chặn reference
-  ID không tồn tại, giữ UNKNOWN. Nhưng nguồn tồn tại không có nghĩa nguồn hỗ trợ claim — ví dụ
-  SYS11 live: E1 chỉ nói quán có trang mạng xã hội nhưng bị gắn với đề xuất quảng cáo chi phí
-  thấp. Role separation không tạo độc lập thống kê.
+  Cách thứ nhất là xin hỗ trợ: agent nói rõ cần tìm gì, Engine kiểm tra rồi gọi Research.\\
+  Cách thứ hai là sửa kế hoạch: Risk \& Cost góp ý, Strategy sửa một lần, rồi Risk \& Cost kiểm tra lại.\\
+  Vòng sửa mới được kiểm tra đầy đủ bằng dữ liệu giả lập. Trong đợt chạy thật để so sánh chưa có lượt nào đi hết vòng này.\\
+  Ví dụ về nguồn: ở SYS11, đợt Gemini đầu tiên, nguồn chỉ nói quán có trang mạng xã hội nhưng agent lại dùng để nói quảng cáo có chi phí thấp.
   }
 \end{frame}

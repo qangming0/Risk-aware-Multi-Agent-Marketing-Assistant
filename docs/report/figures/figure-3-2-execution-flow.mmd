@@ -1,30 +1,24 @@
 flowchart TB
-    input["User input + prior session context"]:::data
-    policy["Redact / scope and policy checks"]:::control
-    analysis["Coordinator analysis<br/>Eight requirement boxes"]:::semantic
-    clarify["Blocking information?"]:::control
-    wait["Clarification → WAITING"]:::data
-    graph["Normalize / validate dependencies"]:::control
-    task["Schedule ready task / run specialist"]:::semantic
-    feedback["Validate / update Shared State<br/>Handle support or revision"]:::control
-    review["Review gate when required<br/>Risk & Cost + financial guards"]:::control
-    final["Finalize + honest outcome<br/>COMPLETE / PARTIAL / WAITING / BLOCKED"]:::data
-    block["Out of scope → BLOCKED"]:::data
-    failure["Invalid analysis → PARTIAL"]:::data
+    input["Yêu cầu của người dùng"]:::data
+    policy["Kiểm tra phạm vi<br/>Che thông tin nhạy cảm"]:::control
+    analysis["Coordinator phân tích<br/>Chọn việc cần làm"]:::semantic
+    clarify["Có đủ thông tin không?"]:::control
+    wait["WAITING<br/>Hỏi lại người dùng"]:::data
+    task["Gọi agent tiếp theo"]:::semantic
+    feedback["Python kiểm tra kết quả<br/>Ghi vào dữ liệu chung"]:::control
+    final["Tổng hợp câu trả lời<br/>COMPLETE hoặc PARTIAL"]:::data
+    block["BLOCKED<br/>Ngoài phạm vi"]:::data
+    failure["PARTIAL<br/>Không phân tích được"]:::data
     input --> policy
-    policy -->|"permitted"| analysis
-    policy -->|"blocked"| block
-    analysis -->|"valid"| clarify
-    analysis -->|"validation failed"| failure
-    clarify -->|"yes"| wait
-    clarify -->|"no / conditional"| graph
-    graph -->|"dependencies ready"| task
-    task -->|"typed result"| feedback
-    feedback -->|"accepted support / revision"| graph
-    feedback -->|"review / completion checks"| review
-    review -->|"new review work / correction"| graph
-    review -->|"no pending work / bounded stop"| final
-    graph -->|"direct path / no ready work"| final
+    policy --> analysis
+    policy -->|"bị chặn"| block
+    analysis --> clarify
+    analysis -->|"lỗi"| failure
+    clarify -->|"thiếu"| wait
+    clarify -->|"đủ"| task
+    task --> feedback
+    feedback -->|"còn việc hoặc cần sửa"| task
+    feedback -->|"hết việc hoặc hết giới hạn"| final
     classDef control fill:#ffffff,stroke:#334155,color:#17212f;
     classDef semantic fill:#eaf1f9,stroke:#284a70,color:#17212f;
     classDef data fill:#f3f4f6,stroke:#52525b,color:#17212f;

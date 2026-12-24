@@ -1,96 +1,70 @@
 % ---------------------------------------------------------------------
-\section{Kiểm soát ngân sách và budget guard}
+\section{Kiểm soát ngân sách}
 
-\begin{frame}{Kiểm soát ngân sách và giới hạn thực thi}
+\begin{frame}{Hai loại giới hạn}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \begin{block}{1. Tài nguyên thực thi (mỗi lượt)}
-        \small
+      \begin{block}{Ngân sách marketing của quán}
         \begin{itemize}
-          \item \textbf{32} logical calls · \textbf{48} provider requests · \textbf{8} agent invocations
-          \item Tối đa \textbf{1} support · \textbf{1} revision + re-review · \textbf{1} repair / call
-          \item Deadline \textbf{180 s} · HTTP timeout 45 s
+          \item AI đề xuất khoản chi, \textbf{Python cộng tiền}
+          \item Chi phí chưa biết thì ghi \alert{chưa biết}, không ghi 0
+          \item Ngân sách 0 đồng vẫn hợp lệ
+          \item Vượt ngân sách thì Strategy phải sửa
         \end{itemize}
       \end{block}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{block}{2. Ngân sách chiến dịch (VND)}
-        \small
+      \begin{block}{Tài nguyên cho mỗi lượt}
         \begin{itemize}
-          \item Strategy đề xuất allocation; \textbf{Python} tính tổng
-          \item \alert{Chi phí chưa biết = \code{null}, không thành 0}; ngân sách 0 vẫn hợp lệ
-          \item Vượt cap $\Rightarrow$ \code{NEED\_REVISION} về Strategy
+          \item Tối đa \textbf{32} lần suy luận, \textbf{48} yêu cầu
+          \item Tối đa \textbf{8} lần gọi agent
+          \item \textbf{1} lần hỗ trợ, \textbf{1} lần sửa kế hoạch
+          \item Khoảng \textbf{180 giây}
         \end{itemize}
       \end{block}
     \end{column}
   \end{columns}
-  \src{docs/report/03\_SYSTEM\_ARCHITECTURE.md §3.4, §3.5, §3.8 (Bảng 3.3); 04\_AGENT\_DESIGN §4.5}
+  \medskip
+  \centering Nhờ có giới hạn, các agent không thể sửa đi sửa lại mãi.
+  \src{Báo cáo, mục 3.5 và Bảng 3.3}
   \note{
-  Có hai loại ngân sách. Thứ nhất là tài nguyên thực thi: mỗi lượt có trần 32 logical calls,
-  48 provider requests, 8 agent invocations. Bảng 3.3 còn có 3 support updates, 2
-  cross-agent revisions, 3 review invocations; search 5, image 2, tool retry 1; payload
-  48.000 ký tự, completion 4.000 tokens. Ở mức supervisor: tối đa 1
-  Research support round, 1 revision + 1 re-review, 1 structured repair mỗi logical call
-  (03 §3.4; 04 §4.5). Logical call khác physical request vì repair và lỗi transport.\\
-  Thứ hai là ngân sách chiến dịch bằng VND trong proposal: chỉ là dữ liệu tư vấn. Chi phí có
-  nguồn USER\_STATED / ESTIMATE / UNKNOWN. Nguyên tắc cứng: chi phí chưa biết giữ null, không
-  coi bằng 0 để kết luận ``đủ tiền''. Ngân sách 0 là giá trị hợp lệ. Chi phí chiến dịch khác
-  chi phí API; đúng phép cộng không có nghĩa đúng giá thị trường.
+  Có hai loại giới hạn. Một là tiền marketing của quán. Hai là số lần gọi AI cho mỗi lượt.\\
+  Nếu chưa biết chi phí mà ghi là 0 thì hệ thống sẽ kết luận nhầm là đủ tiền, nên nhóm lưu riêng trạng thái chưa biết.\\
+  Mốc 180 giây được kiểm tra giữa các bước, nên lượt có thể kéo dài hơn một chút nếu đang chờ một yêu cầu.
   }
 \end{frame}
 
-\begin{frame}{Ví dụ budget guard: 5M $\rightarrow$ 2M $\rightarrow$ 0}
+\begin{frame}{Ví dụ: đổi ngân sách 5 triệu, 2 triệu, rồi 0 đồng}
   \centering
-  \begin{tikzpicture}[scale=0.7, transform shape,
-      turn/.style={box,minimum width=2.55cm,minimum height=1.55cm,text width=2.4cm},
-      ]
-    \node[turn] (t2) at (0,0) {\textbf{Lượt 2}\\{\scriptsize ``ngân sách 5 triệu + poster''}\\[2pt]
-      cap \textbf{5M}\\alloc \textbf{4M}\\{\scriptsize review \code{96af8f…}}};
-    \node[turn] (t3) at (3.05,0) {\textbf{Lượt 3}\\{\scriptsize ``Đổi … còn 2 triệu''}\\[2pt]
-      cap \textbf{2M}\\alloc \textbf{1,6M}\\{\scriptsize review \code{2e629e…}}};
-    \node[turn, fill=okgreen!10, draw=okgreen] (t4) at (6.1,0) {\textbf{Lượt 4}\\{\scriptsize ``ngân sách 0 đồng''}\\[2pt]
-      cap \textbf{0}\\alloc \textbf{0}\\{\scriptsize review \code{b5bd2e…}}};
-    \node[turn, fill=warnorange!12, draw=warnorange] (t5) at (9.15,0) {\textbf{Lượt 5}\\{\scriptsize ``2 hoặc 3 triệu''}\\[2pt]
-      \textbf{PARTIAL}\\{\scriptsize hỏi một mức duy nhất}};
-    \node[turn] (t6) at (12.2,0) {\textbf{Lượt 6}\\{\scriptsize ``giảm xuống còn 3 triệu đồng''}\\[2pt]
-      cap \textbf{3M}\\alloc \textbf{2,4M}};
-    \foreach \a/\b in {t2/t3,t3/t4,t4/t5,t5/t6} \draw[arr] (\a) -- (\b);
+  \begin{tikzpicture}[scale=0.8, transform shape,
+      turn/.style={box,minimum width=2.75cm,minimum height=1.35cm,text width=2.55cm}]
+    \node[turn] (a) at (0,0) {``ngân sách 5 triệu''\\đề xuất \textbf{4 triệu}};
+    \node[turn] (b) at (3.3,0) {``còn 2 triệu''\\đề xuất \textbf{1,6 triệu}};
+    \node[turn, fill=okgreen!10, draw=okgreen] (c) at (6.6,0) {``0 đồng''\\đề xuất \textbf{0 đồng}};
+    \node[turn, fill=warnorange!12, draw=warnorange] (d) at (9.9,0) {``2 hoặc 3 triệu''\\\textbf{yêu cầu nói rõ}};
+    \node[turn] (e) at (13.2,0) {``còn 3 triệu''\\đề xuất \textbf{2,4 triệu}};
+    \foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[arr] (\x) -- (\y);
   \end{tikzpicture}
   \medskip
 
   \begin{columns}[T]
-    \begin{column}{0.33\textwidth}
+    \begin{column}{0.49\textwidth}
       \centering
-      \includegraphics[height=3.0cm]{browser-followup-2M.png}\\[-1pt]
-      {\scriptsize Lượt 2M: ``Chấp nhận có điều kiện''}
+      \includegraphics[width=\linewidth]{cafecrew-2M.png}\\[1pt]
+      {\scriptsize Lượt 2 triệu}
     \end{column}
-    \begin{column}{0.33\textwidth}
+    \begin{column}{0.49\textwidth}
       \centering
-      \includegraphics[height=3.0cm]{browser-zero.png}\\[-1pt]
-      {\scriptsize Lượt 0 đồng: cap 0}
-    \end{column}
-    \begin{column}{0.30\textwidth}
-      \small
-      \begin{itemize}
-        \item Đổi cap $\Rightarrow$ \textbf{proposal + review mới}
-        \item \code{0} $\neq$ \code{None}
-        \item Nhiều mức $\Rightarrow$ PARTIAL, \alert{không chọn ngầm}
-      \end{itemize}
+      \includegraphics[width=\linewidth]{cafecrew-0d.png}\\[1pt]
+      {\scriptsize Lượt 0 đồng}
     \end{column}
   \end{columns}
-  \src{evidence-final/finalization-20261217/phase1-l5-apptest-summary.json; evidence-final/bugfix-closure/*.png (Mock, giao diện trước CaféCrew)}
+  \smallskip
+  {\small Đổi ngân sách thì phải \textbf{lập và kiểm tra lại kế hoạch}, không dùng lại kết luận cũ.}
+  \src{Báo cáo, Bảng 4.2. Ảnh chụp ngày 24/12/2026, chế độ Mock (giả lập)}
   \note{
-  Chuỗi AppTest Mock 8 lượt (sau lượt 1 là caption). Lượt 2: cap 5M, Strategy đề xuất 4M,
-  có review. Lượt 3 đổi còn 2M: allocation 1,6M và review id \emph{khác} — approval cũ không
-  được dùng lại. Lượt 4: 0 đồng ⇒ cap 0, allocation 0. Lượt 5 nói ``2 hoặc 3 triệu'': hệ thống
-  không đoán, trả PARTIAL và yêu cầu nêu một mức. Lượt 6 dùng cú pháp ``giảm xuống còn 3
-  triệu đồng'' (commit 7486671): 3M / 2,4M. Sau đó reset xóa sạch lịch sử và budget.
-  Chỉ hỗ trợ literal rõ ràng; không phải parser tài chính tiếng Việt tổng quát.\\
-  Hai ảnh là Chrome headless thật trên app\_supervisor.py ở chế độ Mock (bugfix closure):
-  trái là lượt 2 triệu, Risk \& Cost chấp nhận có điều kiện vì thiếu giá vốn; phải là lượt 0
-  đồng sau sửa. Đây là automated browser acceptance, chưa phải human acceptance. Lỗi 0 đồng
-  trước khi sửa (0ba602f): ``0 đồng'' sau chuỗi 5M → 2M trả budget\_vnd=5000000 và COMPLETE, vì
-  regex Mock chỉ nhận ``triệu/tr''. Gate lúc sửa (số lịch sử): 48 targeted tests, 984 tests + 4
-  subtests, 22/22; gate hiện hành 1014 + 4.
+  Đây là chế độ giả lập, dùng để xem phần mềm có giữ đúng ngân sách không. Mỗi lần đổi ngân sách, Strategy lập kế hoạch mới và Risk \& Cost kiểm tra lại.\\
+  Khi người dùng nói ``2 hoặc 3 triệu'', hệ thống không tự chọn mà yêu cầu nêu một mức.\\
+  Trước đây nhóm gặp lỗi: sau khi đổi từ 5 xuống 2 triệu rồi nhập 0 đồng, hệ thống lấy lại mức 5 triệu. Lý do là code chỉ nhận ra chữ ``triệu''. Nhóm phát hiện khi thử trên trình duyệt và đã sửa.
   }
 \end{frame}

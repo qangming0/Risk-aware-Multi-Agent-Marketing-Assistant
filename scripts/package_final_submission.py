@@ -35,12 +35,12 @@ with zipfile.ZipFile(zip_path) as z:
  assert len(z.namelist())==len(rows)+1
  for row in rows:assert hashlib.sha256(z.read('CS311/'+row['path'])).hexdigest()==row['sha256']
  assert not any(x.startswith('/') or '..' in Path(x).parts or x.endswith('.zip') for x in z.namelist())
-# Only packaging tooling (not imported by the app or tests) may differ from the gated blobs; the delta is recorded.
-TOOLING_DELTA_ALLOWED={'scripts/package_final_submission.py'}
+# Only packaging and report-building tooling (not imported by the app or tests) may differ from the gated blobs; the delta is recorded.
+TOOLING_DELTA_ALLOWED={'scripts/package_final_submission.py','scripts/build_task_c_report.py'}
 blob=lambda name:subprocess.check_output(['git','hash-object',str(R/name)],text=True).strip()
 delta={name:{'tested_blob':digest,'current_blob':blob(name)} for name,digest in closure['tested_source']['source_objects'].items()}
 delta={name:row for name,row in delta.items() if row['tested_blob']!=row['current_blob']}
 assert set(delta)<=TOOLING_DELTA_ALLOWED,'Runtime/test delta after canonical gate: '+','.join(sorted(set(delta)-TOOLING_DELTA_ALLOWED))
 matches=True
-result={'archive':str(zip_path.relative_to(R)),'sha256':hashlib.sha256(zip_path.read_bytes()).hexdigest(),'size_bytes':zip_path.stat().st_size,'file_count':len(rows),'internal_manifest':'CS311/MANIFEST.json','all_file_hashes_verified':True,'excluded_private':excluded,'runtime_matches_tested_snapshot':matches,'runtime_changed_from_previous_release':True,'tested_source':closure['tested_source']['staged_tree'],'post_gate_tooling_delta':{'scope':'Packaging tooling only (not imported by the app or tests); every other gated source object is unchanged.','paths':delta}}
+result={'archive':str(zip_path.relative_to(R)),'sha256':hashlib.sha256(zip_path.read_bytes()).hexdigest(),'size_bytes':zip_path.stat().st_size,'file_count':len(rows),'internal_manifest':'CS311/MANIFEST.json','all_file_hashes_verified':True,'excluded_private':excluded,'runtime_matches_tested_snapshot':matches,'runtime_changed_from_previous_release':True,'tested_source':closure['tested_source']['staged_tree'],'post_gate_tooling_delta':{'scope':'Packaging and report-building tooling only (not imported by the app or tests); every other gated source object is unchanged.','paths':delta}}
 (OUT/'ARCHIVE_VERIFICATION.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

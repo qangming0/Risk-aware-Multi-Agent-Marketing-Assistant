@@ -12,49 +12,43 @@
       \ifx\tempa\tempb\else\def\pgfmathresult{nan}\fi}},
 }
 
-\begin{frame}{Thiết lập thực nghiệm: offline và live}
+\begin{frame}{Nhóm so sánh ba cách làm}
   \centering
-  \includegraphics[width=0.56\textwidth]{05-configurations-crop.png}\vspace{-4pt}
+  \begin{tikzpicture}[scale=0.95, transform shape, cfg/.style={box,text width=4.0cm,minimum height=1.5cm,font=\small}]
+    \node[cfg, draw=cSingle, fill=cSingle!12] at (0,0) {\textbf{Single}\\Một agent làm tất cả};
+    \node[cfg, draw=cStatic, fill=cStatic!12] at (4.9,0) {\textbf{Static}\\Nhiều agent, kế hoạch cố định từ đầu};
+    \node[cfg, draw=cAgentic, fill=cAgentic!12] at (9.8,0) {\textbf{Agentic}\\Nhiều agent, được hỗ trợ và sửa cho nhau};
+  \end{tikzpicture}
+  \medskip
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \begin{block}{Offline system matrix (12/12/2026)}
+      \begin{block}{Chạy giả lập (12/12/2026)}
         \small
         \begin{itemize}
-          \item 16 case (12 dev + 4 held-out), provider scripted, 0 network
-          \item 3 cấu hình × 2 protocol + 3 ablation = \textbf{9 jobs}, \textbf{144 case-runs}
+          \item 16 tình huống, câu trả lời soạn sẵn
+          \item 9 lần chạy, tổng \textbf{144 lượt}
         \end{itemize}
       \end{block}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{block}{Live Supervisor v2 (16/12/2026)}
+      \begin{block}{Chạy AI thật (16/12/2026)}
         \small
         \begin{itemize}
-          \item \textbf{6 case × 3 cấu hình = 18 lượt}, mỗi tổ hợp 1 lần
-          \item \code{gemini-3.1-flash-lite}; trần/ca 24 req · 18 logical · 12 repairs
+          \item 6 tình huống × 3 cách = \textbf{18 lượt}
+          \item Gemini 3.1 Flash-Lite, mỗi lượt chạy 1 lần
         \end{itemize}
       \end{block}
     \end{column}
   \end{columns}
-  \src{docs/report/05\_METHODOLOGY.md §5.2–5.3, §5.6; evaluation/task\_c/supervisor-v2/README.md; marketing\_team/providers.py}
+  \src{Báo cáo, mục 5.2 và 5.3}
   \note{
-  Ba cấu hình: Single (một vai trò), Static (graph cố định, không support/revision), Agentic
-  (cơ chế production đầy đủ). Offline: 16 case tổng hợp, chạy theo hai protocol và ba ablation
-  tắt từng cơ chế — 9 jobs, 144 case-runs, provider scripted, không gọi mạng. Đây là bằng
-  chứng cơ chế.\\
-  Live: kế hoạch ban đầu 42 lượt trên 14 ca nhưng hạn mức Groq buộc thu hẹp còn 6 ca × 3 cấu
-  hình trên Gemini 3.1 Flash-Lite, evidence cục bộ mô phỏng, các lượt cách nhau ≥ 21 s. Mỗi tổ
-  hợp chạy đúng một lần theo thứ tự cố định Single, Static, Agentic — một confound. Runtime
-  9061450 khác candidate cuối.\\
-  Provider: Mock là mặc định UI/demo (fixture + rule, không LLM, ảnh Pillow có nhãn DEMO);
-  Groq (\code{openai/gpt-oss-120b}, JSON Schema strict) dùng cho hai đợt pilot, gặp HTTP 429;
-  Gemini (\code{gemini-3.1-flash-lite}, json\_object + kiểm Pydantic tại máy) cho đợt so sánh
-  chính. Groq và Gemini không tạo ảnh (unsupported\_capability). Không có cơ chế tự chuyển
-  provider sau lỗi. Pilot Groq: 12 / 9 requests, 44.888 / 33.910
-  token; Gemini role-decision-v1: 39 requests, 104.513 token, không lượt nào COMPLETE (06 §6.4, §6.6).
+  Ba cách làm nhận cùng thông tin và cùng giới hạn. Phần giả lập chạy ba cấu hình với hai kiểu giới hạn, cộng thêm ba lần tắt từng cơ chế.\\
+  Phần chạy thật ban đầu dự định 42 lượt bằng Groq, nhưng bị giới hạn hạn mức nên nhóm giảm còn 18 lượt và chuyển sang Gemini. Nguồn tham khảo là giả lập. Mỗi tình huống chỉ chạy một lần, theo thứ tự cố định, nên đây là điểm yếu của thực nghiệm.\\
+  Mock là chế độ kiểm thử không gọi AI. Demo hôm nay mở đầu bằng AI thật.
   }
 \end{frame}
 
-\begin{frame}{Kết quả offline: Task C và ablation}
+\begin{frame}{Kết quả chạy giả lập}
   \begin{columns}[c]
     \begin{column}{0.50\textwidth}
       \centering
@@ -63,11 +57,11 @@
           xbar stacked, width=0.78\linewidth, height=5.6cm, bar width=6.5pt,
           xmin=0, xmax=16, xtick={0,4,8,12,16},
           ytick=data, y dir=reverse,
-          yticklabels={Abl.\ tắt feedback,Abl.\ tắt support,Abl.\ tắt refinement,
-                       Matched agentic,Matched single,Matched static,
-                       Natural agentic,Natural single,Natural static},
+          yticklabels={Tắt góp ý chéo,Tắt xin hỗ trợ,Tắt tìm bổ sung,
+                       Agentic (bằng nhau),Single (bằng nhau),Static (bằng nhau),
+                       Agentic (mặc định),Single (mặc định),Static (mặc định)},
           yticklabel style={font=\scriptsize}, xticklabel style={font=\scriptsize},
-          xlabel={\scriptsize số case (trên 16)},
+          xlabel={\scriptsize số tình huống (trên 16)},
           legend style={font=\scriptsize, at={(0.4,1.02)}, anchor=south, legend columns=2, draw=none},
           area legend, enlarge y limits=0.07,
         ]
@@ -86,11 +80,11 @@
           ybar, width=1.15\linewidth, height=5.0cm, bar width=8pt,
           ymin=0, ymax=12, ylabel={\scriptsize COMPLETE},
           symbolic x coords={Agentic,-support,-feedback,-refine},
-          xtick=data, xticklabels={đủ,$-$sup.,$-$fb.,$-$ref.},
-          xticklabel style={font=\tiny},
+          xtick=data, xticklabels={không tắt,hỗ trợ,góp ý,tìm thêm},
+          xticklabel style={font=\scriptsize, rotate=35, anchor=north east},
           yticklabel style={font=\scriptsize},
           nodes near coords, nodes near coords style={font=\scriptsize},
-          enlarge x limits=0.2, title={\scriptsize Ablation},
+          enlarge x limits=0.2, title={\scriptsize Agentic khi tắt từng cơ chế},
         ]
           \addplot[fill=cAgentic!80,draw=none] coordinates
             {(Agentic,10) (-support,9) (-feedback,8) (-refine,9)};
@@ -100,43 +94,33 @@
     \begin{column}{0.25\textwidth}
       \small
       \begin{itemize}
-        \item Mọi job: \textbf{16/16} expectations đạt
-        \item COMPLETE: Agentic \textbf{10} · Single 8 · Static 6
-        \item Logical calls: Agentic 50 · Static 40 · Single 19
-        \item Tắt cơ chế $\Rightarrow$ SYS08 / SYS09, SYS16 / SYS13 sang PARTIAL
+        \item COMPLETE: Agentic \textbf{10}, Single 8, Static 6
+        \item Số lần suy luận: Agentic \textbf{50}, Static 40, Single 19
+        \item Tắt cơ chế nào thì có tình huống không hoàn thành
       \end{itemize}
     \end{column}
   \end{columns}
   \vspace{-2pt}
-  {\footnotesize\alert{Đọc đúng:} kết quả của \emph{thiết kế cơ chế} trên fixture, không phải
-  model suy luận tốt hơn.}
-  \src{evaluation/task\_c/summary.csv (đọc trực tiếp); docs/report/06 §6.1–6.2}
+  {\footnotesize\alert{Lưu ý:} câu trả lời soạn sẵn, nên kết quả chỉ cho thấy \textbf{cơ chế hoạt động}, không cho thấy AI giỏi hơn.}
+  \src{Báo cáo, mục 6.1 và 6.2}
   \note{
-  Biểu đồ trái đọc trực tiếp summary.csv. Agentic đạt 10/16 COMPLETE so với 8 của Single và 6
-  của Static; matched = natural trên bộ này. Mọi cấu hình đều đạt 16/16 fixture expectations,
-  0 real API call, vì PARTIAL, WAITING, BLOCKED có thể là đáp án đúng. Chi phí logic: Agentic
-  50 logical calls, Static 40, Single 19 — không quy đổi sang tiền/token vì offline không có
-  telemetry API.\\
-  Ablation (RQ2): tắt dynamic support: COMPLETE 10 → 9, 46 calls, support về 0, SYS08 rơi
-  xuống PARTIAL. Tắt cross-agent feedback: 10 → 8, 46 calls, revision về 0, SYS09 và SYS16
-  rơi xuống PARTIAL. Tắt research refinement: 10 → 9, 48 calls, SYS13 rơi xuống PARTIAL.
-  Matched agentic: 50 calls, 1 support, 2 revision.
-  Lưu ý: fixtures được viết để kích hoạt cơ chế, nên ablation có yếu tố thiết kế sẵn; chưa đo
-  được cải thiện ngữ nghĩa trên model thật.
+  Cả 9 lần chạy đều đạt 16/16 kết quả mong đợi. PARTIAL, WAITING hay BLOCKED cũng có thể là đáp án đúng của một tình huống. ``Bằng nhau'' và ``mặc định'' là hai kiểu giới hạn tài nguyên, kết quả giống nhau.\\
+  Tắt xin hỗ trợ thì còn 9 lượt COMPLETE, SYS08 chưa xong. Tắt góp ý chéo còn 8, SYS09 và SYS16 chưa xong. Tắt tìm kiếm bổ sung còn 9, SYS13 chưa xong.\\
+  Đây là câu trả lời cho RQ2, nhưng mới ở mức giả lập.
   }
 \end{frame}
 
-\begin{frame}{Kết quả live Supervisor v2: 18 lượt và token}
+\begin{frame}{Kết quả chạy AI thật: 18 lượt}
   \begin{columns}[c]
     \begin{column}{0.40\textwidth}
       \centering
       \begin{tikzpicture}
         \begin{axis}[
-          ybar stacked, width=0.95\linewidth, height=4.1cm, bar width=16pt,
-          ymin=0, ymax=6, ytick={0,2,4,6}, ylabel={\scriptsize số lượt (trên 6)},
+          ybar stacked, width=0.95\linewidth, height=3.9cm, bar width=16pt,
+          ymin=0, ymax=6.01, ytick={0,2,4,6}, ylabel={\scriptsize số lượt (trên 6)},
           symbolic x coords={Single,Static,Agentic}, xtick=data,
           xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
-          legend style={font=\tiny, at={(0.5,1.03)}, anchor=south, legend columns=3, draw=none},
+          legend style={font=\tiny, at={(0.5,1.06)}, anchor=south, legend columns=3, draw=none},
           area legend, enlarge x limits=0.25,
         ]
           \addplot[fill=cComplete,draw=none] coordinates {(Single,0) (Static,2) (Agentic,0)};
@@ -151,7 +135,7 @@
       \begin{tikzpicture}
         \begin{axis}[
           ybar, width=0.98\linewidth, height=4.1cm, bar width=4.5pt,
-          ymin=0, ymax=28000, ylabel={\scriptsize tokens / ca},
+          ymin=0, ymax=28000, ylabel={\scriptsize token mỗi tình huống},
           symbolic x coords={SYS09,SYS02,SYS05,SYS07,SYS11,SYS16}, xtick=data,
           xticklabel style={font=\tiny}, yticklabel style={font=\tiny},
           scaled y ticks=false,
@@ -174,81 +158,108 @@
     \begin{column}{0.48\textwidth}
       \small
       \begin{itemize}
-        \item \textbf{11/18} chạy xong; \textbf{2} COMPLETE · 13 PARTIAL · 3 WAITING
-        \item Single xong 6/6 nhưng \alert{cả 6 PARTIAL}
+        \item \textbf{11/18} lượt chạy xong
+        \item Chỉ \textbf{2} câu COMPLETE, 13 PARTIAL, 3 WAITING
       \end{itemize}
     \end{column}
     \begin{column}{0.48\textwidth}
       \small
       \begin{itemize}
-        \item \textbf{143.164} token; Agentic 58.742 cao nhất
-        \item SYS11 Agentic: 26.064 token $\approx$ \textbf{44,4\%} của Agentic
+        \item Agentic tốn nhiều nhất: \textbf{58.742} token
+        \item Riêng SYS11 chiếm \textbf{44,4\%} số token của Agentic
       \end{itemize}
     \end{column}
   \end{columns}
-  {\footnotesize 6 mẫu/cấu hình, 1 lần chạy $\Rightarrow$ \alert{không suy ra cấu hình nào tốt hơn}.}
-\src{supervisor-v2/results/comparison.csv (đọc trực tiếp); evidence-final/experiment-summary.json; docs/report/06 §6.9}
+  \smallskip
+  {\small Mỗi cách chỉ có 6 lượt nên \alert{chưa kết luận được cách nào tốt hơn}.}
+  \src{Báo cáo, mục 6.9}
   \note{
-  Đợt live chính: 18 lượt, 11 hoàn tất quy trình nhưng chỉ 2 câu trả lời đạt COMPLETE — cả hai
-  thuộc Static (SYS02, SYS11). 13 PARTIAL, 3 WAITING. Theo cấu hình: Single xong 6/6, 24
-  requests, 3 repair, 45.360 token, HTTP 101,69 s; Static 3/6, 16, 5, 39.062, 53,02 s; Agentic
-  2/6, 20, 8, 58.742, 87,98 s. Tổng 60 requests, 16 repair, 143.164 token, 242,68 s (tổng
-  latency HTTP gồm repair, không phải wall-clock).\\
-  Biểu đồ phải đọc trực tiếp comparison.csv: phần lớn chênh lệch token của Agentic đến từ SYS11
-  (thiếu báo giá) — Agentic chuyển việc sang Creative, nhưng Creative trượt kiểm tra ngữ cảnh cả
-  hai lần, tiêu 26.064 token ≈ 44,4\% tổng của cấu hình. Static ít token nhất nhưng một phần
-  vì dừng sớm (3 lượt bị gián đoạn).\\
-  Repair: trong 44 lần gọi đầu, 16 cần sửa, 9 thành công, 7 vẫn lỗi (7 lượt dừng). 23 phản hồi
-  không qua kiểm tra: 16 semantic, 3 contextual, 2 schema, 2 adapter. Nhãn là kết quả kiểm tra
-  tự động; raw archive NOT\_AVAILABLE nên nguyên nhân gốc từng field chưa xác định (06 §6.12).
+  ``Chạy xong'' nghĩa là quy trình không bị dừng giữa chừng, khác với COMPLETE là giải quyết trọn vẹn yêu cầu. Single chạy xong 6/6 nhưng cả sáu câu đều PARTIAL. Hai câu COMPLETE đều của Static, ở SYS02 và SYS11.\\
+  Tổng token là 143.164: Single 45.360, Static 39.062, Agentic 58.742. Static ít nhất một phần vì có ba lượt dừng sớm.\\
+  Ở SYS11, Agentic chuyển thêm việc cho Creative, Creative sai cả hai lần nên tốn 26.064 token.\\
+  Có 16 lần phải sửa kết quả: 9 lần thành công, 7 lần vẫn lỗi.
   }
 \end{frame}
 
-\begin{frame}{Kiểm chứng phần mềm: gate offline hiện hành}
+\begin{frame}{Hai thành viên chấm điểm}
   \begin{columns}[T]
-    \begin{column}{0.46\textwidth}
+    \begin{column}{0.44\textwidth}
+      \begin{alertblock}{Vòng 1: điểm quá cao}
+        \small
+        \begin{itemize}
+          \item \textbf{391/393} điểm ở mức tối đa
+          \item Cả 3 câu chỉ báo lỗi cũng được điểm tối đa về mức hữu ích
+        \end{itemize}
+      \end{alertblock}
+      {\small Vì vậy nhóm chấm lại ba tiêu chí chính, chỉ nhìn câu trả lời.}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \small
+      \textbf{Vòng 2: mức đồng ý giữa hai người ($\kappa$)}\\[4pt]
+      \renewcommand{\arraystretch}{1.25}
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Tiêu chí & Tất cả & Bỏ 6 câu dễ chấm\\
+        \midrule
+        Căn cứ dữ kiện & 0,57 & 0,24\\
+        Chất lượng quyết định & 0,42 & 0,22\\
+        Tuân thủ ràng buộc & 0,67 & $-$0,07\\
+        \midrule
+        Gộp lại & 0,59 & 0,31\\
+        \bottomrule
+      \end{tabular}\\[4pt]
+      {\footnotesize 6 câu dễ chấm: 3 câu báo lỗi và 3 câu hỏi lại.}
+    \end{column}
+  \end{columns}
+  \medskip
+  Hai người chưa đồng ý đủ cao, nên \alert{nhóm không dùng điểm để xếp hạng}.
+  \src{Báo cáo, mục 6.10}
+  \note{
+  Kappa là mức đồng ý giữa hai người chấm sau khi trừ phần trùng do ngẫu nhiên. Càng gần 1 thì càng đồng ý.\\
+  Vòng đầu hai người trùng 193/195 cặp, nhưng vì gần như cho điểm tối đa hết. Ở vòng hai, câu báo lỗi được chấm 0. Người B chấm chặt hơn người A ở phần chất lượng quyết định.\\
+  Quy tắc cho 6 câu đặc biệt được thống nhất sau khi chấm, và năm dòng của người A đã được sửa theo quy tắc. Nếu chỉ bỏ năm dòng này thì kappa còn 0,28 đến 0,40. Số cặp ít nên sai số lớn. Hai người chưa ngồi lại để thống nhất các điểm lệch.
+  }
+\end{frame}
+
+\begin{frame}{Kiểm thử phần mềm}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
       \centering
       \begin{tikzpicture}
-        \node[core, minimum width=4.6cm, minimum height=2.0cm, font=\small] {
+        \node[core, minimum width=4.8cm, minimum height=2.1cm, font=\small] {
           \begin{tabular}{c}
-            {\Large\textbf{1014}} tests + 4 subtests\\[2pt]
-            matrix {\Large\textbf{22/22}} jobs\\[2pt]
-            {\small 0 external network · 0 live API call}
+            {\Large\textbf{1212}} bài kiểm thử đạt\\[3pt]
+            {\Large\textbf{22/22}} nhóm việc đạt\\[3pt]
+            {\footnotesize không gọi mạng ngoài}
           \end{tabular}};
       \end{tikzpicture}
-      \vspace{4pt}
 
-      \footnotesize Runtime \code{4e9be3b}; gate chạy lại trên \code{b9e7f3f}. Python 3.14.7.
+      \smallskip
+      {\footnotesize Bản demo hiện tại: \code{522a513}}
     \end{column}
-    \begin{column}{0.52\textwidth}
+    \begin{column}{0.54\textwidth}
       \small
-      \begin{itemize}
-        \item AppTest 8 lượt; Chrome headless 7 queries / 7 trace downloads
-        \item 4 case đại diện (OFFLINE\_MOCK): metrics trùng lần trước
-        \item \alert{Số test không phải điểm chất lượng ngữ nghĩa}
-      \end{itemize}
-      \footnotesize
-      \renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{3pt}
-      \begin{tabular}{@{}lll@{}}
+      \renewcommand{\arraystretch}{1.25}
+      \begin{tabular}{@{}lr@{}}
         \toprule
-        Mốc & Source & Gate\\
+        Mốc & Số bài đạt\\
         \midrule
-        Hợp nhất A/B/C & \code{7d4d2b3} & 971 + 4 · 22/22\\
-        Lỗi 0 đồng (lịch sử) & \code{0ba602f}+staged & 984 + 4 · 22/22\\
-        \textbf{Hiện hành} & \code{4e9be3b} & \textbf{1014 + 4 · 22/22}\\
+        Ghép phần của ba thành viên & 971\\
+        Sửa lỗi ngân sách 0 đồng & 984\\
+        Sửa thông báo lỗi & 1014\\
+        \textbf{Bản demo hiện tại} & \textbf{1212}\\
         \bottomrule
       \end{tabular}
     \end{column}
   \end{columns}
-  \src{evidence-final/current-source-verification.json; docs/report/05 §5.7, 06 §6.15}
+  \medskip
+  \begin{itemize}
+    \item Đã thử lại trên Chrome ngày 24/12: 5 bản ghi và 8 bước Mock
+    \item \alert{Kiểm thử đạt không có nghĩa là AI trả lời hay}
+  \end{itemize}
+  \src{Báo cáo, Bảng 6.9}
   \note{
-  Gate hiện hành: 1014 tests cộng 4 subtests, ma trận canonical 22/22 jobs, không truy cập mạng
-  ngoài, không gọi API live, Python 3.14.7. Runtime 4e9be3b; lần chạy lại trên b9e7f3f chỉ đổi
-  timeout AppTest; protected assets khớp hash. 4 case đại diện SYS02/05/09/16 ở OFFLINE\_MOCK
-  cho metrics trùng lần trước (trừ thời gian).\\
-  Các số 971 + 4 (hợp nhất, 7d4d2b3) và 984 + 4 (lúc sửa lỗi ngân sách 0 đồng) là gate lịch sử
-  — không trộn với con số hiện tại 1014 + 4.
-  Test kiểm contract, scheduling, guards, fixtures. Chính browser đã phát hiện lỗi ngân sách 0
-  mà test bỏ sót — nên số test không bao giờ được dùng làm quality score.
+  Mỗi mốc còn có thêm 4 bài kiểm thử con. Các bài này kiểm tra mẫu dữ liệu, thứ tự chạy, giới hạn, ngân sách và giao diện.\\
+  Lỗi ngân sách 0 đồng từng lọt qua toàn bộ kiểm thử và chỉ được phát hiện khi thử trên trình duyệt. Vì vậy nhóm không dùng số bài kiểm thử làm điểm chất lượng.
   }
 \end{frame}

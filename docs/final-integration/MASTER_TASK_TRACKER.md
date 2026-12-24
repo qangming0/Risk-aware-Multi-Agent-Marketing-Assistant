@@ -1,5 +1,12 @@
 # Master task tracker — 19 original tasks
 
+## 24/12/2026: viết lại báo cáo và slide
+
+- Viết lại 7 chương báo cáo và slide cho ngắn, dễ đọc hơn; giữ nguyên số liệu và kết luận. Các mục nhật ký kỹ thuật cũ (§5.7, 5.8, 6.12, 6.14–6.17, 7.4, 7.5) chuyển sang [HANDOVER_SNAPSHOTS.md](HANDOVER_SNAPSHOTS.md). Số mục trong các ghi chú cũ bên dưới theo bản báo cáo trước.
+- Sửa: có 3 câu trả lời chỉ báo lỗi (trước ghi 2); thêm κ khi bỏ cả 6 câu đặc biệt.
+- Vẽ lại sơ đồ bằng tiếng Việt, chụp lại ảnh giao diện CaféCrew ([ghi chú](evidence-final/finalization-20261224/NOTES.md)). Sửa kịch bản demo cho khớp giao diện.
+- Không đổi mã chạy hay bài kiểm thử.
+
 
 ## 23/12/2026, tối: tài liệu cập nhật lên đầu nhánh `522a513` (Phiên 2b, không gọi live)
 

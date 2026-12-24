@@ -12,7 +12,7 @@ from html import escape
 
 import markdown
 import pymupdf
-from PIL import Image as PILImage, ImageDraw, ImageFont
+from PIL import Image as PILImage
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
@@ -20,7 +20,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, PageBreak,
-                               Image, LongTable, TableStyle, KeepTogether)
+                               Image, LongTable, TableStyle, KeepTogether, CondPageBreak)
 from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.graphics.shapes import Drawing, Rect, String
 
@@ -57,24 +57,48 @@ def supervisor_chart():
     return canvas
 
 
-def chart(font_path):
+def hbar_chart(rows, top, label_width=150):
+    """Horizontal bars; rows are (label, value, text shown at the end of the bar)."""
+    canvas = Drawing(475, 30 * len(rows))
+    for i, (label, value, shown) in enumerate(rows):
+        y = 30 * (len(rows) - 1 - i) + 5
+        width = (475 - label_width - 60) * value / top
+        canvas.add(String(0, y + 6, label, fontName='Report', fontSize=9))
+        canvas.add(Rect(label_width, y, width, 19, fillColor=colors.HexColor('#33658a'), strokeColor=None))
+        canvas.add(String(label_width + width + 6, y + 6, shown, fontName='ReportBold', fontSize=9))
+    return canvas
+
+
+def offline_chart():
     rows = json.loads((ROOT / 'evaluation/task_c/summary.json').read_text(encoding='utf-8'))
-    selected = {r['run']: r for r in rows}
-    image = PILImage.new('RGB', (1300, 470), '#f5f8fc')
-    draw = ImageDraw.Draw(image)
-    font = ImageFont.truetype(str(font_path), 30)
-    small = ImageFont.truetype(str(font_path), 24)
-    draw.text((35, 25), 'Offline fixtures: COMPLETE / 16 cases', font=font, fill='#15334b')
-    for i, name in enumerate(('single', 'static', 'agentic')):
-        count = selected['matched-' + name]['COMPLETE']
-        y = 95 + i * 90
-        draw.text((35, y + 10), name.capitalize(), font=font, fill='#15334b')
-        draw.rectangle((220, y, 1180, y + 52), fill='#e0e7ef')
-        draw.rectangle((220, y, 220 + count / 16 * 960, y + 52), fill='#24687b')
-        draw.text((240 + count / 16 * 960, y + 8), str(count), font=font, fill='#15334b')
-    draw.text((35, 395), 'Scripted behavior only. No LLM quality or superiority claim.', font=small, fill='#465568')
-    path = SOURCE / 'figures/figure-6-1-offline-outcomes.png'
-    image.save(path)
+    done = {r['run']: r['COMPLETE'] for r in rows}
+    return hbar_chart([(name.capitalize(), done['matched-' + name], f"{done['matched-' + name]}/16")
+                       for name in ('single', 'static', 'agentic')], 16, 80)
+
+
+def token_chart():
+    path = ROOT / 'evaluation/task_c/supervisor-v2/results/comparison.csv'
+    totals = Counter()
+    with path.open(encoding='utf8', newline='') as stream:
+        for row in csv.DictReader(stream):
+            totals[row['configuration']] += int(row['tokens'])
+    return hbar_chart([(name.capitalize(), totals[name], f'{totals[name]:,}'.replace(',', '.'))
+                       for name in ('single', 'static', 'agentic')], 60000, 80)
+
+
+def error_chart():
+    # Counts from docs/final-integration/evidence-final/experiment-summary.json
+    rows = [('Sai quy tắc nội dung', 16), ('Không khớp ngữ cảnh', 3), ('Sai mẫu JSON', 2),
+            ('Không chuyển đổi được', 2)]
+    return hbar_chart([(label, n, str(n)) for label, n in rows], 16)
+
+
+CHARTS = {
+    'offline': ('Hình 6.1 — Số tình huống COMPLETE khi chạy giả lập với giới hạn bằng nhau', offline_chart),
+    'supervisor': ('Hình 6.2 — Trạng thái của 18 câu trả lời trong đợt Supervisor v2', supervisor_chart),
+    'tokens': ('Hình 6.3 — Tổng số token của từng cấu hình', token_chart),
+    'errors': ('Hình 6.4 — Các loại lỗi trong 23 kết quả không qua kiểm tra', error_chart),
+}
 
 
 class Report(SimpleDocTemplate):
@@ -99,7 +123,6 @@ def main():
     pdfmetrics.registerFont(TTFont('Report', str(regular)))
     pdfmetrics.registerFont(TTFont('ReportBold', str(bold)))
     pdfmetrics.registerFontFamily('Report', normal='Report', bold='ReportBold', italic='Report', boldItalic='ReportBold')
-    chart(regular)
     styles = getSampleStyleSheet()
     body = ParagraphStyle('BodyVI', fontName='Report', fontSize=10, leading=15, spaceAfter=8,
                           textColor=colors.HexColor('#243649'), splitLongWords=True)
@@ -134,10 +157,12 @@ def main():
                            ('TEXTCOLOR', (0, 0), (-1, -1), colors.HexColor('#15334b')),
                            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#dcebf0')),
                            ('LINEBELOW', (0, 0), (-1, -1), .4, colors.HexColor('#c7dce4'))])),
-             Spacer(1, 54), Paragraph('Bản dự thảo • 16/12/2026', center),
+             Spacer(1, 54), Paragraph('Thành phố Hồ Chí Minh, tháng 12 năm 2026', center),
              PageBreak(), Paragraph('Tóm tắt', chapter),
-             Paragraph('Đồ án xây dựng hệ thống tư vấn marketing tiếng Việt gồm Coordinator, Research, Strategy, Risk &amp; Cost và Creative. Sau 144 lượt mô phỏng, nhóm thực hiện hai đợt so sánh ba cấu hình trên sáu tình huống bằng Gemini 3.1 Flash-Lite. Trong đợt Supervisor v2, 11 trên 18 lượt hoàn tất quy trình. Hệ thống ghi nhận 2 phản hồi hoàn chỉnh, 13 phản hồi một phần và 3 lượt chờ làm rõ. Tổng cộng 60 yêu cầu sử dụng 143.164 token. Có 9 trong 16 lần sửa thành công. Kết quả gợi ý cần kiểm tra bước điều phối và bàn giao giữa các vai trò. Hai thành viên chấm riêng 18 phản hồi. Có 391 trong 393 điểm hợp lệ ở mức tối đa, kể cả các phản hồi báo lỗi. Vì vậy, điểm chấm chưa đủ để xếp hạng ba cấu hình.', body),
-             Paragraph('Từ khóa: LLM agents; multi-agent; grounding; risk-aware; evaluation.', body),
+             Paragraph('Nhóm xây dựng một trợ lý marketing cho quán cà phê nhỏ, gồm năm AI agent: Coordinator, Research, Strategy, Risk &amp; Cost và Creative. Mục tiêu là tìm hiểu cách các agent chia việc, kiểm tra lẫn nhau và xử lý rủi ro về chi phí. Phần tính tiền và điều phối do Python thực hiện.', body),
+             Paragraph('Nhóm so sánh ba cách làm: một agent (Single), nhiều agent theo quy trình cố định (Static) và nhiều agent có thể hỗ trợ, góp ý cho nhau (Agentic). Trong 144 lượt giả lập, các cơ chế phối hợp hoạt động đúng thiết kế. Trong đợt chạy chính với Gemini 3.1 Flash-Lite, 11 trên 18 lượt chạy xong; có 2 câu trả lời hoàn chỉnh, 13 câu hoàn thành một phần và 3 câu chờ người dùng bổ sung. Đợt này dùng 60 yêu cầu và 143.164 token.', body),
+             Paragraph('Hai thành viên chấm 18 câu trả lời. Vòng đầu có 391 trên 393 điểm ở mức tối đa, kể cả cho câu báo lỗi, nên nhóm chấm lại ba tiêu chí chính. Mức đồng ý ở vòng sau là κ 0,42–0,67. Dữ liệu còn ít nên nhóm chưa kết luận được cách nào tốt hơn.', body),
+             Paragraph('Từ khóa: AI agent, nhiều agent, kiểm soát ngân sách, quản lý rủi ro, đánh giá LLM.', body),
              PageBreak(), Paragraph('Mục lục', chapter)]
     toc = TableOfContents()
     toc.levelStyles = [ParagraphStyle('TOC0', parent=body, fontName='ReportBold', spaceBefore=8),
@@ -148,24 +173,15 @@ def main():
         text = (SOURCE / name).read_text(encoding='utf-8')
         figures.extend(re.findall(r'!\[([^\]]+)\]\([^)]+\)', text))
     listing = ParagraphStyle('FigureListing', parent=body, fontSize=9, leading=12, spaceAfter=4)
-    figures.append('Hình 6.2 - Trạng thái của 18 phản hồi trong đợt Supervisor v2')
+    figures += [caption for caption, _ in CHARTS.values()]
     figures.sort(key=lambda caption: tuple(map(int, re.search(r'(\d+)\.(\d+)', caption).groups())))
     for caption in figures:
         story.append(Paragraph(escape(caption), listing))
-    tables = ['Bảng tại mục 2.4 - Đối chiếu công trình liên quan',
-              'Bảng 3.1 - Vai trò và quan hệ thông tin của năm Agent',
-              'Bảng 3.2 - Các nhóm dữ liệu dùng trong quá trình thực thi',
-              'Bảng 3.3 - Một số giới hạn mặc định của application',
-              'Bảng 3.4 - Semantic decisions và deterministic control',
-              'Bảng tại mục 4.2 - Vai trò và ranh giới trách nhiệm',
-              'Bảng 6.1 - Outcome và tài nguyên logic trong fixtures',
-              'Bảng 6.2 - Hai đợt chạy thử với Groq',
-              'Bảng 6.3 - So sánh ba cấu hình trên Gemini 3.1 Flash-Lite',
-              'Bảng 6.4 - Tổng số token theo từng tình huống',
-              'Bảng 6.5 - Điểm đánh giá bổ sung bằng AI',
-              'Bảng 6.6 - Tài nguyên và mức hoàn tất của đợt Supervisor v2',
-              'Bảng 6.7 - Mức đồng thuận và điểm trung bình theo cấu hình',
-              'Bảng 6.8 - Mức đồng thuận của vòng chấm lại trên ba tiêu chí chính']
+    tables = []
+    for name in CHAPTERS:
+        text = (SOURCE / name).read_text(encoding='utf-8')
+        tables.extend(caption.rstrip('.') for caption in re.findall(r'^\*\*(Bảng \d+\.\d+\..*?)\*\*$', text, re.M))
+    story.append(Spacer(1, 10))
     for caption in tables:
         story.append(Paragraph(escape(caption), listing))
 
@@ -194,18 +210,38 @@ def main():
         # Editorial instructions remain in their source, not the academic chapter.
         source = source.split('## Ghi chú tích hợp dành cho Member')[0]
         tree = ET.fromstring('<root>' + markdown.markdown(source, extensions=['tables', 'fenced_code']) + '</root>')
-        for element in tree:
+        elements = list(tree)
+        heading = []  # headings held back so they stay on the same page as the figure below them
+        for position, element in enumerate(elements):
             tag = element.tag
+            following = elements[position + 1] if position + 1 < len(elements) else None
+            marker = re.fullmatch(r'\[\[chart:(\w+)\]\]', (element.text or '').strip()) if tag == 'p' else None
             if tag in ('h1', 'h2', 'h3', 'h4'):
-                if tag == 'h2' and (element.text or '').startswith(('6.7.', '6.9.', '6.10.')):
-                    story.append(PageBreak())
-                story.append(Paragraph(inline(element), {'h1': chapter, 'h2': section}.get(tag, minor)))
-                if tag == 'h2' and (element.text or '').startswith('6.9.'):
-                    story.append(Paragraph('Hình 6.2. Trạng thái của 18 phản hồi trong đợt Supervisor v2', body))
-                    story.append(supervisor_chart())
+                title = Paragraph(inline(element), {'h1': chapter, 'h2': section}.get(tag, minor))
+                if following is not None and (following.find('.//img') is not None
+                                              or (following.text or '').startswith('[[chart:')):
+                    heading.append(title)
+                else:
+                    if (following is not None and position + 2 < len(elements)
+                            and elements[position + 2].tag == 'table'):
+                        rows = len(elements[position + 2].findall('.//tr'))
+                        story.append(CondPageBreak(min(460, 100 + 28 * rows)))
+                    story.append(title)
+            elif marker:
+                caption, draw = CHARTS[marker[1]]
+                story += [KeepTogether(heading + [Paragraph(escape(caption), body), draw()]), Spacer(1, 10)]
+                heading = []
             elif tag == 'table':
                 data = [[Paragraph(inline(c), cell) for c in row] for row in element.findall('.//tr')]
-                widths = [475 / len(data[0])] * len(data[0])
+                lengths = [min(45, max(12, max(len(''.join(c.itertext())) for c in column)))
+                           for column in zip(*element.findall('.//tr'))]
+                # Longest single word per column, so that no word is split across lines.
+                floors = [14 + max(pdfmetrics.stringWidth(word, 'ReportBold', cell.fontSize)
+                                   for c in column for word in (''.join(c.itertext()).split() or ['']))
+                          for column in zip(*element.findall('.//tr'))]
+                spare = max(0, 475 - sum(floors))
+                extra = [max(0, 475 * n / sum(lengths) - floor) for n, floor in zip(lengths, floors)]
+                widths = [floor + spare * e / (sum(extra) or 1) for floor, e in zip(floors, extra)]
                 table = LongTable(data, colWidths=widths, repeatRows=1, hAlign='LEFT')
                 table.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#dcebf0')),
                                            ('VALIGN', (0, 0), (-1, -1), 'TOP'),
@@ -234,8 +270,13 @@ def main():
                     w, h = original.size
                 scale = min(475 / w, 540 / h)
                 caption = Paragraph(escape(img.get('alt', path.stem)), body)
-                story += [KeepTogether([caption, Image(str(path), width=w * scale, height=h * scale)]), Spacer(1, 8)]
+                story += [KeepTogether(heading + [caption, Image(str(path), width=w * scale, height=h * scale)]), Spacer(1, 8)]
+                heading = []
             elif tag not in ('hr',):
+                if following is not None and following.tag == 'table':
+                    # keep the caption with its table (all tables here fit on one page)
+                    rows = len(following.findall('.//tr'))
+                    story.append(CondPageBreak(min(420, 60 + 28 * rows)))
                 story.append(Paragraph(inline(element), body))
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -243,7 +284,7 @@ def main():
         if doc.page > 1:
             canvas.setFont('Report', 8)
             canvas.setFillColor(colors.HexColor('#5a6c7c'))
-            canvas.drawString(60, 28, 'CS311 | Bản thảo | Thực nghiệm Supervisor v2')
+            canvas.drawString(60, 28, 'CS311 | Nhóm 8 | Risk-aware Multi-Agent Marketing Assistant')
             canvas.drawRightString(A4[0] - 60, 28, str(doc.page))
     doc = Report(str(args.output), pagesize=A4, leftMargin=60, rightMargin=60,
                  topMargin=48, bottomMargin=48, title='CS311 - Risk-aware Multi-Agent Marketing Assistant',

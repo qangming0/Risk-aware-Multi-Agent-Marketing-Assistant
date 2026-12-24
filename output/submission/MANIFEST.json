@@ -636,8 +636,8 @@
     {
       "path": "docs/final-integration/BUILD_REPRODUCIBILITY.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 3173,
-      "sha256": "aa3c90b7b79ade6d3e1b91f52ad30faba3e7918875c67a1bc143a8e53a4173a3"
+      "size_bytes": 3500,
+      "sha256": "20183b0173b98f308f73e64d56c91d67e798f6fc82d9bafcf68b85fb41a54269"
     },
     {
       "path": "docs/final-integration/CONSOLIDATION_SUMMARY.md",
@@ -654,14 +654,14 @@
     {
       "path": "docs/final-integration/DEFENSE_QA.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 14966,
-      "sha256": "e5b368ec55157a34e87e512b28e360527ff75b3cc5bf6acbd75e602fb421e74a"
+      "size_bytes": 14968,
+      "sha256": "98e26e47e89533c24958a979a5e25b6bb97fb5cf59fcc42dc886f1acc56a9bb9"
     },
     {
       "path": "docs/final-integration/FINAL_ACCEPTANCE_PROPOSAL.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 7548,
-      "sha256": "5940433254c940e4e617ec301b898dacf7763d153cb02c6cbe7a297cd0400e58"
+      "size_bytes": 7570,
+      "sha256": "55e10d74aba581e9d39047a36bd9e0eded3c9fb8812778232b9a564788182399"
     },
     {
       "path": "docs/final-integration/FINAL_AGENT_TECHNICAL_REVIEW.md",
@@ -672,8 +672,8 @@
     {
       "path": "docs/final-integration/FINAL_DEMO_GUIDE.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 15149,
-      "sha256": "4ccde71244aba827d015d4596789d2bb0f20262814d9a649054a32a6f57e0ea6"
+      "size_bytes": 15223,
+      "sha256": "56123aabe34de8e8edd7697a542c1c6bfb206d31bb566c69c71800e676c2d980"
     },
     {
       "path": "docs/final-integration/FINAL_EXPERIMENT_EVIDENCE_REVIEW.md",
@@ -688,6 +688,12 @@
       "sha256": "b5cd27eb3880a9ca69ee3dae2bd5aa506a0c05f81d981632731898b05aeb4713"
     },
     {
+      "path": "docs/final-integration/HANDOVER_SNAPSHOTS.md",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 21692,
+      "sha256": "4daa477bbd675d7cebd35a65184f8fc0316f99e057e82f6f79e388bfbb5ed9e6"
+    },
+    {
       "path": "docs/final-integration/HUMAN_EVALUATION_AUDIT.md",
       "purpose": "documentation and shareable deliverable",
       "size_bytes": 3374,
@@ -696,14 +702,14 @@
     {
       "path": "docs/final-integration/KNOWN_ISSUES.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 15568,
-      "sha256": "b0fc08bc8171e403c8d3086a0eac645614aef9278c2efbb3b274eab3da139c6e"
+      "size_bytes": 15541,
+      "sha256": "06f6ecf6eeae97935f5bc7d53db1254cc4fddba3757cfd6895b815cf13c77f61"
     },
     {
       "path": "docs/final-integration/MASTER_TASK_TRACKER.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 85088,
-      "sha256": "2c4ee5b52930fcf304834ca5b26f0d65922893a626c3626cc1cfce0e4388ac3d"
+      "size_bytes": 85838,
+      "sha256": "571ce8f82915d10e5393ef7e8ba9ade351d04412ce60eb388c425999078f85cf"
     },
     {
       "path": "docs/final-integration/PHASE_01_BASELINE.md",
@@ -798,8 +804,8 @@
     {
       "path": "docs/final-integration/PRESENTATION_SCRIPT.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 7197,
-      "sha256": "a4ab98669c2d5de9e6416e1dc9e93b3a3871a3ed420e784b3130d955d5e8ac6c"
+      "size_bytes": 7537,
+      "sha256": "f0ffad6276f7b9b2ce912fa898b52952c27b03496a9c2cb58df0b2a1a29819d1"
     },
     {
       "path": "docs/final-integration/README.md",
@@ -1036,6 +1042,24 @@
       "sha256": "3e03f6bb92907f29380fc447f936cb0a65a14bd91b29bd0d6b799c3ff9cf4da4"
     },
     {
+      "path": "docs/final-integration/evidence-final/finalization-20261224/NOTES.md",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 1150,
+      "sha256": "d404a373e14a4bfc7de25aa20bee1c1c65381e1268829314de6ad76115d24afa"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/finalization-20261224/cafecrew-mock-0d.png",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 462795,
+      "sha256": "1383d1b0989a409cda1813cfcc15b5c84cc414fe70878bb486e6ec5da579422e"
+    },
+    {
+      "path": "docs/final-integration/evidence-final/finalization-20261224/cafecrew-mock-2M.png",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 484987,
+      "sha256": "b3ef45d2778974fe47b898c9811a03676d1502a62493061342a416563c489bac"
+    },
+    {
       "path": "docs/final-integration/evidence-final/human-audit-summary.json",
       "purpose": "documentation and shareable deliverable",
       "size_bytes": 1102,
@@ -1194,44 +1218,44 @@
     {
       "path": "docs/report/01_INTRODUCTION.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 3734,
-      "sha256": "c8c51abe66e1e8dd8ff1f29284a20272324b60cc739cdac758daecea29a5760c"
+      "size_bytes": 3554,
+      "sha256": "6b9be2b5c3b226accd0f8a46ad7ec5e0cdaedbcd79323630fe3908a2b3aaef9c"
     },
     {
       "path": "docs/report/02_RELATED_WORK.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 5809,
-      "sha256": "2e5fcbc59e7b568ab43d9b43130e0ad3df8ba3ced47a625793564b19487617ad"
+      "size_bytes": 4303,
+      "sha256": "c4ddc114a4f6eefb7095b1122e991cfda4fa32d9a3dbc55111df22aa8ffe0ff3"
     },
     {
       "path": "docs/report/03_SYSTEM_ARCHITECTURE.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 37574,
-      "sha256": "abbbd6f5f8b710d10795d3cc3ed6f9b1fd83ca309d829664f65d384c18d11dd4"
+      "size_bytes": 11773,
+      "sha256": "d59a36a25d3cd6f09d5143dac9f73fde50014d18470627eaaa18d99795f42327"
     },
     {
       "path": "docs/report/04_AGENT_DESIGN_AND_COLLABORATION.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 18479,
-      "sha256": "f2125b3b4e5f326bda70470b0b1dc9af54bc39014ab2d1fb2b40048336ef7fbf"
+      "size_bytes": 7650,
+      "sha256": "a0319da12eed0787e350d4c8be933ddb15d5a59f8eb3fc6e2577c71f2d2b76aa"
     },
     {
       "path": "docs/report/05_METHODOLOGY.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 10260,
-      "sha256": "907372fcfff25395da3f1f66c82ce878478f531af6fdc2bfaac20bd9591f7cd0"
+      "size_bytes": 5658,
+      "sha256": "d879e2a0a579f9a48ce3a31d6ed3dafd535a619d1f909b86b3e87bc68bcc0658"
     },
     {
       "path": "docs/report/06_RESULTS_DISCUSSION.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 30474,
-      "sha256": "b0ca6cd0ab3360a830869cdcb96e73224db369224f8b8252b28f9b27f2730ffc"
+      "size_bytes": 15867,
+      "sha256": "2430c968c5d1af647ec0061e33225afe6b050fd67925fa8e95ed68b5de36a501"
     },
     {
       "path": "docs/report/07_CONCLUSION.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 15144,
-      "sha256": "7648dcf93b6827e495a2915f61f8a52c1f8c7ae3fda8cfd7d8994445c06315c3"
+      "size_bytes": 4525,
+      "sha256": "a17b080e2802fc8af31d85d291e1f0410e53f1ff9d441a304b697970655ad1ea"
     },
     {
       "path": "docs/report/C05_SOURCE_CHECK.md",
@@ -1266,68 +1290,74 @@
     {
       "path": "docs/report/REFERENCES.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 1685,
-      "sha256": "e1174da8db7242f232d2c4c5b5fa4fce4d94c23a1ef286160393918cba58766f"
+      "size_bytes": 1335,
+      "sha256": "e0be461df8be6db2af39dcf999e63e3ee8713dab3b40f892c10ddc3deea7f633"
     },
     {
       "path": "docs/report/figures/README.md",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 4113,
-      "sha256": "673dd5bff9e82d34aac6adbbd7a8f74addf3afaa3563ad642167a4109a5b6f67"
+      "size_bytes": 3043,
+      "sha256": "e6bfb79c7aef0b7a465e4fbe9594631814cdbb7bf51401ef2e1e2c816352941a"
+    },
+    {
+      "path": "docs/report/figures/cafecrew-plan-2M.png",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 484987,
+      "sha256": "b3ef45d2778974fe47b898c9811a03676d1502a62493061342a416563c489bac"
     },
     {
       "path": "docs/report/figures/figure-3-1-system-architecture.mmd",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 1566,
-      "sha256": "896ba6ca2f72d4a31ddcfc2904564c237362c53cf16057ebaed52de85caaef77"
+      "size_bytes": 1373,
+      "sha256": "0b9044aa358d8cd6159099c8959a87c179ddb89d5ab0154b7713334e253c62bd"
     },
     {
       "path": "docs/report/figures/figure-3-1-system-architecture.png",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 299657,
-      "sha256": "af2dfe28adb9ba942459363e969cc0e007a5e317628af7dc6fa1fca5d5f8e16a"
+      "size_bytes": 101881,
+      "sha256": "0a9a0b121576e7403d916f24afaafd91f068afe21e51329e0880abd4b249e403"
     },
     {
       "path": "docs/report/figures/figure-3-1-system-architecture.svg",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 10789,
-      "sha256": "44376a60f25ef7e6cb378b99468697a0c89dd15313c115640a32501d7517c742"
+      "size_bytes": 8786,
+      "sha256": "f38b40dbf1bb291a3d64b671184d6e015ed31ca840c3f019748e2260fd8ef47f"
     },
     {
       "path": "docs/report/figures/figure-3-2-execution-flow.mmd",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 1544,
-      "sha256": "297f728ecfb55de036eb4c44b6b842e1131580e4b113956076bac6ae16584d01"
+      "size_bytes": 1192,
+      "sha256": "15edd7a3afc5dbc94aaa1df8e35080aab08411cfec762c0a05f33222a2a03983"
     },
     {
       "path": "docs/report/figures/figure-3-2-execution-flow.png",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 331848,
-      "sha256": "b1049c193fb40ec476c7587a812de9872db28b5d274052704fc7c31548d7ceb3"
+      "size_bytes": 100498,
+      "sha256": "03834fefc7500cf53ad2d899cebaf0e2dcb41d008a3379aa0d1191cd61b33337"
     },
     {
       "path": "docs/report/figures/figure-3-2-execution-flow.svg",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 9423,
-      "sha256": "660a1867251510ba25fdaf499a96fe20dcc80991c704c84dc4d561dd58e229a6"
+      "size_bytes": 7115,
+      "sha256": "eb17510cbc896fb7ee2630dc5b48dd79ce651f724fec866a4901feb540a7d6ee"
     },
     {
       "path": "docs/report/figures/figure-3-3-shared-state.mmd",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 1578,
-      "sha256": "72b0f848c30e51fe012493397eeb7eef87a993005634ef0d93f04642ae7311e4"
+      "size_bytes": 891,
+      "sha256": "db37e5dfe3864cbe17a55dddf8b841455bc690f4e8e34cb043381d197c4a695e"
     },
     {
       "path": "docs/report/figures/figure-3-3-shared-state.png",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 365196,
-      "sha256": "07b7af77699dead48508de4732d75679b9f98f1f41f7309f8628eb363f389271"
+      "size_bytes": 77132,
+      "sha256": "42152acb4a7d0d9e55a03857475fa8abd1ca3385439f86c091e1aa6c3f2030ef"
     },
     {
       "path": "docs/report/figures/figure-3-3-shared-state.svg",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 8525,
-      "sha256": "0d829baaf243da269aa725832a6261fa818fc5e7c2995d304551631330e79025"
+      "size_bytes": 4791,
+      "sha256": "9f52c8c8940a5792e4cf07f7801f52b215ce55daa6fcaac88853a0b878500901"
     },
     {
       "path": "docs/report/figures/figure-3-4-control-boundary.mmd",
@@ -1350,14 +1380,20 @@
     {
       "path": "docs/report/figures/figure-4-1-collaboration-feedback.mmd",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 1521,
-      "sha256": "ccb69fe64b8f548621c9191f11f6ca568e759d6265a1792dd419006a7aeeb57d"
+      "size_bytes": 1094,
+      "sha256": "43d5d7ca179e4c17dd5436e5019f7aa306cd4ca3b3dec65eb30c82892b7d9353"
+    },
+    {
+      "path": "docs/report/figures/figure-4-1-collaboration-feedback.png",
+      "purpose": "documentation and shareable deliverable",
+      "size_bytes": 91140,
+      "sha256": "61a86113c935d3630c4943b3c36255ca76a7150aabd2bf94a16aff1c4ecd0b99"
     },
     {
       "path": "docs/report/figures/figure-4-1-collaboration-feedback.svg",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 9481,
-      "sha256": "d079275ddb40fe633fcca9c82b8283599b7d1f3be64f5799f755dcb609fedb02"
+      "size_bytes": 6982,
+      "sha256": "f8a25e1f11a3df4528bfd7a39b3d7f678885fe3ca6da602ca4ced813a7ae05bf"
     },
     {
       "path": "docs/report/figures/figure-6-1-offline-outcomes.png",
@@ -1506,8 +1542,8 @@
     {
       "path": "docs/report/figures/generate_figures.py",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 13809,
-      "sha256": "537c4a98739c88a08538a517ca4cd1e67bcff48da22fb2fc8c979129a417d178"
+      "size_bytes": 11577,
+      "sha256": "998f881a1fe083939ab73d4e931b129aab9c718be3593cad1b9deaca1db1b832"
     },
     {
       "path": "docs/ui-review/after/requirements-1024.png",
@@ -2994,14 +3030,14 @@
     {
       "path": "output/pdf/CS311_Report_Review.pdf",
       "purpose": "documentation and shareable deliverable",
-      "size_bytes": 2423364,
-      "sha256": "1b5f32c3c38c6421a5f4b5ae82afe3f24cb8d2d4877d902d303fd0dccfbd8a9a"
+      "size_bytes": 1021919,
+      "sha256": "0c890ff5864f4aa10cedffbf4ea78dd5092fdb787c034c13eaa82fbfdb23e5d5"
     },
     {
       "path": "output/pdf/build-validation.json",
       "purpose": "documentation and shareable deliverable",
       "size_bytes": 923,
-      "sha256": "496f57324707c0bad88444a67c4dfd371b44154642c356ab865225f921a1a91e"
+      "sha256": "7b74d84744c813caf0094ba59d679a618161e2c7b6ed4da0a4e029a8ba257857"
     },
     {
       "path": "output/presentation/CS311_Final_Presentation.pdf",
@@ -3084,8 +3120,8 @@
     {
       "path": "scripts/build_task_c_report.py",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 16650,
-      "sha256": "25776801f8ac9d24ed0ccfeddb813123babdd41f3497376a619eb1791df3c17d"
+      "size_bytes": 19028,
+      "sha256": "be9aa6983a8bb2620c09d8bc9674bc35d691be66b6e41f435288a90876fc9eac"
     },
     {
       "path": "scripts/capture-ui.mjs",
@@ -3114,8 +3150,8 @@
     {
       "path": "scripts/package_final_submission.py",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 5756,
-      "sha256": "1eee87ccf71b569b3a25c5875df22cce1751be85b714685134365b393c8b1a54"
+      "size_bytes": 5829,
+      "sha256": "a15f4752df3fccbb1318cd52623b669c4a4a00d8b277871980bd8a51991923c7"
     },
     {
       "path": "scripts/render_final_presentation_preview.py",
@@ -3234,8 +3270,8 @@
     {
       "path": "slides-beamer/main.pdf",
       "purpose": "build tooling/dependencies",
-      "size_bytes": 507551,
-      "sha256": "1c26d44aba4f31e01fd2323c9dad247e2c31a8f598a9ba92b178bbc9b33d00be"
+      "size_bytes": 208705,
+      "sha256": "078ee913b27c102e1e1e9e26453ff90d7c13c6e94415f897404bf5474fd310dd"
     },
     {
       "path": "static/fonts/BeVietnamPro-Bold.ttf",

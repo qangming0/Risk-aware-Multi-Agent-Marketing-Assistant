@@ -30,7 +30,7 @@ Nguồn: [quan sát live 23/12](evidence-final/live-cafecrew-20261223/README.md)
 | Hỏi lại số liệu đã có, dự báo chưa ai biết, điều kiện lặp, giảm giá 20% ghi 0 đ | Run 6 (bản đã chốt). Bản sửa `64aed4d` nhắm vào các lỗi này nhưng đã bị hoàn tác | Ghi nhận, không sửa trong bản đã chốt |
 | Mock: trả lời "không có số liệu" làm các lượt ngân sách sau hỏi lại | Kiểm offline với `Engine(product_rules=True)`: sau "không có số liệu", lượt 2 triệu lại WAITING | Demo trả lời bằng số (FINAL_DEMO_GUIDE bước 2b) |
 | Lỗi cũ "lượt 2 triệu vẫn sinh ảnh" | Không xuất hiện trong giao diện `app_supervisor.py` (product rules chỉ tạo poster sau khi trả lời); vẫn còn trên CLI/Mock lịch sử | Mục 17/12 bên dưới giữ nguyên |
-| Slide ngân sách dùng ảnh giao diện cũ | Không có Playwright trên máy, nên không chụp lại `browser-followup-2M.png` và `browser-zero.png` | Chụp lại nếu có Playwright |
+| Slide ngân sách từng dùng ảnh giao diện cũ | Đã chụp lại ngày 24/12/2026, xem [ghi chú](evidence-final/finalization-20261224/NOTES.md) | Đã xong |
 
 ## Finalization 17/12/2026 — current open items
 

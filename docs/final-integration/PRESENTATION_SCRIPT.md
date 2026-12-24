@@ -1,5 +1,7 @@
 # Kịch bản thuyết trình — 16 slides
 
+> **Tài liệu cũ.** Đây là lời nói cho deck PPTX 16 slide trước đây. Buổi bảo vệ dùng `slides-beamer/main.pdf`; lời nói cho từng slide nằm trong phần `\note{...}` của các file `slides-beamer/sections/`. Bản demo hiện tại là `522a513` (1212 tests); các số 1014 và 984 bên dưới là mốc cũ.
+
 Mục tiêu12–15phút cộngdemo/Q&A. Đọc số liệu theo source. Đây là companion notes; editable PPTX có text/layout,chartimages có SVG/source script riêng.
 
 ## Slide 01 — Risk-aware Multi-Agent Marketing Assistant

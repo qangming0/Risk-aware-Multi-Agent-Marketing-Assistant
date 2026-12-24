@@ -15,7 +15,7 @@ Accept the completed documentation/evidence-analysis package for conservative ac
 
 | Area | Actual readiness |
 |---|---|
-| Engineering | Gate hiện hành tại runtime `4e9be3b`: 1014 tests + 4 subtests, 22/22 jobs, 0 external network (trước đó: 971 tại `7d4d2b3`, 984 tại bugfix closure). Lỗi Mock ngân sách 0 đồng mà browser phát hiện đã được sửa và xác minh ở bugfix closure (`0ba602f`, xem BUGFIX_RELEASE_CLOSURE.md); không còn chờ quyết định. |
+| Engineering | Gate hiện hành tại runtime `522a513`: 1212 tests + 4 subtests, 22/22 jobs, 0 external network (trước đó: 1014 tại `4e9be3b`, 971 tại `7d4d2b3`, 984 tại bugfix closure). Lỗi Mock ngân sách 0 đồng mà browser phát hiện đã được sửa và xác minh ở bugfix closure (`0ba602f`, xem BUGFIX_RELEASE_CLOSURE.md); không còn chờ quyết định. |
 | Demonstration | Caption,5Mplan,2Mfollowup,trace/PNG round-trip verified through realChromeMock. Disclose zero-budget failure;clarification and DIRECT unknown-cost remain stub-only for those exact paths. |
 | Report | PDF 48 trang (số trang và hash: `output/pdf/build-validation.json`), mọi trang đã render và assistant kiểm bằng mắt; technical checks pass. Human/instructor acceptance pending. |
 | Presentation | PPTX 16 slide chỉnh sửa được, kèm PDF source-layout preview và speaking script. Đã render bằng LibreOffice Impress 24.2.7 (16/16 slide, không vỡ layout); PowerPoint chưa kiểm, nếu trình chiếu bằng PowerPoint thì mở thử trước. |
