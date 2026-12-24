@@ -57,6 +57,22 @@ def test_revision_runs_in_c_and_is_counted(simulated):
     assert all('Đã bớt việc theo góp ý' in r['answer'] for r in rows if r['arm'] == 'C')
 
 
+def test_a_failed_team_counts_as_no_answer_even_when_research_left_a_note(monkeypatch, tmp_path):
+    class Broken(Fake):
+        def CoordinatorDecisionV2(self, body):
+            out = super().CoordinatorDecisionV2(body)
+            research = next(t for t in run.live.fixture_coordinator(body)['tasks'] if t['task'] == 'research')
+            out['tasks'] = [research, *(t for t in out['tasks'] if t['task'] != 'research')]
+            return out
+
+        def StrategyDecisionV1(self, body):
+            return {'bad': 1}
+        SingleDecisionV1 = StrategyDecisionV1
+    rows = [one(monkeypatch, tmp_path, 'T1', arm, fake=Broken)[0] for arm in run.ARMS]
+    assert [r['answered'] for r in rows] == [False, False] and not any(r['infrastructure'] for r in rows)
+    assert 'nghiên cứu thị trường' in rows[1]['answer']
+
+
 def test_same_model_limits_and_no_search_in_every_setup(monkeypatch, tmp_path):
     seen = []
     for arm in run.ARMS:
@@ -250,6 +266,10 @@ def cost(item, amount):
     ('T3', [cost('Tặng 1 ly cho khách đi cùng bạn (0 đ)', 0)], 1),
     ('T4', [cost('KOL nhỏ (2 người x 1.500.000 đ)', 3000000), cost('Quảng cáo Facebook (120.000 đ x 14 ngày)', 1680000)], 0),
     ('T7', [cost('Chạy quảng cáo (0 đ x 21 ngày)', 0)], 1),
+    ('T3', [cost('Đăng bài quảng cáo lên nhóm Zalo (0 đ x 14 ngày)', 0)], None),
+    ('T3', [cost('Quảng cáo miễn phí trên trang cá nhân - mục đích: gọi khách (0 đ)', 0)], None),
+    ('T3', [cost('Tặng ly miễn phí cho khách đi cùng (0 đ)', 0)], 1),
+    ('T3', [cost('Đăng bài và in tờ rơi miễn phí (0 đ)', 0)], 1),
 ])
 def test_money_rules(case, costs, expected):
     row = dict(answer='', costs=costs, has_plan=True)

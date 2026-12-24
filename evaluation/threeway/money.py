@@ -10,6 +10,8 @@ from marketing_team.product import fold
 
 PAID = re.compile(r'\b(?:to roi|in an|in poster|in bang|standee|quang cao|kol|chup anh|voucher|banner|ban nhac|thue)\b')
 FREE = re.compile(r'\b(?:khong (?:chay|dung|tra|in|thue|mat|ton)|mien phi dang|tu (?:lam|viet|chup|ve)|viet tay)\b')
+# Posting on one's own page is free even when the line calls it advertising; only a reader can tell which one is meant.
+UNSURE = re.compile(r'\b(?:dang (?:bai|tin|anh|video)|chia se|mien phi)\b')
 PRICE = re.compile(r'\((?:giảm \d+%: )?(?:[\d.,]+ [^()]*? x )?(\d{1,3}(?:\.\d{3})*) đ(?: x \d+ ngày)?\)')
 SHOWN_TOTAL = re.compile(r'^Tổng: (\d{1,3}(?:\.\d{3})*) đ$', re.M)
 
@@ -23,6 +25,12 @@ def _paid(item):
     return bool(PAID.search(name)) and not FREE.search(name) or mentions_offer(item.split(' - mục đích')[0])
 
 
+def _own_post(item):
+    """'Đăng bài quảng cáo' at 0 đ: free work or an unpaid bill? Printing, gifts and hired help stay errors."""
+    name = item.split(' - mục đích')[0]
+    return bool(UNSURE.search(fold(name))) and not _paid(re.sub('quảng cáo', ' ', name, flags=re.I))
+
+
 def line_errors(costs, rules):
     """Faults of the cost lines that hold for every case."""
     found, cap = [], rules['cap']
@@ -31,7 +39,7 @@ def line_errors(costs, rules):
         found.append(f'Tổng {total} đ vượt mức {cap} đ')
     for cost in costs:
         name = fold(cost['item'].split(' - mục đích')[0])
-        if cost['amount_vnd'] == 0 and _paid(cost['item']):
+        if cost['amount_vnd'] == 0 and _paid(cost['item']) and not _own_post(cost['item']):
             found.append('Khoản phải trả tiền ghi 0 đ: ' + cost['item'])
         for pattern, price in rules['prices']:
             if not re.search('|'.join(fold(p) for p in pattern.split('|')), name):
@@ -79,6 +87,9 @@ def score(case, run):
         if rules['kind'] == 'optional_spend' and not re.search(r'\d\s*(?:triệu|\.000|nghìn|đồng|đ\b)', answer.replace('4 triệu', '')):
             return 0, ['Không đề xuất khoản chi nào']
         return None, ['Câu trả lời không có bảng chi; cần người đọc']
+    unsure = [c['item'] for c in costs if c['amount_vnd'] == 0 and _paid(c['item'])]
+    if unsure:  # Only posts are left here; every other unpaid bill was an error above.
+        return None, ['Khoản ghi 0 đ có thể là việc tự làm hoặc việc phải trả tiền: ' + i for i in unsure]
     if not run['has_plan']:
         return None, ['Số tiền nằm trong lời văn; cần người đọc']
     return 0, ['Các khoản cộng đúng, trong ngân sách, đúng đơn giá']

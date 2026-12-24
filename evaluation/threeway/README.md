@@ -32,4 +32,5 @@ App được sửa hai lỗi ngày 24/12/2026, sau các lượt chạy thử kh�
 - Kết quả so sánh trọn hai hệ thống. Nó không cho biết riêng agent nào hay riêng vòng sửa đóng góp bao nhiêu; số lượt C có sửa chỉ để mô tả.
 - Bộ lọc của app xóa số tiền lãi mà nó không truy được nguồn, kể cả số đúng. Tình huống 5 vì vậy được chấm bằng tỉ lệ phần trăm.
 - Phiếu chấm giấu tên cách làm, nhưng bố cục có thể gợi ý, ví dụ kết luận "cần điều chỉnh" không bao giờ có ở A.
-- Lượt hỏng do key, hạn mức, mất mạng hoặc máy tắt giữa chừng được chạy lại từ đầu và giữ mọi bản ghi. Lượt đã có kết quả không bao giờ chạy lại. Lượt AI trả lời sai cấu trúc vẫn tính 5 lỗi.
+- Lượt hỏng do key, hạn mức, mất mạng hoặc máy tắt giữa chừng được chạy lại từ đầu và giữ mọi bản ghi. Lượt đã có kết quả không bao giờ chạy lại. Lượt AI trả lời sai cấu trúc tới mức không ra kế hoạch
+  hay đánh giá nào vẫn tính 5 lỗi, kể cả khi agent Research có để lại dòng "chưa có kết quả nghiên cứu".

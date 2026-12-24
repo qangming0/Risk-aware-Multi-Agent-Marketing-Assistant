@@ -43,7 +43,7 @@ SCHEMAS = {'SingleDecisionV1', 'CoordinatorDecisionV2', 'StrategyDecisionV1', 'R
 RUN_CAPS = dict(requests=30, tokens=400000, searches=0, vnd=3000)
 CUT_OFF = 'interrupted'
 IN_FLIGHT_VND = 250  # At most this much for a request whose answer never arrived.
-TOTAL_VND = {'pilot': 5000, 'main': 140000}
+TOTAL_VND = {'pilot': 5000, 'main': 40000}
 # Not an answer of the AI: the key, the quota or the connection failed. Such a run is repeated once and both are kept.
 INFRASTRUCTURE = (*live.HARD_STOPS, 'network')
 PILOT = [('P1', 'C'), ('P2', 'C'), ('P3', 'C'), ('P1', 'A'), ('P2', 'A')]
@@ -138,8 +138,10 @@ def run_one(case, arm, folder, transport, *, wording, follow_up):
         if infrastructure:
             break
     costs, has_plan = costs_of(state)
+    # Research runs without a web search and only says so. Alone it is not an answer, or a failed team would escape the five errors.
+    produced = any(box != Box.RESEARCH for box in state.results)
     return {'case': case['id'], 'arm': arm, 'turns': turns, 'answer': state.response, 'costs': costs, 'has_plan': has_plan,
-            'answered': bool(state.results) and not turns[-1]['input_rejected'], 'infrastructure': infrastructure,
+            'answered': produced and not turns[-1]['input_rejected'], 'infrastructure': infrastructure,
             'seconds': round(sum(t['seconds'] for t in turns), 1), 'requests': sum(t['requests'] for t in turns),
             'revisions_done': sum(t['revisions_done'] for t in turns), 'revisions_asked': sum(t['revisions_asked'] for t in turns),
             'vnd': round(transport.vnd, 1)}
