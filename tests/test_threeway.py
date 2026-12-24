@@ -1,4 +1,4 @@
-"""New three-setup comparison: offline checks with fixed fake answers."""
+"""Comparison of one agent and five agents: offline checks with fixed fake answers."""
 import json
 
 import pytest
@@ -48,12 +48,12 @@ def one(monkeypatch, tmp_path, case_id, arm, follow_up=DATA['follow_up'], wordin
 def test_schedule_is_balanced_fixed_and_codes_hide_the_setup():
     plan = run.schedule(DATA['cases'])
     assert plan == run.schedule(DATA['cases']) and len({r['code'] for r in plan}) == 48
-    assert all(sum(r['case'] == c and r['arm'] == a for r in plan) == 2 for c in CASES for a in run.ARMS)
+    assert all(sum(r['case'] == c and r['arm'] == a for r in plan) == 3 for c in CASES for a in run.ARMS)
 
 
-def test_revision_runs_only_in_c_and_is_recorded_as_blocked_in_b(simulated):
+def test_revision_runs_in_c_and_is_counted(simulated):
     rows = [r for r in simulated[1] if r['case'] == 'T1']
-    assert all(r['revisions_done'] == (r['arm'] == 'C') and r['revisions_blocked'] == (r['arm'] == 'B') for r in rows)
+    assert all(r['revisions_done'] == r['revisions_asked'] == (r['arm'] == 'C') for r in rows)
     assert all('Đã bớt việc theo góp ý' in r['answer'] for r in rows if r['arm'] == 'C')
 
 
@@ -65,7 +65,7 @@ def test_same_model_limits_and_no_search_in_every_setup(monkeypatch, tmp_path):
         _, engine = run.build(arm, tmp_path)
         seen.append((engine.limits, engine.controls))
         assert engine.limits['search'] == 0
-    assert seen[0] == seen[1] == seen[2]
+    assert seen[0] == seen[1]
 
 
 def test_answer_key_is_never_sent(monkeypatch, tmp_path):
@@ -161,7 +161,7 @@ def test_pilot_path_with_a_stand_in_for_the_real_api(monkeypatch, tmp_path):
     monkeypatch.setattr(run.providers, 'post', Api(run.live.Transport(run.RUN_CAPS, None), {'id': 'P1', 'title': 'Thử'}))
     assert run.main(['pilot', '--output', str(tmp_path / 'pilot'), '--confirm-paid']) == 0
     runs = json.loads((tmp_path / 'pilot' / 'runs.json').read_text(encoding='utf-8'))
-    assert [r['arm'] for r in runs] == ['C', 'C', 'C', 'B', 'A', 'C'] and all(r['vnd'] > 0 for r in runs)
+    assert [r['arm'] for r in runs] == ['C', 'C', 'C', 'A', 'A', 'C'] and all(r['vnd'] > 0 for r in runs)
     assert runs[-1]['revisions_done'] == 1 and runs[-1]['turns'][0]['verdicts'][0] == 'REVISION_REQUIRED'
     assert 'Vòng sửa tự nhiên' in (tmp_path / 'pilot' / 'PILOT_REPORT.md').read_text(encoding='utf-8')
     with pytest.raises(SystemExit):
@@ -205,11 +205,11 @@ def test_form_hides_setups_and_result_follows_the_locked_rule(simulated):
     given = {'id': json.loads((folder / 'may-cham.json').read_text())['id'], 'marks': marks}
     (folder / 'marks.json').write_text(json.dumps(given), encoding='utf-8')
     pairs, arms = score.make_result(folder, folder / 'marks.json')
-    assert [p['verdict'] for p in pairs] == ['C tốt hơn B', 'C tốt hơn A', 'B và A tương đương']
-    assert arms['A']['errors'] == 16 and arms['C']['errors'] == 0
+    assert [p['verdict'] for p in pairs] == ['C tốt hơn A']
+    assert arms['A']['errors'] == 24 and arms['C']['errors'] == 0
 
 
-@pytest.mark.parametrize('wins,losses,expected', [(3, 0, 'C tốt hơn B'), (4, 2, 'C và B tương đương'), (0, 3, 'B tốt hơn C')])
+@pytest.mark.parametrize('wins,losses,expected', [(3, 0, 'C tốt hơn A'), (4, 2, 'C và A tương đương'), (0, 3, 'A tốt hơn C')])
 def test_margin_of_three_cases(wins, losses, expected):
-    by_case = {n: {'C': 0, 'B': 1} if n < wins else {'C': 1, 'B': 0} if n < wins + losses else {'C': 0, 'B': 0} for n in range(8)}
-    assert score.compare('C', 'B', by_case)['verdict'] == expected
+    by_case = {n: {'C': 0, 'A': 1} if n < wins else {'C': 1, 'A': 0} if n < wins + losses else {'C': 0, 'A': 0} for n in range(8)}
+    assert score.compare('C', 'A', by_case)['verdict'] == expected

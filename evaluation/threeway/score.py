@@ -12,11 +12,11 @@ import json
 from pathlib import Path
 
 from evaluation.threeway.money import score as money_score
-from evaluation.threeway.run import ARMS, last_attempts, load_cases, messages_of, write
+from evaluation.threeway.run import ARMS, REPEATS, last_attempts, load_cases, messages_of, write
 
 ITEMS = ('Tiền', 'Dữ kiện', 'Rủi ro', 'Kết luận', 'Đúng việc')
 COMMON = {'Dữ kiện': ' Lỗi nếu bịa thông tin về quán hoặc ghi giả định như sự thật.', 'Đúng việc': ' Lỗi nếu bỏ sót yêu cầu hoặc hỏi lại điều đã cho.'}
-NAMES = {'A': 'A, một agent', 'B': 'B, năm agent, tắt góp ý', 'C': 'C, năm agent đầy đủ'}
+NAMES = {'A': 'A, một agent', 'C': 'C, năm agent đầy đủ'}
 MARGIN = 3
 
 
@@ -87,26 +87,27 @@ def make_result(folder, marks_file):
         row['total'] = sum(row['errors'].values())
     cases = load_cases()['cases']
     by_case = {c['id']: {a: sum(r['total'] for r in rows if r['case'] == c['id'] and r['arm'] == a) for a in ARMS} for c in cases}
-    pairs = [compare('C', 'B', by_case), compare('C', 'A', by_case), compare('B', 'A', by_case)]
+    pairs = [compare('C', 'A', by_case)]
     arms = {}
     for arm in ARMS:
         own = [r for r in rows if r['arm'] == arm]
-        spread = [abs(a['total'] - b['total']) for c in cases for a, b in [[r for r in own if r['case'] == c['id']]]]
+        repeats = [[r['total'] for r in own if r['case'] == c['id']] for c in cases]
+        spread = [max(totals) - min(totals) for totals in repeats]
         arms[arm] = dict(errors=sum(r['total'] for r in own), items={i: sum(r['errors'][i] for r in own) for i in ITEMS},
                          no_answer=sum(not r['answered'] for r in own), vnd=sum(r['vnd'] for r in own) / len(own),
                          seconds=sum(r['seconds'] for r in own) / len(own), requests=sum(r['requests'] for r in own) / len(own),
-                         revised_runs=sum(r['revisions_done'] > 0 for r in own), blocked_runs=sum(r['revisions_blocked'] > 0 for r in own),
+                         revised_runs=sum(r['revisions_done'] > 0 for r in own), asked_runs=sum(r['revisions_asked'] > 0 for r in own),
                          largest_gap=max(spread), cases_with_gap=sum(s >= 2 for s in spread))
     write(folder / 'ket-qua.json', dict(arms=arms, by_case=by_case, pairs=pairs, runs=[
-        {k: r[k] for k in ('code', 'case', 'arm', 'repeat', 'errors', 'total', 'vnd', 'seconds', 'requests', 'revisions_done', 'revisions_blocked')} for r in rows]))
-    lines = ['# Kết quả so sánh ba cách làm', '', 'Mỗi cách có 16 câu trả lời, từ 0 đến 80 lỗi. Ít lỗi hơn là tốt hơn.', '',
+        {k: r[k] for k in ('code', 'case', 'arm', 'repeat', 'errors', 'total', 'vnd', 'seconds', 'requests', 'revisions_done', 'revisions_asked')} for r in rows]))
+    lines = ['# Kết quả so sánh một agent và năm agent', '', f'Mỗi cách có {8 * REPEATS} câu trả lời, từ 0 đến {40 * REPEATS} lỗi. Ít lỗi hơn là tốt hơn.', '',
              '| Cách | Tổng lỗi | ' + ' | '.join(ITEMS) + ' | Không trả lời | đ mỗi lượt | Giây | Request |', '|---|' + '---|' * 10]
     lines += [f"| {NAMES[a]} | {d['errors']} | " + ' | '.join(str(d['items'][i]) for i in ITEMS)
               + f" | {d['no_answer']} | {d['vnd']:.0f} | {d['seconds']:.0f} | {d['requests']:.1f} |" for a, d in arms.items()]
-    lines += ['', '| Tình huống | A | B | C |', '|---|---|---|---|'] + [f"| {n}. {c['title']} | " + ' | '.join(str(by_case[c['id']][a]) for a in ARMS) + ' |' for n, c in enumerate(cases, 1)]
+    lines += ['', '| Tình huống | A | C |', '|---|---|---|'] + [f"| {n}. {c['title']} | " + ' | '.join(str(by_case[c['id']][a]) for a in ARMS) + ' |' for n, c in enumerate(cases, 1)]
     lines += ['', '## Kết luận theo luật đã khóa', ''] + [f"- {p['pair']}: {p['totals'][0]} và {p['totals'][1]} lỗi, thắng {p['wins']}, thua {p['losses']}, hòa {p['ties']}. **{p['verdict']}.**" for p in pairs]
-    lines += ['', '## Đọc kèm', '', f"- Vòng sửa của C đã chạy ở {arms['C']['revised_runs']}/16 lượt; ở B, yêu cầu sửa bị chặn ở {arms['B']['blocked_runs']}/16 lượt."]
-    lines += [f"- {a}: hai lần chạy của cùng tình huống lệch nhiều nhất {d['largest_gap']} lỗi; {d['cases_with_gap']}/8 tình huống lệch từ 2 lỗi trở lên." for a, d in arms.items()]
+    lines += ['', '## Đọc kèm', '', f"- Trong C, Risk & Cost yêu cầu sửa ở {arms['C']['asked_runs']}/{8 * REPEATS} lượt và Strategy đã sửa ở {arms['C']['revised_runs']}/{8 * REPEATS} lượt."]
+    lines += [f"- {a}: {REPEATS} lần chạy của cùng tình huống lệch nhiều nhất {d['largest_gap']} lỗi; {d['cases_with_gap']}/8 tình huống lệch từ 2 lỗi trở lên." for a, d in arms.items()]
     lines += ['- Kết quả chỉ nói về 8 tình huống này, một mô hình và một người chấm.', '']
     (folder / 'KET_QUA.md').write_text('\n'.join(lines), encoding='utf-8')
     return pairs, arms

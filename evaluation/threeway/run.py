@@ -1,12 +1,12 @@
-"""Run setups A, B and C on the same cases.
+"""Run setups A and C on the same cases, three times each.
 
   sim    Every AI answer is a fixed fake. No key, no network, 0 đ. Tests the machinery, says nothing about quality.
-  pilot  Real AI on three other cases (P1 to P3). Never scored. Shows whether the revision round of C happens.
+  pilot  Real AI on three other cases (P1 to P3). Never scored. Shows whether both setups work and how often C revises.
   lock   Freezes cases, answer key, prompts, code and run order before the real runs.
   main   The 48 locked runs. Can be stopped and started again; finished runs are never repeated.
 
-A = one agent. B = five agents, a revision asked by Risk & Cost is recorded but not carried out. C = five agents, full.
-Same model, same limits, no web search in all three. Real calls need --confirm-paid.
+A = one agent. C = five agents, full. (B, five agents without the revision round, was dropped before any scored run.)
+Same model, same limits, no web search in both. Real calls need --confirm-paid.
 """
 import argparse
 import hashlib
@@ -25,19 +25,19 @@ if str(ROOT) not in sys.path:
 from marketing_team import live_config, pricing, providers  # noqa: E402
 from marketing_team.engine import Engine  # noqa: E402
 from marketing_team.models import Box  # noqa: E402
-from marketing_team.runtime import ExecutionPolicy  # noqa: E402
 from evaluation.threeway.single import SingleEngine  # noqa: E402
 from scripts import live_agent_check as live  # noqa: E402
 
 HERE = Path(__file__).parent
-ARMS = ('A', 'B', 'C')
+ARMS = ('A', 'C')
+REPEATS = 3
 SEED = 20261224
 SCHEMAS = {'SingleDecisionV1', 'CoordinatorDecisionV2', 'StrategyDecisionV1', 'RiskDecisionV1', 'CreativeDecisionV1', 'AgentResult'}
 RUN_CAPS = dict(requests=30, tokens=400000, searches=0, vnd=3000)
 TOTAL_VND = {'pilot': 10000, 'main': 140000}
 # Not an answer of the AI: the key, the quota or the connection failed. Such a run is repeated once and both are kept.
 INFRASTRUCTURE = (*live.HARD_STOPS, 'network')
-PILOT = [('P1', 'C'), ('P2', 'C'), ('P3', 'C'), ('P1', 'B'), ('P1', 'A')]
+PILOT = [('P1', 'C'), ('P2', 'C'), ('P3', 'C'), ('P1', 'A'), ('P2', 'A')]
 SEEDED = 'P-6'  # Pilot only: the first plan is a fixed faulty one, everything after it is real AI.
 
 
@@ -82,7 +82,7 @@ def build(arm, folder):
     kwargs.update(artifact_dir=folder, coordinator_prompt='supervisor-v2', image_provider=None)
     if arm == 'A':
         return provider, SingleEngine(provider, **kwargs)
-    return provider, Engine(provider, policy=ExecutionPolicy(cross_agent_feedback=arm == 'C'), **kwargs)
+    return provider, Engine(provider, **kwargs)
 
 
 def costs_of(state):
@@ -101,7 +101,7 @@ def turn_row(state, query, seconds):
     return {'query': query, 'outcome': state.outcome, 'answer': state.response, 'seconds': round(seconds, 1), 'requests': len(rows),
             'repairs': sum(r.get('phase') == 'repair' for r in rows), 'tokens_in': tokens[0], 'tokens_out': tokens[1],
             'verdicts': verdicts, 'revisions_done': kinds.count('REVISION'),
-            'revisions_blocked': sum(e.kind == 'MECHANISM_DISABLED' and e.detail == 'cross_agent_feedback' for e in state.events),
+            'revisions_asked': verdicts.count('REVISION_REQUIRED'),
             'failed': [e.agent for e in state.events if e.kind in ('AGENT_FAILED', 'ANALYSIS_FAILED')],
             'input_rejected': 'BUDGET_INPUT_REJECTED' in kinds}
 
@@ -132,7 +132,7 @@ def run_one(case, arm, folder, transport, *, wording, follow_up):
     return {'case': case['id'], 'arm': arm, 'turns': turns, 'answer': state.response, 'costs': costs, 'has_plan': has_plan,
             'answered': bool(state.results) and not turns[-1]['input_rejected'], 'infrastructure': infrastructure,
             'seconds': round(sum(t['seconds'] for t in turns), 1), 'requests': sum(t['requests'] for t in turns),
-            'revisions_done': sum(t['revisions_done'] for t in turns), 'revisions_blocked': sum(t['revisions_blocked'] for t in turns),
+            'revisions_done': sum(t['revisions_done'] for t in turns), 'revisions_asked': sum(t['revisions_asked'] for t in turns),
             'vnd': round(transport.vnd, 1)}
 
 
@@ -145,7 +145,7 @@ def digest():
 def schedule(cases):
     """48 runs in a fixed random order, each with a code that says nothing about the setup."""
     rng = random.Random(SEED)
-    rows = [dict(case=c['id'], arm=a, repeat=r) for c in cases for a in ARMS for r in (1, 2)]
+    rows = [dict(case=c['id'], arm=a, repeat=r) for c in cases for a in ARMS for r in range(1, REPEATS + 1)]
     rng.shuffle(rows)
     codes = rng.sample(range(100, 1000), len(rows))
     return [dict(code=f'K{code}', **row) for code, row in zip(codes, rows)]
@@ -209,12 +209,12 @@ def last_attempts(runs):
 
 
 def pilot_report(runs, stop):
-    lines = ['# Chạy thử AI thật (không tính điểm)', '', '| Mã | Tình huống | Cách | Kết quả | Kết luận của Risk & Cost | Đã sửa | Bị chặn sửa | Request | Giây | đ |',
+    lines = ['# Chạy thử AI thật (không tính điểm)', '', '| Mã | Tình huống | Cách | Kết quả | Kết luận của Risk & Cost | Yêu cầu sửa | Đã sửa | Request | Giây | đ |',
              '|---|---|---|---|---|---|---|---|---|---|']
     for r in runs:
         verdicts = ' → '.join(v or '-' for t in r['turns'] for v in t['verdicts']) or '-'
-        lines.append(f"| {r['code']} | {r['case']} | {r['arm']} | {r['turns'][-1]['outcome']} | {verdicts} | {r['revisions_done']} | "
-                     f"{r['revisions_blocked']} | {r['requests']} | {r['seconds']} | {round(r['vnd'])} |")
+        lines.append(f"| {r['code']} | {r['case']} | {r['arm']} | {r['turns'][-1]['outcome']} | {verdicts} | {r['revisions_asked']} | "
+                     f"{r['revisions_done']} | {r['requests']} | {r['seconds']} | {round(r['vnd'])} |")
     natural = [r for r in runs if r['arm'] == 'C' and r['code'] != SEEDED and not r['infrastructure']]
     lines += ['', f"Vòng sửa tự nhiên ở cách C: {sum(r['revisions_done'] > 0 for r in natural)}/{len(natural)} lượt. "
               f'{SEEDED} được cài sẵn một kế hoạch sai để kiểm tra riêng vòng sửa.']
