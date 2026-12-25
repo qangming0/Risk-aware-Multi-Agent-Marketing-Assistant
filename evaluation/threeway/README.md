@@ -2,7 +2,7 @@
 
 8 tình huống × 2 cách × 3 lần = 48 lượt, mô hình `openai/gpt-oss-120b` trên Groq, tắt tìm web.
 
-- **Mã nguồn:** nhánh `experiment/three-way-20261224`, commit `83cd552`. Bản này khác bản demo `522a513`: có thêm phần chạy thực nghiệm và hai sửa lỗi (`5fcd60c`) làm sau các lượt chạy thử, trước khi khóa đề. Hai sửa lỗi chỉ có tác dụng ở cách năm agent.
+- **Mã nguồn:** commit `83cd552` của nhánh `experiment/three-way-20261224` (nhánh đã được lưu riêng, không còn trên GitHub). Bản này khác bản demo `522a513`: có thêm phần chạy thực nghiệm và hai sửa lỗi (`5fcd60c`) làm sau các lượt chạy thử, trước khi khóa đề. Hai sửa lỗi chỉ có tác dụng ở cách năm agent.
 - **Kết quả theo luật đã khóa:** A (một agent) 37 lỗi, C (năm agent) 66 lỗi; C thắng 2 tình huống, thua 6, hòa 0. A tốt hơn C.
 
 | File | Nội dung |
