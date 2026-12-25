@@ -25,7 +25,7 @@ def matches_integrity_hash(path, expected):
 
 
 def verify_integrity():
-    baseline = json.loads((ROOT / 'docs/development/v0.5.0-baseline-integrity.json').read_text(encoding='utf-8'))
+    baseline = json.loads((ROOT / 'tests/fixtures/integrity/baseline.json').read_text(encoding='utf-8'))
     for path, digest in {**baseline['protected_hashes'], **baseline['original_tests']}.items():
         if not matches_integrity_hash(ROOT / path, digest):
             raise RuntimeError('Protected asset changed: ' + path)

@@ -18,7 +18,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def test_all_426_original_tests_and_historical_assets_preserved():
-    data=json.loads((ROOT/'docs/development/v0.5.0-live-baseline.json').read_text())
+    data=json.loads((ROOT/'tests/fixtures/integrity/live-baseline.json').read_text())
     assert data['original_tests']==14
     for path,digest_value in data['protected_sha256'].items():
         assert matches_integrity_hash(ROOT/path,digest_value),path

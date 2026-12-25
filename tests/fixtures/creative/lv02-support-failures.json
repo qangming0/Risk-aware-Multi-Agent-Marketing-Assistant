@@ -1,6 +1,6 @@
 [
   {
-    "source": "artifacts/live-creative-01/usage-final-0001.jsonl",
+    "source": "tests/fixtures/recorded/live-creative-01.jsonl",
     "attempt": 1,
     "raw_content_sha256": "b5c985057bded635ff4ef05e145cc95e95028be727bf46b905f4e49c9b497b75",
     "response": {
@@ -83,7 +83,7 @@
     }
   },
   {
-    "source": "artifacts/live-creative-01/usage-final-0001.jsonl",
+    "source": "tests/fixtures/recorded/live-creative-01.jsonl",
     "attempt": 2,
     "raw_content_sha256": "a75204715c2a5edd8e00357e9a454480afd8937ea3ae9c320d1a48063e542612",
     "response": {

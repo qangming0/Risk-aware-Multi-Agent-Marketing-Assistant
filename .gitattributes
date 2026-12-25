@@ -3,13 +3,6 @@
 *.txt text eol=lf
 *.json text eol=lf
 *.jsonl text eol=lf
-*.log text eol=lf
 *.csv -text
 scripts/task_c_form.html text eol=lf
-evaluation/task_c/gemini-v1/review/cham-diem.html text eol=lf
-evaluation/task_c/supervisor-v2/cham-diem.html text eol=lf
-evaluation/task_c/supervisor-v2/cham-trac-nghiem.html text eol=lf
-output/pdf/CS311_Report_Review.pdf binary
-
-# Final shareable binary deliverables
-output/submission/*.zip binary
+*.pdf binary

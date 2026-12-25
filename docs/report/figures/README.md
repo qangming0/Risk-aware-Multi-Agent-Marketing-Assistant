@@ -8,7 +8,7 @@
 | 3.4 Kế hoạch 2 triệu đồng trên CaféCrew | `cafecrew-plan-2M.png` (ảnh chụp, chế độ Mock) |
 | 4.1 Vòng xin hỗ trợ và vòng sửa kế hoạch | `figure-4-1-collaboration-feedback` |
 
-Báo cáo dùng bản PNG. `figure-3-4-control-boundary` là hình cũ, báo cáo hiện tại không dùng. Các biểu đồ Chương 6 do `scripts/build_task_c_report.py` vẽ trực tiếp từ file kết quả. Hình là sơ đồ ý tưởng, không phải nhật ký của một lần chạy; mũi tên không có nghĩa là các agent chạy song song.
+Báo cáo dùng bản PNG. Các biểu đồ Chương 6 do `scripts/build_task_c_report.py` vẽ trực tiếp từ file kết quả. Hình là sơ đồ ý tưởng, không phải nhật ký của một lần chạy; mũi tên không có nghĩa là các agent chạy song song.
 
 `generate_figures.py` dùng Python standard library, chứa một bộ nodes/edges chung để xuất cả `.mmd` và `.svg` với layout vector định vị tường minh. Không có Mermaid CLI trong môi trường bàn giao nên SVG được dựng trực tiếp, không qua Mermaid renderer; không thêm dependency vào application. Mermaid source dùng `flowchart TB`, quoted labels và classes chuẩn, giữ các quan hệ tương ứng nhưng engine Mermaid khác có thể sắp layout khác.
 
@@ -27,7 +27,7 @@ const { resolve } = require('path');
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ deviceScaleFactor: 2 });
   const stems = ['figure-3-1-system-architecture', 'figure-3-2-execution-flow',
-  'figure-3-3-shared-state', 'figure-3-4-control-boundary',
+  'figure-3-3-shared-state',
   'figure-4-1-collaboration-feedback'];
   for (const stem of stems) {
     const base = resolve('docs/report/figures', stem);

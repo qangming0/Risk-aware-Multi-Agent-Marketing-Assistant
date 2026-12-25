@@ -1,0 +1,29 @@
+{
+  "protected_hashes": {
+    "marketing_team/__init__.py": "cdbdd739d8b1d43c3fa167f36a8c7aec41fd4c9779c2973d1a50e7daf10fdd20",
+    "evaluation/manifest.json": "341e6b0e025708dce5bbbc86520f102c63cdd80f6638f62085889f88b0224e62",
+    "evaluation/dataset.vi.json": "8e5f6518bc8f97e7304b4e22a99f0c425ccaad0b63c47e41524b7e76f6c8b7bb",
+    "evaluation/prompts/coordinator_v040.txt": "ef0e4c75d5acbd75ee1d8a5c67fd9c9f551fb07ffad08a773888987a0926c7fa",
+    "evaluation/prompts/coordinator_v041.txt": "47d68377b5967e431696bee434e400107d45e7e210460741b7698b1f8e2b1cac",
+    "marketing_team/research.py": "c2bb7a6440f7e1afb5c89c0dd981b031bdce3f057136bc8512deca9744829d14",
+    "marketing_team/research_fixtures.py": "863462ea5c25dfb3bbff7e8b2c486996160a0493453fc2ff6c2d0ae2abd5aa74",
+    "marketing_team/prompts/research_plan_v1.txt": "5cb0b777ab667cc57fa60625440fd4377730c2668ce0e52e0bb51da51b626b04",
+    "marketing_team/prompts/research_synthesis_v1.txt": "12edcc199e9ba9124b248af83dda6f2593eb5787cde972e0f5c90c4145a22263",
+    "evaluation/research/scenarios.vi.json": "50c8f984c1d69dba79a9ff637d8dc4b35cd5ebc2447d7010b12fb504cad06574",
+    "evaluation/research/fixtures.py": "8b624bee860fe2f62cee2fd19f7849fcc9118f2969b13ff911cac79f4094b151",
+    "evaluation/research/__main__.py": "b975f4ae8ee0a42061cddc199c5692d725202dee40e7c828f51bf68bf6eca052",
+    "evaluation/research/__init__.py": "1a75a21539a461a0287db43b2b31b411c23a53f65d49664ae0b69e48db9d699e",
+    "evaluation/research/README.md": "bf1b451abb4c40295dce06c738696045f4465c1feef62fcb134eadc423428d2b"
+  },
+  "original_tests": {
+    "tests/test_presentation.py": "9e780a7827d2828aa0f52edc7b7be4a9e5215ff72871669a07bdd89b3a34173f",
+    "tests/test_ui.py": "6a90c998e6b4394d57beadbb13e310f0a0ff608b35527497c27325f61281a19d",
+    "tests/test_engine.py": "2d6929898baedaa455447b8ee8012ac41ae7849b34f8e6d366ed09b39480523a",
+    "tests/test_evaluation_pacing.py": "4f5f9a04edcb445ec6bf5d19b7422b9d8beed78a834dbf25e6f3dfb6cc2b5d02",
+    "tests/test_coordinator_evaluation.py": "4edf6fd6b90da8ac25a23c9434714711739adc5a09a63ed3db4d62c9772eb747",
+    "tests/test_groq_provider.py": "7a6f11214575e2ccf8b889a783f216959d59f905f98c5f9a63159ce9fe70caf9",
+    "tests/test_research.py": "22e562b9cc3fdbfa62a6aecedfaeb8c7a8283407565d4aeea00557bd329648f9",
+    "tests/test_core_reliability.py": "e5a24ccac6200ad5872ff8e8483c65a52c3245fc3995f13e5bc622bff4621e71"
+  },
+  "coordinator_prompt_sha256": "3882659ef870c8d8f3771b5d1ece6f57e1f58e86f83c738ac07424475b66e936"
+}

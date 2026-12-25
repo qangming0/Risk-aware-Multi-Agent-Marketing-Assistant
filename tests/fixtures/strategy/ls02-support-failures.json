@@ -1,7 +1,7 @@
 [
   {
     "attempt": 1,
-    "source": "artifacts/live-strategy-02/usage-final-0001.jsonl",
+    "source": "tests/fixtures/recorded/live-strategy-02.jsonl",
     "raw_content_sha256": "c074cf2a93780f83c6a2f7c333e1d34fe8d599c41622a34f69aad677cd581ed0",
     "response": {
       "status": "NEED_SUPPORT",
@@ -163,7 +163,7 @@
   },
   {
     "attempt": 2,
-    "source": "artifacts/live-strategy-02/usage-final-0001.jsonl",
+    "source": "tests/fixtures/recorded/live-strategy-02.jsonl",
     "raw_content_sha256": "5385c227c3c4193080e56e9a389721018608187d11eab195e3c23bb9d3ab2b60",
     "response": {
       "artifact_path": "",

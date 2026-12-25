@@ -29,5 +29,5 @@ whether proposed revisions actually resolve issues; review Creative alignment, f
 placeholders and usefulness. Use 0=fails, 1=partial, 2=satisfactory with reviewer/notes, never infer
 ratings from fixture pass counts. Missing semantic review stays NOT_EVALUATED. Material natural-
 language constraints and semantic evidence entailment require future real outputs and human review.
-New asset identities are pinned in `docs/development/v0.5.0-offline-manifest.json`; future changes
+New asset identities are pinned in `tests/fixtures/integrity/offline-manifest.json`; future changes
 require a new deliberate revision. Original Coordinator and Research assets stay frozen separately.

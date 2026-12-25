@@ -310,7 +310,7 @@ def test_contextual_failure_observed_with_bounded_repair(tmp_path,monkeypatch):
 
 
 def test_exact_historical_strategy_failures_stay_failures():
-    path=ROOT/'artifacts/live-system-sys02-02/units/f8aaff27cd3f97b8bf7c37c8.attempt-0001.json'
+    path=ROOT/'tests/fixtures/recorded/live-system-sys02-02.json'
     history=json.loads(path.read_text())
     responses=[json.loads(r['content']) for r in history['raw_public_outputs']]
     bad=[r for r in responses if r.get('strategy')]

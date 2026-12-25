@@ -1,5 +1,5 @@
 {
-  "source": "artifacts/live-creative-02/usage-final-0001.jsonl",
+  "source": "tests/fixtures/recorded/live-creative-02.jsonl",
   "raw_content_sha256": "62dbf42e22648339eacc7821af3f1ea66abe80563354c7902f1f7e499c0f18ad",
   "runtime_input": {
     "query": "Viết bản nháp khi tên quán và địa chỉ chưa được cung cấp; dùng placeholders nếu cần, không tạo ảnh.",

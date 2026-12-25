@@ -87,14 +87,14 @@ def token_chart():
 
 
 def error_chart():
-    # Counts from docs/final-integration/evidence-final/experiment-summary.json
+    # Counts from evaluation/task_c/supervisor-v2/results/experiment-summary.json
     rows = [('Sai quy tắc nội dung', 16), ('Không khớp ngữ cảnh', 3), ('Sai mẫu JSON', 2),
             ('Không chuyển đổi được', 2)]
     return hbar_chart([(label, n, str(n)) for label, n in rows], 16)
 
 
 def threeway_chart():
-    path = ROOT / 'docs/final-integration/evidence-final/threeway-20261224/runs.csv'
+    path = ROOT / 'evaluation/threeway/runs.csv'
     totals = Counter()
     with path.open(encoding='utf8', newline='') as stream:
         for row in csv.DictReader(stream):

@@ -1,35 +1,28 @@
+# Môi trường và khóa API
 .venv/
 .env
 .env.*
 !.env.example
 .streamlit/secrets.toml
-node_modules/
+
+# File sinh ra khi chạy
 __pycache__/
 *.pyc
 .pytest_cache/
+*.log
+*.sqlite3
 artifacts/
 outputs/
 logs/
-# Local C03 browser exports contain personal names and review notes.
-/reviewer-A*.jsonl
-/reviewer-B*.jsonl
-/CS311-?-backup*.json
-# Personal machine only: knowledge graph and vendored agent/design tooling.
-# Archived copies: ../local-archive-20261218/ (see its INDEX.md).
-graphify-out/
-.agents/
-.taste-skill/
-.hallmark/
-skills-lock.json
-# Local UI review screenshots; the in-ZIP PNGs stay tracked.
-docs/ui-review/before/
-docs/ui-review/after/
-docs/ui-review/refinement/
-# Task C console logs (excluded from the submission ZIP).
-/evaluation/task_c/*.log
-# Beamer defense deck: LaTeX build by-products (main.pdf stays tracked).
+evaluation/results/
+node_modules/
+
+# File sinh ra khi dựng báo cáo, slide và gói nộp
+output/*
+!output/pdf/
+output/pdf/*
+!output/pdf/CS311_Report_Review.pdf
 slides-beamer/**/*.aux
-slides-beamer/**/*.log
 slides-beamer/**/*.nav
 slides-beamer/**/*.out
 slides-beamer/**/*.snm
@@ -39,5 +32,15 @@ slides-beamer/**/*.xdv
 slides-beamer/**/*.fls
 slides-beamer/**/*.fdb_latexmk
 slides-beamer/**/*.synctex.gz
-# Overleaf bundle, rebuilt from slides-beamer/.
 /slides-beamer.zip
+
+# Phiếu chấm có tên người chấm
+reviewer-*.jsonl
+/CS311-?-backup*.json
+
+# Công cụ trên máy cá nhân
+graphify-out/
+.agents/
+.taste-skill/
+.hallmark/
+skills-lock.json

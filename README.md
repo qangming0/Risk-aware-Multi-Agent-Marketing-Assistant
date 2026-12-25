@@ -1,102 +1,85 @@
-# CS311 — Risk-aware Multi-Agent Marketing Assistant
+# CaféCrew: Risk-aware Multi-Agent Marketing Assistant
 
-Prototype tư vấn marketing tiếng Việt cho quán cà phê/F&B, phục vụ nghiên cứu **AI Agent coordination, decision-making và collaboration**. Không tự đăng bài, chạy quảng cáo, thanh toán hoặc liên hệ khách hàng. Không có bằng chứng hiệu quả kinh doanh hay Agentic superiority.
+Đồ án CS311. Hệ thống nhiều AI agent tư vấn marketing bằng tiếng Việt cho quán cà phê nhỏ: tìm hiểu khách, lập kế hoạch theo ngân sách, soát rủi ro và viết nội dung. Hệ thống chỉ tư vấn và tạo bản nháp, không tự đăng bài, chạy quảng cáo hay thanh toán.
 
-Kiến trúc hiện hành: **Lightweight Supervisor-based Multi-Agent System with Bounded Collaboration**. Coordinator chọn công việc bằng `CoordinatorDecisionV2`; Python tạo canonical Analysis, lập lịch, tính ngân sách và kiểm invariants. Không có Agent thứ sáu hoặc graph tùy ý do model sinh.
+![Giao diện CaféCrew](docs/ui/screenshots/cafecrew-plan-5m-1920.png)
 
-| Vai trò | Trách nhiệm |
+## Năm agent
+
+| Agent | Việc |
 |---|---|
-| Coordinator | Intent/scope, selected tasks, information needs và assumptions |
-| Research | Evidence collection/assessment, references và handoff |
-| Strategy | Proposal, alternatives và allocation |
-| Risk & Cost | Independent review của đúng proposal, critique và correction |
-| Creative | Content/image brief, placeholders và uncertainty |
+| Coordinator | Hiểu yêu cầu, chọn agent cần làm việc |
+| Research | Tìm và đánh giá thông tin, ghi nguồn |
+| Strategy | Lập kế hoạch, phân bổ ngân sách |
+| Risk & Cost | Phản biện kế hoạch, soát rủi ro và chi phí |
+| Creative | Viết nội dung, mô tả hình ảnh |
 
-Chỉ chạy vai trò phù hợp. Một Research support round, một revision/re-review và một structured repair mỗi logical call; không recursive delegation, transport retry hay provider fallback trong Supervisor. Unknown cost không là zero; approval gắn với proposal identity. DIRECT provisional giữ PARTIAL mà không promote specialist.
+Python giữ phần không giao cho AI: thứ tự công việc, phép tính tiền, trần ngân sách và kiểm tra mẫu câu trả lời. Mỗi lượt chỉ chạy các agent cần thiết, với tối đa một vòng xin hỗ trợ và một vòng sửa kế hoạch.
 
-## Cài đặt và chạy Mock
+## Cài đặt
 
-Khuyến nghị Python **3.11+** cho một setup dùng cả ứng dụng và tooling tùy chọn; ứng dụng khai báo Python3.10+. Node/npm không cần cho CLI/Streamlit. Chưa kiểm một fresh installation trong consolidation; dùng dependency manifests, không suy từ version mới nhất.
+Cần Python 3.11 trở lên.
 
 ```bash
-git clone --branch feature/final-integration https://github.com/qangming0/Risk-aware-Multi-Agent-Marketing-Assistant.git
+git clone https://github.com/qangming0/Risk-aware-Multi-Agent-Marketing-Assistant.git
 cd Risk-aware-Multi-Agent-Marketing-Assistant
-git rev-parse HEAD
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt -r requirements-ui.txt
-.venv/bin/python cli.py 'Viết caption giới thiệu cà phê' --coordinator-interface supervisor-v2 --json
-.venv/bin/python -m streamlit run app_supervisor.py --browser.gatherUsageStats=false
 ```
 
-Windows: dùng `py -3 -m venv .venv` và `.venv\Scripts\python.exe` thay interpreter trên. Đối chiếu SHA checkout với final publication record trước khi tái lập. Không cần `.env` hoặc API key cho Mock.
+Trên Windows, dùng `py -3 -m venv .venv` và thay `.venv/bin/python` bằng `.venv\Scripts\python.exe`.
 
-Giữ UI ở **Mock (không API)**. Dữ liệu, ảnh và routing Mock là fixtures/rules; không là live intelligence. CLI interactive:
+## Chạy ứng dụng
+
+**AI thật** (Groq cho chữ, Tavily cho tìm kiếm, có thể tốn phí): sao `.env.example` thành `.env`, điền key, rồi chạy:
 
 ```bash
-.venv/bin/python cli.py --coordinator-interface supervisor-v2 --json
+scripts/run_live.sh          # Windows: scripts\run_live.ps1
 ```
 
-Nhập lần lượt: `Lập kế hoạch marketing ngân sách 5 triệu và tạo poster`; `Đổi ngân sách còn 2 triệu và lập kế hoạch`; `Lập kế hoạch marketing ngân sách 0 đồng`; sau đó `exit`. Kiểm cap/allocation/review mới và tải execution JSON/PNG. Literal budget rõ ràng ưu tiên history,zero khác None;input mơ hồ giữ PARTIAL và yêu cầu một cap duy nhất. Đây không phải financial language parser tổng quát.
+**Không cần key** (xem bản ghi hoặc chế độ thử):
 
-## Bản demo CaféCrew: Live, bản ghi và Mock
+```bash
+.venv/bin/python -m streamlit run app_supervisor.py
+```
 
-`app_supervisor.py` là giao diện CaféCrew (runtime `522a513`, cây mã giống `684f011`). Bản này **khác các runtime đã đo ở Chương 6** (`83cd552`, `9061450`, `4e9be3b`), và các số liệu thực nghiệm giữ nguyên. Giao diện chỉ đổi phần hiển thị, xem [design system](docs/ui/DESIGN_SYSTEM.md). Ứng dụng bật product rules: hỏi lại tối đa một lượt khi thiếu giá vốn, giá bán hoặc số khách; số tiền do Python tính; chi phí API của từng lượt và giới hạn chi tiêu API của phiên tách khỏi ngân sách marketing. Thứ tự demo: Live trước, bản ghi dự phòng, Mock cuối cùng ([demo guide](docs/final-integration/FINAL_DEMO_GUIDE.md)).
+- **Xem bản ghi các lượt chạy AI thật** trên màn hình trống mở lại câu trả lời đã lưu, không gọi API.
+- **Chế độ thử** trong Cài đặt nâng cao dùng câu trả lời soạn sẵn để kiểm tra phần mềm, không thể hiện khả năng của AI.
 
-- Live (Groq `openai/gpt-oss-120b` cho chữ, Tavily cho tìm kiếm, ảnh theo `IMAGE_PROVIDER`): sao `.env.example` thành `.env` ở máy mình rồi chạy `scripts/run_live.sh` (Windows `scripts\run_live.ps1`). Script chỉ in tên biến và có/TRỐNG, không in giá trị. Groq trừ tiền thật.
-- Bản ghi các lượt chạy AI thật (không cần key, không gọi API): `.venv/bin/python -m streamlit run app_supervisor.py`, rồi mở mục "Xem bản ghi các lượt chạy AI thật" trên màn hình trống.
-- Mock (chế độ kiểm thử offline, không cần key; không chứng minh khả năng của agent): cùng lệnh trên, chọn "Chế độ thử" trong Cài đặt nâng cao.
-- Quan sát live 23/12/2026 (nhỏ, không phải benchmark): [một kịch bản, lần 6–7](docs/final-integration/evidence-final/live-cafecrew-20261223/README.md); [năm yêu cầu, chọn mô hình và bốn ví dụ, lần 8–10](docs/final-integration/evidence-final/live-queries/README.md) ([báo cáo các lần](docs/final-integration/evidence-final/live-queries/README-runs.md)).
+Dòng lệnh:
 
-## Entry points, cấu hình và an toàn
+```bash
+.venv/bin/python cli.py 'Viết caption giới thiệu cà phê' --coordinator-interface supervisor-v2 --json
+```
 
-- Product: `cli.py` và **`app_supervisor.py`**; provider factory chọn supervisor-v2.
-- Historical: `app.py`, bare `Engine()`/provider constructors và `--coordinator-interface guided-v2|historical` vẫn có để tái lập baseline. Không đổi default historical evaluation để làm đẹp outcomes.
-- Live là thao tác chủ ý (`--live`, `scripts/run_live.*` hoặc chọn "AI thật" trong Cài đặt nâng cao), có thể phát sinh phí. Demo dùng Live trước khi khối "AI thật sẵn sàng chưa" ghi Có key; nếu không, mở bản ghi; Mock chỉ là đường kiểm thử offline. [Live validation proposal](docs/final-integration/FINAL_LIVE_VALIDATION_PROPOSAL.md) đã được thay bằng quan sát live ngày 23/12.
-- CLI, evaluation và `streamlit run` **không auto-load `.env`**; chỉ `scripts/run_live.*` nạp file này vào tiến trình ứng dụng. `.env.example` chỉ là template biến shell;không commit credentials. `LLM_PROVIDER` hỗ trợ mock/openai/groq/gemini;live adapters đọc `<PROVIDER>_API_KEY`, `<PROVIDER>_MODEL`. Ngoài ra có `TAVILY_API_KEY`, `OPENAI_IMAGE_MODEL`, `OPENAI_SCHEMA_ENFORCEMENT` cho OpenAI. Không có provider fallback.
-- Default controls:32logical decisions,48provider attempts,4000completion tokens/request,180giây cooperative deadline,48000payload characters. Supervisor clamps support/revision/reassessment/retry;trần phần mềm không là organization billing cap và không hủy được request đang chạy.
-- Conversation state/evidence cache chỉ trong session,không phải durable memory. New conversation reset xóa state hiện tại. Hạ tầng evaluation có persistent quota ledger riêng.
+Không commit `.env`. Ứng dụng có trần số lần gọi, token và chi phí cho mỗi lượt, nhưng không thay được giới hạn chi tiêu trên tài khoản nhà cung cấp.
 
-## Tests và evaluation
+## Kiểm thử
 
 ```bash
 .venv/bin/python scripts/offline_validate.py pytest -q
-.venv/bin/python scripts/run_offline_matrix.py --output /tmp/cs311-matrix-new-directory
-.venv/bin/python scripts/offline_validate.py module evaluation.system --configuration agentic --coordinator-interface supervisor-v2 --protocol matched --split all --output /tmp/cs311-supervisor-new-directory
+.venv/bin/python scripts/run_offline_matrix.py --output /tmp/cs311-matrix
 ```
 
-Output directory phải mới. Offline wrapper loại credentials,chặn external sockets/DNS và kiểm protected manifest. Canonical matrix có historical fixtures và all regression/report tests. Consolidation chạy một final canonical matrix sau khi source ổn định;exact source/count/results nằm trong [current index](docs/final-integration/README.md). Không chạy lặp chỉ để có kết quả đẹp.
+Cả hai lệnh chạy không cần mạng hay API key. Thư mục đầu ra của lệnh thứ hai phải chưa tồn tại.
 
-Single giữ SingleDecision;Static và Agentic có thể dùng cùng compact interface,inputs và resource ceilings;Static tắt dynamic collaboration theo protocol. Fixture passes,mechanism counts và semantic quality là các lớp khác nhau. Mẫu dev/held-out đã được tác giả quan sát,không coi là blind benchmark. Xem [system evaluation](evaluation/system/README.md),[specialists](evaluation/agents/README.md),[live harness](evaluation/live/README.md).
+## Kết quả thực nghiệm
 
-## Repository và tài liệu
+Thực nghiệm chính gồm 8 tình huống × 2 cách × 3 lần, tổng cộng 48 lượt. Một agent mắc 37 lỗi, năm agent mắc 66 lỗi: trong thực nghiệm này, một agent làm tốt hơn. Phân tích nằm trong [báo cáo](output/pdf/CS311_Report_Review.pdf), dữ liệu ở [evaluation/threeway](evaluation/threeway/README.md), lỗi còn mở ở [KNOWN_ISSUES](docs/final-integration/KNOWN_ISSUES.md).
 
-| Vị trí | Mục đích |
+## Cấu trúc
+
+| Vị trí | Nội dung |
 |---|---|
-| `marketing_team/`, `ui/` | Production Engine/contracts/roles/presentation |
-| `evaluation/`, `tests/` | Canonical protocols,fixtures,identity/accounting và regressions |
-| `docs/final-integration/README.md` | Index hiện hành:setup,evidence,human gates,proposal |
-| `docs/report/`, `output/pdf/` | Academic sources và PDF/build metadata |
-| `slides-beamer/` | Slide bảo vệ (`main.pdf`) và mã nguồn LaTeX |
-| `output/evaluation/` | Response-only re-evaluation form |
-| `output/submission/` | Review ZIP,per-file checksum manifest và archive verification |
-| `scripts/` | Validation/report/package tooling |
-| `docs/releases/`, `docs/development/`, historical handovers | Dated evidence;không phải hướng dẫn product hiện hành |
-| `.agents/`, `.taste-skill/`, `.hallmark/`, `skills-lock.json` | Vendor design tooling, không cần cho app; từ 18/12/2026 không còn track (bản lưu local ngoài repo). `package.json`/`package-lock.json` vẫn track vì `scripts/capture-ui.mjs` cần Playwright |
-| `artifacts/` | Phần lớn local ignored evidence/ledger/build logs;vài tracked files là historical research evidence,không phải cache để xóa |
+| `app_supervisor.py`, `cli.py` | Giao diện web và dòng lệnh |
+| `app.py` | Giao diện cũ, giữ để tái lập bản đối chứng |
+| `marketing_team/` | Engine, năm agent, prompt, kết nối mô hình |
+| `ui/`, `static/`, `.streamlit/` | Giao diện, bản ghi demo, font, theme |
+| `evaluation/` | Bộ tình huống, chương trình đánh giá và kết quả |
+| `tests/` | Bài kiểm thử |
+| `scripts/` | Chạy ứng dụng, kiểm thử, tính kết quả, dựng báo cáo |
+| `docs/` | Nguồn báo cáo, thiết kế giao diện, lỗi đã biết |
+| `output/pdf/` | Báo cáo PDF |
+| `slides-beamer/` | Slide bảo vệ (`main.pdf`) và mã LaTeX |
 
-[Demo/defense guide](docs/final-integration/FINAL_DEMO_GUIDE.md),[47 Q&A](docs/final-integration/DEFENSE_QA.md),[build reproducibility](docs/final-integration/BUILD_REPRODUCIBILITY.md). Optional builds dùng `requirements-deliverables.txt` riêng;Task C có pin lịch sử trong `requirements-task-c.txt`,không thay pin đó bằng version mới.
-
-## Evidence và giới hạn
-
-- Thực nghiệm chính (24/12/2026, nhánh `experiment/three-way-20261224`, `83cd552`): 8 tình huống × 2 cách × 3 lần; một agent 37 lỗi, năm agent 66 lỗi. Xem [dữ liệu](docs/final-integration/evidence-final/threeway-20261224/README.md).
-- Historical C Supervisor experiment dùng runtime9061450:18runs,11execution-completed,2COMPLETE/13PARTIAL/3WAITING,60requests,16repairs,143164tokens. Không gán cho source consolidated.
-- 391/393 human scores ở mức tối đa,kể cả error-only outputs:không hỗ trợ ranking đáng tin. Genuine calibrated re-evaluation vẫn HUMAN_REQUIRED;không dùng AI thay người chấm.
-- Raw C archive chưa có trong các project artifact locations đã kiểm:NOT_AVAILABLE. Có summary/forms và transfer manifest;không dựng archive thay thế.
-- Evidence IDs hợp lệ không chứng minh entailment,freshness hay credibility. Cached real leads và synthetic fixtures được ghi riêng;không claim fresh web-search quality từ local cache.
-- Slide bảo vệ là `slides-beamer/main.pdf`. Deck PPTX cũ 16 slide đã được bỏ ngày 24/12/2026.
-- Gate hiện hành (23/12/2026, tối, runtime `522a513` cùng bản cập nhật tài liệu): 292 test mục tiêu đạt; toàn bộ 1212 tests + 4 subtests đạt; ma trận 22/22 jobs đạt; 0 truy cập mạng ngoài; tài sản được bảo vệ khớp hash; Python 3.14.7. Xem `docs/final-integration/evidence-final/current-source-verification.json`.
-- Gate trước đó sau khi hợp nhất CaféCrew (23/12/2026, chiều, runtime `303e64a`): 258 test mục tiêu đạt; toàn bộ 1178 tests + 4 subtests đạt; ma trận 22/22 jobs đạt; 0 truy cập mạng ngoài; tài sản được bảo vệ khớp hash; Python 3.14.7 (bản ghi lưu ở `evidence-final/finalization-20261223/source-verification-cafecrew-merge-aa3fcd7.json`).
-- Gate trước đó (17/12/2026, runtime `4e9be3b`, chạy lại sau khi thêm `default_timeout=30` cho AppTest trong `tests/test_supervisor_ui.py`; Python 3.14.7, offline): 1014 tests + 4 subtests, 22/22 jobs, 0 external network, 0 live API call. Open items gồm lượt follow-up “Đổi ngân sách còn 2 triệu…” vẫn sinh ảnh trong Mock và SYS09 live chưa chạy lại: xem [KNOWN_ISSUES](docs/final-integration/KNOWN_ISSUES.md) và [SYS09 note](docs/final-integration/SYS09_SCHEMA_FAILURE_NOTE.md).
-- Software gates không là intelligence metrics. Human acceptance,main merge và official release/tag cần quyết định riêng.
-
-Lịch sử README trước consolidation có thể phục hồi từ local recovery ref `recovery/pre-consolidation-560bb90` hoặc commit560bb905110e440767afc7911adbe3c0146b2cbe;không sao chép lại các release chapters vào hướng dẫn hiện hành.
+Dựng lại báo cáo: cài `requirements-report.txt`, chạy `scripts/build_task_c_report.py`. Tạo gói nộp: `git archive --format=zip --prefix=CS311/ -o CS311_Final_Submission.zip HEAD`.

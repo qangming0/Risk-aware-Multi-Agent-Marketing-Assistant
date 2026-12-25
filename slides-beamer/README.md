@@ -2,7 +2,7 @@
 
 Bộ slide LaTeX Beamer tiếng Việt, khổ 16:9, theme metropolis, 22 trang PDF (bìa, mục lục, 19 slide nội dung, slide cảm ơn). Slide nội dung nào cũng có lời nói trong `\note{...}`.
 
-Đây là slide dùng cho buổi bảo vệ. Deck PPTX cũ đã được bỏ ngày 24/12/2026. Cập nhật 24/12/2026: viết lại cho ngắn và dễ hiểu, đưa thực nghiệm 48 lượt vào làm kết quả chính, chụp lại ảnh giao diện CaféCrew.
+Đây là slide dùng cho buổi bảo vệ. Cập nhật 24/12/2026: viết lại cho ngắn và dễ hiểu, đưa thực nghiệm 48 lượt vào làm kết quả chính, chụp lại ảnh giao diện CaféCrew.
 
 ## Dàn ý
 
@@ -47,7 +47,7 @@ Các hình trong `figures/` lấy từ:
 
 | File | Nguồn |
 |---|---|
-| `cafecrew-2M.png`, `cafecrew-0d.png` | Cắt từ `docs/final-integration/evidence-final/finalization-20261224/cafecrew-mock-2M.png` và `cafecrew-mock-0d.png` |
+| `cafecrew-2M.png`, `cafecrew-0d.png` | Cắt từ ảnh chụp giao diện CaféCrew ngày 24/12/2026 (chế độ Mock) |
 
 Các sơ đồ còn lại (kiến trúc với Engine/Coordinator ở trung tâm, luồng điều phối có vòng revision, budget guard, support/revision, luồng `ProviderError`) đều vẽ bằng TikZ. Biểu đồ dùng pgfplots: biểu đồ chạy giả lập đọc thẳng từ CSV trong `data/`; số lỗi của thực nghiệm chính ghi trong `07_results.tex`.
 
@@ -99,12 +99,12 @@ Dòng "Nguồn:" cuối mỗi slide ghi mục tương ứng trong báo cáo. Cá
 | Số liệu | Slide | File |
 |---|---|---|
 | Giới hạn mỗi lượt | 7, 9 | `docs/report/03_SYSTEM_ARCHITECTURE.md` Bảng 3.3 |
-| Các mức ngân sách 5M/2M/0/3M | 8 | `docs/final-integration/evidence-final/finalization-20261224/NOTES.md`, `docs/report/04_AGENT_DESIGN_AND_COLLABORATION.md` Bảng 4.2 |
-| Thực nghiệm chính, 48 lượt | 11, 12, 13 | `docs/final-integration/evidence-final/threeway-20261224/runs.csv` và `README.md` cùng thư mục |
-| AI chấm lần hai | 14 | `docs/final-integration/evidence-final/threeway-20261224/DOI_CHIEU_CHAM_LAN_2_AI.md` |
+| Các mức ngân sách 5M/2M/0/3M | 8 | `docs/report/04_AGENT_DESIGN_AND_COLLABORATION.md` Bảng 4.2 |
+| Thực nghiệm chính, 48 lượt | 11, 12, 13 | `evaluation/threeway/runs.csv` và `README.md` cùng thư mục |
+| AI chấm lần hai | 14 | `evaluation/threeway/DOI_CHIEU_CHAM_LAN_2_AI.md` |
 | Chạy giả lập, 144 lượt | 15 | `evaluation/task_c/summary.csv` |
-| Đợt thử 18 lượt | 16 | `evaluation/task_c/supervisor-v2/results/comparison.csv`, `docs/final-integration/evidence-final/experiment-summary.json` |
-| Điểm hai thành viên chấm đợt thử | 16 | `docs/final-integration/evidence-final/human-audit-summary.json`, `evaluation/task_c/supervisor-v2/results/primary2/` |
-| Bài kiểm thử, 22/22 | 17 | `docs/final-integration/evidence-final/current-source-verification.json`, `docs/report/06_RESULTS_DISCUSSION.md` Bảng 6.12 |
-| Yêu cầu demo và thời gian | 18 | `docs/final-integration/FINAL_DEMO_GUIDE.md` |
-| SYS09, HTTP 400 | notes 10 | `docs/final-integration/SYS09_SCHEMA_FAILURE_NOTE.md` |
+| Đợt thử 18 lượt | 16 | `evaluation/task_c/supervisor-v2/results/comparison.csv`, `evaluation/task_c/supervisor-v2/results/experiment-summary.json` |
+| Điểm hai thành viên chấm đợt thử | 16 | `evaluation/task_c/supervisor-v2/results/human-audit-summary.json`, `evaluation/task_c/supervisor-v2/results/primary2/` |
+| Bài kiểm thử, 22/22 | 17 | `docs/report/06_RESULTS_DISCUSSION.md` Bảng 6.12 |
+| Yêu cầu demo | 18 | `ui/assets/recordings/` (bản ghi) |
+| SYS09, HTTP 400 | notes 10 | `docs/report/06_RESULTS_DISCUSSION.md` |

@@ -22,7 +22,7 @@
       "budget_vnd": null,
       "material_risk": false
     },
-    "source": "artifacts/live-smoke-coordinator-02/usage-final-0001.jsonl",
+    "source": "tests/fixtures/recorded/live-smoke-coordinator-02.jsonl",
     "source_raw_content_sha256": "652121b7ebc00f008ebb42a08e1ef216009317a99ee58e13d4307c9a69649f69",
     "sanitized_response_sha256": "7a5a6b2664253953bd1353b25518dbe0f984a240c7884ba87926af993c349db5"
   },
@@ -63,7 +63,7 @@
       "material_risk": false,
       "scope": "IN_SCOPE"
     },
-    "source": "artifacts/live-smoke-coordinator-02/usage-final-0001.jsonl",
+    "source": "tests/fixtures/recorded/live-smoke-coordinator-02.jsonl",
     "source_raw_content_sha256": "52259d05d85ec4f366bc82a1669ef220b60622f7a5a09817a1e69bfeddd322a9",
     "sanitized_response_sha256": "52259d05d85ec4f366bc82a1669ef220b60622f7a5a09817a1e69bfeddd322a9"
   }

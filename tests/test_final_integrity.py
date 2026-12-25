@@ -19,7 +19,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def test_all_original_test_modules_and_frozen_history_are_byte_identical():
-    data=json.loads((ROOT/'docs/development/v0.5.0-baseline-integrity.json').read_text())
+    data=json.loads((ROOT/'tests/fixtures/integrity/baseline.json').read_text())
     assert len(data['original_tests'])==8
     for path,digest in {**data['original_tests'],**data['protected_hashes']}.items():
         assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest,path
@@ -112,7 +112,7 @@ def test_late_provider_completion_is_provisional(monkeypatch):
 
 
 def test_new_versioned_dataset_and_prompt_identities():
-    data=json.loads((ROOT/'docs/development/v0.5.0-offline-manifest.json').read_text())
+    data=json.loads((ROOT/'tests/fixtures/integrity/offline-manifest.json').read_text())
     assert data['semantic_quality']=='NOT_EVALUATED' and data['authored_nonblind']
     for path,digest in data['assets'].items():
         assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest

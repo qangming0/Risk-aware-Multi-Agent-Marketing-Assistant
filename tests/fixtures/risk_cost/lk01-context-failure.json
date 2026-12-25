@@ -1,5 +1,5 @@
 {
-  "source": "artifacts/live-risk-cost-01/usage-final-0001.jsonl",
+  "source": "tests/fixtures/recorded/live-risk-cost-01.jsonl",
   "raw_content_sha256": "0718e0426428a26912be5c783f4aa8f8fc5e1f297dd9cad7339ef6a2e5541d09",
   "runtime_input": {
     "query": "Đánh giá khoản thử nghiệm 2500000 VND so với ngân sách 2000000 VND; yêu cầu chỉnh sửa nếu cần.",

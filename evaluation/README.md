@@ -1,7 +1,4 @@
-> Stage 3 migration (09/12/2026): live CLI experiments now use the explicit authorization/budget
-> gate in `evaluation.live`. Old live CLI examples below are historical and cannot bypass that gate.
-> Mock commands and legacy programmatic evaluator interfaces remain compatible. See
-> [live runner guide](live/README.md) and [current plan](../docs/development/v0.5.0-live-evaluation-plan.md).
+> Live CLI runs go through the explicit authorization/budget gate in `evaluation.live`; see the [live runner guide](live/README.md).
 
 # Coordinator evaluation — v0.4.1
 
@@ -120,8 +117,6 @@ Invalid attempted cases contribute missing predictions to task metrics; budget-s
 
 No keys, raw provider error bodies or unvalidated model outputs are retained. Inputs and validated analyses use the application's existing redaction. Use synthetic evaluation data; redaction is not a guarantee of anonymity for arbitrary business inputs.
 
-## Recorded results and next step
+## Results
 
-See [v0.4.1 release report](../docs/releases/v0.4.1.md) and the four archived runs under `results/`. Both development mock prompt variants are identical by design. The held-out mock results describe fixture limitations. Live was not run because `OPENAI_API_KEY` was unavailable; its report contains null accuracy metrics and zero calls.
-
-Next, run the bounded live baseline/current development comparison, review semantic false positives and missing requirements manually, then expand the development sample across categories before evaluating a freshly frozen prompt on held-out cases. Avoid selecting a prompt from a three-case smoke test.
+Run output is written to `evaluation/results/` or `artifacts/` and is not tracked. Published results are in [`threeway/`](threeway/README.md) (main experiment) and [`task_c/`](task_c/README.md).

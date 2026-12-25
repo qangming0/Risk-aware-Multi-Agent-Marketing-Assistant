@@ -5,13 +5,13 @@ from pathlib import Path
 from marketing_team.models import State
 
 ROOT = Path(__file__).resolve().parents[1]
-FOLDERS = ('docs/final-integration/evidence-final/live-cafecrew-20261223', 'docs/final-integration/evidence-final/live-queries')
+FOLDER = 'ui/assets/recordings'
 
 
 def list_recordings():
     """(button title, path) for every readable trace; a damaged file is left out."""
     rows = []
-    for path in (p for folder in FOLDERS for p in sorted((ROOT / folder).glob('*trace*.json'))):
+    for path in sorted((ROOT / FOLDER).glob('*trace*.json')):
         state = load_recording(path)
         if state:
             words = ' '.join(state.query.split())
